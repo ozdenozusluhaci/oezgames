@@ -32,6 +32,7 @@
   // Tema: kayıtlıysa onu, değilse saate göre (19:00–07:00 gece)
   (function(){try{var t=localStorage.getItem('theme');if(!t){var h=new Date().getHours();t=(h>=19||h<7)?'night':'day'}document.documentElement.dataset.theme=t}catch(e){}})();
 </script>
+<script src="/badge-safe.js" defer></script>
 </head>
 <body>
 <a class="skip" href="it/#main" data-i18n="skip">Skip to content</a>
