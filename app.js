@@ -6,9 +6,9 @@
   /* ---------------- Metinler (3 dil) ---------------- */
   var T = window.I18N;
 
-  var LANGS = ['tr', 'en', 'de'];
+  var LANGS = ['tr', 'en', 'de', 'es', 'fr', 'it'];
   var PAGE_LANG = root.getAttribute('data-page-lang');   // ana sayfa, /en/ ve /de/ için sabit dil
-  var LANG_URL = { tr: './', en: 'en/', de: 'de/' };
+  var LANG_URL = { tr: './', en: 'en/', de: 'de/', es: 'es/', fr: 'fr/', it: 'it/' };
   var qs = new URLSearchParams(location.search);
   var lang = 'tr';
   if (PAGE_LANG) {
@@ -29,8 +29,8 @@
     if (LANGS.indexOf(qs.get('lang')) >= 0) lang = qs.get('lang');
   }
 
-  function t(key) { return (T[lang] && T[lang][key]) || T.tr[key] || ''; }
-  function tx(v) { if (!v) return ''; if (typeof v === 'string') return v; return v[lang] || v.tr || ''; }
+  function t(key) { return (T[lang] && T[lang][key]) || (lang !== 'tr' && T.en[key]) || T.tr[key] || ''; }
+  function tx(v) { if (!v) return ''; if (typeof v === 'string') return v; return v[lang] || (lang !== 'tr' && v.en) || v.tr || v.en || ''; }
   function $(sel) { return document.querySelector(sel); }
   function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -171,7 +171,7 @@
       books.innerHTML = (S.books || []).map(function (b) {
         var action = b.buyUrl
           ? '<button type="button" class="btn small press hold" data-url="' + esc(b.buyUrl) + '" aria-label="' + esc(b.title + ': ' + t('holdHint')) + '">' + t('buy') + '</button>'
-          : (b.freePdf ? '<a class="btn small ghost press" href="' + esc(b.freePdf) + '" download>' + t('free') + '</a>' : '<span class="muted">' + t('soon') + '</span>');
+          : (b.freePdf ? '<a class="btn small ghost press" href="' + esc(b.freePdf) + '" download>' + t('free') + '</a>' : '<span class="muted">' + esc(b.note ? tx(b.note) : t('soon')) + '</span>');
         return '<article class="book"><div class="cover" style="background:' + esc(b.color) + ';color:' + esc(b.ink) + '"><h3>' + esc(b.title) + '</h3><small>' + esc(tx(b.tag)) + '</small></div>' +
           '<div class="row"><strong>' + esc(b.price || '') + '</strong>' + action + '</div></article>';
       }).join('');
@@ -189,7 +189,13 @@
 
     var vids = $('[data-videos]');
     if (vids) {
-      vids.innerHTML = (S.videos || []).map(function (id) {
+      var vidList = (S.videos || []).filter(function (id) { return id; });
+      if (!vidList.length && S.shows && S.shows.length) {
+        vids.classList.add('shows');
+        vids.innerHTML = S.shows.map(function (sh) {
+          return '<article class="show-card"><h3>' + esc(tx(sh.title)) + '</h3><p>' + esc(tx(sh.text)) + '</p></article>';
+        }).join('');
+      } else vids.innerHTML = (vidList.length ? vidList : (S.videos || [])).map(function (id) {
         if (!id) return '<div class="yt" role="img" aria-label="' + t('video') + '">' + t('video') + '</div>';
         return '<button type="button" class="yt" data-yt="' + esc(id) + '" aria-label="' + t('videoPlay') + '"><img src="https://i.ytimg.com/vi/' + esc(id) + '/hqdefault.jpg" alt="" loading="lazy"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="#121D36"/></svg></span></button>';
       }).join('');
@@ -201,7 +207,11 @@
       });
     }
     var ph = $('[data-photos]');
-    if (ph) ph.innerHTML = (S.photos || []).map(function (p) { return '<div>' + (p ? '<img src="' + esc(p) + '" alt="" loading="lazy">' : t('photo')) + '</div>'; }).join('');
+    if (ph) {
+      var phList = (S.photos || []).filter(function (p) { return p; });
+      ph.hidden = !phList.length;
+      ph.innerHTML = phList.map(function (p) { return '<div><img src="' + esc(p) + '" alt="" loading="lazy"></div>'; }).join('');
+    }
 
     var stamps = $('[data-stamps]');
     if (stamps) {
@@ -213,6 +223,10 @@
     }
 
     var posts = $('[data-posts]');
+    var hasPosts = !!(S.posts && S.posts.length);
+    var blogSec = document.getElementById('blog');
+    if (blogSec && posts) blogSec.hidden = !hasPosts;
+    $$('a[href$="#blog"]').forEach(function (a) { a.hidden = !hasPosts; });
     if (posts) {
       posts.innerHTML = (S.posts || []).slice(0, 3).map(function (p) {
         return '<a class="post" href="blog.html?p=' + encodeURIComponent(p.id) + '&lang=' + lang + '"><small>' + esc(p.minutes) + ' ' + t('min') + '</small><h3>' + esc(tx(p.title)) + '</h3></a>';
@@ -224,6 +238,7 @@
       var ic = {
         youtube: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C2B4B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg>',
         instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C2B4B" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6"/></svg>',
+        linkedin: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C2B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>',
         facebook: '<svg viewBox="0 0 24 24" fill="none" stroke="#1C2B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2a4 4 0 0 0-4 4v3H7v4h2v7h4v-7h2.5l.5-4h-3V7.5a1 1 0 0 1 1-1h2z"/></svg>'
       };
       socials.innerHTML = Object.keys(ic).filter(function (k) { return S.social[k]; }).map(function (k) {

@@ -218,3 +218,10 @@ footer .contact p{font:600 24px var(--serif);margin-bottom:14px}
   .twinkle,.bob,.cupbox.full .steam path{animation:none}
   .stamp.in{animation:none;opacity:1;transform:rotate(var(--r))}
 }
+
+/* Sahne: video yokken gösteri kartları */
+.videos.shows .show-card{background:#1C2B4B;border:2px solid #3A4866;border-radius:18px;padding:22px 24px;color:#F6EFE0}
+.videos.shows .show-card h3{margin:0 0 10px;color:#E0A23B}
+.videos.shows .show-card p{margin:0;line-height:1.55;color:#C9D2E3}
+/* Altı dil: menüde alt satıra geçebilsin */
+.drawer .seg{flex-wrap:wrap;border-radius:22px}

@@ -1,18 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <url><loc>https://alanadin.com/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://alanadin.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://alanadin.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://alanadin.com/de/"/>
+  <url><loc>https://oezgames.netlify.app/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://oezgames.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oezgames.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://oezgames.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://oezgames.netlify.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oezgames.netlify.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oezgames.netlify.app/it/"/>
   </url>
-  <url><loc>https://alanadin.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://alanadin.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://alanadin.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://alanadin.com/de/"/>
+  <url><loc>https://oezgames.netlify.app/en/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://oezgames.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oezgames.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://oezgames.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://oezgames.netlify.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oezgames.netlify.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oezgames.netlify.app/it/"/>
   </url>
-  <url><loc>https://alanadin.com/de/</loc>
-    <xhtml:link rel="alternate" hreflang="tr" href="https://alanadin.com/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://alanadin.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://alanadin.com/de/"/>
+  <url><loc>https://oezgames.netlify.app/de/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://oezgames.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oezgames.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://oezgames.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://oezgames.netlify.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oezgames.netlify.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oezgames.netlify.app/it/"/>
+  </url>
+  <url><loc>https://oezgames.netlify.app/es/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://oezgames.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oezgames.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://oezgames.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://oezgames.netlify.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oezgames.netlify.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oezgames.netlify.app/it/"/>
+  </url>
+  <url><loc>https://oezgames.netlify.app/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://oezgames.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oezgames.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://oezgames.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://oezgames.netlify.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oezgames.netlify.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oezgames.netlify.app/it/"/>
+  </url>
+  <url><loc>https://oezgames.netlify.app/it/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://oezgames.netlify.app/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://oezgames.netlify.app/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://oezgames.netlify.app/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://oezgames.netlify.app/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://oezgames.netlify.app/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://oezgames.netlify.app/it/"/>
   </url>
 </urlset>

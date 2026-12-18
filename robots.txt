@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://alanadin.com/sitemap.xml
+Sitemap: https://oezgames.netlify.app/sitemap.xml
