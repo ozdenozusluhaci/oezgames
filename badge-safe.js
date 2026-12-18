@@ -62,7 +62,7 @@
   function start() {
     var css = document.createElement('style');
     css.textContent =
-      'html.nl-badge-safe body::after{content:"";display:block;height:var(--nl-badge-h,0px);flex:none}';
+      'html.nl-badge-safe body{box-sizing:border-box;padding-bottom:var(--nl-badge-h,0px)!important}';
     document.head.appendChild(css);
     observer = new MutationObserver(function (list) {
       for (var i = 0; i < list.length; i++) {

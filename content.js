@@ -105,6 +105,8 @@ window.SITE = {
   // cat: 'kids' (Çocuklar için), 'all' (Herkes için), 'teen' (Gençler ve yetişkinler için)
   // Dosyası yüklenmemiş bir oyunu (örn. doga-evim) listeye ancak yükledikten sonra ekle.
   games: [
+    { folder: 'arkeon', cat: 'teen', name: 'ARKEON: Tarihin İzinde', screen: '#2A2650', art: 'tablet',
+      tag: { tr: 'Kaz, onar, çöz: Mısır, Roma, Sümer, Aztek', en: 'Dig, restore, decipher: Egypt, Rome, Sumer, Aztec', de: 'Graben, restaurieren, entziffern: Ägypten, Rom, Sumer, Azteken', es: 'Excava, restaura, descifra: Egipto, Roma, Sumer, aztecas', fr: 'Fouiller, restaurer, déchiffrer : Égypte, Rome, Sumer, Aztèques', it: 'Scava, restaura, decifra: Egitto, Roma, Sumer, Aztechi' } },
     { folder: 'night-express', cat: 'teen', name: 'Night Express', screen: '#C9D2E3', art: 'train',
       tag: { tr: 'Durmayan trende dedektiflik', en: 'Detective work on a train that never stops', de: 'Ermitteln im Zug, der nie hält', es: 'Detectives en un tren que nunca para', fr: 'Enquête dans un train qui ne s’arrête jamais', it: 'Indagini su un treno che non si ferma mai' } },
     { folder: 'jury-room', cat: 'teen', name: 'Jury Room', screen: '#D8C3A5', art: 'gavel',
@@ -115,8 +117,6 @@ window.SITE = {
       tag: { tr: 'Boyayı akıt, tablonu yap', en: 'Pour paint, make your own painting', de: 'Farbe gießen, eigenes Bild schaffen', es: 'Vierte pintura y crea tu cuadro', fr: 'Verser la peinture, créer son tableau', it: 'Versa il colore, crea il tuo quadro' } },
     { folder: 'birdy-namnam', cat: 'kids', name: 'Birdy Namnam', screen: '#F4DDB0', art: 'bird',
       tag: { tr: 'Papağanla İngilizce kelimeler', en: 'Learn English words with a parrot', de: 'Englische Wörter lernen mit Papagei', es: 'Aprende inglés con un loro', fr: 'Apprendre l’anglais avec un perroquet', it: 'Impara l’inglese con un pappagallo' } },
-    { folder: 'tabula', cat: 'teen', name: 'Tabula: The Lost Scripts', screen: '#E6D3A8', art: 'tablet',
-      tag: { tr: 'Kayıp yazıları çöz', en: 'Decipher lost scripts', de: 'Verlorene Schriften entziffern', es: 'Descifra escrituras perdidas', fr: 'Déchiffrer des écritures perdues', it: 'Decifra scritture perdute' } },
     { folder: 'sevimli-balikci', cat: 'kids', name: 'Sevimli Balıkçı', screen: '#BFD3CF', art: 'fish',
       tag: { tr: 'Huzurlu balık tutma', en: 'Cozy fishing (in Turkish)', de: 'Gemütliches Angeln (auf Türkisch)', es: 'Pesca tranquila (en turco)', fr: 'Pêche paisible (en turc)', it: 'Pesca rilassante (in turco)' } },
     { folder: 'prenses-giydir', cat: 'kids', name: 'Prenses Giydir', screen: '#F4E3C3', art: 'crown',
