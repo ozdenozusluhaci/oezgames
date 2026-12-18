@@ -102,23 +102,24 @@ window.SITE = {
 
   // ---- Oyunlar ----
   // Her oyunun dosyalarını games/<klasör>/ içine koy. index.html o klasörde olmalı.
+  // cat: 'kids' (Çocuklar için), 'all' (Herkes için), 'teen' (Gençler ve yetişkinler için)
   // Dosyası yüklenmemiş bir oyunu (örn. doga-evim) listeye ancak yükledikten sonra ekle.
   games: [
-    { folder: 'night-express', name: 'Night Express', screen: '#C9D2E3', art: 'train',
+    { folder: 'night-express', cat: 'teen', name: 'Night Express', screen: '#C9D2E3', art: 'train',
       tag: { tr: 'Durmayan trende dedektiflik', en: 'Detective work on a train that never stops', de: 'Ermitteln im Zug, der nie hält', es: 'Detectives en un tren que nunca para', fr: 'Enquête dans un train qui ne s’arrête jamais', it: 'Indagini su un treno che non si ferma mai' } },
-    { folder: 'jury-room', name: 'Jury Room', screen: '#D8C3A5', art: 'gavel',
+    { folder: 'jury-room', cat: 'teen', name: 'Jury Room', screen: '#D8C3A5', art: 'gavel',
       tag: { tr: 'Jüriyi delillerle ikna et', en: 'Win over the jury with evidence', de: 'Die Jury mit Beweisen überzeugen', es: 'Convence al jurado con pruebas', fr: 'Convaincre le jury avec des preuves', it: 'Convinci la giuria con le prove' } },
-    { folder: 'bao', name: 'BAO’s Ice Cream Sort', screen: '#F2D6DD', art: 'icecream',
+    { folder: 'bao', cat: 'all', name: 'BAO’s Ice Cream Sort', screen: '#F2D6DD', art: 'icecream',
       tag: { tr: 'Dondurma sıralama bulmacası', en: 'Ice-cream sorting puzzle', de: 'Eis-Sortierpuzzle', es: 'Puzle de ordenar helados', fr: 'Puzzle de tri de glaces', it: 'Puzzle per ordinare i gelati' } },
-    { folder: 'flow-atelier', name: 'Flow Atelier', screen: '#DCE6EE', art: 'paint',
+    { folder: 'flow-atelier', cat: 'all', name: 'Flow Atelier', screen: '#DCE6EE', art: 'paint',
       tag: { tr: 'Boyayı akıt, tablonu yap', en: 'Pour paint, make your own painting', de: 'Farbe gießen, eigenes Bild schaffen', es: 'Vierte pintura y crea tu cuadro', fr: 'Verser la peinture, créer son tableau', it: 'Versa il colore, crea il tuo quadro' } },
-    { folder: 'birdy-namnam', name: 'Birdy Namnam', screen: '#F4DDB0', art: 'bird',
+    { folder: 'birdy-namnam', cat: 'kids', name: 'Birdy Namnam', screen: '#F4DDB0', art: 'bird',
       tag: { tr: 'Papağanla İngilizce kelimeler', en: 'Learn English words with a parrot', de: 'Englische Wörter lernen mit Papagei', es: 'Aprende inglés con un loro', fr: 'Apprendre l’anglais avec un perroquet', it: 'Impara l’inglese con un pappagallo' } },
-    { folder: 'tabula', name: 'Tabula: The Lost Scripts', screen: '#E6D3A8', art: 'tablet',
+    { folder: 'tabula', cat: 'teen', name: 'Tabula: The Lost Scripts', screen: '#E6D3A8', art: 'tablet',
       tag: { tr: 'Kayıp yazıları çöz', en: 'Decipher lost scripts', de: 'Verlorene Schriften entziffern', es: 'Descifra escrituras perdidas', fr: 'Déchiffrer des écritures perdues', it: 'Decifra scritture perdute' } },
-    { folder: 'sevimli-balikci', name: 'Sevimli Balıkçı', screen: '#BFD3CF', art: 'fish',
+    { folder: 'sevimli-balikci', cat: 'kids', name: 'Sevimli Balıkçı', screen: '#BFD3CF', art: 'fish',
       tag: { tr: 'Huzurlu balık tutma', en: 'Cozy fishing (in Turkish)', de: 'Gemütliches Angeln (auf Türkisch)', es: 'Pesca tranquila (en turco)', fr: 'Pêche paisible (en turc)', it: 'Pesca rilassante (in turco)' } },
-    { folder: 'prenses-giydir', name: 'Prenses Giydir', screen: '#F4E3C3', art: 'crown',
+    { folder: 'prenses-giydir', cat: 'kids', name: 'Prenses Giydir', screen: '#F4E3C3', art: 'crown',
       tag: { tr: 'Prenses giydirme', en: 'Dress up the princess', de: 'Prinzessin einkleiden', es: 'Viste a la princesa', fr: 'Habiller la princesse', it: 'Vesti la principessa' } }
   ],
 

@@ -1,6 +1,7 @@
 /* Arayüz metinleri (TR/EN/DE/ES/FR/IT). Yeni bir metni bütün dillere ekle. */
 window.I18N = {
     tr: {
+      catAll: 'Tümü', catKids: 'Çocuklar için', catEveryone: 'Herkes için', catTeen: 'Gençler ve yetişkinler için', catLabel: 'Oyunları süz',
       skip: 'İçeriğe geç', navBooks: 'Kitaplar', navGames: 'Oyunlar', navStage: 'Sahne', navAbout: 'Hakkımda', navPubs: 'Yayınlar', navBlog: 'Blog',
       menu: 'Menüyü aç', close: 'Menüyü kapat', sound: 'Tık sesi', lampDay: 'Işığı söndür (gece modu)', lampNight: 'Işığı aç (gündüz modu)', langLabel: 'Dil seç',
       kicker: 'OEZ Studio · OEZ Games', h1: 'Dinlenirken düşünmek, düşünürken dinlenmek için oyunlar.',
@@ -17,6 +18,7 @@ window.I18N = {
       back: 'Ana sayfa', cupEmpty: 'Bir kahve içelim mi?', cupMid: 'Kahven demleniyor…', cupFull: 'Afiyet olsun!', read: 'okundu', notFound: 'Bu yazı bulunamadı. Ana sayfadaki blog listesinden seçebilirsin.'
     },
     en: {
+      catAll: 'All', catKids: 'For children', catEveryone: 'For everyone', catTeen: 'For teens and adults', catLabel: 'Filter games',
       skip: 'Skip to content', navBooks: 'Books', navGames: 'Games', navStage: 'Stage', navAbout: 'About', navPubs: 'Publications', navBlog: 'Blog',
       menu: 'Open menu', close: 'Close menu', sound: 'Click sound', lampDay: 'Turn the light off (night mode)', lampNight: 'Turn the light on (day mode)', langLabel: 'Choose language',
       kicker: 'OEZ Studio · OEZ Games', h1: 'Games for thinking while you rest, and resting while you think.',
@@ -33,6 +35,7 @@ window.I18N = {
       back: 'Home', cupEmpty: 'Shall we have a coffee?', cupMid: 'Your coffee is brewing…', cupFull: 'Enjoy!', read: 'read', notFound: 'This post could not be found. Pick one from the blog list on the home page.'
     },
     de: {
+      catAll: 'Alle', catKids: 'Für Kinder', catEveryone: 'Für alle', catTeen: 'Für Jugendliche und Erwachsene', catLabel: 'Spiele filtern',
       skip: 'Zum Inhalt', navBooks: 'Bücher', navGames: 'Spiele', navStage: 'Bühne', navAbout: 'Über mich', navPubs: 'Publikationen', navBlog: 'Blog',
       menu: 'Menü öffnen', close: 'Menü schließen', sound: 'Klickgeräusch', lampDay: 'Licht aus (Nachtmodus)', lampNight: 'Licht an (Tagmodus)', langLabel: 'Sprache wählen',
       kicker: 'OEZ Studio · OEZ Games', h1: 'Spiele, um beim Ausruhen nachzudenken und beim Nachdenken auszuruhen.',
@@ -49,6 +52,7 @@ window.I18N = {
       back: 'Startseite', cupEmpty: 'Trinken wir einen Kaffee?', cupMid: 'Dein Kaffee brüht…', cupFull: 'Guten Genuss!', read: 'gelesen', notFound: 'Dieser Beitrag wurde nicht gefunden. Wähle einen aus der Blogliste auf der Startseite.'
     },
     es: {
+      catAll: 'Todos', catKids: 'Para niños', catEveryone: 'Para todos', catTeen: 'Para jóvenes y adultos', catLabel: 'Filtrar juegos',
       skip: 'Ir al contenido', navBooks: 'Libros', navGames: 'Juegos', navStage: 'Escenario', navAbout: 'Sobre mí', navPubs: 'Publicaciones', navBlog: 'Blog',
       menu: 'Abrir menú', close: 'Cerrar menú', sound: 'Sonido de clic', lampDay: 'Apagar la luz (modo noche)', lampNight: 'Encender la luz (modo día)', langLabel: 'Elegir idioma',
       kicker: 'OEZ Studio · OEZ Games', h1: 'Juegos para pensar mientras descansas y descansar mientras piensas.',
@@ -65,6 +69,7 @@ window.I18N = {
       back: 'Inicio', cupEmpty: '¿Tomamos un café?', cupMid: 'Tu café se está preparando…', cupFull: '¡Que lo disfrutes!', read: 'leído', notFound: 'No se encontró esta entrada. Elige una de la lista del blog en la página de inicio.'
     },
     fr: {
+      catAll: 'Tous', catKids: 'Pour les enfants', catEveryone: 'Pour tous', catTeen: 'Pour ados et adultes', catLabel: 'Filtrer les jeux',
       skip: 'Aller au contenu', navBooks: 'Livres', navGames: 'Jeux', navStage: 'Scène', navAbout: 'À propos', navPubs: 'Publications', navBlog: 'Blog',
       menu: 'Ouvrir le menu', close: 'Fermer le menu', sound: 'Son du clic', lampDay: 'Éteindre la lumière (mode nuit)', lampNight: 'Allumer la lumière (mode jour)', langLabel: 'Choisir la langue',
       kicker: 'OEZ Studio · OEZ Games', h1: 'Des jeux pour penser en se reposant, et se reposer en pensant.',
@@ -81,6 +86,7 @@ window.I18N = {
       back: 'Accueil', cupEmpty: 'On prend un café ?', cupMid: 'Votre café infuse…', cupFull: 'Bonne dégustation !', read: 'lu', notFound: 'Cet article est introuvable. Choisissez-en un dans la liste du blog sur la page d’accueil.'
     },
     it: {
+      catAll: 'Tutti', catKids: 'Per bambini', catEveryone: 'Per tutti', catTeen: 'Per ragazzi e adulti', catLabel: 'Filtra i giochi',
       skip: 'Vai al contenuto', navBooks: 'Libri', navGames: 'Giochi', navStage: 'Palco', navAbout: 'Chi sono', navPubs: 'Pubblicazioni', navBlog: 'Blog',
       menu: 'Apri il menu', close: 'Chiudi il menu', sound: 'Suono del clic', lampDay: 'Spegni la luce (modalità notte)', lampNight: 'Accendi la luce (modalità giorno)', langLabel: 'Scegli la lingua',
       kicker: 'OEZ Studio · OEZ Games', h1: 'Giochi per pensare mentre ti riposi, e riposare mentre pensi.',

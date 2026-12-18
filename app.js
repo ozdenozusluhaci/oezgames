@@ -144,6 +144,7 @@
     tablet: '<svg viewBox="0 0 160 120" aria-hidden="true"><rect x="42" y="14" width="76" height="94" rx="10" fill="#B89565" stroke="#6E4B22" stroke-width="3"/><g stroke="#5A3C18" stroke-width="3" stroke-linecap="round" fill="none"><path d="M56 34 h14 M78 34 l8 8 M96 30 v12"/><path d="M56 56 q8 -8 16 0 M82 52 h20"/><path d="M58 78 l10 8 l10 -8 M88 74 v14 M96 80 h8"/></g><circle cx="118" cy="96" r="12" fill="#E0A23B" opacity=".85"/></svg>'
   };
 
+  var gameCat = '';
   /* ---------------- Sayfayı çiz ---------------- */
   function render() {
     root.lang = lang;
@@ -185,7 +186,20 @@
 
     var games = $('[data-games]');
     if (games) {
-      games.innerHTML = (S.games || []).map(function (g) {
+      var cats = [['', 'catAll'], ['kids', 'catKids'], ['all', 'catEveryone'], ['teen', 'catTeen']];
+      var bar = document.querySelector('[data-game-filter]');
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'game-filter';
+        bar.setAttribute('role', 'group');
+        bar.setAttribute('data-game-filter', '');
+        games.parentNode.insertBefore(bar, games);
+      }
+      bar.setAttribute('aria-label', t('catLabel'));
+      bar.innerHTML = cats.map(function (c) {
+        return '<button type="button" class="tap" data-cat="' + c[0] + '" aria-pressed="' + (gameCat === c[0]) + '">' + esc(t(c[1])) + '</button>';
+      }).join('');
+      games.innerHTML = (S.games || []).filter(function (g) { return !gameCat || g.cat === gameCat; }).map(function (g) {
         return '<article class="cabinet"><div class="screen" style="background:' + esc(g.screen) + '">' + (ART[g.art] || '') + '</div>' +
           '<div class="row"><div><h3>' + esc(g.name) + '</h3><small>' + esc(tx(g.tag)) + '</small></div>' +
           '<a class="btn small alt jelly" href="games/' + esc(g.folder) + '/?lang=' + lang + '" aria-label="' + esc(g.name + ' ' + t('playLabel')) + '">' + t('play') + '</a></div></article>';
@@ -258,6 +272,8 @@
   }
 
   document.addEventListener('click', function (e) {
+    var cb = e.target.closest && e.target.closest('[data-cat]');
+    if (cb) { gameCat = cb.getAttribute('data-cat'); render(); var again = document.querySelector('[data-cat="' + gameCat + '"]'); if (again) again.focus(); return; }
     var ln = e.target.closest && e.target.closest('[data-lang-link]');
     if (ln) { try { localStorage.setItem('lang', ln.getAttribute('data-lang-link')); } catch (err) {} return; }
     var b = e.target.closest && e.target.closest('[data-lang]');
