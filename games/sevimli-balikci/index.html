@@ -791,13 +791,11 @@ let castState = 'idle'; // idle | dropping | waiting | biting | reeling
 let biteTimeout=null, reelDeadline=null, reelRAF=null;
 
 function enterGame(loc){
+  // keep the rod visuals: renderBackdrop clears the container they live in
+  const rodEls = ['line','ripple','bobber','bite-mark'].map(id=>document.getElementById(id));
   renderBackdrop(document.getElementById('bg-game'), loc);
-  // re-append rod visuals (they live outside renderBackdrop's innerHTML reset target)
   const bg = document.getElementById('bg-game');
-  ['line','ripple','bobber','bite-mark'].forEach(id=>{
-    const el = document.getElementById(id);
-    bg.appendChild(el);
-  });
+  rodEls.forEach(el=>{ if(el) bg.appendChild(el); });
   resetRod();
   updateCoinDisplays();
   setHint('Oltanı at ve sabırla bekle…');
