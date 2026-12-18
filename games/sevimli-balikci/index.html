@@ -1,5 +1,973 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oyun yakında</title><link rel="stylesheet" href="../../styles.css"></head>
-<body><main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px">
-<h1 style="font-size:44px">Bu oyun çok yakında burada</h1><p class="muted">Oyunun dosyaları bu klasöre yüklendiğinde bu sayfanın yerini alacak.</p>
-<a class="btn press" href="../../#oyunlar">Oyun salonuna dön</a></main></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sevimli Balıkçı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --font-display:'Baloo 2', ui-rounded, 'Segoe UI', sans-serif;
+  --font-body:'Nunito', 'Segoe UI', sans-serif;
+  --ink:#2f3a3a;
+  --cream:#fff8ec;
+  --gold:#e8b93f;
+  --gold-dark:#b6811f;
+  --panel:#fffdf7;
+  --panel-border:#e7d9b8;
+  --shadow:0 10px 26px rgba(50,40,20,0.18);
+  --sky-top:#bfe3ec;
+  --sky-bottom:#f6e4c1;
+  --water-top:#4fa9ad;
+  --water-bottom:#1f6a74;
+  --accent:#e8934f;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%;}
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  height:100%;
+  min-height:100%;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:#0d2b30;
+  overflow:hidden;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+#stage{
+  position:relative;
+  width:100%;
+  height:100dvh;
+  min-height:560px;
+  overflow:hidden;
+}
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(12px);
+  transition:opacity .45s ease, transform .45s ease;
+}
+.screen.active{
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
+
+/* ---------- shared sky/water backdrop ---------- */
+.backdrop{position:absolute; inset:0; overflow:hidden;}
+.sky{
+  position:absolute; inset:0 0 42% 0;
+  background:linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%);
+  transition:background 1.1s ease;
+}
+.sun{
+  position:absolute; top:9%; right:14%; width:70px; height:70px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,246,214,.95) 0%, rgba(255,221,140,.55) 55%, rgba(255,221,140,0) 75%);
+  filter:blur(1px);
+}
+.cloud{
+  position:absolute; opacity:.85;
+  background:rgba(255,255,255,.85);
+  border-radius:50%;
+  filter:blur(.3px);
+}
+.cloud::before,.cloud::after{content:'';position:absolute;background:inherit;border-radius:50%;}
+.hills{position:absolute; left:-5%; right:-5%; bottom:38%; height:14%;}
+.hills path{fill:#8fbf9a; opacity:.55;}
+.water{
+  position:absolute; left:0; right:0; bottom:0; top:58%;
+  background:linear-gradient(180deg, var(--water-top) 0%, var(--water-bottom) 100%);
+  transition:background 1.1s ease;
+}
+.wave-row{position:absolute; left:0; width:200%; height:26px; opacity:.35;}
+.wave-row svg{width:50%; height:100%; float:left;}
+.wave1{top:2%; animation:waveDrift 14s linear infinite;}
+.wave2{top:9%; opacity:.22; animation:waveDrift 20s linear infinite reverse;}
+@keyframes waveDrift{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.sparkle{position:absolute; border-radius:50%; background:rgba(255,255,255,.75); opacity:0; animation:sparkleBlink 3.4s ease-in-out infinite;}
+@keyframes sparkleBlink{ 0%,100%{opacity:0;} 45%,55%{opacity:.9;} }
+.bird{position:absolute; font-size:14px; opacity:.7; animation:birdFly 26s linear infinite;}
+@keyframes birdFly{ from{transform:translate(-10vw,0);} to{transform:translate(110vw,-6vh);} }
+.firefly{position:absolute; width:5px; height:5px; border-radius:50%; background:#f4ffb0; box-shadow:0 0 8px 3px rgba(244,255,176,.9); animation:fireflyFloat 6s ease-in-out infinite;}
+@keyframes fireflyFloat{ 0%,100%{transform:translate(0,0); opacity:.2;} 50%{transform:translate(6px,-14px); opacity:1;} }
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:relative; z-index:5;
+  width:100%; max-width:480px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0 16px;
+}
+.pill{
+  display:flex; align-items:center; gap:6px;
+  background:rgba(255,253,247,.92);
+  border:2px solid var(--panel-border);
+  border-radius:999px;
+  padding:6px 12px 6px 8px;
+  box-shadow:var(--shadow);
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:15px;
+  color:var(--gold-dark);
+}
+.coin-icon{width:22px; height:22px; flex:none;}
+.icon-btn{
+  width:40px; height:40px; border-radius:50%;
+  background:rgba(255,253,247,.92);
+  border:2px solid var(--panel-border);
+  box-shadow:var(--shadow);
+  display:flex; align-items:center; justify-content:center;
+  font-size:18px;
+  cursor:pointer;
+}
+.icon-btn:active{transform:scale(.92);}
+.topbar .right-group{display:flex; gap:8px;}
+
+/* ---------- generic content wrap ---------- */
+.content{
+  position:relative; z-index:4;
+  width:100%; max-width:480px;
+  flex:1;
+  display:flex; flex-direction:column; align-items:center;
+  padding:10px 18px 18px;
+  overflow-y:auto;
+}
+h1,h2,h3{font-family:var(--font-display); margin:0;}
+p{margin:0;}
+
+/* ---------- title screen ---------- */
+#screen-title .content{justify-content:center; text-align:center; gap:14px;}
+.title-badge{
+  font-family:var(--font-display); font-weight:800; font-size:44px; color:#fffdf7;
+  text-shadow:0 3px 0 #b6811f, 0 8px 18px rgba(0,0,0,.25);
+  line-height:1.05;
+}
+.title-sub{font-size:16px; color:#fffdf7; opacity:.92; font-weight:700; text-shadow:0 2px 6px rgba(0,0,0,.2);}
+.boat-wrap{width:180px; height:120px; margin:6px auto 0; animation:bob 3.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg);} 50%{transform:translateY(-8px) rotate(1.5deg);}}
+.big-btn{
+  font-family:var(--font-display); font-weight:700; font-size:19px; color:#fff;
+  background:linear-gradient(180deg,var(--accent),#c9702b);
+  border:none; border-radius:999px; padding:15px 38px;
+  box-shadow:0 8px 0 #9c5620, 0 14px 22px rgba(0,0,0,.25);
+  cursor:pointer;
+}
+.big-btn:active{transform:translateY(4px); box-shadow:0 4px 0 #9c5620, 0 8px 14px rgba(0,0,0,.2);}
+.ghost-btn{
+  font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--gold-dark);
+  background:rgba(255,253,247,.92); border:2px solid var(--panel-border); border-radius:999px;
+  padding:10px 22px; box-shadow:var(--shadow); cursor:pointer;
+}
+
+/* ---------- location select ---------- */
+#screen-locations .content{gap:14px; padding-top:4px;}
+.loc-heading{color:#fffdf7; text-shadow:0 2px 8px rgba(0,0,0,.25); text-align:center; margin-bottom:2px;}
+.loc-grid{width:100%; display:flex; flex-direction:column; gap:14px; padding-bottom:10px;}
+.loc-card{
+  position:relative; border-radius:22px; overflow:hidden; height:132px;
+  box-shadow:var(--shadow); border:3px solid rgba(255,255,255,.6); cursor:pointer;
+  display:flex; align-items:flex-end;
+}
+.loc-card:active{transform:scale(.98);}
+.loc-card .thumb{position:absolute; inset:0;}
+.loc-card .label{
+  position:relative; z-index:2; width:100%; padding:10px 14px;
+  background:linear-gradient(0deg, rgba(20,20,15,.55), rgba(20,20,15,0));
+  color:#fff; display:flex; flex-direction:column; gap:1px;
+}
+.loc-card .label b{font-family:var(--font-display); font-size:17px;}
+.loc-card .label span{font-size:12px; opacity:.9; font-weight:600;}
+
+/* ---------- game screen ---------- */
+#screen-game .content{justify-content:flex-end; padding-bottom:0; overflow:visible;}
+.dock{position:absolute; left:0; right:0; bottom:0; z-index:2; height:32%; pointer-events:none;}
+.line{
+  position:absolute; left:50%; top:0; width:2px; background:rgba(60,45,25,.55);
+  transform-origin:top; transform:translateX(-50%); height:0; transition:height .5s cubic-bezier(.2,.9,.3,1.2);
+}
+.bobber{
+  position:absolute; left:50%; width:20px; height:20px; border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #ff8a80, #d1372a 70%);
+  border:2px solid #fff; transform:translate(-50%,-50%); opacity:0; box-shadow:0 3px 6px rgba(0,0,0,.25);
+  transition:top .5s cubic-bezier(.2,.9,.3,1.2), opacity .3s;
+}
+.bobber.bob-idle{animation:bobFloat 1.8s ease-in-out infinite;}
+@keyframes bobFloat{0%,100%{margin-top:0;}50%{margin-top:5px;}}
+.ripple{
+  position:absolute; left:50%; top:0; width:14px; height:14px; border-radius:50%;
+  border:2px solid rgba(255,255,255,.7); transform:translate(-50%,-50%) scale(0); opacity:0;
+}
+.ripple.play{animation:rippleGo 1s ease-out;}
+@keyframes rippleGo{0%{transform:translate(-50%,-50%) scale(.3); opacity:.8;} 100%{transform:translate(-50%,-50%) scale(6); opacity:0;}}
+.bite-mark{
+  position:absolute; left:50%; top:0; transform:translate(-50%,-160%);
+  font-family:var(--font-display); font-weight:800; font-size:26px; color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,.35); opacity:0; pointer-events:none;
+}
+.bite-mark.show{animation:bitePop .55s ease;}
+@keyframes bitePop{0%{opacity:0; transform:translate(-50%,-120%) scale(.4);} 40%{opacity:1; transform:translate(-50%,-180%) scale(1.15);} 100%{opacity:1; transform:translate(-50%,-160%) scale(1);}}
+
+.action-zone{
+  position:relative; z-index:5; width:100%; max-width:480px;
+  padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 18px);
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.hint{
+  font-weight:700; font-size:13px; color:#fffdf7; text-shadow:0 2px 6px rgba(0,0,0,.3);
+  min-height:18px; text-align:center;
+}
+.cast-btn{
+  width:100%; max-width:280px; font-family:var(--font-display); font-weight:800; font-size:20px;
+  color:#fff; border:none; border-radius:22px; padding:18px; cursor:pointer;
+  background:linear-gradient(180deg,var(--accent),#c9702b);
+  box-shadow:0 8px 0 #9c5620, 0 14px 22px rgba(0,0,0,.25);
+  transition:filter .2s;
+}
+.cast-btn:active{transform:translateY(4px); box-shadow:0 4px 0 #9c5620, 0 8px 14px rgba(0,0,0,.2);}
+.cast-btn.waiting{background:linear-gradient(180deg,#7c8f8a,#5b6864); box-shadow:0 8px 0 #43504c, 0 14px 22px rgba(0,0,0,.25); cursor:default;}
+.cast-btn.bite{
+  background:linear-gradient(180deg,#ffce54,#e8934f);
+  box-shadow:0 8px 0 #a85f16, 0 14px 22px rgba(0,0,0,.3);
+  animation:bitePulse .5s ease-in-out infinite;
+}
+@keyframes bitePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.045);}}
+.reel-ring{width:56px; height:56px; opacity:0;}
+.reel-ring.show{opacity:1;}
+.reel-ring circle{fill:none; stroke-width:6;}
+.reel-ring .bg{stroke:rgba(255,255,255,.35);}
+.reel-ring .fg{stroke:#fff4c7; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%;}
+
+.bottom-nav{display:flex; gap:10px; margin-top:2px;}
+
+/* ---------- catch modal ---------- */
+.overlay{
+  position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center;
+  background:rgba(15,35,35,.55); opacity:0; pointer-events:none; transition:opacity .3s;
+  padding:20px;
+}
+.overlay.show{opacity:1; pointer-events:auto;}
+.card{
+  width:100%; max-width:320px; background:var(--panel); border:3px solid var(--panel-border);
+  border-radius:26px; box-shadow:0 20px 40px rgba(0,0,0,.35); padding:22px 20px 20px;
+  text-align:center; transform:translateY(14px) scale(.94); transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+}
+.overlay.show .card{transform:translateY(0) scale(1);}
+.rarity-tag{
+  display:inline-block; font-family:var(--font-display); font-weight:700; font-size:12px;
+  padding:4px 12px; border-radius:999px; color:#fff; margin-bottom:8px;
+}
+.fish-stage{width:150px; height:110px; margin:4px auto 6px;}
+.catch-name{font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--ink);}
+.catch-size{font-size:13px; color:#6b7a76; font-weight:700; margin-top:2px;}
+.catch-coin{
+  display:flex; align-items:center; justify-content:center; gap:6px; margin:12px 0 4px;
+  font-family:var(--font-display); font-size:24px; font-weight:800; color:var(--gold-dark);
+}
+.catch-flavor{font-size:13px; color:#6b7a76; margin-top:4px; line-height:1.4;}
+.card .big-btn{margin-top:16px; width:100%; font-size:16px; padding:13px;}
+
+/* ---------- journal ---------- */
+#screen-journal .content{align-items:stretch; gap:10px; padding-top:6px;}
+.journal-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-bottom:16px;}
+.jcard{
+  background:var(--panel); border:2px solid var(--panel-border); border-radius:18px;
+  padding:12px 10px; text-align:center; box-shadow:var(--shadow);
+}
+.jcard .fish-stage{width:80px; height:60px; margin:0 auto 4px;}
+.jcard.locked{opacity:.55;}
+.jcard.locked .fish-stage{filter:grayscale(1) brightness(.7);}
+.jcard b{font-size:13px; font-family:var(--font-display); display:block;}
+.jcard span{font-size:11px; color:#6b7a76; font-weight:700;}
+.jcard .count{font-size:11px; margin-top:4px; color:var(--gold-dark); font-weight:800;}
+
+::-webkit-scrollbar{width:0; height:0;}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ===================== TITLE ===================== -->
+  <div class="screen active" id="screen-title">
+    <div class="backdrop" id="bg-title"></div>
+    <div class="content">
+      <div class="title-badge">🎣 Sevimli<br>Balıkçı</div>
+      <div class="title-sub">Dinlendirici bir balık tutma oyunu</div>
+      <div class="boat-wrap">
+        <svg viewBox="0 0 180 120" width="100%" height="100%">
+          <ellipse cx="90" cy="96" rx="70" ry="8" fill="rgba(0,0,0,.12)"/>
+          <path d="M25 78 Q90 100 155 78 L142 60 Q90 68 38 60 Z" fill="#c9702b"/>
+          <path d="M25 78 Q90 100 155 78" fill="none" stroke="#9c5620" stroke-width="3"/>
+          <rect x="86" y="24" width="4" height="38" fill="#8b5a3c"/>
+          <path d="M90 26 L120 46 L90 50 Z" fill="#fff8ec"/>
+        </svg>
+      </div>
+      <button class="big-btn" id="btn-start" style="margin-top:8px;">Oyuna Başla</button>
+    </div>
+  </div>
+
+  <!-- ===================== LOCATIONS ===================== -->
+  <div class="screen" id="screen-locations">
+    <div class="backdrop" id="bg-locations"></div>
+    <div class="topbar">
+      <div class="pill" id="coin-pill-loc"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-loc">0</span></div>
+      <div class="right-group">
+        <div class="icon-btn" id="btn-journal-from-loc">📖</div>
+        <div class="icon-btn" id="btn-music-loc">🔈</div>
+      </div>
+    </div>
+    <div class="content">
+      <h3 class="loc-heading">Nereden olta atalım?</h3>
+      <div class="loc-grid" id="loc-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===================== GAME ===================== -->
+  <div class="screen" id="screen-game">
+    <div class="backdrop" id="bg-game">
+      <div class="line" id="line"></div>
+      <div class="ripple" id="ripple"></div>
+      <div class="bobber" id="bobber"></div>
+      <div class="bite-mark" id="bite-mark">!</div>
+    </div>
+    <div class="topbar">
+      <div class="pill"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-game">0</span></div>
+      <div class="right-group">
+        <div class="icon-btn" id="btn-map">🗺️</div>
+        <div class="icon-btn" id="btn-journal">📖</div>
+        <div class="icon-btn" id="btn-music">🔈</div>
+      </div>
+    </div>
+    <div class="content" style="flex:1;"></div>
+    <div class="action-zone">
+      <div class="hint" id="hint-text">Oltanı at ve sabırla bekle…</div>
+      <svg class="reel-ring" id="reel-ring" viewBox="0 0 60 60">
+        <circle class="bg" cx="30" cy="30" r="24"></circle>
+        <circle class="fg" id="reel-ring-fg" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+      </svg>
+      <button class="cast-btn" id="btn-cast">Oltayı At</button>
+    </div>
+  </div>
+
+  <!-- ===================== JOURNAL ===================== -->
+  <div class="screen" id="screen-journal">
+    <div class="backdrop" id="bg-journal"></div>
+    <div class="topbar">
+      <div class="pill"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-journal">0</span></div>
+      <div class="icon-btn" id="btn-journal-back">✕</div>
+    </div>
+    <div class="content">
+      <h3 class="loc-heading">Balık Defterim</h3>
+      <div class="journal-grid" id="journal-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===================== CATCH OVERLAY ===================== -->
+  <div class="overlay" id="catch-overlay">
+    <div class="card">
+      <div class="rarity-tag" id="catch-rarity">Yaygın</div>
+      <div class="fish-stage" id="catch-art"></div>
+      <div class="catch-name" id="catch-name">Sazan Yavrusu</div>
+      <div class="catch-size" id="catch-size">14 cm</div>
+      <div class="catch-coin"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="catch-coin-val">+10</span></div>
+      <div class="catch-flavor" id="catch-flavor"></div>
+      <button class="big-btn" id="btn-catch-continue">Devam Et</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ================= DATA ================= */
+const RARITY = {
+  common:   {label:"Yaygın",   color:"#7fae86", weight:58},
+  uncommon: {label:"Nadir Değil", color:"#4f9fc9", weight:26},
+  rare:     {label:"Nadir",    color:"#a273d6", weight:12},
+  legendary:{label:"Efsanevi", color:"#e8934f", weight:4}
+};
+
+const FISH = [
+  {id:'sazan_yavru', name:'Sazan Yavrusu', rarity:'common', size:[10,20], coin:[5,12], colorA:'#d9a066', colorB:'#8b5a3c', pattern:'plain'},
+  {id:'levrek', name:'Tatlı Su Levreği', rarity:'common', size:[12,22], coin:[6,14], colorA:'#9fbf8f', colorB:'#5f8a6a', pattern:'stripes'},
+  {id:'sudak', name:'Gümüş Sudak', rarity:'common', size:[15,25], coin:[8,16], colorA:'#cfe3ea', colorB:'#6f9aab', pattern:'plain'},
+  {id:'alabalik', name:'Alabalık', rarity:'uncommon', size:[20,35], coin:[20,38], colorA:'#c9a06a', colorB:'#7a6a4a', pattern:'spots'},
+  {id:'yayin', name:'Yayın Balığı', rarity:'uncommon', size:[25,45], coin:[25,45], colorA:'#8b98a0', colorB:'#4f5c63', pattern:'plain'},
+  {id:'mercan_sazan', name:'Mercan Sazanı', rarity:'rare', size:[30,50], coin:[60,95], colorA:'#f2a06a', colorB:'#e2683f', pattern:'koi'},
+  {id:'ay_isigi', name:'Ay Işığı Alabalığı', rarity:'rare', size:[28,48], coin:[65,100], colorA:'#bcd9ea', colorB:'#6f9fd6', pattern:'shimmer'},
+  {id:'gokkusagi', name:'Gökkuşağı Balığı', rarity:'legendary', size:[35,60], coin:[180,260], colorA:'#f2a6d6', colorB:'#7fd6c9', pattern:'rainbow'},
+  {id:'altin_sazan', name:'Altın Sazan', rarity:'legendary', size:[40,65], coin:[200,300], colorA:'#ffe08a', colorB:'#e8b93f', pattern:'shimmer'}
+];
+
+const JUNK = [
+  {emoji:'👢', name:'Eski Bir Pabuç', flavor:'Denizin dibinde kim bilir kaç yıldır bekliyormuş.'},
+  {emoji:'🥫', name:'Paslı Teneke Kutu', flavor:'İçinde hiçbir şey yok, sadece anılar.'},
+  {emoji:'🌿', name:'Yosun Topu', flavor:'Şanslı olduğuna inanılır… belki.'},
+  {emoji:'🎩', name:'Kayıp Bir Şapka', flavor:'Kimin olduğunu asla öğrenemeyeceksin.'}
+];
+
+const LOCATIONS = [
+  {
+    id:'iskele', name:'Sakin İskele', tag:'Huzurlu ve ılık bir öğleden sonra',
+    sky:['#bfe3ec','#f6e4c1'], water:['#4fa9ad','#1f6a74'], accent:'#e8934f',
+    hills:false, birds:true, fireflies:false, dock:'pier'
+  },
+  {
+    id:'kayalik', name:'Kayalık Koy', tag:'Martı sesleri ve derin sular',
+    sky:['#a9d3e0','#dcefe6'], water:['#2f7f8c','#123f4a'], accent:'#4f9fc9',
+    hills:true, birds:true, fireflies:false, dock:'rocks'
+  },
+  {
+    id:'gunbatimi', name:'Gün Batımı Sahili', tag:'Altın rengi yansımalar',
+    sky:['#f7b6c2','#ffd9a8'], water:['#e2683f','#6a2f4a'], accent:'#e8934f',
+    hills:false, birds:false, fireflies:false, dock:'boat'
+  },
+  {
+    id:'sisli', name:'Sisli Orman Gölü', tag:'Ateş böcekleri eşliğinde',
+    sky:['#9fb8ac','#c9d9c2'], water:['#3a6a5f','#173a33'], accent:'#7fae86',
+    hills:true, birds:false, fireflies:true, dock:'pier'
+  }
+];
+
+/* ================= STATE ================= */
+let state = {coins:0, journal:{}, musicOn:false, currentLoc:LOCATIONS[0], casting:false};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem('balikci_save_v1');
+    if(raw){
+      const parsed = JSON.parse(raw);
+      state.coins = parsed.coins||0;
+      state.journal = parsed.journal||{};
+    }
+  }catch(e){}
+}
+function saveState(){
+  try{
+    localStorage.setItem('balikci_save_v1', JSON.stringify({coins:state.coins, journal:state.journal}));
+  }catch(e){}
+}
+loadState();
+
+/* ================= HELPERS ================= */
+function rand(min,max){ return Math.random()*(max-min)+min; }
+function randInt(min,max){ return Math.floor(rand(min,max+1)); }
+function pick(arr){ return arr[randInt(0,arr.length-1)]; }
+function weightedRarity(){
+  const total = Object.values(RARITY).reduce((s,r)=>s+r.weight,0);
+  let roll = Math.random()*total;
+  for(const key in RARITY){
+    if(roll < RARITY[key].weight) return key;
+    roll -= RARITY[key].weight;
+  }
+  return 'common';
+}
+function pickFish(){
+  const rarity = weightedRarity();
+  const pool = FISH.filter(f=>f.rarity===rarity);
+  return pick(pool.length?pool:FISH);
+}
+
+/* ================= FISH SVG ================= */
+function fishSVG(species, size){
+  size = size||1;
+  const A = species.colorA, B = species.colorB;
+  let deco = '';
+  if(species.pattern==='stripes'){
+    deco = `<path d="M40 40 Q60 30 78 40" stroke="${B}" stroke-width="3" fill="none" opacity=".6"/>
+            <path d="M46 52 Q64 44 80 52" stroke="${B}" stroke-width="3" fill="none" opacity=".6"/>`;
+  } else if(species.pattern==='spots'){
+    deco = `<circle cx="58" cy="34" r="3" fill="${B}" opacity=".7"/>
+            <circle cx="72" cy="42" r="2.5" fill="${B}" opacity=".7"/>
+            <circle cx="50" cy="48" r="2" fill="${B}" opacity=".7"/>
+            <circle cx="66" cy="55" r="2.5" fill="${B}" opacity=".7"/>`;
+  } else if(species.pattern==='koi'){
+    deco = `<path d="M35 30 Q55 20 85 32 Q60 42 35 30Z" fill="${B}" opacity=".55"/>
+            <circle cx="70" cy="50" r="4" fill="#fff" opacity=".8"/>`;
+  } else if(species.pattern==='shimmer' || species.pattern==='rainbow'){
+    deco = `<circle cx="55" cy="30" r="2" fill="#fff" opacity=".8"><animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="indefinite"/></circle>
+            <circle cx="72" cy="40" r="1.6" fill="#fff" opacity=".6"><animate attributeName="opacity" values="1;.2;1" dur="2.2s" repeatCount="indefinite"/></circle>
+            <circle cx="45" cy="52" r="1.6" fill="#fff" opacity=".7"><animate attributeName="opacity" values=".3;1;.3" dur="1.6s" repeatCount="indefinite"/></circle>`;
+  }
+  const bodyFill = species.pattern==='rainbow'
+    ? `url(#rainbowGrad)`
+    : `url(#g_${species.id})`;
+  return `
+  <svg viewBox="0 0 150 90" width="${100*size}%" height="${100*size}%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g_${species.id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${A}"/>
+        <stop offset="100%" stop-color="${B}"/>
+      </linearGradient>
+      <linearGradient id="rainbowGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f2a6d6"/>
+        <stop offset="35%" stop-color="#ffe08a"/>
+        <stop offset="65%" stop-color="#7fd6c9"/>
+        <stop offset="100%" stop-color="#8ab6f2"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="70" cy="55" rx="33" ry="4" fill="rgba(0,0,0,.08)"/>
+    <path d="M15 42 Q0 30 4 45 Q0 60 15 50 Z" fill="${B}"/>
+    <ellipse cx="70" cy="42" rx="46" ry="24" fill="${bodyFill}"/>
+    <path d="M108 32 Q128 20 132 42 Q128 64 108 52 Z" fill="${B}" opacity=".9"/>
+    <path d="M55 22 Q65 8 78 20 Q68 26 55 22Z" fill="${A}" opacity=".85"/>
+    ${deco}
+    <circle cx="95" cy="36" r="4.5" fill="#2f3a3a"/>
+    <circle cx="96.3" cy="34.7" r="1.4" fill="#fff"/>
+    <path d="M92 48 Q100 52 108 48" stroke="${B}" stroke-width="2" fill="none" opacity=".5"/>
+  </svg>`;
+}
+
+/* ================= BACKDROP RENDER ================= */
+function renderBackdrop(container, loc, opts){
+  opts = opts||{};
+  container.innerHTML = '';
+  container.style.setProperty('--sky-top', loc.sky[0]);
+  container.style.setProperty('--sky-bottom', loc.sky[1]);
+  container.style.setProperty('--water-top', loc.water[0]);
+  container.style.setProperty('--water-bottom', loc.water[1]);
+  container.style.setProperty('--accent', loc.accent);
+
+  const sky = document.createElement('div'); sky.className='sky'; container.appendChild(sky);
+  const sun = document.createElement('div'); sun.className='sun'; container.appendChild(sun);
+
+  // clouds
+  for(let i=0;i<3;i++){
+    const c = document.createElement('div');
+    c.className='cloud';
+    const w = randInt(46,86), h=w*0.42;
+    c.style.width=w+'px'; c.style.height=h+'px';
+    c.style.top = randInt(6,26)+'%';
+    c.style.left = randInt(-5,80)+'%';
+    c.style.animation = `waveDrift ${randInt(40,70)}s linear infinite`;
+    container.appendChild(c);
+  }
+
+  if(loc.hills){
+    const hills = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    hills.setAttribute('class','hills');
+    hills.setAttribute('viewBox','0 0 400 60');
+    hills.setAttribute('preserveAspectRatio','none');
+    hills.innerHTML = '<path d="M0 60 Q60 10 140 40 Q220 65 280 20 Q340 0 400 30 L400 60 Z"></path>';
+    container.appendChild(hills);
+  }
+
+  if(loc.birds){
+    for(let i=0;i<2;i++){
+      const b = document.createElement('div');
+      b.className='bird'; b.textContent='〜';
+      b.style.top = randInt(14,30)+'%';
+      b.style.animationDelay = (-randInt(0,20))+'s';
+      b.style.animationDuration = randInt(22,34)+'s';
+      container.appendChild(b);
+    }
+  }
+
+  const water = document.createElement('div'); water.className='water'; container.appendChild(water);
+
+  // sparkles on water
+  for(let i=0;i<5;i++){
+    const s = document.createElement('div');
+    s.className='sparkle';
+    s.style.width=s.style.height=randInt(3,6)+'px';
+    s.style.left=randInt(10,90)+'%';
+    s.style.top=(64+randInt(2,22))+'%';
+    s.style.animationDelay=(-randInt(0,4))+'s';
+    container.appendChild(s);
+  }
+
+  if(loc.fireflies){
+    for(let i=0;i<6;i++){
+      const f = document.createElement('div');
+      f.className='firefly';
+      f.style.left=randInt(8,92)+'%';
+      f.style.top=randInt(40,72)+'%';
+      f.style.animationDelay=(-randInt(0,6))+'s';
+      container.appendChild(f);
+    }
+  }
+
+  // waves
+  const waveSvg = `<svg viewBox="0 0 300 26" preserveAspectRatio="none"><path d="M0 13 Q37.5 3 75 13 T150 13 T225 13 T300 13 V26 H0 Z" fill="white"></path></svg>`;
+  const wr1 = document.createElement('div'); wr1.className='wave-row wave1'; wr1.innerHTML = waveSvg+waveSvg; wr1.style.top='60%';
+  const wr2 = document.createElement('div'); wr2.className='wave-row wave2'; wr2.innerHTML = waveSvg+waveSvg; wr2.style.top='66%';
+  container.appendChild(wr1); container.appendChild(wr2);
+
+  // dock / boat silhouette
+  const dockWrap = document.createElement('div');
+  dockWrap.style.position='absolute'; dockWrap.style.left='0'; dockWrap.style.right='0';
+  dockWrap.style.bottom='0'; dockWrap.style.height='30%'; dockWrap.style.zIndex='2';
+  let dockSvg = '';
+  if(loc.dock==='pier'){
+    dockSvg = `<svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none">
+      <rect x="0" y="18" width="400" height="16" fill="#7a5a38"/>
+      <rect x="30" y="34" width="12" height="60" fill="#5c4128"/>
+      <rect x="150" y="34" width="12" height="60" fill="#5c4128"/>
+      <rect x="270" y="34" width="12" height="60" fill="#5c4128"/>
+      <rect x="0" y="10" width="400" height="8" fill="#8b6a45"/>
+    </svg>`;
+  } else if(loc.dock==='rocks'){
+    dockSvg = `<svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none">
+      <path d="M0 40 Q40 5 90 30 Q140 10 180 34 L200 100 L0 100 Z" fill="#6b6055"/>
+      <path d="M0 40 Q40 5 90 30 Q140 10 180 34" fill="none" stroke="#4a4238" stroke-width="3" opacity=".5"/>
+    </svg>`;
+  } else {
+    dockSvg = `<svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none">
+      <path d="M120 30 Q200 55 280 30 L268 12 Q200 22 132 12 Z" fill="#c9702b"/>
+      <path d="M120 30 Q200 55 280 30" fill="none" stroke="#9c5620" stroke-width="3"/>
+      <rect x="196" y="-6" width="4" height="26" fill="#8b5a3c"/>
+      <path d="M200 -4 L228 12 L200 16 Z" fill="#fff8ec"/>
+    </svg>`;
+  }
+  dockWrap.innerHTML = dockSvg;
+  container.appendChild(dockWrap);
+
+  if(opts.withRod){
+    // re-append rod elements for the game screen (line/bobber/ripple/bite already exist as siblings)
+  }
+}
+
+/* ================= AUDIO ================= */
+let actx=null, masterGain=null, musicTimer=null;
+function ensureAudio(){
+  if(!actx){
+    actx = new (window.AudioContext||window.webkitAudioContext)();
+    masterGain = actx.createGain();
+    masterGain.gain.value = 0.0001;
+    masterGain.connect(actx.destination);
+  }
+}
+function tone(freq, start, dur, type, gainPeak, dest){
+  const o = actx.createOscillator();
+  const g = actx.createGain();
+  o.type = type||'sine';
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(gainPeak, start+0.06);
+  g.gain.exponentialRampToValueAtTime(0.0001, start+dur);
+  o.connect(g); g.connect(dest||masterGain);
+  o.start(start); o.stop(start+dur+0.05);
+}
+const SCALE = [261.6,293.7,329.6,392.0,440.0,523.3,587.3,659.3]; // C pentatonic-ish
+function scheduleAmbientLoop(){
+  if(!state.musicOn) return;
+  const now = actx.currentTime;
+  // soft pad chord change every ~9s
+  playPad(now);
+  // sparse bell notes
+  const noteCount = randInt(2,4);
+  for(let i=0;i<noteCount;i++){
+    const t = now + rand(0.5, 7.5);
+    tone(pick(SCALE)*2, t, rand(1.2,2.2), 'sine', 0.05);
+  }
+  musicTimer = setTimeout(scheduleAmbientLoop, 8000);
+}
+function playPad(now){
+  const root = pick([261.6,220.0,246.9,196.0]);
+  [1,1.25,1.5].forEach((mult,i)=>{
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type='sine';
+    o.frequency.value = root*mult;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.035, now+2.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+8.5);
+    o.connect(g); g.connect(masterGain);
+    o.start(now); o.stop(now+8.7);
+  });
+}
+function splashSFX(){
+  if(!actx) return;
+  const now = actx.currentTime;
+  const bufferSize = actx.sampleRate*0.3;
+  const buffer = actx.createBuffer(1,bufferSize,actx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++){ data[i] = (Math.random()*2-1) * (1-i/bufferSize); }
+  const noise = actx.createBufferSource(); noise.buffer = buffer;
+  const filt = actx.createBiquadFilter(); filt.type='bandpass'; filt.frequency.value=900;
+  const g = actx.createGain(); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.0001, now+0.3);
+  noise.connect(filt); filt.connect(g); g.connect(masterGain.gain.value>0?masterGain:actx.destination);
+  noise.start(now); noise.stop(now+0.3);
+}
+function catchSFX(rarity){
+  if(!actx) return;
+  const now = actx.currentTime;
+  const notes = rarity==='legendary'? [523,659,784,1047] : rarity==='rare' ? [440,554,659] : [392,494];
+  notes.forEach((f,i)=> tone(f, now+i*0.09, 0.5, 'triangle', 0.09, masterGain.gain.value>0?masterGain:actx.destination));
+}
+function junkSFX(){
+  if(!actx) return;
+  const now = actx.currentTime;
+  tone(140, now, 0.35, 'square', 0.06, masterGain.gain.value>0?masterGain:actx.destination);
+  tone(90, now+0.08, 0.3, 'square', 0.05, masterGain.gain.value>0?masterGain:actx.destination);
+}
+function setMusic(on){
+  state.musicOn = on;
+  ensureAudio();
+  if(actx.state==='suspended') actx.resume();
+  if(on){
+    masterGain.gain.linearRampToValueAtTime(0.6, actx.currentTime+1.2);
+    if(!musicTimer) scheduleAmbientLoop();
+  } else {
+    masterGain.gain.linearRampToValueAtTime(0.0001, actx.currentTime+0.6);
+    clearTimeout(musicTimer); musicTimer=null;
+  }
+  document.querySelectorAll('.music-toggle-icon').forEach(el=> el.textContent = on ? '🔊' : '🔈');
+  ['btn-music','btn-music-loc'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.textContent = on ? '🔊' : '🔈';
+  });
+}
+
+/* ================= SCREENS ================= */
+const screens = {};
+document.querySelectorAll('.screen').forEach(s=> screens[s.id]=s);
+function showScreen(id){
+  Object.values(screens).forEach(s=> s.classList.remove('active'));
+  screens[id].classList.add('active');
+}
+
+function updateCoinDisplays(){
+  ['coin-count-loc','coin-count-game','coin-count-journal'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.textContent = state.coins;
+  });
+}
+
+/* ---- title ---- */
+renderBackdrop(document.getElementById('bg-title'), LOCATIONS[0]);
+document.getElementById('btn-start').addEventListener('click', ()=>{
+  buildLocationGrid();
+  renderBackdrop(document.getElementById('bg-locations'), state.currentLoc);
+  updateCoinDisplays();
+  showScreen('screen-locations');
+});
+
+/* ---- locations ---- */
+function locThumbSVG(loc){
+  return `<svg viewBox="0 0 200 132" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sg_${loc.id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${loc.sky[0]}"/><stop offset="100%" stop-color="${loc.sky[1]}"/>
+    </linearGradient>
+    <linearGradient id="wg_${loc.id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${loc.water[0]}"/><stop offset="100%" stop-color="${loc.water[1]}"/>
+    </linearGradient></defs>
+    <rect width="200" height="132" fill="url(#sg_${loc.id})"/>
+    <circle cx="164" cy="26" r="16" fill="rgba(255,246,214,.8)"/>
+    <rect y="76" width="200" height="56" fill="url(#wg_${loc.id})"/>
+    ${loc.hills? `<path d="M0 76 Q40 50 90 68 Q140 84 200 60 L200 76Z" fill="rgba(255,255,255,.18)"/>`:''}
+  </svg>`;
+}
+function buildLocationGrid(){
+  const grid = document.getElementById('loc-grid');
+  grid.innerHTML='';
+  LOCATIONS.forEach(loc=>{
+    const card = document.createElement('div');
+    card.className='loc-card';
+    card.innerHTML = `<div class="thumb">${locThumbSVG(loc)}</div><div class="label"><b>${loc.name}</b><span>${loc.tag}</span></div>`;
+    card.addEventListener('click', ()=>{
+      state.currentLoc = loc;
+      enterGame(loc);
+    });
+    grid.appendChild(card);
+  });
+}
+document.getElementById('btn-journal-from-loc').addEventListener('click', openJournal);
+document.getElementById('btn-music-loc').addEventListener('click', ()=> setMusic(!state.musicOn));
+
+/* ---- game ---- */
+let castState = 'idle'; // idle | dropping | waiting | biting | reeling
+let biteTimeout=null, reelDeadline=null, reelRAF=null;
+
+function enterGame(loc){
+  renderBackdrop(document.getElementById('bg-game'), loc);
+  // re-append rod visuals (they live outside renderBackdrop's innerHTML reset target)
+  const bg = document.getElementById('bg-game');
+  ['line','ripple','bobber','bite-mark'].forEach(id=>{
+    const el = document.getElementById(id);
+    bg.appendChild(el);
+  });
+  resetRod();
+  updateCoinDisplays();
+  setHint('Oltanı at ve sabırla bekle…');
+  showScreen('screen-game');
+}
+document.getElementById('btn-map').addEventListener('click', ()=>{
+  buildLocationGrid();
+  renderBackdrop(document.getElementById('bg-locations'), state.currentLoc);
+  showScreen('screen-locations');
+});
+document.getElementById('btn-journal').addEventListener('click', openJournal);
+document.getElementById('btn-music').addEventListener('click', ()=> setMusic(!state.musicOn));
+
+function setHint(t){ document.getElementById('hint-text').textContent = t; }
+
+function resetRod(){
+  castState='idle';
+  const line=document.getElementById('line'), bobber=document.getElementById('bobber'), bite=document.getElementById('bite-mark');
+  line.style.height='0'; bobber.style.opacity='0'; bobber.classList.remove('bob-idle');
+  bite.classList.remove('show');
+  const btn=document.getElementById('btn-cast');
+  btn.textContent='Oltayı At'; btn.classList.remove('waiting','bite'); btn.disabled=false;
+  document.getElementById('reel-ring').classList.remove('show');
+}
+
+document.getElementById('btn-cast').addEventListener('click', ()=>{
+  ensureAudio();
+  if(castState==='idle'){ startCast(); }
+  else if(castState==='biting'){ resolveReel(); }
+});
+
+function startCast(){
+  castState='dropping';
+  const btn=document.getElementById('btn-cast');
+  btn.classList.add('waiting'); btn.textContent='Bekleniyor…';
+  setHint('Olta suya düştü, dalgaları izle…');
+  const line=document.getElementById('line'), bobber=document.getElementById('bobber'), ripple=document.getElementById('ripple');
+  const dropHeight = 46; // percent-ish via px approx; use vh calc
+  line.style.height = '38%';
+  bobber.style.top='38%'; bobber.style.opacity='1';
+  splashSFX();
+  ripple.style.top='38%'; ripple.classList.remove('play'); void ripple.offsetWidth; ripple.classList.add('play');
+  setTimeout(()=>{ bobber.classList.add('bob-idle'); }, 550);
+
+  const waitFor = rand(1800, 4200);
+  biteTimeout = setTimeout(triggerBite, waitFor);
+  castState='waiting';
+}
+
+function triggerBite(){
+  if(castState!=='waiting') return;
+  castState='biting';
+  const btn=document.getElementById('btn-cast');
+  btn.classList.remove('waiting'); btn.classList.add('bite'); btn.textContent='ÇEK!';
+  document.getElementById('bobber').classList.remove('bob-idle');
+  document.getElementById('bobber').style.top='34%';
+  const bite=document.getElementById('bite-mark');
+  bite.style.top='38%'; bite.classList.remove('show'); void bite.offsetWidth; bite.classList.add('show');
+  setHint('Şimdi! ÇEK butonuna dokun!');
+
+  const ring = document.getElementById('reel-ring'); ring.classList.add('show');
+  const fg = document.getElementById('reel-ring-fg');
+  const total = 1500; // ms reel window - generous & relaxing
+  const dash = 150.8;
+  const startT = performance.now();
+  reelDeadline = startT + total;
+  function step(now){
+    if(castState!=='biting') return;
+    const elapsed = now-startT;
+    const remain = Math.max(0, 1-(elapsed/total));
+    fg.setAttribute('stroke-dashoffset', String(dash*(1-remain)));
+    if(elapsed>=total){ missCatch(); return; }
+    reelRAF = requestAnimationFrame(step);
+  }
+  reelRAF = requestAnimationFrame(step);
+}
+
+function missCatch(){
+  castState='idle';
+  cancelAnimationFrame(reelRAF);
+  setHint('Kaçtı! Tekrar dene 🎣');
+  resetRod();
+}
+
+function resolveReel(){
+  cancelAnimationFrame(reelRAF);
+  castState='idle';
+  const isJunk = Math.random() < 0.14;
+  resetRod();
+  if(isJunk){
+    const junk = pick(JUNK);
+    showCatch({junk:junk});
+    junkSFX();
+  } else {
+    const species = pickFish();
+    const size = Math.round(rand(species.size[0], species.size[1]));
+    const sizeRatio = (size-species.size[0])/(species.size[1]-species.size[0]||1);
+    const coin = Math.round(species.coin[0] + sizeRatio*(species.coin[1]-species.coin[0]));
+    state.coins += coin;
+    state.journal[species.id] = (state.journal[species.id]||0)+1;
+    saveState();
+    updateCoinDisplays();
+    showCatch({species:species, size:size, coin:coin});
+    catchSFX(species.rarity);
+  }
+}
+
+function showCatch(data){
+  const overlay=document.getElementById('catch-overlay');
+  const rarityTag=document.getElementById('catch-rarity');
+  const art=document.getElementById('catch-art');
+  const name=document.getElementById('catch-name');
+  const size=document.getElementById('catch-size');
+  const coinVal=document.getElementById('catch-coin-val');
+  const flavor=document.getElementById('catch-flavor');
+  if(data.junk){
+    rarityTag.textContent='Ne yazık ki…';
+    rarityTag.style.background='#9aa39c';
+    art.innerHTML = `<div style="font-size:64px; line-height:110px;">${data.junk.emoji}</div>`;
+    name.textContent = data.junk.name;
+    size.textContent = '';
+    coinVal.textContent = '+0';
+    flavor.textContent = data.junk.flavor;
+  } else {
+    const r = RARITY[data.species.rarity];
+    rarityTag.textContent = r.label;
+    rarityTag.style.background = r.color;
+    art.innerHTML = fishSVG(data.species,1);
+    name.textContent = data.species.name;
+    size.textContent = data.size+' cm';
+    coinVal.textContent = '+'+data.coin;
+    flavor.textContent = data.species.rarity==='legendary' ? 'Nefesini tut… bu ender bir yakalama!' : '';
+  }
+  overlay.classList.add('show');
+}
+document.getElementById('btn-catch-continue').addEventListener('click', ()=>{
+  document.getElementById('catch-overlay').classList.remove('show');
+  setHint('Oltanı at ve sabırla bekle…');
+});
+
+/* ---- journal ---- */
+function openJournal(){
+  renderBackdrop(document.getElementById('bg-journal'), state.currentLoc);
+  const grid = document.getElementById('journal-grid');
+  grid.innerHTML='';
+  FISH.forEach(sp=>{
+    const caught = state.journal[sp.id]||0;
+    const card = document.createElement('div');
+    card.className = 'jcard'+(caught? '':' locked');
+    card.innerHTML = `<div class="fish-stage">${fishSVG(sp,1)}</div>
+      <b>${caught? sp.name : '???'}</b>
+      <span>${RARITY[sp.rarity].label}</span>
+      <div class="count">${caught? ('x'+caught) : 'Henüz yakalanmadı'}</div>`;
+    grid.appendChild(card);
+  });
+  updateCoinDisplays();
+  showScreen('screen-journal');
+}
+
+/* keep journal back returning to whichever screen was active before */
+let lastNonJournalScreen='screen-locations';
+const origShowScreen = showScreen;
+showScreen = function(id){
+  if(id!=='screen-journal') lastNonJournalScreen=id;
+  origShowScreen(id);
+};
+document.getElementById('btn-journal-back').addEventListener('click', ()=> showScreen(lastNonJournalScreen));
+
+updateCoinDisplays();
+})();
+</script>
+</body>
+</html>
