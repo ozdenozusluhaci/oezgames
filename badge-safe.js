@@ -38,9 +38,12 @@
       if (el === b || el.namespaceURI !== 'http://www.w3.org/1999/xhtml') continue;
       var orig = el.getAttribute('data-nl-bottom');
       if (orig !== null) {
-        // daha önce kaydırılmış: önce kendi değerini geri koy, sonra yeniden değerlendir
+        // daha önce kaydırılmış: önce kendi değerlerini geri koy, sonra yeniden değerlendir
         el.style.bottom = orig === '-' ? '' : orig;
+        var om = el.getAttribute('data-nl-maxh');
+        el.style.maxHeight = om === '-' || om === null ? '' : om;
         el.removeAttribute('data-nl-bottom');
+        el.removeAttribute('data-nl-maxh');
       }
       if (!H) continue;
       var cs = getComputedStyle(el);
@@ -48,7 +51,11 @@
       var bot = px(cs.bottom);
       if (bot === null || bot >= H) continue;
       el.setAttribute('data-nl-bottom', el.style.bottom || '-');
+      el.setAttribute('data-nl-maxh', el.style.maxHeight || '-');
       el.style.bottom = (bot + H) + 'px';
+      // üstten sabitlenmiş tam ekran alanlar (top + height) aşağı taşmasın: yüksekliği rozet kadar kısalt
+      var top = px(cs.top);
+      if (top !== null) el.style.maxHeight = Math.max(0, window.innerHeight - top - bot - H) + 'px';
     }
     if (observer) observer.takeRecords();
   }
@@ -68,7 +75,7 @@
       for (var i = 0; i < list.length; i++) {
         var m = list[i];
         if (m.type === 'attributes' && m.attributeName === 'style' && m.target.hasAttribute('data-nl-bottom')) continue;
-        if (m.type === 'attributes' && m.attributeName === 'data-nl-bottom') continue;
+        if (m.type === 'attributes' && /^data-nl-/.test(m.attributeName || '')) continue;
         schedule(); return;
       }
     });

@@ -111,6 +111,8 @@ window.SITE = {
       tag: { tr: 'Durmayan trende dedektiflik', en: 'Detective work on a train that never stops', de: 'Ermitteln im Zug, der nie hält', es: 'Detectives en un tren que nunca para', fr: 'Enquête dans un train qui ne s’arrête jamais', it: 'Indagini su un treno che non si ferma mai' } },
     { folder: 'jury-room', cat: 'teen', name: 'Jury Room', screen: '#D8C3A5', art: 'gavel',
       tag: { tr: 'Jüriyi delillerle ikna et', en: 'Win over the jury with evidence', de: 'Die Jury mit Beweisen überzeugen', es: 'Convence al jurado con pruebas', fr: 'Convaincre le jury avec des preuves', it: 'Convinci la giuria con le prove' } },
+    { folder: 'uniforms', cat: 'all', name: 'Uniforms Through Time', screen: '#F2C46D', art: 'soldier',
+      tag: { tr: 'Zamanda üniforma yolculuğu: ABD ordusu, 1779’dan bugüne sayılarla boyama', en: 'Paint U.S. Army uniforms by numbers, 1779 to today', de: 'US-Armee-Uniformen nach Zahlen malen, 1779 bis heute', es: 'Pinta por números uniformes del Ejército de EE. UU., de 1779 a hoy', fr: 'Peindre par numéros les uniformes de l’armée américaine, de 1779 à nos jours', it: 'Dipingi con i numeri le uniformi dell’esercito USA, dal 1779 a oggi' } },
     { folder: 'bao', cat: 'all', name: 'BAO’s Ice Cream Sort', screen: '#F2D6DD', art: 'icecream',
       tag: { tr: 'Dondurma sıralama bulmacası', en: 'Ice-cream sorting puzzle', de: 'Eis-Sortierpuzzle', es: 'Puzle de ordenar helados', fr: 'Puzzle de tri de glaces', it: 'Puzzle per ordinare i gelati' } },
     { folder: 'flow-atelier', cat: 'all', name: 'Flow Atelier', screen: '#DCE6EE', art: 'paint',
