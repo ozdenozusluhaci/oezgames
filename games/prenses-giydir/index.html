@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prenses Giydir</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<style>
+:root{
+  --ink:#3B1F5C; --paper:#FFF6FB; --panel:#FFFFFF; --line:#E7D6F3; --chip:#F5EBFC;
+  --muted:#6E5A8A; --accent:#FF6FA5; --accent-ink:#3B1F5C;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink:#F3E8FF; --paper:#1D1130; --panel:#2A1A43; --line:#46335F; --chip:#38254F; --muted:#BBA8D8;
+  }
+}
+:root[data-theme="dark"]{
+  --ink:#F3E8FF; --paper:#1D1130; --panel:#2A1A43; --line:#46335F; --chip:#38254F; --muted:#BBA8D8;
+}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{
+  height:100%;margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Fredoka","Trebuchet MS","Segoe UI",system-ui,sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px 6px}
+h1{margin:0;font-size:22px;font-weight:600;letter-spacing:.2px}
+.actions{display:flex;gap:8px}
+.btn{border:0;border-radius:999px;padding:9px 16px;font-weight:600;font-size:15px}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--chip);color:var(--ink)}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;padding:4px 14px 10px}
+#art{height:100%;max-width:100%;aspect-ratio:300/440;border-radius:26px;box-shadow:0 10px 30px rgba(59,31,92,.22);background:#eee}
+#char{transform-box:fill-box;transform-origin:50% 100%}
+.panel{background:var(--panel);border-radius:26px 26px 0 0;padding:6px 0 14px;box-shadow:0 -8px 26px rgba(59,31,92,.14)}
+.tabs{display:flex;gap:2px;padding:0 10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line)}
+.tab{flex:1;border:0;background:none;padding:12px 10px 10px;font-weight:600;font-size:16px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.rows{display:flex;flex-direction:column;gap:8px;padding-top:10px;min-height:164px}
+.row{display:flex;align-items:center;gap:10px;overflow-x:auto;padding:4px 16px;scrollbar-width:none}
+.row::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+.lab{flex:none;font-size:14px;color:var(--muted)}
+.pill{flex:none;border:0;border-radius:999px;padding:11px 18px;background:var(--chip);color:var(--ink);font-size:16px;white-space:nowrap}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);font-weight:600}
+.sw{flex:none;width:42px;height:42px;padding:0;border-radius:50%;background:var(--c);border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--line)}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3.5px var(--accent)}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+header{flex-wrap:wrap;gap:6px 10px}
+header h1{font-size:20px;white-space:nowrap}
+.modes{display:flex;background:var(--chip);border-radius:999px;padding:3px}
+.mode{border:0;background:none;padding:7px 11px;border-radius:999px;font-size:13.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.mode[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.bar{padding:2px 16px 4px}
+.bar .actions{justify-content:center}
+.quest{background:var(--chip);border-radius:18px;padding:10px 12px;display:flex;flex-direction:column;gap:7px}
+.q-top{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.q-top .btn{margin-left:auto;padding:7px 14px}
+.q-top b{color:var(--ink);font-weight:600}
+.q-text{margin:0;font-size:15px;line-height:1.3}
+.q-row{display:flex;align-items:center;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{flex:none;display:flex;align-items:center;gap:6px;border-radius:999px;padding:4px 9px 4px 5px;font-size:12.5px;background:var(--panel);border:1.5px solid var(--line);white-space:nowrap}
+.chip.ok{border-color:#2FA37F}
+.mk{width:15px;height:15px;border-radius:50%;border:2px solid var(--muted);font-size:11px;line-height:12px;text-align:center;font-weight:600}
+.chip.ok .mk{background:#2FA37F;border-color:#2FA37F;color:#fff}
+.btn.go{background:var(--accent);color:var(--accent-ink);flex:none}
+.btn.go:disabled{opacity:.45;cursor:default}
+.stage{position:relative}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center;padding:20px 20px 26px;background:rgba(29,17,48,.28);overflow:hidden}
+.card{position:relative;z-index:1;background:var(--panel);color:var(--ink);border-radius:26px;padding:22px 20px;text-align:center;width:100%;max-width:320px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.card h2{margin:0 0 4px;font-size:24px}
+.card p{margin:0 0 14px;color:var(--muted);font-size:16px;line-height:1.35}
+.stars{font-size:40px;letter-spacing:4px;color:#F5B942;margin:2px 0 8px;line-height:1.1}
+.stars .off{color:var(--line)}
+.card-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.cf{position:absolute;top:-16px;width:8px;height:12px;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(760px) rotate(540deg)}}
+.lock .panel,.lock .bar{display:none}
+.lock .modes{pointer-events:none}
+.hright{display:flex;align-items:center;gap:8px}
+.snd{flex:none;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--chip);color:var(--ink);display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <h1>Prenses Giydir</h1>
+    <div class="hright">
+      <div class="modes" role="group" aria-label="Oyun türü">
+        <button class="mode" id="modeFree" aria-pressed="true">Serbest</button>
+        <button class="mode" id="modeQuest" aria-pressed="false">Balo görevi</button>
+      </div>
+      <button class="snd" id="snd" aria-pressed="true" aria-label="Sesi kapat"></button>
+    </div>
+  </header>
+  <section class="bar">
+    <div class="actions" id="freeBar">
+      <button class="btn primary" id="shuffle">Karıştır</button>
+      <button class="btn ghost" id="reset">Sıfırla</button>
+    </div>
+    <div class="quest" id="questBar" hidden></div>
+  </section>
+  <main class="stage">
+    <svg id="art" viewBox="0 0 300 440" role="img" aria-label="Giydirebileceğin prenses"></svg>
+    <div class="overlay" id="overlay" hidden></div>
+  </main>
+  <section class="panel">
+    <nav class="tabs" role="tablist" id="tabs"></nav>
+    <div class="rows" id="rows"></div>
+  </section>
+</div>
+
+<script>
+/* ---------- Seçenekler ---------- */
+const DRESS_COLORS=[['Pembe','#FF6FA5'],['Mor','#8E5BD9'],['Mavi','#4FA8F0'],['Nane','#3CC6A0'],['Sarı','#FFC940'],['Kırmızı','#E5484D'],['Turuncu','#FF8A3D'],['Beyaz','#FFFFFF']];
+const HAIR_COLORS=[['Kumral','#7B4A2A'],['Siyah','#2B1B2E'],['Sarı','#F2C14E'],['Kızıl','#C8501E'],['Pembe','#FF8DBF'],['Mavi','#5B8DEF'],['Mor','#8E5BD9'],['Gümüş','#DDE3F0']];
+const SKINS=[['Ten 1','#FFE0C7'],['Ten 2','#F5C6A0'],['Ten 3','#D9A074'],['Ten 4','#A9704A'],['Ten 5','#7A4B2E'],['Ten 6','#5A3520']];
+const DRESS_STYLES=[['ball','Balo'],['line','Sade'],['puff','Kabarık']];
+const HAIR_STYLES=[['long','Uzun'],['bob','Kısa'],['braid','Örgü'],['pony','At kuyruğu']];
+const CROWNS=[['gold','Altın taç'],['tiara','Tiara'],['flower','Çiçek'],['bow','Kurdele'],['none','Yok']];
+const BGS=[['castle','Saray'],['garden','Bahçe'],['night','Gece'],['beach','Plaj']];
+
+const TABS=[
+  {id:'dress',label:'Elbise',rows:[
+    {type:'pills',key:'dressStyle',items:DRESS_STYLES},
+    {type:'colors',key:'dressColor',label:'Renk',items:DRESS_COLORS}]},
+  {id:'hair',label:'Saç',rows:[
+    {type:'pills',key:'hairStyle',items:HAIR_STYLES},
+    {type:'colors',key:'hairColor',label:'Saç rengi',items:HAIR_COLORS},
+    {type:'colors',key:'skin',label:'Ten',items:SKINS}]},
+  {id:'crown',label:'Taç',rows:[{type:'pills',key:'crown',items:CROWNS}]},
+  {id:'extras',label:'Süs',rows:[{type:'toggles',items:[['necklace','Kolye'],['wand','Sihirli asa'],['wings','Kanat']]}]},
+  {id:'bg',label:'Zemin',rows:[{type:'pills',key:'bg',items:BGS}]}
+];
+
+const DEFAULT={dressStyle:'ball',dressColor:'#FF6FA5',hairStyle:'long',hairColor:'#7B4A2A',skin:'#F5C6A0',crown:'gold',necklace:true,wand:false,wings:false,bg:'castle'};
+const KEY='prenses-giydir-v1';
+
+function load(){
+  try{const v=JSON.parse(localStorage.getItem(KEY)); if(v&&typeof v==='object') return Object.assign({},DEFAULT,v);}catch(e){}
+  return Object.assign({},DEFAULT);
+}
+function save(){ if(mode!=='free') return; try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+
+let state=load();
+let mode='free';
+let activeTab='dress';
+
+/* ---------- Yardımcılar ---------- */
+function shade(hex,amt){
+  const n=parseInt(hex.slice(1),16);
+  const r=n>>16,g=(n>>8)&255,b=n&255;
+  const f=c=>Math.round(amt<0?c*(1+amt):c+(255-c)*amt);
+  return '#'+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,'0')).join('');
+}
+function star(cx,cy,R,r,fill){
+  const p=[];
+  for(let i=0;i<10;i++){
+    const a=-Math.PI/2+i*Math.PI/5, rad=i%2?r:R;
+    p.push((cx+Math.cos(a)*rad).toFixed(1)+','+(cy+Math.sin(a)*rad).toFixed(1));
+  }
+  return '<polygon points="'+p.join(' ')+'" fill="'+fill+'" stroke="#E0A020" stroke-width="1.5" stroke-linejoin="round"/>';
+}
+
+/* ---------- Zeminler ---------- */
+function background(kind){
+  if(kind==='garden'){
+    return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BDE8FF"/><stop offset="1" stop-color="#EAFAFF"/></linearGradient></defs>
+    <rect width="300" height="440" fill="url(#sky)"/>
+    <circle cx="60" cy="72" r="28" fill="#FFE27A"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="220" cy="80" rx="34" ry="12"/><ellipse cx="238" cy="70" rx="20" ry="12"/><ellipse cx="120" cy="140" rx="26" ry="9"/></g>
+    <path d="M0 330 C 70 290, 150 300, 210 330 S 280 322 300 310 V440 H0Z" fill="#8ED8A0"/>
+    <path d="M0 372 C 90 342, 190 362, 300 346 V440 H0Z" fill="#6CC98B"/>
+    <g><circle cx="30" cy="392" r="6" fill="#FF6FA5"/><circle cx="270" cy="384" r="6" fill="#FFC940"/><circle cx="52" cy="414" r="5" fill="#fff"/><circle cx="248" cy="418" r="5" fill="#FF6FA5"/><circle cx="20" cy="340" r="5" fill="#fff"/><circle cx="282" cy="334" r="5" fill="#fff"/></g>`;
+  }
+  if(kind==='night'){
+    const stars=[[30,40,2],[80,96,1.5],[120,30,2],[190,64,1.5],[262,34,2],[40,150,1.5],[272,146,2],[20,232,1.5],[282,232,1.5],[60,300,2],[250,300,1.5],[206,120,1.5]];
+    return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22103D"/><stop offset="1" stop-color="#5B3A8C"/></linearGradient></defs>
+    <rect width="300" height="440" fill="url(#sky)"/>
+    <circle cx="236" cy="76" r="26" fill="#FFF3C4"/><circle cx="247" cy="69" r="22" fill="#2B1750"/>
+    <g fill="#FFF8D6">${stars.map(s=>`<circle cx="${s[0]}" cy="${s[1]}" r="${s[2]}"/>`).join('')}</g>
+    <path d="M0 392 C 80 376, 200 396, 300 380 V440 H0Z" fill="#3A2266"/>`;
+  }
+  if(kind==='beach'){
+    return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0BF"/><stop offset="1" stop-color="#C9F0FF"/></linearGradient></defs>
+    <rect width="300" height="440" fill="url(#sky)"/>
+    <circle cx="70" cy="90" r="30" fill="#FFC24D"/>
+    <rect y="300" width="300" height="90" fill="#57C7E8"/>
+    <path d="M0 322 Q 25 314 50 322 T 100 322 T 150 322 T 200 322 T 250 322 T 300 322" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>
+    <path d="M0 348 Q 25 340 50 348 T 100 348 T 150 348 T 200 348 T 250 348 T 300 348" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>
+    <path d="M0 384 C 100 366, 200 392, 300 376 V440 H0Z" fill="#F7DDA5"/>`;
+  }
+  /* saray */
+  return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD6EA"/><stop offset="1" stop-color="#D9C8F5"/></linearGradient></defs>
+  <rect width="300" height="440" fill="url(#sky)"/>
+  <circle cx="240" cy="70" r="26" fill="#FFF3B8" opacity=".9"/>
+  <g fill="#C6B0EA"><rect x="18" y="190" width="56" height="220"/><path d="M12 190 L46 128 L80 190Z"/><rect x="226" y="210" width="56" height="200"/><path d="M220 210 L254 150 L288 210Z"/><rect x="90" y="250" width="120" height="160"/></g>
+  <g fill="#FFE9A8"><rect x="38" y="222" width="16" height="28" rx="8"/><rect x="246" y="242" width="16" height="28" rx="8"/><rect x="38" y="276" width="16" height="28" rx="8"/></g>
+  <path d="M46 128 V104" stroke="#9C82CF" stroke-width="2"/><path d="M46 104 L64 111 L46 118Z" fill="#FF6FA5"/>
+  <rect y="398" width="300" height="42" fill="#F3C6E0"/>`;
+}
+
+/* ---------- Taçlar ---------- */
+function crown(kind){
+  if(kind==='gold'){
+    return `<path d="M112 88 L116 52 L134 70 L150 42 L166 70 L184 52 L188 88 Z" fill="#F5B942" stroke="#D99A1C" stroke-width="2" stroke-linejoin="round"/>
+    <rect x="112" y="80" width="76" height="10" rx="4" fill="#E8A72A"/>
+    <circle cx="116" cy="50" r="4.5" fill="#FF6FA5"/><circle cx="150" cy="40" r="5" fill="#4FA8F0"/><circle cx="184" cy="50" r="4.5" fill="#FF6FA5"/><circle cx="150" cy="85" r="3" fill="#fff"/>`;
+  }
+  if(kind==='tiara'){
+    return `<path d="M110 90 Q150 48 190 90" stroke="#DDE6FF" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M110 90 Q150 48 190 90" stroke="#9FB4E8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <polygon points="150,48 161,62 150,78 139,62" fill="#9FD8FF" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="124" cy="72" r="4" fill="#fff"/><circle cx="176" cy="72" r="4" fill="#fff"/>`;
+  }
+  if(kind==='flower'){
+    let o='<path d="M108 98 Q150 38 192 98" stroke="#5DBE7E" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    const cols=['#FF6FA5','#FFFFFF','#FFC940','#FF6FA5','#FFFFFF','#FFC940'];
+    for(let i=0;i<6;i++){
+      const t=i/5, x=108+84*t, y=98-120*t*(1-t);
+      for(let k=0;k<5;k++){
+        const a=k*Math.PI*2/5-Math.PI/2;
+        o+=`<circle cx="${(x+Math.cos(a)*5.5).toFixed(1)}" cy="${(y+Math.sin(a)*5.5).toFixed(1)}" r="4.6" fill="${cols[i]}" stroke="#00000018" stroke-width=".8"/>`;
+      }
+      o+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${cols[i]==='#FFC940'?'#FF8A3D':'#FFC940'}"/>`;
+    }
+    return o;
+  }
+  if(kind==='bow'){
+    return `<g transform="translate(120 82) rotate(-18)"><path d="M0 0 L-26 -15 Q-31 0 -26 15Z" fill="#FF4F8B" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><path d="M0 0 L26 -15 Q31 0 26 15Z" fill="#FF4F8B" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/><circle r="6" fill="#E03774" stroke="#fff" stroke-width="1.5"/></g>`;
+  }
+  return '';
+}
+
+/* ---------- Karakter ---------- */
+function character(s){
+  const skin=s.skin, hair=s.hairColor, hairD=shade(hair,-.25), hairL=shade(hair,.35);
+  const dress=s.dressColor, dressD=shade(dress,-.2), dressL=shade(dress,.4);
+  let o='';
+
+  o+='<ellipse cx="150" cy="430" rx="88" ry="9" fill="#000" opacity=".14"/>';
+
+  /* kanatlar */
+  if(s.wings){
+    const w=`<path d="M140 214 C 62 130, 6 168, 24 232 C 34 270, 92 262, 140 244 Z" fill="url(#wg)" stroke="#B79BEA" stroke-width="2"/><path d="M140 246 C 84 258, 54 322, 92 332 C 122 336, 142 292, 140 246 Z" fill="url(#wg)" stroke="#B79BEA" stroke-width="2"/>`;
+    o+=`<defs><linearGradient id="wg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity=".95"/><stop offset="1" stop-color="#CDB8F5" stop-opacity=".9"/></linearGradient></defs>${w}<g transform="translate(300 0) scale(-1 1)">${w}</g>`;
+  }
+
+  /* arka saç */
+  if(s.hairStyle==='long') o+=`<path d="M96 122 C 78 200, 82 300, 98 326 Q 150 342 202 326 C 218 300, 222 200, 204 122 Z" fill="${hair}"/>`;
+  if(s.hairStyle==='bob') o+=`<path d="M96 122 C 84 160, 86 196, 100 206 Q 150 216 200 206 C 214 196, 216 160, 204 122 Z" fill="${hair}"/>`;
+  if(s.hairStyle==='braid') o+=`<path d="M98 122 C 92 150, 96 176, 108 186 L 192 186 C 204 176, 208 150, 202 122 Z" fill="${hair}"/>`;
+  if(s.hairStyle==='pony') o+=`<path d="M192 84 C 254 88, 256 178, 230 228 C 222 196, 214 150, 190 118 Z" fill="${hair}"/>`;
+
+  /* ayakkabı */
+  o+='<ellipse cx="124" cy="420" rx="18" ry="8" fill="#F5B942"/><ellipse cx="176" cy="420" rx="18" ry="8" fill="#F5B942"/>';
+
+  /* boyun */
+  o+=`<rect x="138" y="166" width="24" height="36" rx="10" fill="${skin}"/>`;
+
+  /* etek */
+  let skirt='';
+  if(s.dressStyle==='ball') skirt='M118 248 C 88 300, 46 360, 36 408 Q 150 434 264 408 C 254 360, 212 300, 182 248 Z';
+  if(s.dressStyle==='line') skirt='M120 248 C 110 300, 92 352, 82 406 Q 150 420 218 406 C 208 352, 190 300, 180 248 Z';
+  if(s.dressStyle==='puff') skirt='M120 248 C 70 272, 34 340, 46 398 Q 60 412 78 400 Q 96 416 114 402 Q 132 418 150 404 Q 168 418 186 402 Q 204 416 222 400 Q 240 412 254 398 C 266 340, 230 272, 180 248 Z';
+  o+=`<path d="${skirt}" fill="${dress}" stroke="${dressD}" stroke-width="2" stroke-linejoin="round"/>`;
+  o+=`<path d="M146 256 Q 142 330 128 410" stroke="${dressL}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/><path d="M172 256 Q 180 330 196 408" stroke="${dressL}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/><path d="M122 262 Q 108 330 92 404" stroke="${dressD}" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".35"/>`;
+  if(s.dressStyle!=='line'){
+    o+='<g fill="#fff" opacity=".75"><circle cx="100" cy="340" r="3"/><circle cx="196" cy="350" r="3"/><circle cx="150" cy="372" r="3.5"/><circle cx="72" cy="384" r="2.5"/><circle cx="228" cy="386" r="2.5"/><circle cx="124" cy="318" r="2.5"/><circle cx="178" cy="308" r="2.5"/></g>';
+  }
+
+  /* kollar */
+  o+=`<path d="M114 212 Q 94 252 92 288" stroke="${skin}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M186 212 Q 206 252 208 288" stroke="${skin}" stroke-width="13" fill="none" stroke-linecap="round"/>`;
+
+  /* üst kısım */
+  o+=`<path d="M116 198 Q 150 214 184 198 L 183 252 Q 150 262 117 252 Z" fill="${dress}" stroke="${dressD}" stroke-width="2" stroke-linejoin="round"/>`;
+  o+=`<path d="M126 198 Q 150 228 174 198 Z" fill="${skin}"/>`;
+  o+=`<rect x="117" y="246" width="66" height="9" rx="4" fill="${dressD}"/><circle cx="150" cy="250.5" r="4" fill="#F5B942" stroke="#fff" stroke-width="1"/>`;
+  if(s.dressStyle!=='line'){
+    o+=`<circle cx="112" cy="208" r="15" fill="${dress}" stroke="${dressD}" stroke-width="2"/><circle cx="188" cy="208" r="15" fill="${dress}" stroke="${dressD}" stroke-width="2"/>`;
+  }else{
+    o+=`<path d="M118 200 L 121 186 M182 200 L 179 186" stroke="${dress}" stroke-width="5" stroke-linecap="round"/>`;
+  }
+
+  /* eller */
+  o+=`<circle cx="92" cy="291" r="8.5" fill="${skin}"/><circle cx="208" cy="291" r="8.5" fill="${skin}"/>`;
+
+  /* asa */
+  if(s.wand){
+    o+=`<path d="M208 296 L 240 222" stroke="#C9A24A" stroke-width="4.5" stroke-linecap="round"/>${star(242,214,15,7,'#FFD84D')}<circle cx="208" cy="291" r="8.5" fill="${skin}"/>`;
+  }
+
+  /* kolye */
+  if(s.necklace){
+    o+=`<path d="M127 199 Q 150 233 173 199" stroke="#F5B942" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="150" cy="216" r="5.5" fill="#FF6FA5" stroke="#fff" stroke-width="1.5"/>`;
+  }
+
+  /* kafa */
+  o+=`<ellipse cx="102" cy="128" rx="6" ry="9" fill="${skin}"/><ellipse cx="198" cy="128" rx="6" ry="9" fill="${skin}"/>`;
+  o+=`<ellipse cx="150" cy="125" rx="48" ry="52" fill="${skin}"/>`;
+  o+=`<circle cx="124" cy="143" r="8" fill="#FF7A9C" opacity=".32"/><circle cx="176" cy="143" r="8" fill="#FF7A9C" opacity=".32"/>`;
+  o+=`<ellipse cx="132" cy="130" rx="5.5" ry="7.5" fill="#2B1B2E"/><ellipse cx="168" cy="130" rx="5.5" ry="7.5" fill="#2B1B2E"/>`;
+  o+=`<circle cx="134" cy="127" r="2.2" fill="#fff"/><circle cx="170" cy="127" r="2.2" fill="#fff"/>`;
+  o+=`<path d="M125 124 L121 120 M128 122 L126 117" stroke="#2B1B2E" stroke-width="1.7" stroke-linecap="round"/><path d="M175 124 L179 120 M172 122 L174 117" stroke="#2B1B2E" stroke-width="1.7" stroke-linecap="round"/>`;
+  o+=`<path d="M124 114 Q132 109 140 113" stroke="${hairD}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M160 113 Q168 109 176 114" stroke="${hairD}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  o+=`<path d="M149 141 Q150 144.5 153 142" stroke="${shade(skin,-.22)}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  o+=`<path d="M141 152 Q150 161 159 152" stroke="#C4405F" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+
+  /* ön saç */
+  o+=`<path d="M96 126 C 92 46, 208 46, 204 126 C 192 104, 172 94, 150 94 C 128 94, 108 104, 96 126 Z" fill="${hair}"/>`;
+  o+=`<path d="M116 92 Q 134 78 158 82" stroke="${hairL}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6"/>`;
+
+  if(s.hairStyle==='braid'){
+    [98,202].forEach(x=>{
+      for(let i=0;i<6;i++){
+        const cx=x+(i%2?3:-3)*(x<150?1:-1), cy=150+i*23;
+        o+=`<ellipse cx="${cx}" cy="${cy}" rx="10" ry="13" fill="${hair}" stroke="${hairD}" stroke-width="1.5"/>`;
+      }
+      o+=`<circle cx="${x}" cy="284" r="6" fill="#FF6FA5"/>`;
+    });
+  }
+  if(s.hairStyle==='pony'){
+    o+=`<circle cx="193" cy="88" r="7" fill="#FF6FA5" stroke="#fff" stroke-width="1.5"/>`;
+  }
+
+  /* taç */
+  o+=crown(s.crown);
+  return o;
+}
+
+/* ---------- Çizim ---------- */
+const art=document.getElementById('art');
+function render(){
+  art.innerHTML=background(state.bg)+'<g id="char">'+character(state)+'</g>';
+}
+function pop(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c=document.getElementById('char');
+  if(c && c.animate) c.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});
+}
+
+/* ---------- Panel ---------- */
+const tabsEl=document.getElementById('tabs');
+const rowsEl=document.getElementById('rows');
+
+function renderTabs(){
+  tabsEl.innerHTML=TABS.map(t=>`<button class="tab" role="tab" data-tab="${t.id}" aria-selected="${t.id===activeTab}">${t.label}</button>`).join('');
+}
+function renderRows(){
+  const tab=TABS.find(t=>t.id===activeTab);
+  rowsEl.innerHTML=tab.rows.map(r=>{
+    if(r.type==='pills'){
+      return '<div class="row">'+r.items.map(([v,l])=>`<button class="pill" data-key="${r.key}" data-val="${v}" aria-pressed="${state[r.key]===v}">${l}</button>`).join('')+'</div>';
+    }
+    if(r.type==='colors'){
+      return '<div class="row"><span class="lab">'+r.label+'</span>'+r.items.map(([l,c])=>`<button class="sw" style="--c:${c}" data-key="${r.key}" data-val="${c}" aria-label="${l}" aria-pressed="${state[r.key]===c}"></button>`).join('')+'</div>';
+    }
+    return '<div class="row">'+r.items.map(([k,l])=>`<button class="pill" data-toggle="${k}" aria-pressed="${!!state[k]}">${l}</button>`).join('')+'</div>';
+  }).join('');
+}
+
+tabsEl.addEventListener('click',e=>{
+  const b=e.target.closest('[data-tab]'); if(!b) return;
+  activeTab=b.dataset.tab; renderTabs(); renderRows(); sfx.tick();
+});
+rowsEl.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.toggle){ state[b.dataset.toggle]=!state[b.dataset.toggle]; }
+  else if(b.dataset.key){ state[b.dataset.key]=b.dataset.val; }
+  else return;
+  if(mode==='quest') taps++;
+  save(); render(); renderRows(); renderBar(); pop(); sfxChange();
+});
+
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+document.getElementById('shuffle').addEventListener('click',()=>{
+  state={
+    dressStyle:pick(DRESS_STYLES)[0], dressColor:pick(DRESS_COLORS)[1],
+    hairStyle:pick(HAIR_STYLES)[0], hairColor:pick(HAIR_COLORS)[1], skin:pick(SKINS)[1],
+    crown:pick(CROWNS)[0], necklace:Math.random()<.6, wand:Math.random()<.4, wings:Math.random()<.35,
+    bg:pick(BGS)[0]
+  };
+  save(); render(); renderRows(); pop(); sfx.sparkle();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  state=Object.assign({},DEFAULT); save(); render(); renderRows(); pop(); sfx.tick();
+});
+
+/* ---------- Balo görevi ---------- */
+const QUESTS=[
+  {text:'Kraliyet balosuna davetiye geldi! Mavi bir balo elbisesi ve tiara seç.',
+   need:[['dressStyle','ball'],['dressColor','#4FA8F0'],['crown','tiara']]},
+  {text:'Bahçe balosu! Nane yeşili sade bir elbise, çiçek tacı ve bahçe zemini.',
+   need:[['dressStyle','line'],['dressColor','#3CC6A0'],['crown','flower'],['bg','garden']]},
+  {text:'Gece balosu! Mor kabarık elbise, altın taç ve kolye. Zemin gece olsun.',
+   need:[['dressStyle','puff'],['dressColor','#8E5BD9'],['crown','gold'],['necklace',true],['bg','night']]},
+  {text:'Peri balosu! Pembe elbise, uzun saç, kanat ve sihirli asa.',
+   need:[['dressColor','#FF6FA5'],['hairStyle','long'],['wings',true],['wand',true]]},
+  {text:'Plaj balosu! Sarı sade elbise, at kuyruğu, kurdele ve plaj zemini.',
+   need:[['dressStyle','line'],['dressColor','#FFC940'],['hairStyle','pony'],['crown','bow'],['bg','beach']]},
+  {text:'Büyük balo! Sarayda kırmızı balo elbisesi, örgü saç, altın taç ve kolye.',
+   need:[['dressStyle','ball'],['dressColor','#E5484D'],['hairStyle','braid'],['crown','gold'],['necklace',true],['bg','castle']]}
+];
+const NEED_NAME={
+  dressStyle:{ball:'Balo modeli',line:'Sade model',puff:'Kabarık model'},
+  hairStyle:{long:'Uzun saç',bob:'Kısa saç',braid:'Örgü saç',pony:'At kuyruğu'},
+  crown:{gold:'Altın taç',tiara:'Tiara',flower:'Çiçek tacı',bow:'Kurdele',none:'Taçsız'},
+  bg:{castle:'Saray',garden:'Bahçe',night:'Gece',beach:'Plaj'}
+};
+function needName(k,v){
+  if(k==='necklace') return 'Kolye';
+  if(k==='wand') return 'Sihirli asa';
+  if(k==='wings') return 'Kanat';
+  if(k==='dressColor'){ const c=DRESS_COLORS.find(x=>x[1]===v); return c[0]+' elbise'; }
+  return NEED_NAME[k][v];
+}
+
+const modeFree=document.getElementById('modeFree'), modeQuest=document.getElementById('modeQuest');
+const freeBar=document.getElementById('freeBar'), questBar=document.getElementById('questBar'), overlay=document.getElementById('overlay');
+let freeSaved=null, qi=0, taps=0, optimal=0, totalStars=0, prevMet=false;
+
+const met=q=>q.need.every(([k,v])=>state[k]===v);
+const unmet=q=>q.need.filter(([k,v])=>state[k]!==v).length;
+const starText=n=>'★'.repeat(n)+'<span class="off">'+'★'.repeat(3-n)+'</span>';
+
+function renderBar(){
+  modeFree.setAttribute('aria-pressed',String(mode==='free'));
+  modeQuest.setAttribute('aria-pressed',String(mode==='quest'));
+  freeBar.hidden = mode!=='free';
+  questBar.hidden = mode!=='quest';
+  if(mode!=='quest') return;
+  const q=QUESTS[qi];
+  const chips=q.need.map(([k,v])=>{
+    const ok=state[k]===v;
+    return `<span class="chip${ok?' ok':''}"><span class="mk">${ok?'✓':''}</span>${needName(k,v)}</span>`;
+  }).join('');
+  questBar.innerHTML=`<div class="q-top"><b>Görev ${qi+1}/${QUESTS.length}</b><span>★ ${totalStars}</span><button class="btn go" id="go"${met(q)?'':' disabled'}>Baloya git</button></div><p class="q-text">${q.text}</p><div class="chips">${chips}</div>`;
+}
+function renderAll(){ render(); renderRows(); renderBar(); }
+
+function confetti(){
+  if(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cols=['#FF6FA5','#F5B942','#8E5BD9','#4FA8F0','#3CC6A0'];
+  let h='';
+  for(let i=0;i<34;i++){
+    h+=`<span class="cf" style="left:${(Math.random()*100).toFixed(1)}%;background:${cols[i%cols.length]};animation-duration:${(2+Math.random()*2).toFixed(2)}s;animation-delay:${(Math.random()*.8).toFixed(2)}s"></span>`;
+  }
+  overlay.insertAdjacentHTML('beforeend',h);
+}
+function setOverlay(html){
+  if(!html){ overlay.hidden=true; overlay.innerHTML=''; document.body.classList.remove('lock'); return; }
+  overlay.innerHTML='<div class="card">'+html+'</div>';
+  overlay.hidden=false; document.body.classList.add('lock'); confetti();
+}
+
+function beginLevel(){ taps=0; optimal=unmet(QUESTS[qi]); prevMet=met(QUESTS[qi]); renderAll(); }
+function startQuest(){
+  if(mode==='free') freeSaved=Object.assign({},state);
+  mode='quest'; state=Object.assign({},DEFAULT); qi=0; totalStars=0;
+  setOverlay(null); beginLevel();
+}
+function exitQuest(){
+  mode='free'; if(freeSaved) state=freeSaved; freeSaved=null;
+  setOverlay(null); renderAll();
+}
+
+modeFree.addEventListener('click',()=>{ if(mode!=='free') exitQuest(); });
+modeQuest.addEventListener('click',()=>{ if(mode!=='quest') startQuest(); });
+
+questBar.addEventListener('click',e=>{
+  if(!e.target.closest('#go') || !overlay.hidden) return;
+  const q=QUESTS[qi]; if(!met(q)) return;
+  const n = taps<=optimal+2 ? 3 : (taps<=optimal+7 ? 2 : 1);
+  totalStars+=n;
+  if(qi<QUESTS.length-1) sfx.win(); else sfx.fanfare();
+  if(qi<QUESTS.length-1){
+    setOverlay(`<h2>Harika!</h2><div class="stars">${starText(n)}</div><p>Prenses bu balo için hazır.</p><button class="btn primary" id="next">Sonraki görev</button>`);
+  }else{
+    setOverlay(`<h2>Büyük balo başlıyor!</h2><div class="stars">${starText(n)}</div><p>Toplam ${totalStars} / ${QUESTS.length*3} yıldız topladın.</p><div class="card-actions"><button class="btn primary" id="again">Tekrar oyna</button><button class="btn ghost" id="tofree">Serbest giydirme</button></div>`);
+  }
+  renderBar();
+});
+overlay.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.id==='next'){ setOverlay(null); qi++; beginLevel(); }
+  if(b.id==='again') startQuest();
+  if(b.id==='tofree') exitQuest();
+});
+
+/* ---------- Ses (kodla üretilir, ses dosyası yok) ---------- */
+const MUTE_KEY='prenses-giydir-mute';
+let AC=null, master=null, musicGain=null, musicTimer=null, nextBar=0, barIdx=0, muted=false;
+try{ muted = localStorage.getItem(MUTE_KEY)==='1'; }catch(e){}
+
+const NOTE={C3:48,F3:53,G3:55,A3:57,B3:59,C4:60,D4:62,E4:64,G4:67,C5:72,D5:74,E5:76,F5:77,G5:79,A5:81,C6:84,E6:88};
+const hz=n=>440*Math.pow(2,(NOTE[n]-69)/12);
+
+function tone(f,t,dur,type,vol,dest){
+  const o=AC.createOscillator(), g=AC.createGain();
+  o.type=type; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g); g.connect(dest||master);
+  o.start(t); o.stop(t+dur+0.05);
+}
+const play=(fn)=>()=>{ if(AC && !muted) fn(AC.currentTime); };
+const sfx={
+  pop:  play(t=>{ tone(660,t,.09,'sine',.28); tone(990,t+.05,.09,'sine',.2); }),
+  tick: play(t=>{ tone(520,t,.06,'sine',.16); }),
+  sparkle: play(t=>{ ['C5','E5','G5','C6','E6'].forEach((n,i)=>tone(hz(n),t+i*.06,.18,'triangle',.2)); }),
+  ding: play(t=>{ tone(hz('G5'),t,.2,'triangle',.24); tone(hz('C6'),t+.1,.35,'triangle',.24); }),
+  win:  play(t=>{ ['C5','E5','G5','C6'].forEach((n,i)=>tone(hz(n),t+i*.11,.4,'triangle',.26)); }),
+  fanfare: play(t=>{ [['C5',0],['E5',.12],['G5',.24],['C6',.36],['G5',.6],['C6',.72],['E6',.9]].forEach(([n,d])=>tone(hz(n),t+d,.55,'triangle',.26)); })
+};
+function sfxChange(){
+  sfx.pop();
+  if(mode==='quest'){
+    const now=met(QUESTS[qi]);
+    if(now && !prevMet) setTimeout(sfx.ding,140);
+    prevMet=now;
+  }
+}
+
+/* Arka plan müziği: 3/4'lük hafif bir balo valsi (özgün) */
+const BEAT=60/100;
+const MEL=[
+  [['E5',1],['G5',1],['E5',1]], [['D5',1],['F5',1],['D5',1]],
+  [['C5',1],['E5',1],['G5',1]], [['G5',3]],
+  [['A5',1],['G5',1],['E5',1]], [['F5',1],['E5',1],['D5',1]],
+  [['E5',1],['D5',1],['C5',1]], [['C5',3]]
+];
+const CH_C=['C3',['E4','G4']], CH_G=['G3',['B3','D4']], CH_F=['F3',['A3','C4']];
+const CHORDS=[CH_C,CH_G,CH_C,CH_C,CH_F,CH_G,CH_F,CH_C];
+function scheduleBar(t,i){
+  const bar=i%8; let off=0;
+  MEL[bar].forEach(([n,l])=>{ tone(hz(n),t+off*BEAT,Math.min(BEAT*l*1.3,1.4),'triangle',.12,musicGain); off+=l; });
+  const [bass,ch]=CHORDS[bar];
+  tone(hz(bass),t,BEAT*1.6,'sine',.15,musicGain);
+  [1,2].forEach(b=>ch.forEach(n=>tone(hz(n),t+b*BEAT,BEAT*.8,'sine',.055,musicGain)));
+}
+function musicTick(){
+  if(!AC||muted) return;
+  while(nextBar<AC.currentTime+1.2){ scheduleBar(nextBar,barIdx++); nextBar+=BEAT*3; }
+}
+function startMusic(){
+  if(!AC||muted||musicTimer) return;
+  nextBar=AC.currentTime+.15; musicTimer=setInterval(musicTick,300); musicTick();
+}
+function stopMusic(){ clearInterval(musicTimer); musicTimer=null; }
+
+function unlockAudio(){
+  if(!AC){
+    const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
+    AC=new C();
+    master=AC.createGain(); master.gain.value=muted?0:.5; master.connect(AC.destination);
+    musicGain=AC.createGain(); musicGain.gain.value=1; musicGain.connect(master);
+  }
+  if(AC.state==='suspended') AC.resume();
+  if(!muted) startMusic();
+}
+['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true}));
+document.addEventListener('visibilitychange',()=>{
+  if(!AC) return;
+  if(document.hidden) AC.suspend(); else if(!muted) AC.resume();
+});
+
+const snd=document.getElementById('snd');
+const ICON_ON='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const ICON_OFF='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+function paintSnd(){
+  snd.innerHTML = muted ? ICON_OFF : ICON_ON;
+  snd.setAttribute('aria-pressed',String(!muted));
+  snd.setAttribute('aria-label',muted?'Sesi aç':'Sesi kapat');
+}
+snd.addEventListener('click',()=>{
+  muted=!muted;
+  try{ localStorage.setItem(MUTE_KEY,muted?'1':'0'); }catch(e){}
+  if(AC){
+    master.gain.setTargetAtTime(muted?0:.5,AC.currentTime,.03);
+    if(muted) stopMusic(); else { startMusic(); sfx.pop(); }
+  }
+  paintSnd();
+});
+paintSnd();
+
+renderTabs(); renderRows(); render(); renderBar();
+</script>
+</body>
+</html>

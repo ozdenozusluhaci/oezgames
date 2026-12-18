@@ -8,7 +8,8 @@
    ============================================================ */
 
 window.SITE = {
-  name: 'Özden Öz Uslu',
+  name: 'OEZ Games',
+  owner: 'Özden Öz Uslu',
   email: 'ozdenozuslu@gmail.com',          // iletişim e-postan
 
   // Boş bırakılan sosyal medya simgeleri sitede görünmez.
@@ -23,12 +24,12 @@ window.SITE = {
   about: {
     photo: '',                            // örn: 'images/ben.jpg' (boşsa yer tutucu görünür)
     bio: {
-      tr: 'Psikoloğum (ODTÜ) ve sosyal antropoloğum (Yeditepe). 2001’den beri Yeditepe Üniversitesi’ndeyim; engelli öğrenci biriminde, binlerce çalışanın eğitiminde ve çalışan destek merkezinde görev yaptım, bugün de ders veriyorum. “Engellerle ve Ayrımcılıkla Mücadele” programımı şirketlere, belediyelere, hastanelere ve üniversitelere taşıdım. Kitaplar yazıyorum, LumeTech LLC çatısı altında eğitici ve erişilebilir oyunlar geliştiriyorum, zaman zaman da stand-up gösterileriyle sahneye çıkıyorum. Türkçe, İngilizce ve Almanca çalışıyorum.',
-      en: 'I am a psychologist (METU) and social anthropologist (Yeditepe). I have been at Yeditepe University since 2001, working in the disability support unit, training thousands of staff and running the Staff Support Centre, and I still teach there today. I took my programme “Combating Barriers and Discrimination” to companies, municipalities, hospitals and universities. I write books, build educational and accessible games under LumeTech LLC, and now and then take the stage with my stand-up shows. I work in Turkish, English and German.',
-      de: 'Ich bin Psychologin (METU) und Sozialanthropologin (Yeditepe). Seit 2001 arbeite ich an der Yeditepe-Universität: in der Beratungsstelle für Studierende mit Behinderung, in der Weiterbildung von Tausenden Beschäftigten und als Leiterin des Mitarbeiter-Unterstützungszentrums; heute lehre ich dort weiterhin. Mein Programm „Barrieren und Diskriminierung überwinden“ habe ich in Unternehmen, Kommunen, Krankenhäuser und Universitäten gebracht. Ich schreibe Bücher, entwickle unter LumeTech LLC lehrreiche und barrierefreie Spiele und stehe ab und zu mit meinen Stand-up-Shows auf der Bühne. Ich arbeite auf Türkisch, Englisch und Deutsch.',
-      es: 'Soy psicóloga (METU) y antropóloga social (Yeditepe). Trabajo en la Universidad Yeditepe desde 2001: en la unidad de apoyo a estudiantes con discapacidad, en la formación de miles de empleados y al frente del Centro de Apoyo al Personal, y hoy sigo dando clases allí. He llevado mi programa «Superar barreras y discriminación» a empresas, ayuntamientos, hospitales y universidades. Escribo libros, desarrollo juegos educativos y accesibles con LumeTech LLC y, de vez en cuando, subo al escenario con mis espectáculos de stand-up. Trabajo en turco, inglés y alemán.',
-      fr: 'Je suis psychologue (METU) et anthropologue sociale (Yeditepe). Depuis 2001, je travaille à l’Université Yeditepe : au service d’accompagnement des étudiants en situation de handicap, dans la formation de milliers de salariés et à la tête du Centre de soutien au personnel ; j’y enseigne toujours. J’ai porté mon programme « Combattre les obstacles et la discrimination » dans des entreprises, des municipalités, des hôpitaux et des universités. J’écris des livres, je crée des jeux éducatifs et accessibles avec LumeTech LLC et, de temps en temps, je monte sur scène avec mes spectacles de stand-up. Je travaille en turc, en anglais et en allemand.',
-      it: 'Sono psicologa (METU) e antropologa sociale (Yeditepe). Lavoro all’Università Yeditepe dal 2001: nell’unità di supporto agli studenti con disabilità, nella formazione di migliaia di dipendenti e alla guida del Centro di supporto al personale; ancora oggi vi insegno. Ho portato il mio programma «Superare barriere e discriminazione» in aziende, comuni, ospedali e università. Scrivo libri, sviluppo giochi educativi e accessibili con LumeTech LLC e ogni tanto salgo sul palco con i miei spettacoli di stand-up. Lavoro in turco, inglese e tedesco.'
+      tr: 'İnsanı anlamaya otuz yılı aşkın bir süre önce başladım: bir psikoloğun dinleyen kulağıyla, bir antropoloğun meraklı gözüyle. Yeditepe Üniversitesi’nde öğrencilere ve binlerce çalışana dokundum, engelleri ve ayrımcılığı konuşulur kıldım, kitaplar yazdım, sahnede güldürdüm. Şimdi bu birikimi OEZ Studio’da oyunlara dönüştürüyorum. Her oyun küçük bir davet: biraz dinlen, biraz düşün, biraz gül ve kendinden bir parça bul.',
+      en: 'I began trying to understand people more than thirty years ago, with a psychologist’s listening ear and an anthropologist’s curious eye. At Yeditepe University I worked with students and thousands of staff, opened conversations about barriers and discrimination, wrote books and made audiences laugh on stage. Now I turn all of this into games at OEZ Studio. Each game is a small invitation: rest a little, think a little, laugh a little, and find a piece of yourself.',
+      de: 'Vor mehr als dreißig Jahren habe ich begonnen, Menschen zu verstehen: mit dem zuhörenden Ohr einer Psychologin und dem neugierigen Blick einer Anthropologin. An der Yeditepe-Universität habe ich mit Studierenden und Tausenden Beschäftigten gearbeitet, Barrieren und Diskriminierung zur Sprache gebracht, Bücher geschrieben und auf der Bühne Menschen zum Lachen gebracht. Heute verwandle ich all das bei OEZ Studio in Spiele. Jedes Spiel ist eine kleine Einladung: ein wenig ausruhen, ein wenig nachdenken, ein wenig lachen und ein Stück von sich selbst finden.',
+      es: 'Empecé a intentar comprender a las personas hace más de treinta años, con el oído atento de una psicóloga y la mirada curiosa de una antropóloga. En la Universidad Yeditepe trabajé con estudiantes y miles de empleados, abrí conversaciones sobre las barreras y la discriminación, escribí libros e hice reír desde el escenario. Ahora convierto todo eso en juegos en OEZ Studio. Cada juego es una pequeña invitación: descansa un poco, piensa un poco, ríe un poco y encuentra un pedazo de ti.',
+      fr: 'J’ai commencé à chercher à comprendre les gens il y a plus de trente ans, avec l’oreille attentive d’une psychologue et le regard curieux d’une anthropologue. À l’Université Yeditepe, j’ai travaillé avec des étudiants et des milliers de salariés, j’ai fait parler des obstacles et de la discrimination, j’ai écrit des livres et fait rire sur scène. Aujourd’hui, je transforme tout cela en jeux chez OEZ Studio. Chaque jeu est une petite invitation : se reposer un peu, réfléchir un peu, rire un peu, et trouver un morceau de soi.',
+      it: 'Ho iniziato a cercare di capire le persone più di trent’anni fa, con l’orecchio attento di una psicologa e lo sguardo curioso di un’antropologa. All’Università Yeditepe ho lavorato con studenti e migliaia di dipendenti, ho dato voce a barriere e discriminazione, ho scritto libri e ho fatto ridere dal palco. Oggi trasformo tutto questo in giochi con OEZ Studio. Ogni gioco è un piccolo invito: riposati un po’, pensa un po’, ridi un po’ e ritrova un pezzo di te.'
     },
     stats: { books: 6, games: 16, countries: 30, shows: 2 },
     cvPdf: 'pdf/ozgecmis.pdf',
@@ -103,12 +104,22 @@ window.SITE = {
   // Her oyunun dosyalarını games/<klasör>/ içine koy. index.html o klasörde olmalı.
   // Dosyası yüklenmemiş bir oyunu (örn. doga-evim) listeye ancak yükledikten sonra ekle.
   games: [
+    { folder: 'night-express', name: 'Night Express', screen: '#C9D2E3', art: 'train',
+      tag: { tr: 'Durmayan trende dedektiflik', en: 'Detective work on a train that never stops', de: 'Ermitteln im Zug, der nie hält', es: 'Detectives en un tren que nunca para', fr: 'Enquête dans un train qui ne s’arrête jamais', it: 'Indagini su un treno che non si ferma mai' } },
+    { folder: 'jury-room', name: 'Jury Room', screen: '#D8C3A5', art: 'gavel',
+      tag: { tr: 'Jüriyi delillerle ikna et', en: 'Win over the jury with evidence', de: 'Die Jury mit Beweisen überzeugen', es: 'Convence al jurado con pruebas', fr: 'Convaincre le jury avec des preuves', it: 'Convinci la giuria con le prove' } },
+    { folder: 'bao', name: 'BAO’s Ice Cream Sort', screen: '#F2D6DD', art: 'icecream',
+      tag: { tr: 'Dondurma sıralama bulmacası', en: 'Ice-cream sorting puzzle', de: 'Eis-Sortierpuzzle', es: 'Puzle de ordenar helados', fr: 'Puzzle de tri de glaces', it: 'Puzzle per ordinare i gelati' } },
+    { folder: 'flow-atelier', name: 'Flow Atelier', screen: '#DCE6EE', art: 'paint',
+      tag: { tr: 'Boyayı akıt, tablonu yap', en: 'Pour paint, make your own painting', de: 'Farbe gießen, eigenes Bild schaffen', es: 'Vierte pintura y crea tu cuadro', fr: 'Verser la peinture, créer son tableau', it: 'Versa il colore, crea il tuo quadro' } },
     { folder: 'birdy-namnam', name: 'Birdy Namnam', screen: '#F4DDB0', art: 'bird',
       tag: { tr: 'Papağanla İngilizce kelimeler', en: 'Learn English words with a parrot', de: 'Englische Wörter lernen mit Papagei', es: 'Aprende inglés con un loro', fr: 'Apprendre l’anglais avec un perroquet', it: 'Impara l’inglese con un pappagallo' } },
     { folder: 'tabula', name: 'Tabula: The Lost Scripts', screen: '#E6D3A8', art: 'tablet',
       tag: { tr: 'Kayıp yazıları çöz', en: 'Decipher lost scripts', de: 'Verlorene Schriften entziffern', es: 'Descifra escrituras perdidas', fr: 'Déchiffrer des écritures perdues', it: 'Decifra scritture perdute' } },
     { folder: 'sevimli-balikci', name: 'Sevimli Balıkçı', screen: '#BFD3CF', art: 'fish',
-      tag: { tr: 'Huzurlu balık tutma', en: 'Cozy fishing (in Turkish)', de: 'Gemütliches Angeln (auf Türkisch)', es: 'Pesca tranquila (en turco)', fr: 'Pêche paisible (en turc)', it: 'Pesca rilassante (in turco)' } }
+      tag: { tr: 'Huzurlu balık tutma', en: 'Cozy fishing (in Turkish)', de: 'Gemütliches Angeln (auf Türkisch)', es: 'Pesca tranquila (en turco)', fr: 'Pêche paisible (en turc)', it: 'Pesca rilassante (in turco)' } },
+    { folder: 'prenses-giydir', name: 'Prenses Giydir', screen: '#F4E3C3', art: 'crown',
+      tag: { tr: 'Prenses giydirme', en: 'Dress up the princess', de: 'Prinzessin einkleiden', es: 'Viste a la princesa', fr: 'Habiller la princesse', it: 'Vesti la principessa' } }
   ],
 
   // ---- Sahne ----
