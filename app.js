@@ -225,8 +225,8 @@
     var posts = $('[data-posts]');
     var hasPosts = !!(S.posts && S.posts.length);
     var blogSec = document.getElementById('blog');
-    if (blogSec && posts) blogSec.hidden = !hasPosts;
-    $$('a[href$="#blog"]').forEach(function (a) { a.hidden = !hasPosts; });
+    if (blogSec && posts) blogSec.style.display = hasPosts ? '' : 'none';
+    $$('a[href$="#blog"]').forEach(function (a) { a.style.display = hasPosts ? '' : 'none'; });
     if (posts) {
       posts.innerHTML = (S.posts || []).slice(0, 3).map(function (p) {
         return '<a class="post" href="blog.html?p=' + encodeURIComponent(p.id) + '&lang=' + lang + '"><small>' + esc(p.minutes) + ' ' + t('min') + '</small><h3>' + esc(tx(p.title)) + '</h3></a>';
