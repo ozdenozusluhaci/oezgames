@@ -35,12 +35,12 @@ window.SITE = {
     cvPdf: 'pdf/ozgecmis.pdf',
     timeline: [
       { year: '2026', text: {
-        tr: 'LumeTech LLC kurucusu; “The Psychological Architecture of the Workplace” 1. kitap yayımlandı; İstanbul Medeniyet Üniversitesi Hukuk Fakültesi',
-        en: 'Founder of LumeTech LLC; “The Psychological Architecture of the Workplace”, Book 1, published; law studies at Istanbul Medeniyet University',
-        de: 'Gründerin von LumeTech LLC; „The Psychological Architecture of the Workplace“, Band 1, erschienen; Jurastudium an der Istanbul-Medeniyet-Universität',
-        es: 'Fundadora de LumeTech LLC; publicado el libro 1 de «The Psychological Architecture of the Workplace»; estudios de Derecho en la Universidad Medeniyet de Estambul',
-        fr: 'Fondatrice de LumeTech LLC ; parution du tome 1 de « The Psychological Architecture of the Workplace » ; études de droit à l’Université Medeniyet d’Istanbul',
-        it: 'Fondatrice di LumeTech LLC; pubblicato il volume 1 di «The Psychological Architecture of the Workplace»; studi di Giurisprudenza all’Università Medeniyet di Istanbul' } },
+        tr: 'Özden Öz Uslu kurucusu; “The Psychological Architecture of the Workplace” 1. kitap yayımlandı; İstanbul Medeniyet Üniversitesi Hukuk Fakültesi',
+        en: 'Founder of Özden Öz Uslu; “The Psychological Architecture of the Workplace”, Book 1, published; law studies at Istanbul Medeniyet University',
+        de: 'Gründerin von Özden Öz Uslu; „The Psychological Architecture of the Workplace“, Band 1, erschienen; Jurastudium an der Istanbul-Medeniyet-Universität',
+        es: 'Fundadora de Özden Öz Uslu; publicado el libro 1 de «The Psychological Architecture of the Workplace»; estudios de Derecho en la Universidad Medeniyet de Estambul',
+        fr: 'Fondatrice de Özden Öz Uslu ; parution du tome 1 de « The Psychological Architecture of the Workplace » ; études de droit à l’Université Medeniyet d’Istanbul',
+        it: 'Fondatrice di Özden Öz Uslu; pubblicato il volume 1 di «The Psychological Architecture of the Workplace»; studi di Giurisprudenza all’Università Medeniyet di Istanbul' } },
       { year: '2023–2026', text: {
         tr: 'İstanbul Büyükşehir Belediyesi Toplum Ruh Sağlığı Bilimsel Danışma Kurulu üyesi',
         en: 'Member, Community Mental Health Scientific Advisory Board, Istanbul Metropolitan Municipality',

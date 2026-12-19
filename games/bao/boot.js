@@ -1,4 +1,4 @@
-/* BAO’s Ice Cream Sort · © 2026 LumeTech LLC · contact@lumetechllc.com */
+/* BAO’s Ice Cream Sort · © 2026 Özden Öz Uslu · ozdenozuslu@gmail.com */
 /* Visible, accessible recovery instead of a blank startup screen. */
 (()=>{'use strict';
  const panel=document.getElementById('boot-status'),detail=document.getElementById('boot-detail'),retry=document.getElementById('boot-retry');

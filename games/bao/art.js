@@ -1,4 +1,4 @@
-/* BAO’s Ice Cream Sort · © 2026 LumeTech LLC · contact@lumetechllc.com */
+/* BAO’s Ice Cream Sort · © 2026 Özden Öz Uslu · ozdenozuslu@gmail.com */
 /* Original vector art: shaded, ridged gelato and five serving vessels. */
 window.BaoArt=(()=>{let uid=0;
 const colors=[["#ffd6e2","#ff1f5a","#e0003c","#7a0022"],["#fffefa","#fff3c9","#f2cf7e","#b07c2e"],["#e8a87a","#8f3a10","#561c04","#2b0a00"],["#efffb8","#86e02a","#3fae12","#1a5c06"],["#fffed0","#fff000","#ffc800","#8f6a00"],["#ffe0a6","#e88a10","#a8540a","#5a2602"],["#e6d2ff","#8f2bff","#5a00e0","#2a0070"],["#ffeb80","#ffa600","#ff5a00","#a83200"],["#ffffff","#fdfffe","#d6eeea","#76a8a1"],["#f8d8b0","#c07a3a","#7e461a","#45200a"]];
