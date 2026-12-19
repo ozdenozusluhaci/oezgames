@@ -117,7 +117,7 @@ window.SITE = {
       tag: { tr: 'İngiliz ordusu üniformaları, sayılarla boyama', en: 'Paint British Army uniforms by numbers', de: 'Uniformen der britischen Armee nach Zahlen malen', es: 'Pinta por números uniformes del Ejército británico', fr: 'Peindre par numéros les uniformes de l’armée britannique', it: 'Dipingi con i numeri le uniformi dell’esercito britannico' } },
     { folder: 'misket-mahallesi', cat: 'all', name: 'Misket Mahallesi', screen: '#BFE3D0', art: 'marbles',
       tag: { tr: 'Mahallede misket: nişan al, vur, kazan', en: 'Marble Lane: aim, flick and win marbles', de: 'Murmelgasse: zielen, schnippen, gewinnen', es: 'Calle de las canicas: apunta, lanza y gana', fr: 'La ruelle aux billes : vise, tire et gagne', it: 'Vicolo delle biglie: mira, colpisci e vinci' } },
-    { folder: 'bao', cat: 'all', name: 'BAO’s Ice Cream Sort', screen: '#F2D6DD', art: 'icecream',
+    { folder: 'bao', cat: 'all', name: 'BAO’s Ice Cream Sort', screen: '#F2D6DD', art: 'icecream', cover: 'games/bao/cover-1200x900.jpg', a11y: true,
       tag: { tr: 'Dondurma sıralama bulmacası', en: 'Ice-cream sorting puzzle', de: 'Eis-Sortierpuzzle', es: 'Puzle de ordenar helados', fr: 'Puzzle de tri de glaces', it: 'Puzzle per ordinare i gelati' } },
     { folder: 'flow-atelier', cat: 'all', name: 'Flow Atelier', screen: '#DCE6EE', art: 'paint',
       tag: { tr: 'Boyayı akıt, tablonu yap', en: 'Pour paint, make your own painting', de: 'Farbe gießen, eigenes Bild schaffen', es: 'Vierte pintura y crea tu cuadro', fr: 'Verser la peinture, créer son tableau', it: 'Versa il colore, crea il tuo quadro' } },

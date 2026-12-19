@@ -203,8 +203,10 @@
         return '<button type="button" class="tap" data-cat="' + c[0] + '" aria-pressed="' + (gameCat === c[0]) + '">' + esc(t(c[1])) + '</button>';
       }).join('');
       games.innerHTML = (S.games || []).filter(function (g) { return !gameCat || g.cat === gameCat; }).map(function (g) {
-        return '<article class="cabinet"><div class="screen" style="background:' + esc(g.screen) + '">' + (ART[g.art] || '') + '</div>' +
-          '<div class="row"><div><h3>' + esc(g.name) + '</h3><small>' + esc(tx(g.tag)) + '</small></div>' +
+        var pic = g.cover ? '<img class="cover" src="' + esc(g.cover) + '" alt="" loading="lazy" decoding="async">' : (ART[g.art] || '');
+        var badge = g.a11y ? '<span class="a11y-badge"><span aria-hidden="true">◉ </span>' + esc(t('a11yBadge')) + '</span>' : '';
+        return '<article class="cabinet"><div class="screen' + (g.cover ? ' has-cover' : '') + '" style="background:' + esc(g.screen) + '">' + pic + '</div>' +
+          '<div class="row"><div><h3>' + esc(g.name) + '</h3><small>' + esc(tx(g.tag)) + '</small>' + badge + '</div>' +
           '<a class="btn small alt jelly" href="games/' + esc(g.folder) + '/?lang=' + lang + '" aria-label="' + esc(g.name + ' ' + t('playLabel')) + '">' + t('play') + '</a></div></article>';
       }).join('');
     }
