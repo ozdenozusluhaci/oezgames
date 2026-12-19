@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.sv = {
 "ui": {
-"appName": "Uniformer genom tiden", "appSub": "USA:s armé · från 1779 till i dag",
+"appName": "American Battle Uniforms", "appSub": "USA:s armé · från 1779 till i dag",
 "play": "Starta resan", "cont": "Fortsätt", "games": "Minispel", "sources": "Källor", "settings": "Inställningar", "back": "Tillbaka", "close": "Stäng",
 "progress": "{n}/{t} epoker klara", "mapTitle": "Tidslinje", "locked": "Låst", "lockedHint": "Gör klart förra epoken först",
 "tabPaint": "Måla", "tabFigure": "Figur", "tabExplore": "Utforska", "tabQuiz": "Quiz", "look": "Titta noga", "social": "Historia och samhälle",

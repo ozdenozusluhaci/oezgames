@@ -1,6 +1,6 @@
 {
-  "name": "Uniform Color: British Army History",
-  "short_name": "Uniform Color",
+  "name": "British Battle Uniforms",
+  "short_name": "UK Uniforms",
   "description": "Paint and learn the history of British Army uniforms from 1704 to today. 14 eras, 12 languages, works offline.",
   "start_url": "./index.html",
   "scope": "./",

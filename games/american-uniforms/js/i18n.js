@@ -18,7 +18,7 @@
   ];
   var UI = {
     tr: {
-      appName: 'Zamanda Üniforma Yolculuğu',
+      appName: 'American Battle Uniforms',
       appSub: 'ABD Ordusu · 1779\'dan günümüze',
       play: 'Yolculuğa başla', cont: 'Devam et', album: 'Albüm', games: 'Mini oyunlar', sources: 'Kaynaklar', settings: 'Ayarlar',
       back: 'Geri', close: 'Kapat', progress: '{n}/{t} dönem tamamlandı',
@@ -74,7 +74,7 @@
       t_brush: 'Fırça', t_crayon: 'Pastel', t_spray: 'Sprey', t_roller: 'Rulo', t_marker: 'Keçeli', t_glitter: 'Simli', t_bucket: 'Kova'
     },
     en: {
-      appName: 'Uniforms Through Time',
+      appName: 'American Battle Uniforms',
       appSub: 'U.S. Army · 1779 to today',
       play: 'Start the journey', cont: 'Continue', album: 'Album', games: 'Mini games', sources: 'Sources', settings: 'Settings',
       back: 'Back', close: 'Close', progress: '{n}/{t} eras completed',

@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ro = {
 "ui": {
-"appName": "Uniforme de-a lungul timpului", "appSub": "Armata SUA · din 1779 până azi",
+"appName": "American Battle Uniforms", "appSub": "Armata SUA · din 1779 până azi",
 "play": "Începe călătoria", "cont": "Continuă", "games": "Minijocuri", "sources": "Surse", "settings": "Setări", "back": "Înapoi", "close": "Închide",
 "progress": "{n}/{t} epoci terminate", "mapTitle": "Linia timpului", "locked": "Blocat", "lockedHint": "Termină mai întâi epoca anterioară",
 "tabPaint": "Colorează", "tabFigure": "Personaj", "tabExplore": "Descoperă", "tabQuiz": "Test", "look": "Privește de aproape", "social": "Istorie și societate",

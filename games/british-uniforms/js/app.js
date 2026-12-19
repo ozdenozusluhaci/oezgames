@@ -1,4 +1,4 @@
-/* Uniform Color: British Army History — oyun mantığı */
+/* British Battle Uniforms — oyun mantığı */
 (function () {
   function startGame(webState) {
   'use strict';

@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pt = {
 "ui": {
-"appName": "Fardas através do tempo", "appSub": "Exército dos EUA · de 1779 até hoje",
+"appName": "American Battle Uniforms", "appSub": "Exército dos EUA · de 1779 até hoje",
 "play": "Começar a viagem", "cont": "Continuar", "games": "Minijogos", "sources": "Fontes", "settings": "Definições", "back": "Voltar", "close": "Fechar",
 "progress": "{n}/{t} épocas concluídas", "mapTitle": "Linha do tempo", "locked": "Bloqueado", "lockedHint": "Termina primeiro a época anterior",
 "tabPaint": "Pintar", "tabFigure": "Figura", "tabExplore": "Explorar", "tabQuiz": "Quiz", "look": "Olha com atenção", "social": "História e sociedade",

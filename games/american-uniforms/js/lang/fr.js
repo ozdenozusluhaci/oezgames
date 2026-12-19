@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.fr = {
 "ui": {
-"appName": "Uniformes à travers le temps", "appSub": "Armée des États-Unis · de 1779 à aujourd’hui",
+"appName": "American Battle Uniforms", "appSub": "Armée des États-Unis · de 1779 à aujourd’hui",
 "play": "Commencer le voyage", "cont": "Continuer", "games": "Mini-jeux", "sources": "Sources", "settings": "Réglages", "back": "Retour", "close": "Fermer",
 "progress": "{n}/{t} époques terminées", "mapTitle": "Frise du temps", "locked": "Verrouillé", "lockedHint": "Termine l’époque précédente",
 "tabPaint": "Peindre", "tabFigure": "Personnage", "tabExplore": "Explorer", "tabQuiz": "Quiz", "look": "Regarde de près", "social": "Histoire et société",

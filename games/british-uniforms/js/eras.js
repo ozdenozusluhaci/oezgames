@@ -1,4 +1,4 @@
-/* Dönem içerikleri — TR / EN  (Uniform Color: British Army History)
+/* Dönem içerikleri — TR / EN  (British Battle Uniforms)
    Yeni dil eklemek için her {tr, en} nesnesine aynı anahtarla metin ekleyin (ör. de: '...'). */
 (function (global) {
   'use strict';

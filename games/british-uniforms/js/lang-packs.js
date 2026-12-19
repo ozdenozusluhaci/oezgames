@@ -2,7 +2,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.es = {
 "ui": {
 "contact":"Contacto y soporte",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Ejército Británico · de 1704 a hoy",
 "play":"Empezar el viaje",
 "cont":"Continuar",
@@ -195,7 +195,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.fr = {
 "ui": {
 "contact":"Contact et assistance",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Armée britannique · de 1704 à aujourd’hui",
 "play":"Commencer le voyage",
 "cont":"Continuer",
@@ -388,7 +388,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.it = {
 "ui": {
 "contact":"Contatti e assistenza",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Esercito britannico · dal 1704 a oggi",
 "play":"Inizia il viaggio",
 "cont":"Continua",
@@ -581,7 +581,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.de = {
 "ui": {
 "contact":"Kontakt und Hilfe",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Britische Armee · von 1704 bis heute",
 "play":"Reise starten",
 "cont":"Weiter",
@@ -774,7 +774,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pl = {
 "ui": {
 "contact":"Kontakt i pomoc",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Armia Brytyjska · od 1704 roku do dziś",
 "play":"Rozpocznij podróż",
 "cont":"Kontynuuj",
@@ -967,7 +967,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.nl = {
 "ui": {
 "contact":"Contact en ondersteuning",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Brits leger · van 1704 tot nu",
 "play":"Start de reis",
 "cont":"Verder",
@@ -1160,7 +1160,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pt = {
 "ui": {
 "contact":"Contacto e apoio",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Exército Britânico · de 1704 até hoje",
 "play":"Começar a viagem",
 "cont":"Continuar",
@@ -1353,7 +1353,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.sv = {
 "ui": {
 "contact":"Kontakt och support",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Brittiska armén · från 1704 till i dag",
 "play":"Starta resan",
 "cont":"Fortsätt",
@@ -1546,7 +1546,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ro = {
 "ui": {
 "contact":"Contact și asistență",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Armata Britanică · din 1704 până azi",
 "play":"Începe călătoria",
 "cont":"Continuă",
@@ -1739,7 +1739,7 @@ window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.el = {
 "ui": {
 "contact":"Επικοινωνία και υποστήριξη",
-"appName":"Uniform Color: British Army History",
+"appName":"British Battle Uniforms",
 "appSub":"Βρετανικός Στρατός · από το 1704 έως σήμερα",
 "play":"Ξεκίνα το ταξίδι",
 "cont":"Συνέχεια",

@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.de = {
 "ui": {
-"appName": "Uniformen im Wandel der Zeit", "appSub": "US-Armee · von 1779 bis heute",
+"appName": "American Battle Uniforms", "appSub": "US-Armee · von 1779 bis heute",
 "play": "Reise starten", "cont": "Weiter", "games": "Minispiele", "sources": "Quellen", "settings": "Einstellungen", "back": "Zurück", "close": "Schließen",
 "progress": "{n}/{t} Epochen geschafft", "mapTitle": "Zeitleiste", "locked": "Gesperrt", "lockedHint": "Schließe zuerst die vorige Epoche ab",
 "tabPaint": "Malen", "tabFigure": "Figur", "tabExplore": "Entdecken", "tabQuiz": "Quiz", "look": "Genau hinsehen", "social": "Geschichte & Gesellschaft",

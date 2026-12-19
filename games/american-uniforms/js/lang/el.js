@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.el = {
 "ui": {
-"appName": "Στολές μέσα στον χρόνο", "appSub": "Στρατός των ΗΠΑ · από το 1779 έως σήμερα",
+"appName": "American Battle Uniforms", "appSub": "Στρατός των ΗΠΑ · από το 1779 έως σήμερα",
 "play": "Ξεκίνα το ταξίδι", "cont": "Συνέχεια", "games": "Μίνι παιχνίδια", "sources": "Πηγές", "settings": "Ρυθμίσεις", "back": "Πίσω", "close": "Κλείσιμο",
 "progress": "{n}/{t} εποχές ολοκληρώθηκαν", "mapTitle": "Χρονολόγιο", "locked": "Κλειδωμένο", "lockedHint": "Τελείωσε πρώτα την προηγούμενη εποχή",
 "tabPaint": "Ζωγράφισε", "tabFigure": "Φιγούρα", "tabExplore": "Εξερεύνηση", "tabQuiz": "Κουίζ", "look": "Κοίτα από κοντά", "social": "Ιστορία και κοινωνία",

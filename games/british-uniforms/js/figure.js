@@ -1,4 +1,4 @@
-/* Uniform Color: British Army History — 2.5D izometrik sahne + asker figürü motoru
+/* British Battle Uniforms — 2.5D izometrik sahne + asker figürü motoru
    Tüm çizimler özgün, parametrik SVG'dir. Dış kaynak yok. */
 (function (global) {
   'use strict';

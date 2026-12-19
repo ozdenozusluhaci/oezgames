@@ -18,7 +18,7 @@
   ];
   var UI = {
     tr: {
-      appName: 'Uniform Color: British Army History',
+      appName: 'British Battle Uniforms',
       appSub: 'İngiliz Ordusu · 1704\'ten günümüze',
       play: 'Yolculuğa başla', cont: 'Devam et', album: 'Albüm', games: 'Mini oyunlar', sources: 'Kaynaklar', settings: 'Ayarlar',
       back: 'Geri', close: 'Kapat', progress: '{n}/{t} dönem tamamlandı',
@@ -76,7 +76,7 @@
       t_brush: 'Fırça', t_crayon: 'Pastel', t_spray: 'Sprey', t_roller: 'Rulo', t_marker: 'Keçeli', t_glitter: 'Simli', t_bucket: 'Kova'
     },
     en: {
-      appName: 'Uniform Color: British Army History',
+      appName: 'British Battle Uniforms',
       appSub: 'British Army · 1704 to today',
       play: 'Start the journey', cont: 'Continue', album: 'Album', games: 'Mini games', sources: 'Sources', settings: 'Settings',
       back: 'Back', close: 'Close', progress: '{n}/{t} eras completed',

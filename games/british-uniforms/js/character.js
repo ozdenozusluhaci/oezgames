@@ -1,4 +1,4 @@
-/* Uniform Color: British Army History — karakter motoru v2
+/* British Battle Uniforms — karakter motoru v2
    İskelet + poz (ters kinematik kol), katmanlı gölgelendirme (kenar gölgesi, ışık, kıvrım çizgileri),
    yüz ifadeleri, eller ve sahne eşyaları. Tüm çizimler özgün parametrik SVG'dir. */
 (function (global) {

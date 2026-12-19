@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.nl = {
 "ui": {
-"appName": "Uniformen door de tijd", "appSub": "Amerikaanse leger · van 1779 tot nu",
+"appName": "American Battle Uniforms", "appSub": "Amerikaanse leger · van 1779 tot nu",
 "play": "Start de reis", "cont": "Verder", "games": "Minispellen", "sources": "Bronnen", "settings": "Instellingen", "back": "Terug", "close": "Sluiten",
 "progress": "{n}/{t} tijdperken klaar", "mapTitle": "Tijdlijn", "locked": "Op slot", "lockedHint": "Maak eerst het vorige tijdperk af",
 "tabPaint": "Kleuren", "tabFigure": "Figuur", "tabExplore": "Ontdekken", "tabQuiz": "Quiz", "look": "Kijk goed", "social": "Geschiedenis & samenleving",

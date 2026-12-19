@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.es = {
 "ui": {
-"appName": "Uniformes a través del tiempo", "appSub": "Ejército de EE. UU. · de 1779 a hoy",
+"appName": "American Battle Uniforms", "appSub": "Ejército de EE. UU. · de 1779 a hoy",
 "play": "Empezar el viaje", "cont": "Continuar", "games": "Minijuegos", "sources": "Fuentes", "settings": "Ajustes", "back": "Atrás", "close": "Cerrar",
 "progress": "{n}/{t} épocas completadas", "mapTitle": "Línea del tiempo", "locked": "Bloqueado", "lockedHint": "Termina la época anterior",
 "tabPaint": "Pintar", "tabFigure": "Figura", "tabExplore": "Explorar", "tabQuiz": "Prueba", "look": "Mira de cerca", "social": "Historia y sociedad",
@@ -109,7 +109,7 @@ window.LANG_PACKS.es = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.fr = {
 "ui": {
-"appName": "Uniformes à travers le temps", "appSub": "Armée des États-Unis · de 1779 à aujourd’hui",
+"appName": "American Battle Uniforms", "appSub": "Armée des États-Unis · de 1779 à aujourd’hui",
 "play": "Commencer le voyage", "cont": "Continuer", "games": "Mini-jeux", "sources": "Sources", "settings": "Réglages", "back": "Retour", "close": "Fermer",
 "progress": "{n}/{t} époques terminées", "mapTitle": "Frise du temps", "locked": "Verrouillé", "lockedHint": "Termine l’époque précédente",
 "tabPaint": "Peindre", "tabFigure": "Personnage", "tabExplore": "Explorer", "tabQuiz": "Quiz", "look": "Regarde de près", "social": "Histoire et société",
@@ -217,7 +217,7 @@ window.LANG_PACKS.fr = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.it = {
 "ui": {
-"appName": "Uniformi nel tempo", "appSub": "Esercito degli Stati Uniti · dal 1779 a oggi",
+"appName": "American Battle Uniforms", "appSub": "Esercito degli Stati Uniti · dal 1779 a oggi",
 "play": "Inizia il viaggio", "cont": "Continua", "games": "Minigiochi", "sources": "Fonti", "settings": "Impostazioni", "back": "Indietro", "close": "Chiudi",
 "progress": "{n}/{t} epoche completate", "mapTitle": "Linea del tempo", "locked": "Bloccato", "lockedHint": "Completa l’epoca precedente",
 "tabPaint": "Colora", "tabFigure": "Personaggio", "tabExplore": "Esplora", "tabQuiz": "Quiz", "look": "Guarda da vicino", "social": "Storia e società",
@@ -325,7 +325,7 @@ window.LANG_PACKS.it = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.de = {
 "ui": {
-"appName": "Uniformen im Wandel der Zeit", "appSub": "US-Armee · von 1779 bis heute",
+"appName": "American Battle Uniforms", "appSub": "US-Armee · von 1779 bis heute",
 "play": "Reise starten", "cont": "Weiter", "games": "Minispiele", "sources": "Quellen", "settings": "Einstellungen", "back": "Zurück", "close": "Schließen",
 "progress": "{n}/{t} Epochen geschafft", "mapTitle": "Zeitleiste", "locked": "Gesperrt", "lockedHint": "Schließe zuerst die vorige Epoche ab",
 "tabPaint": "Malen", "tabFigure": "Figur", "tabExplore": "Entdecken", "tabQuiz": "Quiz", "look": "Genau hinsehen", "social": "Geschichte & Gesellschaft",
@@ -433,7 +433,7 @@ window.LANG_PACKS.de = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pl = {
 "ui": {
-"appName": "Mundury przez wieki", "appSub": "Armia USA · od 1779 do dziś",
+"appName": "American Battle Uniforms", "appSub": "Armia USA · od 1779 do dziś",
 "play": "Rozpocznij podróż", "cont": "Kontynuuj", "games": "Minigry", "sources": "Źródła", "settings": "Ustawienia", "back": "Wstecz", "close": "Zamknij",
 "progress": "Ukończone epoki: {n}/{t}", "mapTitle": "Oś czasu", "locked": "Zablokowane", "lockedHint": "Najpierw ukończ poprzednią epokę",
 "tabPaint": "Maluj", "tabFigure": "Postać", "tabExplore": "Odkrywaj", "tabQuiz": "Quiz", "look": "Przyjrzyj się", "social": "Historia i społeczeństwo",
@@ -541,7 +541,7 @@ window.LANG_PACKS.pl = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.nl = {
 "ui": {
-"appName": "Uniformen door de tijd", "appSub": "Amerikaanse leger · van 1779 tot nu",
+"appName": "American Battle Uniforms", "appSub": "Amerikaanse leger · van 1779 tot nu",
 "play": "Start de reis", "cont": "Verder", "games": "Minispellen", "sources": "Bronnen", "settings": "Instellingen", "back": "Terug", "close": "Sluiten",
 "progress": "{n}/{t} tijdperken klaar", "mapTitle": "Tijdlijn", "locked": "Op slot", "lockedHint": "Maak eerst het vorige tijdperk af",
 "tabPaint": "Kleuren", "tabFigure": "Figuur", "tabExplore": "Ontdekken", "tabQuiz": "Quiz", "look": "Kijk goed", "social": "Geschiedenis & samenleving",
@@ -649,7 +649,7 @@ window.LANG_PACKS.nl = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pt = {
 "ui": {
-"appName": "Fardas através do tempo", "appSub": "Exército dos EUA · de 1779 até hoje",
+"appName": "American Battle Uniforms", "appSub": "Exército dos EUA · de 1779 até hoje",
 "play": "Começar a viagem", "cont": "Continuar", "games": "Minijogos", "sources": "Fontes", "settings": "Definições", "back": "Voltar", "close": "Fechar",
 "progress": "{n}/{t} épocas concluídas", "mapTitle": "Linha do tempo", "locked": "Bloqueado", "lockedHint": "Termina primeiro a época anterior",
 "tabPaint": "Pintar", "tabFigure": "Figura", "tabExplore": "Explorar", "tabQuiz": "Quiz", "look": "Olha com atenção", "social": "História e sociedade",
@@ -757,7 +757,7 @@ window.LANG_PACKS.pt = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.sv = {
 "ui": {
-"appName": "Uniformer genom tiden", "appSub": "USA:s armé · från 1779 till i dag",
+"appName": "American Battle Uniforms", "appSub": "USA:s armé · från 1779 till i dag",
 "play": "Starta resan", "cont": "Fortsätt", "games": "Minispel", "sources": "Källor", "settings": "Inställningar", "back": "Tillbaka", "close": "Stäng",
 "progress": "{n}/{t} epoker klara", "mapTitle": "Tidslinje", "locked": "Låst", "lockedHint": "Gör klart förra epoken först",
 "tabPaint": "Måla", "tabFigure": "Figur", "tabExplore": "Utforska", "tabQuiz": "Quiz", "look": "Titta noga", "social": "Historia och samhälle",
@@ -865,7 +865,7 @@ window.LANG_PACKS.sv = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ro = {
 "ui": {
-"appName": "Uniforme de-a lungul timpului", "appSub": "Armata SUA · din 1779 până azi",
+"appName": "American Battle Uniforms", "appSub": "Armata SUA · din 1779 până azi",
 "play": "Începe călătoria", "cont": "Continuă", "games": "Minijocuri", "sources": "Surse", "settings": "Setări", "back": "Înapoi", "close": "Închide",
 "progress": "{n}/{t} epoci terminate", "mapTitle": "Linia timpului", "locked": "Blocat", "lockedHint": "Termină mai întâi epoca anterioară",
 "tabPaint": "Colorează", "tabFigure": "Personaj", "tabExplore": "Descoperă", "tabQuiz": "Test", "look": "Privește de aproape", "social": "Istorie și societate",
@@ -973,7 +973,7 @@ window.LANG_PACKS.ro = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.el = {
 "ui": {
-"appName": "Στολές μέσα στον χρόνο", "appSub": "Στρατός των ΗΠΑ · από το 1779 έως σήμερα",
+"appName": "American Battle Uniforms", "appSub": "Στρατός των ΗΠΑ · από το 1779 έως σήμερα",
 "play": "Ξεκίνα το ταξίδι", "cont": "Συνέχεια", "games": "Μίνι παιχνίδια", "sources": "Πηγές", "settings": "Ρυθμίσεις", "back": "Πίσω", "close": "Κλείσιμο",
 "progress": "{n}/{t} εποχές ολοκληρώθηκαν", "mapTitle": "Χρονολόγιο", "locked": "Κλειδωμένο", "lockedHint": "Τελείωσε πρώτα την προηγούμενη εποχή",
 "tabPaint": "Ζωγράφισε", "tabFigure": "Φιγούρα", "tabExplore": "Εξερεύνηση", "tabQuiz": "Κουίζ", "look": "Κοίτα από κοντά", "social": "Ιστορία και κοινωνία",

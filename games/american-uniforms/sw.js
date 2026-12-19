@@ -1,5 +1,5 @@
 /* Çevrimdışı önbellek — sürüm değişince CACHE adını artırın */
-var CACHE = 'uniforms-tt-v2.0.0';
+var CACHE = 'uniforms-tt-v2.0.1';
 var FILES = [
   './', './index.html', './css/styles.css',
   './js/i18n.js', './js/eras.js', './js/lang-packs.js', './js/audio.js', './js/character.js', './js/figure.js', './js/card.js', './js/app.js',

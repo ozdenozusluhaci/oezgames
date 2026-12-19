@@ -1,7 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pl = {
 "ui": {
-"appName": "Mundury przez wieki", "appSub": "Armia USA · od 1779 do dziś",
+"appName": "American Battle Uniforms", "appSub": "Armia USA · od 1779 do dziś",
 "play": "Rozpocznij podróż", "cont": "Kontynuuj", "games": "Minigry", "sources": "Źródła", "settings": "Ustawienia", "back": "Wstecz", "close": "Zamknij",
 "progress": "Ukończone epoki: {n}/{t}", "mapTitle": "Oś czasu", "locked": "Zablokowane", "lockedHint": "Najpierw ukończ poprzednią epokę",
 "tabPaint": "Maluj", "tabFigure": "Postać", "tabExplore": "Odkrywaj", "tabQuiz": "Quiz", "look": "Przyjrzyj się", "social": "Historia i społeczeństwo",
