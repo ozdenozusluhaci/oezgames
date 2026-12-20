@@ -49,6 +49,7 @@ window.SITE = {
   // Her oyunun dosyalarını games/<klasör>/ içine koy. index.html o klasörde olmalı.
   games: [
     { folder: 'sevimli-balikci', name: 'Sevimli Balıkçı', screen: '#BFD3CF', art: 'fish',
+      a11y: true,  // görme engelliler için erişilebilir: kartta rozet çıkar
       tag: { tr: 'Huzurlu balık tutma', en: 'Cozy fishing', de: 'Gemütliches Angeln' } },
     { folder: 'doga-evim', name: 'Doğa Evim', screen: '#DCE5C8', art: 'house',
       tag: { tr: 'Topla, inşa et, süsle', en: 'Gather, build, decorate', de: 'Sammeln, bauen, dekorieren' } },

@@ -1,5 +1,1963 @@
-<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oyun yakında</title><link rel="stylesheet" href="../../styles.css"></head>
-<body><main style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px">
-<h1 style="font-size:44px">Bu oyun çok yakında burada</h1><p class="muted">Oyunun dosyaları bu klasöre yüklendiğinde bu sayfanın yerini alacak.</p>
-<a class="btn press" href="../../#oyunlar">Oyun salonuna dön</a></main></body></html>
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4fa9ad">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Balıkçı">
+<meta name="format-detection" content="telephone=no">
+<title>Sevimli Balıkçı</title>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --font-display:'Baloo 2', ui-rounded, 'Segoe UI', sans-serif;
+  --font-body:'Nunito', 'Segoe UI', sans-serif;
+  --ink:#2f3a3a;
+  --cream:#fff8ec;
+  --gold:#e8b93f;
+  --gold-dark:#b6811f;
+  --panel:#fffdf7;
+  --panel-border:#e7d9b8;
+  --shadow:0 10px 26px rgba(50,40,20,0.18);
+  --sky-top:#bfe3ec;
+  --sky-bottom:#f6e4c1;
+  --water-top:#4fa9ad;
+  --water-bottom:#1f6a74;
+  --accent:#e8934f;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px); height:100%; overscroll-behavior:none;}
+*{box-sizing:border-box; -webkit-touch-callout:none;}
+body{
+  margin:0; height:100%; min-height:100%; width:100%;
+  position:fixed; inset:0; overscroll-behavior:none;
+  font-family:var(--font-body); color:var(--ink);
+  background:#0d2b30; overflow:hidden;
+  -webkit-tap-highlight-color:transparent; user-select:none;
+  touch-action:manipulation;
+}
+#stage{position:relative; width:100%; height:100%; min-height:100%; overflow:hidden;}
+button, .icon-btn, .loc-card, .lang-chip, .shop-btn, .jcard, .cast-btn{touch-action:manipulation;}
+img, svg{-webkit-user-drag:none; user-select:none;}
+.screen{
+  position:absolute; inset:0; display:flex; flex-direction:column; align-items:center;
+  opacity:0; pointer-events:none; transform:translateY(12px);
+  transition:opacity .45s ease, transform .45s ease;
+}
+.screen.active{opacity:1; pointer-events:auto; transform:translateY(0);}
+
+/* ---------- shared sky/water backdrop ---------- */
+.backdrop{position:absolute; inset:0; overflow:hidden;}
+.sky{position:absolute; inset:0 0 42% 0; background:linear-gradient(180deg, var(--sky-top) 0%, var(--sky-bottom) 100%); transition:background 1.1s ease;}
+.sun{position:absolute; top:9%; right:14%; width:70px; height:70px; border-radius:50%;
+  background:radial-gradient(circle, rgba(255,246,214,.95) 0%, rgba(255,221,140,.55) 55%, rgba(255,221,140,0) 75%);
+  filter:blur(1px); transition:opacity .8s; z-index:1;}
+.moon{position:absolute; top:9%; right:14%; width:52px; height:52px; border-radius:50%; opacity:0; transition:opacity .8s; z-index:1;
+  background:radial-gradient(circle at 35% 35%, #fdfbf0 0%, #dfe6ea 60%, rgba(223,230,234,0) 78%);
+  box-shadow:0 0 26px 6px rgba(255,255,255,.35);}
+.night-overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,16,38,.5) 0%, rgba(8,16,38,.16) 55%, rgba(8,16,38,0) 75%);
+  opacity:0; transition:opacity .8s; pointer-events:none; z-index:1;}
+.backdrop.night-mode .sun{opacity:0;}
+.backdrop.night-mode .moon{opacity:.95;}
+.backdrop.night-mode .night-overlay{opacity:1;}
+.star{position:absolute; width:2px; height:2px; background:#fff; border-radius:50%; opacity:0; transition:opacity .8s; z-index:1;}
+.backdrop.night-mode .star{opacity:.9; animation:starTwinkle 2.6s ease-in-out infinite;}
+@keyframes starTwinkle{0%,100%{opacity:.3;}50%{opacity:1;}}
+.cloud{position:absolute; opacity:.85; background:rgba(255,255,255,.85); border-radius:50%; filter:blur(.3px);}
+.hills{position:absolute; left:-5%; right:-5%; bottom:38%; height:14%;}
+.hills path{fill:#8fbf9a; opacity:.55;}
+.water{position:absolute; left:0; right:0; bottom:0; top:58%; background:linear-gradient(180deg, var(--water-top) 0%, var(--water-bottom) 100%); transition:background 1.1s ease;}
+.wave-row{position:absolute; left:0; width:200%; height:26px; opacity:.35;}
+.wave-row svg{width:50%; height:100%; float:left;}
+.wave1{top:2%; animation:waveDrift 14s linear infinite;}
+.wave2{top:9%; opacity:.22; animation:waveDrift 20s linear infinite reverse;}
+@keyframes waveDrift{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.sparkle{position:absolute; border-radius:50%; background:rgba(255,255,255,.75); opacity:0; animation:sparkleBlink 3.4s ease-in-out infinite;}
+@keyframes sparkleBlink{ 0%,100%{opacity:0;} 45%,55%{opacity:.9;} }
+.bird{position:absolute; font-size:14px; opacity:.7; animation:birdFly 26s linear infinite;}
+@keyframes birdFly{ from{transform:translate(-10vw,0);} to{transform:translate(110vw,-6vh);} }
+.firefly{position:absolute; width:5px; height:5px; border-radius:50%; background:#f4ffb0; box-shadow:0 0 8px 3px rgba(244,255,176,.9); animation:fireflyFloat 6s ease-in-out infinite;}
+@keyframes fireflyFloat{ 0%,100%{transform:translate(0,0); opacity:.2;} 50%{transform:translate(6px,-14px); opacity:1;} }
+.snowflake{position:absolute; top:-6%; border-radius:50%; background:#fff; opacity:.9; animation:snowFall linear infinite; z-index:1;}
+@keyframes snowFall{ 0%{transform:translate(0,0);} 100%{transform:translate(18px,126vh);} }
+
+/* ---------- top bar ---------- */
+.topbar{position:relative; z-index:5; width:100%; max-width:480px; display:flex; align-items:center; justify-content:space-between;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0 16px; gap:6px;}
+.pill{display:flex; align-items:center; gap:6px; background:rgba(255,253,247,.92); border:2px solid var(--panel-border); border-radius:999px;
+  padding:6px 12px 6px 8px; box-shadow:var(--shadow); font-family:var(--font-display); font-weight:700; font-size:15px; color:var(--gold-dark); white-space:nowrap;}
+.coin-icon{width:22px; height:22px; flex:none;}
+.icon-btn{width:38px; height:38px; border-radius:50%; background:rgba(255,253,247,.92); border:2px solid var(--panel-border);
+  box-shadow:var(--shadow); display:flex; align-items:center; justify-content:center; font-size:17px; cursor:pointer; flex:none;}
+.icon-btn:active{transform:scale(.92);}
+.lang-btn{width:auto; padding:0 10px; font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--gold-dark);}
+.topbar .right-group{display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;}
+
+/* ---------- generic content wrap ---------- */
+.content{position:relative; z-index:4; width:100%; max-width:480px; flex:1; display:flex; flex-direction:column; align-items:center;
+  padding:10px 18px 18px; overflow-y:auto;}
+h1,h2,h3{font-family:var(--font-display); margin:0;}
+p{margin:0;}
+
+/* ---------- title screen ---------- */
+#screen-title .content{justify-content:center; text-align:center; gap:14px;}
+.title-badge{font-family:var(--font-display); font-weight:800; font-size:44px; color:#fffdf7; text-shadow:0 3px 0 #b6811f, 0 8px 18px rgba(0,0,0,.25); line-height:1.05;}
+.title-sub{font-size:16px; color:#fffdf7; opacity:.92; font-weight:700; text-shadow:0 2px 6px rgba(0,0,0,.2);}
+.boat-wrap{width:180px; height:120px; margin:6px auto 0; animation:bob 3.2s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg);} 50%{transform:translateY(-8px) rotate(1.5deg);}}
+.big-btn{font-family:var(--font-display); font-weight:700; font-size:19px; color:#fff; background:linear-gradient(180deg,var(--accent),#c9702b);
+  border:none; border-radius:999px; padding:15px 38px; box-shadow:0 8px 0 #9c5620, 0 14px 22px rgba(0,0,0,.25); cursor:pointer;}
+.big-btn:active{transform:translateY(4px); box-shadow:0 4px 0 #9c5620, 0 8px 14px rgba(0,0,0,.2);}
+.big-btn.secondary{background:linear-gradient(180deg,#7fae86,#4f7a58); box-shadow:0 8px 0 #375c40, 0 14px 22px rgba(0,0,0,.2);}
+.ghost-btn{font-family:var(--font-display); font-weight:700; font-size:14px; color:var(--gold-dark); background:rgba(255,253,247,.92);
+  border:2px solid var(--panel-border); border-radius:999px; padding:9px 18px; box-shadow:var(--shadow); cursor:pointer;}
+.lang-row{display:flex; gap:8px; margin-top:6px;}
+.lang-chip{font-family:var(--font-display); font-weight:800; font-size:13px; color:var(--gold-dark); background:rgba(255,253,247,.92);
+  border:2px solid var(--panel-border); border-radius:999px; padding:7px 14px; cursor:pointer;}
+.lang-chip.active{background:var(--gold); color:#fff; border-color:var(--gold-dark);}
+
+/* ---------- location select ---------- */
+#screen-locations .content{gap:12px; padding-top:4px;}
+.loc-heading{color:#fffdf7; text-shadow:0 2px 8px rgba(0,0,0,.25); text-align:center; margin-bottom:0;}
+.quest-banner{width:100%; background:var(--panel); border:2px solid var(--panel-border); border-radius:18px; padding:12px 14px;
+  box-shadow:var(--shadow); display:flex; align-items:center; justify-content:space-between; gap:10px;}
+.quest-banner .qtext{font-size:13px; font-weight:800; color:var(--ink); line-height:1.35;}
+.quest-banner .qstreak{font-size:11px; color:var(--gold-dark); font-weight:700; margin-top:2px;}
+.quest-banner button{font-family:var(--font-display); font-weight:700; font-size:12px; color:#fff; background:linear-gradient(180deg,var(--accent),#c9702b);
+  border:none; border-radius:999px; padding:9px 14px; box-shadow:0 4px 0 #9c5620; cursor:pointer; white-space:nowrap;}
+.quest-banner button:disabled{background:#b9c2bd; box-shadow:0 4px 0 #8a928d; cursor:default;}
+.loc-grid{width:100%; display:flex; flex-direction:column; gap:12px; padding-bottom:10px;}
+.loc-card{position:relative; border-radius:22px; overflow:hidden; height:126px; box-shadow:var(--shadow); border:3px solid rgba(255,255,255,.6); cursor:pointer; display:flex; align-items:flex-end;}
+.loc-card:active{transform:scale(.98);}
+.loc-card .thumb{position:absolute; inset:0;}
+.loc-card .label{position:relative; z-index:2; width:100%; padding:10px 14px; background:linear-gradient(0deg, rgba(20,20,15,.55), rgba(20,20,15,0)); color:#fff; display:flex; flex-direction:column; gap:1px;}
+.loc-card .label b{font-family:var(--font-display); font-size:17px;}
+.loc-card .label span{font-size:12px; opacity:.9; font-weight:600;}
+
+/* ---------- game screen ---------- */
+#screen-game .content{justify-content:flex-end; padding-bottom:0; overflow:visible;}
+.line{position:absolute; left:50%; top:0; width:2px; background:rgba(60,45,25,.55); transform-origin:top; transform:translateX(-50%); height:0; transition:height .5s cubic-bezier(.2,.9,.3,1.2); z-index:2;}
+.bobber{position:absolute; left:50%; width:20px; height:20px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #ff8a80, #d1372a 70%);
+  border:2px solid #fff; transform:translate(-50%,-50%); opacity:0; box-shadow:0 3px 6px rgba(0,0,0,.25); transition:top .5s cubic-bezier(.2,.9,.3,1.2), opacity .3s; z-index:2;}
+.bobber.bob-idle{animation:bobFloat 1.8s ease-in-out infinite;}
+@keyframes bobFloat{0%,100%{margin-top:0;}50%{margin-top:5px;}}
+.ripple{position:absolute; left:50%; top:0; width:14px; height:14px; border-radius:50%; border:2px solid rgba(255,255,255,.7); transform:translate(-50%,-50%) scale(0); opacity:0; z-index:2;}
+.ripple.play{animation:rippleGo 1s ease-out;}
+@keyframes rippleGo{0%{transform:translate(-50%,-50%) scale(.3); opacity:.8;} 100%{transform:translate(-50%,-50%) scale(6); opacity:0;}}
+.bite-mark{position:absolute; left:50%; top:0; transform:translate(-50%,-160%); font-family:var(--font-display); font-weight:800; font-size:26px; color:#fff;
+  text-shadow:0 2px 4px rgba(0,0,0,.35); opacity:0; pointer-events:none; z-index:2;}
+.bite-mark.show{animation:bitePop .55s ease;}
+@keyframes bitePop{0%{opacity:0; transform:translate(-50%,-120%) scale(.4);} 40%{opacity:1; transform:translate(-50%,-180%) scale(1.15);} 100%{opacity:1; transform:translate(-50%,-160%) scale(1);}}
+.action-zone{position:relative; z-index:5; width:100%; max-width:480px; padding:14px 18px calc(env(safe-area-inset-bottom,0px) + 18px); display:flex; flex-direction:column; align-items:center; gap:10px;}
+.hint{font-weight:700; font-size:13px; color:#fffdf7; text-shadow:0 2px 6px rgba(0,0,0,.3); min-height:18px; text-align:center;}
+.cast-btn{width:100%; max-width:280px; font-family:var(--font-display); font-weight:800; font-size:20px; color:#fff; border:none; border-radius:22px; padding:18px; cursor:pointer;
+  background:linear-gradient(180deg,var(--accent),#c9702b); box-shadow:0 8px 0 #9c5620, 0 14px 22px rgba(0,0,0,.25); transition:filter .2s;}
+.cast-btn:active{transform:translateY(4px); box-shadow:0 4px 0 #9c5620, 0 8px 14px rgba(0,0,0,.2);}
+.cast-btn.waiting{background:linear-gradient(180deg,#7c8f8a,#5b6864); box-shadow:0 8px 0 #43504c, 0 14px 22px rgba(0,0,0,.25); cursor:default;}
+.cast-btn.bite{background:linear-gradient(180deg,#ffce54,#e8934f); box-shadow:0 8px 0 #a85f16, 0 14px 22px rgba(0,0,0,.3); animation:bitePulse .5s ease-in-out infinite;}
+@keyframes bitePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.045);}}
+.reel-ring{width:56px; height:56px; opacity:0;}
+.reel-ring.show{opacity:1;}
+.reel-ring circle{fill:none; stroke-width:6;}
+.reel-ring .bg{stroke:rgba(255,255,255,.35);}
+.reel-ring .fg{stroke:#fff4c7; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%;}
+.buff-tag{font-size:11px; font-weight:800; color:#fffdf7; background:rgba(0,0,0,.28); border-radius:999px; padding:4px 10px;}
+
+/* ---------- catch modal ---------- */
+.overlay{position:absolute; inset:0; z-index:20; display:flex; align-items:center; justify-content:center; background:rgba(15,35,35,.55); opacity:0; pointer-events:none; transition:opacity .3s; padding:20px;}
+.overlay.show{opacity:1; pointer-events:auto;}
+.card{width:100%; max-width:320px; background:var(--panel); border:3px solid var(--panel-border); border-radius:26px; box-shadow:0 20px 40px rgba(0,0,0,.35); padding:22px 20px 20px; text-align:center;
+  transform:translateY(14px) scale(.94); transition:transform .35s cubic-bezier(.2,.9,.3,1.2);}
+.overlay.show .card{transform:translateY(0) scale(1);}
+.rarity-tag{display:inline-block; font-family:var(--font-display); font-weight:700; font-size:12px; padding:4px 12px; border-radius:999px; color:#fff; margin-bottom:8px;}
+.fish-stage{width:150px; height:110px; margin:4px auto 6px;}
+.catch-name{font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--ink);}
+.catch-size{font-size:13px; color:#6b7a76; font-weight:700; margin-top:2px;}
+.catch-coin{display:flex; align-items:center; justify-content:center; gap:6px; margin:12px 0 4px; font-family:var(--font-display); font-size:24px; font-weight:800; color:var(--gold-dark);}
+.catch-flavor{font-size:13px; color:#6b7a76; margin-top:4px; line-height:1.4;}
+.card-btn-row{display:flex; gap:8px; margin-top:16px;}
+.card-btn-row .big-btn{margin-top:0; flex:1; font-size:15px; padding:13px 8px;}
+.card-btn-row .ghost-btn{flex:1; padding:12px 8px;}
+
+/* ---------- journal ---------- */
+#screen-journal .content{align-items:stretch; gap:10px; padding-top:6px;}
+.journal-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding-bottom:16px;}
+.jcard{background:var(--panel); border:2px solid var(--panel-border); border-radius:18px; padding:12px 10px; text-align:center; box-shadow:var(--shadow);}
+.jcard .fish-stage{width:80px; height:60px; margin:0 auto 4px;}
+.jcard.locked{opacity:.55;}
+.jcard.locked .fish-stage{filter:grayscale(1) brightness(.7);}
+.jcard b{font-size:13px; font-family:var(--font-display); display:block;}
+.jcard span{font-size:11px; color:#6b7a76; font-weight:700;}
+.jcard .count{font-size:11px; margin-top:4px; color:var(--gold-dark); font-weight:800;}
+
+/* ---------- shop ---------- */
+#screen-shop .content{align-items:stretch; gap:10px; padding-top:6px;}
+.shop-section-title{color:#fffdf7; text-shadow:0 2px 8px rgba(0,0,0,.25); margin:8px 0 2px; font-size:17px;}
+.shop-grid{display:flex; flex-direction:column; gap:10px; padding-bottom:6px;}
+.shop-card{background:var(--panel); border:2px solid var(--panel-border); border-radius:18px; padding:12px 14px; display:flex; align-items:center; gap:12px; box-shadow:var(--shadow);}
+.shop-icon{width:46px; height:46px; border-radius:14px; background:linear-gradient(180deg,#fff2d0,#ffe4a8); display:flex; align-items:center; justify-content:center; font-size:24px; flex:none;}
+.shop-info{flex:1; min-width:0;}
+.shop-info b{font-family:var(--font-display); font-size:15px; display:block;}
+.shop-info .desc{font-size:11.5px; color:#6b7a76; font-weight:700; margin-top:1px;}
+.shop-action{flex:none; text-align:right;}
+.shop-btn{font-family:var(--font-display); font-weight:700; font-size:13px; color:#fff; background:linear-gradient(180deg,var(--accent),#c9702b);
+  border:none; border-radius:999px; padding:9px 14px; box-shadow:0 4px 0 #9c5620; cursor:pointer; white-space:nowrap;}
+.shop-btn.owned{background:linear-gradient(180deg,#9aa39c,#6d766f); box-shadow:0 4px 0 #4f564f; cursor:default;}
+.shop-btn.equipped{background:linear-gradient(180deg,#7fae86,#4f7a58); box-shadow:0 4px 0 #375c40; cursor:default;}
+.shop-btn:disabled{opacity:.55;}
+.coin-cost{display:flex; align-items:center; gap:4px; font-size:12px; font-weight:800; color:var(--gold-dark); justify-content:flex-end; margin-bottom:4px;}
+.coin-cost svg{width:14px; height:14px;}
+
+/* ---------- aquarium ---------- */
+#screen-aquarium .content{align-items:center; gap:12px; padding-top:10px;}
+.jar-wrap{position:relative; width:230px; height:270px; margin-top:4px;}
+.jar-lid{position:absolute; top:-8px; left:50%; transform:translateX(-50%); width:116px; height:16px; background:#8b6a45; border-radius:8px; z-index:3;}
+.jar-glass{position:absolute; inset:6px 0 0 0; border-radius:14px 14px 90px 90px/14px 14px 60px 60px; border:4px solid rgba(255,255,255,.55);
+  background:linear-gradient(180deg, rgba(255,255,255,.14), rgba(120,200,210,.4)); overflow:hidden; box-shadow:inset 0 -24px 40px rgba(0,0,0,.16), 0 10px 24px rgba(0,0,0,.22);}
+.jar-glass .gloss{position:absolute; top:8%; left:10%; width:14%; height:70%; background:rgba(255,255,255,.35); border-radius:40%; filter:blur(3px);}
+.aq-fish{position:absolute; width:44px; height:30px; animation:aqSwim linear infinite;}
+@keyframes aqSwim{0%{left:-14%; transform:scaleX(1);}45%{left:74%; transform:scaleX(1);}50%{transform:scaleX(-1);}95%{left:-14%; transform:scaleX(-1);}100%{left:-14%; transform:scaleX(1);}}
+.aq-empty{color:#fffdf7; text-align:center; font-weight:700; font-size:14px; text-shadow:0 2px 6px rgba(0,0,0,.3); max-width:260px; display:none;}
+
+
+/* ===== Erişilebilirlik ===== */
+.sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
+:focus-visible{outline:3px solid #ffce54; outline-offset:3px;}
+[tabindex="-1"]:focus{outline:none;}
+.a11y-badge{display:inline-flex; align-items:center; gap:6px; margin-top:12px; padding:6px 12px; border-radius:999px; background:rgba(255,253,247,.95); border:2px solid var(--gold); color:var(--ink); font-weight:800; font-size:13px; box-shadow:var(--shadow);}
+.toggle-row{display:flex; flex-direction:column; gap:8px; margin-top:12px; width:100%; max-width:300px;}
+.toggle-btn{display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; padding:10px 14px; border-radius:16px; border:2px solid var(--panel-border); background:rgba(255,253,247,.92); color:var(--ink); font-family:var(--font-body); font-weight:800; font-size:14px; cursor:pointer; text-align:left;}
+.toggle-btn .sw{flex:none; width:40px; height:24px; border-radius:999px; background:#cfd6d3; position:relative; transition:background .2s;}
+.toggle-btn .sw::after{content:''; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:left .2s;}
+.toggle-btn[aria-pressed="true"]{border-color:var(--gold-dark);}
+.toggle-btn[aria-pressed="true"] .sw{background:var(--gold);}
+.toggle-btn[aria-pressed="true"] .sw::after{left:19px;}
+.toggle-btn small{display:block; font-weight:600; font-size:11px; color:#6b7a76;}
+.scene-card{max-width:320px; margin:6px auto 0; padding:10px 14px; border-radius:18px; background:rgba(255,253,247,.93); border:2px solid var(--panel-border); box-shadow:var(--shadow); color:var(--ink); font-size:13px; line-height:1.4; opacity:0; transform:translateY(-6px); transition:opacity .4s, transform .4s; pointer-events:none;}
+.scene-card.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+.scene-card b{display:block; font-family:var(--font-display); font-size:16px; margin-bottom:2px;}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important;}
+}
+::-webkit-scrollbar{width:0; height:0;}
+</style>
+</head>
+<body>
+<div id="sr-live" class="sr-only" aria-live="assertive" aria-atomic="true"></div>
+<div id="sr-polite" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+<div id="stage">
+
+  <!-- ===================== TITLE ===================== -->
+  <div class="screen active" id="screen-title">
+    <div class="backdrop" aria-hidden="true" id="bg-title"></div>
+    <div class="content">
+      <div class="title-badge" id="t-title" role="heading" aria-level="1">🎣 Sevimli<br>Balıkçı</div>
+      <div class="title-sub" id="t-subtitle">Dinlendirici bir balık tutma oyunu</div>
+      <div class="boat-wrap">
+        <svg viewBox="0 0 180 120" width="100%" height="100%" aria-hidden="true">
+          <ellipse cx="90" cy="96" rx="70" ry="8" fill="rgba(0,0,0,.12)"/>
+          <path d="M25 78 Q90 100 155 78 L142 60 Q90 68 38 60 Z" fill="#c9702b"/>
+          <path d="M25 78 Q90 100 155 78" fill="none" stroke="#9c5620" stroke-width="3"/>
+          <rect x="86" y="24" width="4" height="38" fill="#8b5a3c"/>
+          <path d="M90 26 L120 46 L90 50 Z" fill="#fff8ec"/>
+        </svg>
+      </div>
+      <button class="big-btn" id="btn-start" style="margin-top:4px;">Oyuna Başla</button>
+      <div class="lang-row" id="lang-row-title" role="group"></div>
+      <div class="a11y-badge" id="a11y-badge"><span aria-hidden="true">🔊</span><span id="t-a11yBadge">Görme engelliler de oynayabilir</span></div>
+      <div class="toggle-row">
+        <button class="toggle-btn" id="btn-a11y-mode" aria-pressed="false" aria-describedby="t-a11yModeHint"><span><span id="t-a11yMode">Sesli Oyun Modu</span><small id="t-a11yModeHint">Balık vurunca çekmek için daha uzun süre</small></span><span class="sw" aria-hidden="true"></span></button>
+        <button class="toggle-btn" id="btn-narrator" aria-pressed="false" aria-describedby="t-narratorHint"><span><span id="t-narrator">Konuşan Anlatıcı</span><small id="t-narratorHint">VoiceOver kullanmıyorsan aç, oyun sana konuşsun</small></span><span class="sw" aria-hidden="true"></span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== LOCATIONS ===================== -->
+  <div class="screen" id="screen-locations">
+    <div class="backdrop" aria-hidden="true" id="bg-locations"></div>
+    <div class="topbar">
+      <div class="pill" id="coin-pill-loc"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-loc">0</span></div>
+      <div class="right-group">
+        <div class="icon-btn lang-btn" id="btn-lang-loc">TR</div>
+        <div class="icon-btn" id="btn-shop-from-loc">🛒</div>
+        <div class="icon-btn" id="btn-aquarium-from-loc">🐠</div>
+        <div class="icon-btn" id="btn-journal-from-loc">📖</div>
+        <div class="icon-btn" id="btn-music-loc">🔈</div>
+      </div>
+    </div>
+    <div class="content">
+      <h3 class="loc-heading" id="t-locHeading">Nereden olta atalım?</h3>
+      <div class="quest-banner" id="quest-banner">
+        <div>
+          <div class="qtext" id="quest-text">Günlük Görev: 0/3 balık tut</div>
+          <div class="qstreak" id="quest-streak"></div>
+        </div>
+        <button id="quest-claim-btn">Al</button>
+      </div>
+      <div class="loc-grid" id="loc-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===================== GAME ===================== -->
+  <div class="screen" id="screen-game">
+    <div class="backdrop" aria-hidden="true" id="bg-game">
+      <div class="line" id="line"></div>
+      <div class="ripple" id="ripple"></div>
+      <div class="bobber" id="bobber"></div>
+      <div class="bite-mark" id="bite-mark">!</div>
+    </div>
+    <div class="topbar">
+      <div class="pill"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-game">0</span></div>
+      <div class="right-group">
+        <div class="icon-btn" id="btn-daynight" title="Gündüz/Gece">☀️</div>
+        <div class="icon-btn" id="btn-listen">👂</div>
+        <div class="icon-btn" id="btn-map">🗺️</div>
+        <div class="icon-btn" id="btn-shop">🛒</div>
+        <div class="icon-btn" id="btn-journal">📖</div>
+        <div class="icon-btn" id="btn-music">🔈</div>
+      </div>
+    </div>
+    <div class="content" style="flex:1; align-items:center; justify-content:flex-start; padding-top:8px;">
+      <div class="buff-tag" id="buff-tag" style="display:none;"></div>
+      <div class="scene-card" id="scene-card" aria-hidden="true"><b id="scene-name"></b><span id="scene-desc"></span></div>
+    </div>
+    <div class="action-zone">
+      <div class="hint" id="hint-text">Oltanı at ve sabırla bekle…</div>
+      <svg class="reel-ring" id="reel-ring" viewBox="0 0 60 60" aria-hidden="true">
+        <circle class="bg" cx="30" cy="30" r="24"></circle>
+        <circle class="fg" id="reel-ring-fg" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
+      </svg>
+      <button class="cast-btn" id="btn-cast">Oltayı At</button>
+    </div>
+  </div>
+
+  <!-- ===================== JOURNAL ===================== -->
+  <div class="screen" id="screen-journal">
+    <div class="backdrop" aria-hidden="true" id="bg-journal"></div>
+    <div class="topbar">
+      <div class="pill"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-journal">0</span></div>
+      <div class="icon-btn" id="btn-journal-back">✕</div>
+    </div>
+    <div class="content">
+      <h3 class="loc-heading" id="t-journalTitle">Balık Defterim</h3>
+      <div class="journal-grid" id="journal-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===================== SHOP ===================== -->
+  <div class="screen" id="screen-shop">
+    <div class="backdrop" aria-hidden="true" id="bg-shop"></div>
+    <div class="topbar">
+      <div class="pill"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-shop">0</span></div>
+      <div class="icon-btn" id="btn-shop-back">✕</div>
+    </div>
+    <div class="content">
+      <h3 class="loc-heading" id="t-shopTitle">Balıkçı Dükkanı</h3>
+      <h4 class="shop-section-title" id="t-rodsHeading">Oltalar</h4>
+      <div class="shop-grid" id="rod-grid"></div>
+      <h4 class="shop-section-title" id="t-baitsHeading">Yemler</h4>
+      <div class="shop-grid" id="bait-grid"></div>
+    </div>
+  </div>
+
+  <!-- ===================== AQUARIUM ===================== -->
+  <div class="screen" id="screen-aquarium">
+    <div class="backdrop" aria-hidden="true" id="bg-aquarium"></div>
+    <div class="topbar">
+      <div class="pill"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-aquarium">0</span></div>
+      <div class="icon-btn" id="btn-aquarium-back">✕</div>
+    </div>
+    <div class="content">
+      <h3 class="loc-heading" id="t-aquariumTitle">Akvaryumum</h3>
+      <div class="jar-wrap">
+        <div class="jar-lid"></div>
+        <div class="jar-glass" id="aquarium-jar"><div class="gloss"></div></div>
+      </div>
+      <div class="aq-empty" id="aquarium-empty">Akvaryum boş. Balık tutup buraya ekle!</div>
+    </div>
+  </div>
+
+  <!-- ===================== CATCH OVERLAY ===================== -->
+  <div class="overlay" id="catch-overlay" role="dialog" aria-modal="true" aria-labelledby="catch-name" aria-hidden="true">
+    <div class="card">
+      <div class="rarity-tag" id="catch-rarity">Yaygın</div>
+      <div class="fish-stage" id="catch-art" aria-hidden="true"></div>
+      <div class="catch-name" id="catch-name">Sazan Yavrusu</div>
+      <div class="catch-size" id="catch-size">14 cm</div>
+      <div class="catch-coin"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="catch-coin-val">+10</span></div>
+      <div class="catch-flavor" id="catch-flavor"></div>
+      <div class="card-btn-row">
+        <button class="ghost-btn" id="btn-catch-photo">📷</button>
+        <button class="big-btn" id="btn-catch-continue">Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+(function(){
+"use strict";
+
+/* ================= I18N ================= */
+const LANGS = {
+  tr:{
+    ui:{
+      title:'🎣 Sevimli<br>Balıkçı', subtitle:'Dinlendirici bir balık tutma oyunu', startBtn:'Oyuna Başla',
+      locHeading:'Nereden olta atalım?',
+      hintIdle:'Oltanı at ve sabırla bekle…', hintDropped:'Olta suya düştü, dalgaları izle…',
+      hintBite:'Şimdi! ÇEK butonuna dokun!', hintMissed:'Kaçtı! Tekrar dene 🎣',
+      castBtn:'Oltayı At', waitingBtn:'Bekleniyor…', reelBtn:'ÇEK!',
+      continueBtn:'Devam Et', savePhotoBtn:'📷', journalTitle:'Balık Defterim',
+      notCaughtYet:'Henüz yakalanmadı', unknownFish:'???',
+      shopTitle:'Balıkçı Dükkanı', rodsHeading:'Oltalar', baitsHeading:'Yemler',
+      buy:'Satın Al', equip:'Kullan', equipped:'Kullanılıyor', owned:'Sahip',
+      aquariumTitle:'Akvaryumum', aquariumEmpty:'Akvaryum boş. Balık tutup buraya ekle!',
+      claim:'Ödülü Al', claimed:'Tamamlandı ✓', junkCaught:'Balık değil…',
+      legendaryFlavor:'Nefesini tut… bu ender bir yakalama!',
+      questLabel:(x,n)=>'Günlük Görev: '+x+'/'+n+' balık tut', streakLabel:(n)=>n+' günlük seri 🔥',
+      usesLeft:(n)=>n+' kullanım kaldı', activeBaitTag:(name,n)=>name+' aktif · '+n+' kullanım'
+    },
+    rarity:{common:'Yaygın', uncommon:'Az Bulunur', rare:'Nadir', legendary:'Efsanevi'},
+    locations:{
+      iskele:{name:'Sakin İskele', tag:'Huzurlu ve ılık bir öğleden sonra'},
+      kayalik:{name:'Kayalık Koy', tag:'Martı sesleri ve derin sular'},
+      gunbatimi:{name:'Gün Batımı Sahili', tag:'Altın rengi yansımalar'},
+      sisli:{name:'Sisli Orman Gölü', tag:'Ateş böcekleri eşliğinde'},
+      kis:{name:'Kış Gölü', tag:'Kar taneleri ve buzlu sular'}
+    },
+    fish:{
+      sazan_yavru:'Sazan Yavrusu', levrek:'Tatlı Su Levreği', sudak:'Gümüş Sudak',
+      alabalik:'Alabalık', yayin:'Yayın Balığı', mercan_sazan:'Mercan Sazanı',
+      ay_isigi:'Ay Işığı Alabalığı', gokkusagi:'Gökkuşağı Balığı', altin_sazan:'Altın Sazan',
+      buz_alabaligi:'Buz Alabalığı', buzul_inci:'Buzul İncisi'
+    },
+    junk:{
+      boot:{name:'Eski Bir Pabuç', flavor:'Denizin dibinde kim bilir kaç yıldır bekliyormuş.'},
+      can:{name:'Paslı Teneke Kutu', flavor:'İçinde hiçbir şey yok, sadece anılar.'},
+      seaweed:{name:'Yosun Topu', flavor:'Şanslı olduğuna inanılır… belki.'},
+      hat:{name:'Kayıp Bir Şapka', flavor:'Kimin olduğunu asla öğrenemeyeceksin.'}
+    },
+    rods:{
+      r0:{name:'Basit Olta', desc:'Standart bekleme süresi'},
+      r1:{name:'Sağlam Olta', desc:'Daha uzun çekiş süresi + şans'},
+      r2:{name:'Usta Oltası', desc:'En uzun çekiş süresi + en yüksek şans'}
+    },
+    baits:{
+      rare:{name:'Nadir Yem', desc:'3 atış boyunca nadir balık şansı artar'},
+      legendary:{name:'Efsanevi Yem', desc:'3 atış boyunca efsanevi balık şansı artar'}
+    }
+  },
+  en:{
+    ui:{
+      title:'🎣 Cozy<br>Fisherman', subtitle:'A relaxing fishing game', startBtn:'Start Game',
+      locHeading:'Where shall we fish?',
+      hintIdle:'Cast your line and wait patiently…', hintDropped:'Your line is in the water, watch the ripples…',
+      hintBite:'Now! Tap REEL!', hintMissed:'It got away! Try again 🎣',
+      castBtn:'Cast Line', waitingBtn:'Waiting…', reelBtn:'REEL!',
+      continueBtn:'Continue', savePhotoBtn:'📷', journalTitle:'My Fish Journal',
+      notCaughtYet:'Not caught yet', unknownFish:'???',
+      shopTitle:'Fishing Shop', rodsHeading:'Rods', baitsHeading:'Baits',
+      buy:'Buy', equip:'Equip', equipped:'Equipped', owned:'Owned',
+      aquariumTitle:'My Aquarium', aquariumEmpty:'Your aquarium is empty. Go catch some fish!',
+      claim:'Claim Reward', claimed:'Completed ✓', junkCaught:'Not a fish…',
+      legendaryFlavor:'Hold your breath… this is a rare catch!',
+      questLabel:(x,n)=>'Daily Quest: catch '+x+'/'+n+' fish', streakLabel:(n)=>n+'-day streak 🔥',
+      usesLeft:(n)=>n+' uses left', activeBaitTag:(name,n)=>name+' active · '+n+' left'
+    },
+    rarity:{common:'Common', uncommon:'Uncommon', rare:'Rare', legendary:'Legendary'},
+    locations:{
+      iskele:{name:'Calm Pier', tag:'A peaceful, warm afternoon'},
+      kayalik:{name:'Rocky Cove', tag:'Seagull calls and deep waters'},
+      gunbatimi:{name:'Sunset Beach', tag:'Golden reflections on the water'},
+      sisli:{name:'Misty Forest Lake', tag:'Accompanied by fireflies'},
+      kis:{name:'Winter Lake', tag:'Snowflakes and icy waters'}
+    },
+    fish:{
+      sazan_yavru:'Baby Carp', levrek:'Freshwater Perch', sudak:'Silver Zander',
+      alabalik:'Trout', yayin:'Catfish', mercan_sazan:'Coral Koi',
+      ay_isigi:'Moonlight Trout', gokkusagi:'Rainbow Fish', altin_sazan:'Golden Koi',
+      buz_alabaligi:'Ice Trout', buzul_inci:'Glacier Pearl'
+    },
+    junk:{
+      boot:{name:'An Old Boot', flavor:"Who knows how many years it's been down there."},
+      can:{name:'Rusty Tin Can', flavor:'Nothing inside, just memories.'},
+      seaweed:{name:'Ball of Seaweed', flavor:'Said to bring luck… maybe.'},
+      hat:{name:'A Lost Hat', flavor:"You'll never know whose it was."}
+    },
+    rods:{
+      r0:{name:'Basic Rod', desc:'Standard reel window'},
+      r1:{name:'Sturdy Rod', desc:'Longer reel window + better odds'},
+      r2:{name:'Master Rod', desc:'Longest reel window + best odds'}
+    },
+    baits:{
+      rare:{name:'Rare Bait', desc:'Boosts rare-fish odds for 3 casts'},
+      legendary:{name:'Legendary Bait', desc:'Boosts legendary odds for 3 casts'}
+    }
+  },
+  es:{
+    ui:{
+      title:'🎣 Pescador<br>Encantador', subtitle:'Un relajante juego de pesca', startBtn:'Empezar',
+      locHeading:'¿Dónde pescamos?',
+      hintIdle:'Lanza tu caña y espera con calma…', hintDropped:'El anzuelo está en el agua, mira las ondas…',
+      hintBite:'¡Ahora! ¡Toca TIRAR!', hintMissed:'¡Se escapó! Intenta de nuevo 🎣',
+      castBtn:'Lanzar Caña', waitingBtn:'Esperando…', reelBtn:'¡TIRAR!',
+      continueBtn:'Continuar', savePhotoBtn:'📷', journalTitle:'Mi Diario de Peces',
+      notCaughtYet:'Aún no capturado', unknownFish:'???',
+      shopTitle:'Tienda de Pesca', rodsHeading:'Cañas', baitsHeading:'Cebos',
+      buy:'Comprar', equip:'Equipar', equipped:'Equipado', owned:'Adquirido',
+      aquariumTitle:'Mi Acuario', aquariumEmpty:'Tu acuario está vacío. ¡Ve a pescar!',
+      claim:'Reclamar', claimed:'Completado ✓', junkCaught:'No es un pez…',
+      legendaryFlavor:'Contén la respiración… ¡esta es una captura rara!',
+      questLabel:(x,n)=>'Misión Diaria: pesca '+x+'/'+n+' peces', streakLabel:(n)=>'Racha de '+n+' días 🔥',
+      usesLeft:(n)=>n+' usos restantes', activeBaitTag:(name,n)=>name+' activo · '+n+' restantes'
+    },
+    rarity:{common:'Común', uncommon:'Poco Común', rare:'Raro', legendary:'Legendario'},
+    locations:{
+      iskele:{name:'Muelle Tranquilo', tag:'Una tarde cálida y apacible'},
+      kayalik:{name:'Cala Rocosa', tag:'Gritos de gaviotas y aguas profundas'},
+      gunbatimi:{name:'Playa del Atardecer', tag:'Reflejos dorados en el agua'},
+      sisli:{name:'Lago del Bosque Brumoso', tag:'Acompañado de luciérnagas'},
+      kis:{name:'Lago de Invierno', tag:'Copos de nieve y aguas heladas'}
+    },
+    fish:{
+      sazan_yavru:'Carpa Joven', levrek:'Perca de Río', sudak:'Lucioperca Plateada',
+      alabalik:'Trucha', yayin:'Bagre', mercan_sazan:'Koi Coral',
+      ay_isigi:'Trucha de Luz de Luna', gokkusagi:'Pez Arcoíris', altin_sazan:'Koi Dorado',
+      buz_alabaligi:'Trucha de Hielo', buzul_inci:'Perla Glaciar'
+    },
+    junk:{
+      boot:{name:'Una Bota Vieja', flavor:'Quién sabe cuántos años llevaba ahí abajo.'},
+      can:{name:'Lata Oxidada', flavor:'No hay nada dentro, solo recuerdos.'},
+      seaweed:{name:'Bola de Algas', flavor:'Dicen que trae suerte… quizás.'},
+      hat:{name:'Un Sombrero Perdido', flavor:'Nunca sabrás de quién era.'}
+    },
+    rods:{
+      r0:{name:'Caña Básica', desc:'Ventana de pesca estándar'},
+      r1:{name:'Caña Resistente', desc:'Más tiempo para tirar + mejor suerte'},
+      r2:{name:'Caña Maestra', desc:'Máximo tiempo + mejor suerte'}
+    },
+    baits:{
+      rare:{name:'Cebo Raro', desc:'Mejora la suerte rara durante 3 lanzamientos'},
+      legendary:{name:'Cebo Legendario', desc:'Mejora la suerte legendaria durante 3 lanzamientos'}
+    }
+  }
+};
+const LANG_ORDER=['tr','en','es'];
+
+/* ================= DATA ================= */
+const RARITY_BASE = {common:58, uncommon:26, rare:12, legendary:4};
+const RARITY_COLOR = {common:'#7fae86', uncommon:'#4f9fc9', rare:'#a273d6', legendary:'#e8934f'};
+
+const FISH = [
+  {id:'sazan_yavru', rarity:'common', size:[10,20], coin:[5,12], colorA:'#d9a066', colorB:'#8b5a3c', pattern:'plain'},
+  {id:'levrek', rarity:'common', size:[12,22], coin:[6,14], colorA:'#9fbf8f', colorB:'#5f8a6a', pattern:'stripes'},
+  {id:'sudak', rarity:'common', size:[15,25], coin:[8,16], colorA:'#cfe3ea', colorB:'#6f9aab', pattern:'plain'},
+  {id:'alabalik', rarity:'uncommon', size:[20,35], coin:[20,38], colorA:'#c9a06a', colorB:'#7a6a4a', pattern:'spots'},
+  {id:'yayin', rarity:'uncommon', size:[25,45], coin:[25,45], colorA:'#8b98a0', colorB:'#4f5c63', pattern:'plain'},
+  {id:'mercan_sazan', rarity:'rare', size:[30,50], coin:[60,95], colorA:'#f2a06a', colorB:'#e2683f', pattern:'koi'},
+  {id:'ay_isigi', rarity:'rare', size:[28,48], coin:[65,100], colorA:'#bcd9ea', colorB:'#6f9fd6', pattern:'shimmer', timeOfDay:'night'},
+  {id:'gokkusagi', rarity:'legendary', size:[35,60], coin:[180,260], colorA:'#f2a6d6', colorB:'#7fd6c9', pattern:'rainbow', timeOfDay:'day'},
+  {id:'altin_sazan', rarity:'legendary', size:[40,65], coin:[200,300], colorA:'#ffe08a', colorB:'#e8b93f', pattern:'shimmer'},
+  {id:'buz_alabaligi', rarity:'common', size:[15,28], coin:[8,18], colorA:'#d9ecf5', colorB:'#7fb8cf', pattern:'spots', locationOnly:'kis'},
+  {id:'buzul_inci', rarity:'legendary', size:[38,60], coin:[220,320], colorA:'#eaf6ff', colorB:'#8fd3f4', pattern:'shimmer', locationOnly:'kis'}
+];
+
+const JUNK = ['boot','can','seaweed','hat'];
+const JUNK_EMOJI = {boot:'👢', can:'🥫', seaweed:'🌿', hat:'🎩'};
+
+const LOCATIONS = [
+  {id:'iskele', sky:['#bfe3ec','#f6e4c1'], water:['#4fa9ad','#1f6a74'], accent:'#e8934f', hills:false, birds:true, fireflies:false, snow:false, dock:'pier'},
+  {id:'kayalik', sky:['#a9d3e0','#dcefe6'], water:['#2f7f8c','#123f4a'], accent:'#4f9fc9', hills:true, birds:true, fireflies:false, snow:false, dock:'rocks'},
+  {id:'gunbatimi', sky:['#f7b6c2','#ffd9a8'], water:['#e2683f','#6a2f4a'], accent:'#e8934f', hills:false, birds:false, fireflies:false, snow:false, dock:'boat'},
+  {id:'sisli', sky:['#9fb8ac','#c9d9c2'], water:['#3a6a5f','#173a33'], accent:'#7fae86', hills:true, birds:false, fireflies:true, snow:false, dock:'pier'},
+  {id:'kis', sky:['#dce9f0','#eef6fa'], water:['#6fa8c9','#2d5a76'], accent:'#6fa8c9', hills:true, birds:false, fireflies:false, snow:true, dock:'pier'}
+];
+
+const ROD_TIERS = [
+  {id:0, key:'r0', cost:0, window:1500, bonus:{rare:0, legendary:0}},
+  {id:1, key:'r1', cost:150, window:1850, bonus:{rare:6, legendary:2}},
+  {id:2, key:'r2', cost:500, window:2200, bonus:{rare:14, legendary:6}}
+];
+const BAIT_TYPES = [
+  {id:'rare', key:'rare', cost:40, uses:3, bonus:{rare:35, legendary:5}},
+  {id:'legendary', key:'legendary', cost:120, uses:3, bonus:{rare:10, legendary:40}}
+];
+const QUEST_GOAL = 3;
+
+/* ================= STATE ================= */
+let state = {
+  coins:0, journal:{}, musicOn:false, currentLoc:LOCATIONS[0], lang:'tr',
+  rodTier:0, ownedRods:[0], activeBait:null,
+  quest:null, streak:{lastDate:null, count:0}, timeOfDay:'day',
+  a11yMode:false, narrator:false
+};
+
+function loadState(){
+  try{
+    const raw = localStorage.getItem('balikci_save_v2');
+    if(raw){
+      const p = JSON.parse(raw);
+      Object.assign(state, {
+        coins:p.coins||0, journal:p.journal||{}, lang:p.lang||'tr',
+        rodTier:p.rodTier||0, ownedRods:p.ownedRods||[0], activeBait:p.activeBait||null,
+        quest:p.quest||null, streak:p.streak||{lastDate:null,count:0}, timeOfDay:p.timeOfDay||'day',
+        a11yMode:!!p.a11yMode, narrator:!!p.narrator, musicOn:!!p.musicOn
+      });
+    }
+  }catch(e){}
+}
+function saveState(){
+  try{
+    localStorage.setItem('balikci_save_v2', JSON.stringify({
+      coins:state.coins, journal:state.journal, lang:state.lang,
+      rodTier:state.rodTier, ownedRods:state.ownedRods, activeBait:state.activeBait,
+      quest:state.quest, streak:state.streak, timeOfDay:state.timeOfDay,
+      a11yMode:state.a11yMode, narrator:state.narrator, musicOn:state.musicOn
+    }));
+  }catch(e){}
+}
+loadState();
+(function(){ try{ const q=new URLSearchParams(location.search).get('lang'); if(q && LANG_ORDER.includes(q) && !localStorage.getItem('balikci_save_v2')) state.lang=q; }catch(e){} })();
+
+/* ================= I18N HELPERS ================= */
+function L(){ return LANGS[state.lang]||LANGS.tr; }
+function t(path){
+  const parts = path.split('.');
+  let cur = L();
+  for(const p of parts){ cur = cur ? cur[p] : undefined; }
+  return cur;
+}
+function fishName(id){ return (L().fish && L().fish[id]) || id; }
+function junkName(id){ return L().junk[id].name; }
+function junkFlavor(id){ return L().junk[id].flavor; }
+function locName(id){ return L().locations[id].name; }
+function locTag(id){ return L().locations[id].tag; }
+function rarityLabel(k){ return L().rarity[k]; }
+function rodInfo(key){ return L().rods[key]; }
+function baitInfo(key){ return L().baits[key]; }
+
+/* ================= HELPERS ================= */
+function rand(min,max){ return Math.random()*(max-min)+min; }
+function randInt(min,max){ return Math.floor(rand(min,max+1)); }
+function pick(arr){ return arr[randInt(0,arr.length-1)]; }
+function pad2(n){ return String(n).padStart(2,'0'); }
+function todayStr(){ const d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
+function daysBetween(a,b){ return Math.round((new Date(b)-new Date(a))/86400000); }
+
+function currentWeights(){
+  const w = Object.assign({}, RARITY_BASE);
+  const rod = ROD_TIERS[state.rodTier];
+  w.rare += rod.bonus.rare; w.legendary += rod.bonus.legendary;
+  if(state.activeBait){
+    const b = BAIT_TYPES.find(x=>x.id===state.activeBait.id);
+    if(b){ w.rare += b.bonus.rare; w.legendary += b.bonus.legendary; }
+  }
+  return w;
+}
+function weightedRarity(){
+  const w = currentWeights();
+  const total = Object.values(w).reduce((s,v)=>s+v,0);
+  let roll = Math.random()*total;
+  for(const key in w){ if(roll<w[key]) return key; roll-=w[key]; }
+  return 'common';
+}
+function eligibleFish(){
+  return FISH.filter(f=>{
+    if(f.locationOnly && f.locationOnly!==state.currentLoc.id) return false;
+    if(f.timeOfDay && f.timeOfDay!==state.timeOfDay) return false;
+    return true;
+  });
+}
+function pickFish(){
+  const rarity = weightedRarity();
+  let pool = eligibleFish().filter(f=>f.rarity===rarity);
+  if(!pool.length) pool = eligibleFish();
+  if(!pool.length) pool = FISH.filter(f=>!f.locationOnly);
+  return pick(pool);
+}
+
+/* ================= FISH SVG ================= */
+function fishSVG(species, size){
+  size = size||1;
+  const A = species.colorA, B = species.colorB;
+  let deco = '';
+  if(species.pattern==='stripes'){
+    deco = `<path d="M40 40 Q60 30 78 40" stroke="${B}" stroke-width="3" fill="none" opacity=".6"/>
+            <path d="M46 52 Q64 44 80 52" stroke="${B}" stroke-width="3" fill="none" opacity=".6"/>`;
+  } else if(species.pattern==='spots'){
+    deco = `<circle cx="58" cy="34" r="3" fill="${B}" opacity=".7"/>
+            <circle cx="72" cy="42" r="2.5" fill="${B}" opacity=".7"/>
+            <circle cx="50" cy="48" r="2" fill="${B}" opacity=".7"/>
+            <circle cx="66" cy="55" r="2.5" fill="${B}" opacity=".7"/>`;
+  } else if(species.pattern==='koi'){
+    deco = `<path d="M35 30 Q55 20 85 32 Q60 42 35 30Z" fill="${B}" opacity=".55"/>
+            <circle cx="70" cy="50" r="4" fill="#fff" opacity=".8"/>`;
+  } else if(species.pattern==='shimmer' || species.pattern==='rainbow'){
+    deco = `<circle cx="55" cy="30" r="2" fill="#fff" opacity=".8"><animate attributeName="opacity" values=".2;1;.2" dur="1.8s" repeatCount="indefinite"/></circle>
+            <circle cx="72" cy="40" r="1.6" fill="#fff" opacity=".6"><animate attributeName="opacity" values="1;.2;1" dur="2.2s" repeatCount="indefinite"/></circle>
+            <circle cx="45" cy="52" r="1.6" fill="#fff" opacity=".7"><animate attributeName="opacity" values=".3;1;.3" dur="1.6s" repeatCount="indefinite"/></circle>`;
+  }
+  const bodyFill = species.pattern==='rainbow' ? `url(#rainbowGrad_${species.id})` : `url(#g_${species.id})`;
+  return `
+  <svg viewBox="0 0 150 90" width="${100*size}%" height="${100*size}%" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="g_${species.id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${A}"/><stop offset="100%" stop-color="${B}"/>
+      </linearGradient>
+      <linearGradient id="rainbowGrad_${species.id}" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f2a6d6"/><stop offset="35%" stop-color="#ffe08a"/>
+        <stop offset="65%" stop-color="#7fd6c9"/><stop offset="100%" stop-color="#8ab6f2"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="70" cy="55" rx="33" ry="4" fill="rgba(0,0,0,.08)"/>
+    <path d="M15 42 Q0 30 4 45 Q0 60 15 50 Z" fill="${B}"/>
+    <ellipse cx="70" cy="42" rx="46" ry="24" fill="${bodyFill}"/>
+    <path d="M108 32 Q128 20 132 42 Q128 64 108 52 Z" fill="${B}" opacity=".9"/>
+    <path d="M55 22 Q65 8 78 20 Q68 26 55 22Z" fill="${A}" opacity=".85"/>
+    ${deco}
+    <circle cx="95" cy="36" r="4.5" fill="#2f3a3a"/>
+    <circle cx="96.3" cy="34.7" r="1.4" fill="#fff"/>
+    <path d="M92 48 Q100 52 108 48" stroke="${B}" stroke-width="2" fill="none" opacity=".5"/>
+  </svg>`;
+}
+
+/* ================= BACKDROP RENDER ================= */
+function renderBackdrop(container, loc){
+  container.innerHTML = '';
+  container.style.setProperty('--sky-top', loc.sky[0]);
+  container.style.setProperty('--sky-bottom', loc.sky[1]);
+  container.style.setProperty('--water-top', loc.water[0]);
+  container.style.setProperty('--water-bottom', loc.water[1]);
+  container.style.setProperty('--accent', loc.accent);
+  container.classList.remove('night-mode');
+
+  const sky = document.createElement('div'); sky.className='sky'; container.appendChild(sky);
+  const sun = document.createElement('div'); sun.className='sun'; container.appendChild(sun);
+  const moon = document.createElement('div'); moon.className='moon'; container.appendChild(moon);
+  const overlay = document.createElement('div'); overlay.className='night-overlay'; container.appendChild(overlay);
+
+  for(let i=0;i<10;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.left = randInt(4,96)+'%';
+    s.style.top = randInt(4,34)+'%';
+    s.style.animationDelay = (-randInt(0,3))+'s';
+    container.appendChild(s);
+  }
+
+  for(let i=0;i<3;i++){
+    const c = document.createElement('div');
+    c.className='cloud';
+    const w = randInt(46,86), h=w*0.42;
+    c.style.width=w+'px'; c.style.height=h+'px';
+    c.style.top = randInt(6,26)+'%';
+    c.style.left = randInt(-5,80)+'%';
+    c.style.animation = `waveDrift ${randInt(40,70)}s linear infinite`;
+    container.appendChild(c);
+  }
+
+  if(loc.hills){
+    const hills = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    hills.setAttribute('class','hills');
+    hills.setAttribute('viewBox','0 0 400 60');
+    hills.setAttribute('preserveAspectRatio','none');
+    hills.innerHTML = '<path d="M0 60 Q60 10 140 40 Q220 65 280 20 Q340 0 400 30 L400 60 Z"></path>';
+    container.appendChild(hills);
+  }
+
+  if(loc.birds){
+    for(let i=0;i<2;i++){
+      const b = document.createElement('div');
+      b.className='bird'; b.textContent='〜';
+      b.style.top = randInt(14,30)+'%';
+      b.style.animationDelay = (-randInt(0,20))+'s';
+      b.style.animationDuration = randInt(22,34)+'s';
+      container.appendChild(b);
+    }
+  }
+
+  const water = document.createElement('div'); water.className='water'; container.appendChild(water);
+
+  for(let i=0;i<5;i++){
+    const s = document.createElement('div');
+    s.className='sparkle';
+    s.style.width=s.style.height=randInt(3,6)+'px';
+    s.style.left=randInt(10,90)+'%';
+    s.style.top=(64+randInt(2,22))+'%';
+    s.style.animationDelay=(-randInt(0,4))+'s';
+    container.appendChild(s);
+  }
+
+  if(loc.fireflies){
+    for(let i=0;i<6;i++){
+      const f = document.createElement('div');
+      f.className='firefly';
+      f.style.left=randInt(8,92)+'%';
+      f.style.top=randInt(40,72)+'%';
+      f.style.animationDelay=(-randInt(0,6))+'s';
+      container.appendChild(f);
+    }
+  }
+
+  if(loc.snow){
+    for(let i=0;i<16;i++){
+      const f = document.createElement('div');
+      f.className='snowflake';
+      const size = randInt(3,7);
+      f.style.width=f.style.height=size+'px';
+      f.style.left=randInt(0,98)+'%';
+      f.style.animationDuration = randInt(7,15)+'s';
+      f.style.animationDelay = (-randInt(0,10))+'s';
+      container.appendChild(f);
+    }
+  }
+
+  const waveSvg = `<svg viewBox="0 0 300 26" preserveAspectRatio="none"><path d="M0 13 Q37.5 3 75 13 T150 13 T225 13 T300 13 V26 H0 Z" fill="white"></path></svg>`;
+  const wr1 = document.createElement('div'); wr1.className='wave-row wave1'; wr1.innerHTML = waveSvg+waveSvg; wr1.style.top='60%';
+  const wr2 = document.createElement('div'); wr2.className='wave-row wave2'; wr2.innerHTML = waveSvg+waveSvg; wr2.style.top='66%';
+  container.appendChild(wr1); container.appendChild(wr2);
+
+  const dockWrap = document.createElement('div');
+  dockWrap.style.position='absolute'; dockWrap.style.left='0'; dockWrap.style.right='0';
+  dockWrap.style.bottom='0'; dockWrap.style.height='30%'; dockWrap.style.zIndex='2';
+  let dockSvg = '';
+  if(loc.dock==='pier'){
+    dockSvg = `<svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none">
+      <rect x="0" y="18" width="400" height="16" fill="#7a5a38"/>
+      <rect x="30" y="34" width="12" height="60" fill="#5c4128"/>
+      <rect x="150" y="34" width="12" height="60" fill="#5c4128"/>
+      <rect x="270" y="34" width="12" height="60" fill="#5c4128"/>
+      <rect x="0" y="10" width="400" height="8" fill="#8b6a45"/>
+    </svg>`;
+  } else if(loc.dock==='rocks'){
+    dockSvg = `<svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none">
+      <path d="M0 40 Q40 5 90 30 Q140 10 180 34 L200 100 L0 100 Z" fill="#6b6055"/>
+      <path d="M0 40 Q40 5 90 30 Q140 10 180 34" fill="none" stroke="#4a4238" stroke-width="3" opacity=".5"/>
+    </svg>`;
+  } else {
+    dockSvg = `<svg viewBox="0 0 400 120" width="100%" height="100%" preserveAspectRatio="none">
+      <path d="M120 30 Q200 55 280 30 L268 12 Q200 22 132 12 Z" fill="#c9702b"/>
+      <path d="M120 30 Q200 55 280 30" fill="none" stroke="#9c5620" stroke-width="3"/>
+      <rect x="196" y="-6" width="4" height="26" fill="#8b5a3c"/>
+      <path d="M200 -4 L228 12 L200 16 Z" fill="#fff8ec"/>
+    </svg>`;
+  }
+  dockWrap.innerHTML = dockSvg;
+  container.appendChild(dockWrap);
+
+  if(state.timeOfDay==='night'){ container.classList.add('night-mode'); }
+}
+
+/* ================= AUDIO ================= */
+let actx=null, masterGain=null, musicTimer=null;
+function ensureAudio(){
+  if(!actx){
+    actx = new (window.AudioContext||window.webkitAudioContext)();
+    masterGain = actx.createGain();
+    masterGain.gain.value = 0.0001;
+    masterGain.connect(actx.destination);
+  }
+  if(actx.state==='suspended'){ try{ actx.resume(); }catch(e){} }
+}
+function tone(freq, start, dur, type, gainPeak, dest){
+  const o = actx.createOscillator();
+  const g = actx.createGain();
+  o.type = type||'sine';
+  o.frequency.value = freq;
+  g.gain.setValueAtTime(0.0001, start);
+  g.gain.exponentialRampToValueAtTime(gainPeak, start+0.06);
+  g.gain.exponentialRampToValueAtTime(0.0001, start+dur);
+  o.connect(g); g.connect(dest||masterGain);
+  o.start(start); o.stop(start+dur+0.05);
+}
+const SCALE = [261.6,293.7,329.6,392.0,440.0,523.3,587.3,659.3];
+function scheduleAmbientLoop(){
+  if(!state.musicOn) return;
+  const now = actx.currentTime;
+  playPad(now);
+  const noteCount = randInt(2,4);
+  for(let i=0;i<noteCount;i++){
+    const tt = now + rand(0.5, 7.5);
+    tone(pick(SCALE)*2, tt, rand(1.2,2.2), 'sine', 0.05);
+  }
+  musicTimer = setTimeout(scheduleAmbientLoop, 8000);
+}
+function playPad(now){
+  const root = pick([261.6,220.0,246.9,196.0]);
+  [1,1.25,1.5].forEach((mult)=>{
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type='sine';
+    o.frequency.value = root*mult;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.exponentialRampToValueAtTime(0.035, now+2.5);
+    g.gain.exponentialRampToValueAtTime(0.0001, now+8.5);
+    o.connect(g); g.connect(masterGain);
+    o.start(now); o.stop(now+8.7);
+  });
+}
+function sfxDest(){ return (masterGain && masterGain.gain.value>0.001) ? masterGain : (actx?actx.destination:null); }
+function splashSFX(){
+  if(!actx) return;
+  const now = actx.currentTime;
+  const bufferSize = actx.sampleRate*0.3;
+  const buffer = actx.createBuffer(1,bufferSize,actx.sampleRate);
+  const data = buffer.getChannelData(0);
+  for(let i=0;i<bufferSize;i++){ data[i] = (Math.random()*2-1) * (1-i/bufferSize); }
+  const noise = actx.createBufferSource(); noise.buffer = buffer;
+  const filt = actx.createBiquadFilter(); filt.type='bandpass'; filt.frequency.value=900;
+  const g = actx.createGain(); g.gain.setValueAtTime(0.18, now); g.gain.exponentialRampToValueAtTime(0.0001, now+0.3);
+  noise.connect(filt); filt.connect(g); g.connect(sfxDest());
+  noise.start(now); noise.stop(now+0.3);
+}
+function catchSFX(rarity){
+  if(!actx) return;
+  const now = actx.currentTime;
+  const notes = rarity==='legendary'? [523,659,784,1047] : rarity==='rare' ? [440,554,659] : [392,494];
+  notes.forEach((f,i)=> tone(f, now+i*0.09, 0.5, 'triangle', 0.09, sfxDest()));
+}
+function junkSFX(){
+  if(!actx) return;
+  const now = actx.currentTime;
+  tone(140, now, 0.35, 'square', 0.06, sfxDest());
+  tone(90, now+0.08, 0.3, 'square', 0.05, sfxDest());
+}
+function rewardSFX(){
+  if(!actx) return;
+  const now = actx.currentTime;
+  [392,494,587,784].forEach((f,i)=> tone(f, now+i*0.08, 0.45, 'triangle', 0.08, sfxDest()));
+}
+function setMusic(on){
+  state.musicOn = on;
+  ensureAudio();
+  if(actx.state==='suspended') actx.resume();
+  if(on){
+    masterGain.gain.linearRampToValueAtTime(0.6, actx.currentTime+1.2);
+    if(!musicTimer) scheduleAmbientLoop();
+  } else {
+    masterGain.gain.linearRampToValueAtTime(0.0001, actx.currentTime+0.6);
+    clearTimeout(musicTimer); musicTimer=null;
+  }
+  ['btn-music','btn-music-loc'].forEach(id=>{
+    const el = document.getElementById(id); if(el) el.textContent = on ? '🔊' : '🔈';
+  });
+  saveState();
+  a11yApplyLabels();
+  if(on && screens['screen-game'].classList.contains('active')) startAmbience(state.currentLoc);
+  if(!on) stopAmbience();
+}
+
+/* ================= SCREEN MANAGEMENT ================= */
+const screens = {};
+document.querySelectorAll('.screen').forEach(s=> screens[s.id]=s);
+let lastNonJournalScreen='screen-locations';
+function showScreen(id){
+  if(id!=='screen-journal' && id!=='screen-shop' && id!=='screen-aquarium') lastNonJournalScreen=id;
+  Object.values(screens).forEach(s=> s.classList.remove('active'));
+  screens[id].classList.add('active');
+  a11yAfterScreen(id);
+}
+
+function updateCoinDisplays(){
+  ['coin-count-loc','coin-count-game','coin-count-journal','coin-count-shop','coin-count-aquarium'].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el){ el.textContent = state.coins; const pill=el.parentElement; pill.setAttribute('role','img'); pill.setAttribute('aria-label', A().coins(state.coins)); }
+  });
+}
+
+/* ================= LANGUAGE ================= */
+function cycleLang(){
+  const idx = LANG_ORDER.indexOf(state.lang);
+  state.lang = LANG_ORDER[(idx+1)%LANG_ORDER.length];
+  saveState();
+  applyLanguage();
+}
+function applyLanguage(){
+  document.documentElement.lang = state.lang;
+  document.getElementById('t-title').innerHTML = t('ui.title');
+  document.getElementById('t-subtitle').textContent = t('ui.subtitle');
+  document.getElementById('btn-start').textContent = t('ui.startBtn');
+  document.getElementById('t-locHeading').textContent = t('ui.locHeading');
+  document.getElementById('t-journalTitle').textContent = t('ui.journalTitle');
+  document.getElementById('t-shopTitle').textContent = t('ui.shopTitle');
+  document.getElementById('t-rodsHeading').textContent = t('ui.rodsHeading');
+  document.getElementById('t-baitsHeading').textContent = t('ui.baitsHeading');
+  document.getElementById('t-aquariumTitle').textContent = t('ui.aquariumTitle');
+  document.getElementById('aquarium-empty').textContent = t('ui.aquariumEmpty');
+  document.getElementById('btn-catch-continue').textContent = t('ui.continueBtn');
+  const langLabel = state.lang.toUpperCase();
+  ['btn-lang-loc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent = langLabel; });
+  buildLangRow();
+  buildLocationGrid();
+  if(screens['screen-shop'].classList.contains('active')) buildShop();
+  if(screens['screen-journal'].classList.contains('active')) buildJournal();
+  if(screens['screen-aquarium'].classList.contains('active')) buildAquarium();
+  if(screens['screen-game'].classList.contains('active')){
+    setHint(t('ui.hintIdle'));
+    const cb = document.getElementById('btn-cast');
+    if(castState==='idle') cb.textContent = t('ui.castBtn');
+    updateBuffTag();
+  }
+  updateQuestBanner();
+  a11yApplyLabels();
+}
+function buildLangRow(){
+  const row = document.getElementById('lang-row-title');
+  row.innerHTML='';
+  LANG_ORDER.forEach(code=>{
+    const chip = document.createElement('div');
+    chip.className='lang-chip'+(state.lang===code?' active':'');
+    chip.textContent = code.toUpperCase();
+    chip.addEventListener('click', ()=>{ state.lang=code; saveState(); applyLanguage(); });
+    btnify(chip, A11Y[code].langName);
+    chip.setAttribute('lang', code);
+    chip.setAttribute('aria-pressed', state.lang===code ? 'true' : 'false');
+    row.appendChild(chip);
+  });
+}
+
+/* ================= TITLE ================= */
+renderBackdrop(document.getElementById('bg-title'), LOCATIONS[0]);
+document.getElementById('btn-start').addEventListener('click', ()=>{
+  ensureDaily();
+  renderBackdrop(document.getElementById('bg-locations'), state.currentLoc);
+  updateCoinDisplays();
+  updateQuestBanner();
+  showScreen('screen-locations');
+});
+
+/* ================= DAILY QUEST ================= */
+function ensureDaily(){
+  const today = todayStr();
+  if(!state.quest || state.quest.date!==today){
+    state.quest = {date:today, caught:0, claimed:false};
+    saveState();
+  }
+}
+function updateQuestBanner(){
+  ensureDaily();
+  const qtext = document.getElementById('quest-text');
+  const qstreak = document.getElementById('quest-streak');
+  const qbtn = document.getElementById('quest-claim-btn');
+  const caught = Math.min(state.quest.caught, QUEST_GOAL);
+  qtext.textContent = t('ui.questLabel')(caught, QUEST_GOAL);
+  qstreak.textContent = state.streak.count>0 ? t('ui.streakLabel')(state.streak.count) : '';
+  if(state.quest.claimed){
+    qbtn.textContent = t('ui.claimed'); qbtn.disabled = true;
+  } else if(caught>=QUEST_GOAL){
+    qbtn.textContent = t('ui.claim'); qbtn.disabled = false;
+  } else {
+    qbtn.textContent = t('ui.claim'); qbtn.disabled = true;
+  }
+}
+function registerCatchForQuest(){
+  ensureDaily();
+  if(!state.quest.claimed && state.quest.caught<QUEST_GOAL){
+    state.quest.caught++;
+    if(state.quest.caught===QUEST_GOAL) questJustDone = true;
+    saveState();
+  }
+  updateQuestBanner();
+}
+document.getElementById('quest-claim-btn').addEventListener('click', ()=>{
+  ensureDaily();
+  if(state.quest.claimed || state.quest.caught<QUEST_GOAL) return;
+  const today = state.quest.date;
+  if(state.streak.lastDate && daysBetween(state.streak.lastDate, today)===1){
+    state.streak.count++;
+  } else if(state.streak.lastDate!==today){
+    state.streak.count = 1;
+  }
+  state.streak.lastDate = today;
+  const reward = 30 + state.streak.count*5;
+  state.coins += reward;
+  state.quest.claimed = true;
+  saveState();
+  updateCoinDisplays();
+  updateQuestBanner();
+  ensureAudio(); rewardSFX();
+  announce(A().reward(reward));
+});
+
+/* ================= LOCATIONS ================= */
+function locThumbSVG(loc){
+  return `<svg viewBox="0 0 200 132" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="sg_${loc.id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${loc.sky[0]}"/><stop offset="100%" stop-color="${loc.sky[1]}"/>
+    </linearGradient>
+    <linearGradient id="wg_${loc.id}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${loc.water[0]}"/><stop offset="100%" stop-color="${loc.water[1]}"/>
+    </linearGradient></defs>
+    <rect width="200" height="132" fill="url(#sg_${loc.id})"/>
+    <circle cx="164" cy="26" r="16" fill="rgba(255,246,214,.8)"/>
+    <rect y="76" width="200" height="56" fill="url(#wg_${loc.id})"/>
+    ${loc.hills? `<path d="M0 76 Q40 50 90 68 Q140 84 200 60 L200 76Z" fill="rgba(255,255,255,.18)"/>`:''}
+    ${loc.snow? `<circle cx="40" cy="30" r="2" fill="#fff"/><circle cx="70" cy="46" r="2" fill="#fff"/><circle cx="110" cy="24" r="2" fill="#fff"/>`:''}
+  </svg>`;
+}
+function buildLocationGrid(){
+  const grid = document.getElementById('loc-grid');
+  grid.innerHTML='';
+  LOCATIONS.forEach(loc=>{
+    const card = document.createElement('div');
+    card.className='loc-card';
+    card.innerHTML = `<div class="thumb">${locThumbSVG(loc)}</div><div class="label"><b>${locName(loc.id)}</b><span>${locTag(loc.id)}</span></div>`;
+    card.addEventListener('click', ()=>{
+      state.currentLoc = loc;
+      enterGame(loc);
+    });
+    card.querySelector('.thumb').setAttribute('aria-hidden','true');
+    btnify(card, locName(loc.id)+'. '+locTag(loc.id));
+    grid.appendChild(card);
+  });
+}
+document.getElementById('btn-journal-from-loc').addEventListener('click', openJournal);
+document.getElementById('btn-music-loc').addEventListener('click', ()=> setMusic(!state.musicOn));
+document.getElementById('btn-shop-from-loc').addEventListener('click', openShop);
+document.getElementById('btn-aquarium-from-loc').addEventListener('click', openAquarium);
+document.getElementById('btn-lang-loc').addEventListener('click', cycleLang);
+
+/* ================= GAME ================= */
+let castState = 'idle';
+let biteTimeout=null, reelRAF=null;
+
+function updateBuffTag(){
+  const tag = document.getElementById('buff-tag');
+  if(state.activeBait){
+    const b = BAIT_TYPES.find(x=>x.id===state.activeBait.id);
+    tag.style.display='inline-block';
+    tag.textContent = t('ui.activeBaitTag')(baitInfo(b.key).name, state.activeBait.usesLeft);
+  } else {
+    tag.style.display='none';
+  }
+}
+
+const rodEls = ['line','ripple','bobber','bite-mark'].map(id=> document.getElementById(id));
+function enterGame(loc){
+  const bg = document.getElementById('bg-game');
+  renderBackdrop(bg, loc);
+  rodEls.forEach(el=> bg.appendChild(el));
+  resetRod();
+  updateCoinDisplays();
+  setHint(t('ui.hintIdle'));
+  updateBuffTag();
+  document.getElementById('btn-daynight').textContent = state.timeOfDay==='night' ? '🌙' : '☀️';
+  document.getElementById('bg-game').classList.toggle('night-mode', state.timeOfDay==='night');
+  showScreen('screen-game');
+  describeScene(true);
+  if(state.musicOn){ ensureAudio(); startAmbience(loc); }
+}
+document.getElementById('btn-map').addEventListener('click', ()=>{
+  clearTimeout(biteTimeout); clearTimeout(nibbleTimeout); cancelAnimationFrame(reelRAF); resetRod();
+  stopAmbience();
+  buildLocationGrid();
+  renderBackdrop(document.getElementById('bg-locations'), state.currentLoc);
+  updateQuestBanner();
+  showScreen('screen-locations');
+});
+document.getElementById('btn-journal').addEventListener('click', openJournal);
+document.getElementById('btn-music').addEventListener('click', ()=> setMusic(!state.musicOn));
+document.getElementById('btn-shop').addEventListener('click', openShop);
+document.getElementById('btn-daynight').addEventListener('click', ()=>{
+  state.timeOfDay = state.timeOfDay==='day' ? 'night' : 'day';
+  saveState();
+  document.getElementById('bg-game').classList.toggle('night-mode', state.timeOfDay==='night');
+  document.getElementById('btn-daynight').textContent = state.timeOfDay==='night' ? '🌙' : '☀️';
+  a11yApplyLabels();
+  announce(state.timeOfDay==='night' ? A().nightMsg : A().dayMsg);
+});
+
+function setHint(txt){ document.getElementById('hint-text').textContent = txt; }
+
+function resetRod(){
+  castState='idle';
+  const line=document.getElementById('line'), bobber=document.getElementById('bobber'), bite=document.getElementById('bite-mark');
+  line.style.height='0'; bobber.style.opacity='0'; bobber.classList.remove('bob-idle');
+  bite.classList.remove('show');
+  const btn=document.getElementById('btn-cast');
+  btn.textContent=t('ui.castBtn'); btn.classList.remove('waiting','bite'); btn.disabled=false;
+  document.getElementById('reel-ring').classList.remove('show');
+}
+
+document.getElementById('btn-cast').addEventListener('click', ()=>{
+  ensureAudio();
+  if(castState==='idle'){ startCast(); }
+  else if(castState==='biting'){ resolveReel(); }
+  else if(castState==='waiting'){ announce(A().notYet); }
+});
+
+function startCast(){
+  castState='dropping';
+  const btn=document.getElementById('btn-cast');
+  btn.classList.add('waiting'); btn.textContent=t('ui.waitingBtn');
+  setHint(t('ui.hintDropped'));
+  const line=document.getElementById('line'), bobber=document.getElementById('bobber'), ripple=document.getElementById('ripple');
+  line.style.height = '38%';
+  bobber.style.top='38%'; bobber.style.opacity='1';
+  splashSFX();
+  ripple.style.top='38%'; ripple.classList.remove('play'); void ripple.offsetWidth; ripple.classList.add('play');
+  setTimeout(()=>{ bobber.classList.add('bob-idle'); }, 550);
+
+  const waitFor = rand(2200, 4800);
+  biteTimeout = setTimeout(triggerBite, waitFor);
+  nibbleTimeout = setTimeout(()=>{ if(castState==='waiting'){ nibbleSFX(); setHint(A().nibbleHint); } }, waitFor-1000);
+  castState='waiting';
+  announce(A().cast);
+}
+
+function triggerBite(){
+  if(castState!=='waiting') return;
+  castState='biting';
+  const btn=document.getElementById('btn-cast');
+  btn.classList.remove('waiting'); btn.classList.add('bite'); btn.textContent=t('ui.reelBtn');
+  document.getElementById('bobber').classList.remove('bob-idle');
+  document.getElementById('bobber').style.top='34%';
+  const bite=document.getElementById('bite-mark');
+  bite.style.top='38%'; bite.classList.remove('show'); void bite.offsetWidth; bite.classList.add('show');
+  setHint(t('ui.hintBite'));
+  biteSFX();
+  try{ if(navigator.vibrate) navigator.vibrate([150,80,150]); }catch(e){}
+  announce(A().bite);
+
+  const ring = document.getElementById('reel-ring'); ring.classList.add('show');
+  const fg = document.getElementById('reel-ring-fg');
+  const total = ROD_TIERS[state.rodTier].window + (state.a11yMode ? 4500 : 0);
+  const dash = 150.8;
+  const startT = performance.now();
+  function step(now){
+    if(castState!=='biting') return;
+    const elapsed = now-startT;
+    const remain = Math.max(0, 1-(elapsed/total));
+    fg.setAttribute('stroke-dashoffset', String(dash*(1-remain)));
+    if(elapsed>=total){ missCatch(); return; }
+    reelRAF = requestAnimationFrame(step);
+  }
+  reelRAF = requestAnimationFrame(step);
+}
+
+function missCatch(){
+  castState='idle';
+  cancelAnimationFrame(reelRAF);
+  setHint(t('ui.hintMissed'));
+  resetRod();
+  missSFX();
+  announce(A().missed);
+}
+
+let lastCatchData=null;
+function resolveReel(){
+  cancelAnimationFrame(reelRAF);
+  castState='idle';
+  const isJunk = Math.random() < 0.14;
+  resetRod();
+  if(isJunk){
+    const junkId = pick(JUNK);
+    lastCatchData = {junk:junkId};
+    showCatch(lastCatchData);
+    junkSFX();
+  } else {
+    const species = pickFish();
+    const size = Math.round(rand(species.size[0], species.size[1]));
+    const sizeRatio = (size-species.size[0])/(species.size[1]-species.size[0]||1);
+    const coin = Math.round(species.coin[0] + sizeRatio*(species.coin[1]-species.coin[0]));
+    state.coins += coin;
+    state.journal[species.id] = (state.journal[species.id]||0)+1;
+    if(state.activeBait){
+      state.activeBait.usesLeft--;
+      if(state.activeBait.usesLeft<=0) state.activeBait=null;
+    }
+    saveState();
+    updateCoinDisplays();
+    updateBuffTag();
+    registerCatchForQuest();
+    lastCatchData = {species:species, size:size, coin:coin};
+    showCatch(lastCatchData);
+    catchSFX(species.rarity);
+  }
+}
+
+function showCatch(data){
+  const overlay=document.getElementById('catch-overlay');
+  const rarityTag=document.getElementById('catch-rarity');
+  const art=document.getElementById('catch-art');
+  const name=document.getElementById('catch-name');
+  const size=document.getElementById('catch-size');
+  const coinVal=document.getElementById('catch-coin-val');
+  const flavor=document.getElementById('catch-flavor');
+  if(data.junk){
+    rarityTag.textContent=t('ui.junkCaught');
+    rarityTag.style.background='#9aa39c';
+    art.innerHTML = `<div style="font-size:64px; line-height:110px;">${JUNK_EMOJI[data.junk]}</div>`;
+    name.textContent = junkName(data.junk);
+    size.textContent = '';
+    coinVal.textContent = '+0';
+    flavor.textContent = junkFlavor(data.junk);
+  } else {
+    rarityTag.textContent = rarityLabel(data.species.rarity);
+    rarityTag.style.background = RARITY_COLOR[data.species.rarity];
+    art.innerHTML = fishSVG(data.species,1);
+    name.textContent = fishName(data.species.id);
+    size.textContent = data.size+' cm';
+    coinVal.textContent = '+'+data.coin;
+    flavor.textContent = data.species.rarity==='legendary' ? t('ui.legendaryFlavor') : '';
+  }
+  overlay.classList.add('show');
+  overlay.setAttribute('aria-hidden','false');
+  Object.values(screens).forEach(sc=>{ sc.setAttribute('aria-hidden','true'); sc.inert = true; });
+  let msg = data.junk ? A().junk(junkName(data.junk), junkFlavor(data.junk))
+    : A().caught(fishName(data.species.id), rarityLabel(data.species.rarity), data.size, data.coin, A().fishDesc[data.species.id]||'');
+  if(questJustDone){ msg += ' ' + A().questDone; questJustDone=false; }
+  announce(msg);
+  setTimeout(()=>{ const b=document.getElementById('btn-catch-continue'); if(b) b.focus({preventScroll:true}); }, 120);
+}
+document.getElementById('btn-catch-continue').addEventListener('click', ()=>{
+  const ov = document.getElementById('catch-overlay');
+  ov.classList.remove('show'); ov.setAttribute('aria-hidden','true');
+  setHint(t('ui.hintIdle'));
+  a11yAfterScreen(Object.keys(screens).find(k=>screens[k].classList.contains('active')));
+});
+document.getElementById('btn-catch-photo').addEventListener('click', ()=>{
+  if(lastCatchData){ saveCatchPhoto(lastCatchData); announce(A().photoSaved); }
+});
+
+/* ================= JOURNAL ================= */
+function buildJournal(){
+  const grid = document.getElementById('journal-grid');
+  grid.innerHTML='';
+  grid.setAttribute('role','list');
+  FISH.forEach(sp=>{
+    const caught = state.journal[sp.id]||0;
+    const card = document.createElement('div');
+    card.className = 'jcard'+(caught? '':' locked');
+    card.innerHTML = `<div class="fish-stage">${fishSVG(sp,1)}</div>
+      <b>${caught? fishName(sp.id) : t('ui.unknownFish')}</b>
+      <span>${rarityLabel(sp.rarity)}</span>
+      <div class="count">${caught? ('x'+caught) : t('ui.notCaughtYet')}</div>`;
+    card.querySelector('.fish-stage').setAttribute('aria-hidden','true');
+    card.setAttribute('role','listitem');
+    card.setAttribute('tabindex','0');
+    card.setAttribute('aria-label', caught ? A().jcard(fishName(sp.id), rarityLabel(sp.rarity), caught, A().fishDesc[sp.id]||'') : A().locked(rarityLabel(sp.rarity)));
+    Array.from(card.children).forEach(ch=> ch.setAttribute('aria-hidden','true'));
+    grid.appendChild(card);
+  });
+}
+function openJournal(){
+  renderBackdrop(document.getElementById('bg-journal'), state.currentLoc);
+  buildJournal();
+  updateCoinDisplays();
+  showScreen('screen-journal');
+}
+document.getElementById('btn-journal-back').addEventListener('click', ()=> showScreen(lastNonJournalScreen));
+
+/* ================= SHOP ================= */
+function rodCoinSVG(){
+  return `<svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg>`;
+}
+function buildShop(){
+  const rodGrid = document.getElementById('rod-grid');
+  rodGrid.innerHTML='';
+  ROD_TIERS.forEach(rod=>{
+    const info = rodInfo(rod.key);
+    const owned = state.ownedRods.includes(rod.id);
+    const equipped = state.rodTier===rod.id;
+    const card = document.createElement('div');
+    card.className='shop-card';
+    let btnHtml;
+    if(equipped){
+      btnHtml = `<button class="shop-btn equipped" disabled>${t('ui.equipped')}</button>`;
+    } else if(owned){
+      btnHtml = `<button class="shop-btn owned" data-equip="${rod.id}">${t('ui.equip')}</button>`;
+    } else {
+      btnHtml = `<div class="coin-cost">${rodCoinSVG()}<span>${rod.cost}</span></div><button class="shop-btn" data-buy-rod="${rod.id}">${t('ui.buy')}</button>`;
+    }
+    card.innerHTML = `<div class="shop-icon" aria-hidden="true">🎣</div><div class="shop-info"><b>${info.name}</b><div class="desc">${info.desc}</div></div><div class="shop-action">${btnHtml}</div>`;
+    const rb = card.querySelector('[data-buy-rod]'); if(rb) rb.setAttribute('aria-label', A().buyLabel(info.name, rod.cost));
+    const eb = card.querySelector('[data-equip]'); if(eb) eb.setAttribute('aria-label', t('ui.equip')+': '+info.name);
+    const qb = card.querySelector('.equipped'); if(qb) qb.setAttribute('aria-label', info.name+', '+t('ui.equipped'));
+    card.querySelectorAll('.coin-cost').forEach(c=> c.setAttribute('aria-hidden','true'));
+    rodGrid.appendChild(card);
+  });
+  rodGrid.querySelectorAll('[data-buy-rod]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = Number(btn.getAttribute('data-buy-rod'));
+      const rod = ROD_TIERS[id];
+      if(state.coins>=rod.cost){
+        state.coins -= rod.cost;
+        state.ownedRods.push(id);
+        state.rodTier = id;
+        saveState(); updateCoinDisplays(); buildShop();
+        ensureAudio(); rewardSFX();
+        announce(A().bought(rodInfo(rod.key).name));
+      } else {
+        announce(A().noCoins(rod.cost - state.coins));
+      }
+    });
+  });
+  rodGrid.querySelectorAll('[data-equip]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      state.rodTier = Number(btn.getAttribute('data-equip'));
+      saveState(); buildShop();
+      announce(A().equippedMsg(rodInfo(ROD_TIERS[state.rodTier].key).name));
+    });
+  });
+
+  const baitGrid = document.getElementById('bait-grid');
+  baitGrid.innerHTML='';
+  BAIT_TYPES.forEach(bait=>{
+    const info = baitInfo(bait.key);
+    const active = state.activeBait && state.activeBait.id===bait.id;
+    const card = document.createElement('div');
+    card.className='shop-card';
+    let btnHtml;
+    if(active){
+      btnHtml = `<div class="coin-cost">${t('ui.usesLeft')(state.activeBait.usesLeft)}</div><button class="shop-btn equipped" disabled>${t('ui.equipped')}</button>`;
+    } else {
+      btnHtml = `<div class="coin-cost">${rodCoinSVG()}<span>${bait.cost}</span></div><button class="shop-btn" data-buy-bait="${bait.id}">${t('ui.buy')}</button>`;
+    }
+    card.innerHTML = `<div class="shop-icon" aria-hidden="true">🪱</div><div class="shop-info"><b>${info.name}</b><div class="desc">${info.desc}</div></div><div class="shop-action">${btnHtml}</div>`;
+    const bb = card.querySelector('[data-buy-bait]'); if(bb) bb.setAttribute('aria-label', A().buyLabel(info.name, bait.cost));
+    const ab = card.querySelector('.equipped'); if(ab) ab.setAttribute('aria-label', info.name+', '+t('ui.usesLeft')(state.activeBait.usesLeft));
+    card.querySelectorAll('.coin-cost').forEach(c=> c.setAttribute('aria-hidden','true'));
+    baitGrid.appendChild(card);
+  });
+  baitGrid.querySelectorAll('[data-buy-bait]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const id = btn.getAttribute('data-buy-bait');
+      const bait = BAIT_TYPES.find(b=>b.id===id);
+      if(state.coins>=bait.cost){
+        state.coins -= bait.cost;
+        state.activeBait = {id:bait.id, usesLeft:bait.uses};
+        saveState(); updateCoinDisplays(); buildShop(); updateBuffTag();
+        ensureAudio(); rewardSFX();
+        announce(A().bought(baitInfo(bait.key).name));
+      } else {
+        announce(A().noCoins(bait.cost - state.coins));
+      }
+    });
+  });
+}
+function openShop(){
+  renderBackdrop(document.getElementById('bg-shop'), state.currentLoc);
+  buildShop();
+  updateCoinDisplays();
+  showScreen('screen-shop');
+}
+document.getElementById('btn-shop-back').addEventListener('click', ()=> showScreen(lastNonJournalScreen));
+
+/* ================= AQUARIUM ================= */
+function buildAquarium(){
+  const wrap = document.getElementById('aquarium-jar');
+  const gloss = wrap.querySelector('.gloss');
+  wrap.innerHTML='';
+  if(gloss) wrap.appendChild(gloss); else { const g=document.createElement('div'); g.className='gloss'; wrap.appendChild(g); }
+  const speciesCaught = FISH.filter(f=>state.journal[f.id]);
+  wrap.setAttribute('role','img');
+  wrap.setAttribute('aria-label', speciesCaught.length ? A().aquariumList(speciesCaught.map(f=>fishName(f.id)).join(', ')) : t('ui.aquariumEmpty'));
+  const emptyMsg = document.getElementById('aquarium-empty');
+  if(!speciesCaught.length){
+    emptyMsg.style.display='block';
+  } else {
+    emptyMsg.style.display='none';
+    speciesCaught.forEach(sp=>{
+      const el=document.createElement('div');
+      el.className='aq-fish';
+      el.style.animationDuration = (6+Math.random()*6)+'s';
+      el.style.animationDelay = (-Math.random()*8)+'s';
+      el.style.top = (12+Math.random()*62)+'%';
+      el.innerHTML = fishSVG(sp, 0.55);
+      wrap.appendChild(el);
+    });
+  }
+}
+function openAquarium(){
+  renderBackdrop(document.getElementById('bg-aquarium'), state.currentLoc);
+  buildAquarium();
+  updateCoinDisplays();
+  showScreen('screen-aquarium');
+}
+document.getElementById('btn-aquarium-back').addEventListener('click', ()=> showScreen(lastNonJournalScreen));
+
+/* ================= PHOTO MODE ================= */
+function roundRectPath(ctx,x,y,w,h,r){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function svgToImage(svgStr){
+  return new Promise((resolve,reject)=>{
+    const img = new Image();
+    const svg64 = btoa(unescape(encodeURIComponent(svgStr)));
+    img.onload=()=>resolve(img);
+    img.onerror=reject;
+    img.src='data:image/svg+xml;base64,'+svg64;
+  });
+}
+async function saveCatchPhoto(data){
+  const canvas=document.createElement('canvas'); canvas.width=640; canvas.height=420;
+  const ctx=canvas.getContext('2d');
+  const loc=state.currentLoc;
+  const skyGrad=ctx.createLinearGradient(0,0,0,260);
+  skyGrad.addColorStop(0,loc.sky[0]); skyGrad.addColorStop(1,loc.sky[1]);
+  ctx.fillStyle=skyGrad; ctx.fillRect(0,0,640,260);
+  ctx.beginPath(); ctx.fillStyle='rgba(255,246,214,.85)'; ctx.arc(540,70,48,0,Math.PI*2); ctx.fill();
+  const waterGrad=ctx.createLinearGradient(0,240,0,420);
+  waterGrad.addColorStop(0,loc.water[0]); waterGrad.addColorStop(1,loc.water[1]);
+  ctx.fillStyle=waterGrad; ctx.fillRect(0,240,640,180);
+  try{
+    if(data.junk){
+      ctx.font='120px serif'; ctx.textAlign='center'; ctx.fillText(JUNK_EMOJI[data.junk], 320, 260);
+    } else {
+      const img = await svgToImage(fishSVG(data.species,1));
+      ctx.drawImage(img, 190, 120, 260, 172);
+    }
+  }catch(e){}
+  ctx.fillStyle='rgba(255,253,247,.95)';
+  roundRectPath(ctx, 40, 330, 560, 68, 18); ctx.fill();
+  ctx.fillStyle='#2f3a3a'; ctx.textAlign='left'; ctx.font='700 22px sans-serif';
+  const title = data.junk? junkName(data.junk) : fishName(data.species.id);
+  ctx.fillText(title, 58, 362);
+  ctx.font='600 14px sans-serif'; ctx.fillStyle='#6b7a76';
+  const sub = data.junk? t('ui.junkCaught') : (data.size+' cm  •  +'+data.coin);
+  ctx.fillText(sub, 58, 384);
+  ctx.textAlign='right'; ctx.font='700 26px sans-serif'; ctx.fillStyle='#e8b93f';
+  ctx.fillText('🎣', 566, 372);
+  const url = canvas.toDataURL('image/png');
+  const a=document.createElement('a');
+  a.href=url; a.download=(title.replace(/[^a-zA-Z0-9ığüşöçİĞÜŞÖÇ]+/g,'_'))+'.png';
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ================= ERİŞİLEBİLİRLİK (görme engelli oyuncular için) ================= */
+let questJustDone = false;
+let nibbleTimeout = null;
+
+const A11Y = {
+  tr:{
+    langName:'Türkçe',
+    badge:'Görme engelliler de oynayabilir',
+    mode:'Sesli Oyun Modu', modeHint:'Balık vurunca çekmek için daha uzun süre',
+    narrator:'Konuşan Anlatıcı', narratorHint:'VoiceOver kullanmıyorsan aç, oyun sana konuşsun',
+    modeOnMsg:'Sesli oyun modu açık. Balık vurunca çekmek için bolca vaktin var. Sesler de açıldı.',
+    modeOffMsg:'Sesli oyun modu kapalı.',
+    narratorOnMsg:'Merhaba! Ben anlatıcın. Oyunda olan her şeyi sana söyleyeceğim.',
+    narratorOffMsg:'Anlatıcı kapalı.',
+    langBtn:(name)=>'Dil: '+name+'. Değiştirmek için dokun',
+    shop:'Balıkçı dükkanı', aquarium:'Akvaryumum', journal:'Balık defterim',
+    musicOn:'Ses ve müzik açık. Kapatmak için dokun', musicOff:'Ses ve müzik kapalı. Açmak için dokun',
+    map:'Yer değiştir', day:'Şu an gündüz. Geceye geçmek için dokun', night:'Şu an gece. Gündüze geçmek için dokun',
+    close:'Kapat, geri dön', photo:'Fotoğrafını kaydet', listen:'Etrafı dinle, bulunduğun yeri anlat',
+    coins:(n)=>n+' gümüş para',
+    cast:'Oltayı attın, şıp! Sabırla bekle. Balık vurunca zil çalacak.',
+    nibbleHint:'Bir balık yemi kokluyor… hazır ol!',
+    notYet:'Daha balık vurmadı. Biraz bekle, zil sesini dinle.',
+    bite:'Balık vurdu! Hemen ÇEK düğmesine dokun!',
+    missed:'Eyvah, balık kaçtı! Hiç dert değil, oltayı yeniden at.',
+    caught:(name,rarity,size,coin,desc)=>'Yaşasın! '+name+' yakaladın! '+rarity+', '+size+' santim. '+desc+' '+coin+' gümüş para kazandın.',
+    junk:(name,flavor)=>'Hımm, bu bir balık değil: '+name+'. '+flavor,
+    enter:(name,desc)=>name+'. '+desc,
+    castHelp:'Oltayı At düğmesine dokun.',
+    questDone:'Günlük görevi tamamladın! Haritaya dönüp ödülünü alabilirsin.',
+    reward:(n)=>'Harika! Ödülün: '+n+' gümüş para!',
+    bought:(name)=>name+' artık senin!', equippedMsg:(name)=>name+' elinde.',
+    noCoins:(need)=>'Paran biraz eksik. '+need+' gümüş para daha lazım. Balık tutmaya devam!',
+    buyLabel:(name,cost)=>name+' satın al, '+cost+' gümüş para',
+    nightMsg:'Gece oldu. Ay doğdu, yıldızlar parlıyor. Ay Işığı Alabalığı ortaya çıkabilir.',
+    dayMsg:'Sabah oldu. Güneş parlıyor. Gökkuşağı Balığı ortaya çıkabilir.',
+    aquariumList:(list)=>'Akvaryumunda yüzen balıklar: '+list,
+    locked:(rarity)=>'Henüz yakalanmadı. '+rarity+' bir balık.',
+    jcard:(name,rarity,count,desc)=>name+'. '+rarity+'. '+count+' kez yakaladın. '+desc,
+    photoSaved:'Fotoğraf kaydedildi.',
+    locDesc:{
+      iskele:'Ahşap bir iskelenin ucunda oturuyorsun. Su, tahtalara usulca çarpıyor. Güneş sırtını ısıtıyor, uzakta martılar sesleniyor. Burada pek çok yaygın balık yaşar.',
+      kayalik:'Büyük, kaygan kayaların üstündesin. Dalgalar kayalara çarpıp köpürüyor, yüzüne tuzlu damlalar sıçrıyor. Martılar tepende dönüyor. Su burada derin ve serin.',
+      gunbatimi:'Küçük bir kayıktasın, kayık dalgalarla yavaşça sallanıyor. Güneş batıyor, hava ılık. Uzaktan bir şamandıranın çanı duyuluyor.',
+      sisli:'Ormanın içinde sessiz bir gölün kıyısındasın. Hava serin ve nemli, çam kokuyor. Cırcır böcekleri ötüyor, ateş böcekleri etrafında uçuşuyor.',
+      kis:'Karlı bir gölün kıyısındasın. Rüzgâr hafifçe esiyor, burnun üşüyor. Kar taneleri eldivenlerine konuyor. Bu buzlu suda yalnızca buraya özgü balıklar yaşar.'
+    },
+    fishDesc:{
+      sazan_yavru:'Küçük, tombul ve altın kahverengi. Pulları yuvarlak ve pürüzsüz.',
+      levrek:'Yeşilimsi bir balık, sırtı çizgili. Sırt yüzgeci küçük dikenler gibi.',
+      sudak:'İnce uzun, gümüş gibi parlayan bir balık. Çok hızlı yüzer.',
+      alabalik:'Kahverengi ve benek benek. Temiz, serin suları sever.',
+      yayin:'Gri ve kaygan. Ağzının iki yanında kedi bıyığına benzeyen uzun bıyıkları var.',
+      mercan_sazan:'Turuncu beyaz lekeli. Kocaman yüzgeçleri tül gibi dalgalanıyor.',
+      ay_isigi:'Mavi gümüş renkli, ay ışığında parıldıyor. Yalnızca geceleri çıkar.',
+      gokkusagi:'Pulları gökkuşağının bütün renkleriyle parlıyor. Yalnızca gündüz çıkar.',
+      altin_sazan:'Altın gibi sapsarı ve parıl parıl. Çok ama çok ender bir balık!',
+      buz_alabaligi:'Buz mavisi, üstü beyaz benekli. Soğuk sularda yaşar.',
+      buzul_inci:'İnci gibi bembeyaz ve ışıl ışıl. Kış Gölü\'nün en gizemli balığı!'
+    }
+  },
+  en:{
+    langName:'English',
+    badge:'Playable for blind and low-vision players',
+    mode:'Audio Play Mode', modeHint:'More time to reel in when a fish bites',
+    narrator:'Talking Narrator', narratorHint:'Turn on if you do not use VoiceOver, the game will talk to you',
+    modeOnMsg:'Audio play mode is on. You have plenty of time to reel in. Sounds are on too.',
+    modeOffMsg:'Audio play mode is off.',
+    narratorOnMsg:'Hello! I am your narrator. I will tell you everything that happens in the game.',
+    narratorOffMsg:'Narrator is off.',
+    langBtn:(name)=>'Language: '+name+'. Tap to change',
+    shop:'Fishing shop', aquarium:'My aquarium', journal:'My fish journal',
+    musicOn:'Sound and music on. Tap to turn off', musicOff:'Sound and music off. Tap to turn on',
+    map:'Change place', day:'It is daytime. Tap to switch to night', night:'It is night. Tap to switch to day',
+    close:'Close, go back', photo:'Save a photo', listen:'Listen around, describe this place',
+    coins:(n)=>n+' silver coins',
+    cast:'You cast your line, splash! Wait patiently. A bell will ring when a fish bites.',
+    nibbleHint:'A fish is sniffing the bait… get ready!',
+    notYet:'No bite yet. Wait a little and listen for the bell.',
+    bite:'A fish is biting! Tap REEL now!',
+    missed:'Oh no, it got away! No worries, cast again.',
+    caught:(name,rarity,size,coin,desc)=>'Hooray! You caught a '+name+'! '+rarity+', '+size+' centimetres. '+desc+' You earned '+coin+' silver coins.',
+    junk:(name,flavor)=>'Hmm, that is not a fish: '+name+'. '+flavor,
+    enter:(name,desc)=>name+'. '+desc,
+    castHelp:'Tap the Cast Line button.',
+    questDone:'You finished the daily quest! Go back to the map to claim your reward.',
+    reward:(n)=>'Great! Your reward: '+n+' silver coins!',
+    bought:(name)=>name+' is yours now!', equippedMsg:(name)=>'You are holding the '+name+'.',
+    noCoins:(need)=>'Not quite enough coins. You need '+need+' more. Keep fishing!',
+    buyLabel:(name,cost)=>'Buy '+name+', '+cost+' silver coins',
+    nightMsg:'Night has fallen. The moon is up and the stars are shining. The Moonlight Trout may appear.',
+    dayMsg:'Good morning! The sun is shining. The Rainbow Fish may appear.',
+    aquariumList:(list)=>'Fish swimming in your aquarium: '+list,
+    locked:(rarity)=>'Not caught yet. A '+rarity+' fish.',
+    jcard:(name,rarity,count,desc)=>name+'. '+rarity+'. Caught '+count+' times. '+desc,
+    photoSaved:'Photo saved.',
+    locDesc:{
+      iskele:'You are sitting at the end of a wooden pier. Water laps gently against the boards. The sun warms your back and seagulls call in the distance. Lots of common fish live here.',
+      kayalik:'You are standing on big, slippery rocks. Waves crash and foam against them, and salty drops splash your face. Seagulls circle above. The water here is deep and cool.',
+      gunbatimi:'You are in a little boat, rocking slowly on the waves. The sun is setting and the air is warm. A buoy bell rings far away.',
+      sisli:'You are by a quiet lake deep in the forest. The air is cool and damp and smells of pine. Crickets chirp and fireflies dance around you.',
+      kis:'You are on the shore of a snowy lake. A gentle wind blows and your nose feels cold. Snowflakes land on your gloves. Only special fish live in this icy water.'
+    },
+    fishDesc:{
+      sazan_yavru:'Small, chubby and golden brown, with smooth round scales.',
+      levrek:'A greenish fish with stripes on its back and a spiky back fin.',
+      sudak:'Long and slim, shining like silver. It swims very fast.',
+      alabalik:'Brown and covered in spots. It loves clean, cool water.',
+      yayin:'Grey and slippery, with long whiskers like a cat on both sides of its mouth.',
+      mercan_sazan:'Orange with white patches. Its huge fins flow like silk.',
+      ay_isigi:'Blue and silver, glowing in the moonlight. It only comes out at night.',
+      gokkusagi:'Its scales shine with every colour of the rainbow. It only comes out in the day.',
+      altin_sazan:'Bright yellow like gold and very sparkly. A very, very rare fish!',
+      buz_alabaligi:'Ice blue with white spots. It lives in cold water.',
+      buzul_inci:'Pearly white and glittering. The most mysterious fish of the Winter Lake!'
+    }
+  },
+  es:{
+    langName:'Español',
+    badge:'Accesible para personas ciegas',
+    mode:'Modo de juego por sonido', modeHint:'Más tiempo para tirar cuando pica un pez',
+    narrator:'Narrador parlante', narratorHint:'Actívalo si no usas VoiceOver, el juego te hablará',
+    modeOnMsg:'Modo de juego por sonido activado. Tienes mucho tiempo para tirar. El sonido también está activado.',
+    modeOffMsg:'Modo de juego por sonido desactivado.',
+    narratorOnMsg:'¡Hola! Soy tu narrador. Te contaré todo lo que pase en el juego.',
+    narratorOffMsg:'Narrador desactivado.',
+    langBtn:(name)=>'Idioma: '+name+'. Toca para cambiar',
+    shop:'Tienda de pesca', aquarium:'Mi acuario', journal:'Mi diario de peces',
+    musicOn:'Sonido y música activados. Toca para apagar', musicOff:'Sonido y música apagados. Toca para activar',
+    map:'Cambiar de lugar', day:'Es de día. Toca para pasar a la noche', night:'Es de noche. Toca para pasar al día',
+    close:'Cerrar, volver', photo:'Guardar una foto', listen:'Escuchar alrededor, describir este lugar',
+    coins:(n)=>n+' monedas de plata',
+    cast:'¡Lanzaste la caña, plof! Espera con paciencia. Sonará una campana cuando pique un pez.',
+    nibbleHint:'Un pez está oliendo el cebo… ¡prepárate!',
+    notYet:'Todavía no pica. Espera un poco y escucha la campana.',
+    bite:'¡Un pez está picando! ¡Toca TIRAR ya!',
+    missed:'¡Oh, se escapó! No pasa nada, lanza otra vez.',
+    caught:(name,rarity,size,coin,desc)=>'¡Bravo! ¡Pescaste: '+name+'! '+rarity+', '+size+' centímetros. '+desc+' Ganaste '+coin+' monedas de plata.',
+    junk:(name,flavor)=>'Mmm, esto no es un pez: '+name+'. '+flavor,
+    enter:(name,desc)=>name+'. '+desc,
+    castHelp:'Toca el botón Lanzar Caña.',
+    questDone:'¡Completaste la misión diaria! Vuelve al mapa para recoger tu premio.',
+    reward:(n)=>'¡Genial! Tu premio: '+n+' monedas de plata.',
+    bought:(name)=>'¡'+name+' ya es tuyo!', equippedMsg:(name)=>'Tienes en la mano: '+name+'.',
+    noCoins:(need)=>'Te faltan monedas. Necesitas '+need+' más. ¡Sigue pescando!',
+    buyLabel:(name,cost)=>'Comprar '+name+', '+cost+' monedas de plata',
+    nightMsg:'Se hizo de noche. Salió la luna y brillan las estrellas. Puede aparecer la Trucha de Luz de Luna.',
+    dayMsg:'¡Buenos días! Brilla el sol. Puede aparecer el Pez Arcoíris.',
+    aquariumList:(list)=>'Peces que nadan en tu acuario: '+list,
+    locked:(rarity)=>'Todavía no pescado. Un pez '+rarity+'.',
+    jcard:(name,rarity,count,desc)=>name+'. '+rarity+'. Pescado '+count+' veces. '+desc,
+    photoSaved:'Foto guardada.',
+    locDesc:{
+      iskele:'Estás sentado al final de un muelle de madera. El agua golpea suavemente las tablas. El sol te calienta la espalda y a lo lejos cantan las gaviotas. Aquí viven muchos peces comunes.',
+      kayalik:'Estás sobre grandes rocas resbaladizas. Las olas rompen y hacen espuma, y gotas saladas te salpican la cara. Las gaviotas vuelan en círculos. El agua aquí es profunda y fresca.',
+      gunbatimi:'Estás en una barquita que se mece despacio con las olas. El sol se pone y el aire es templado. A lo lejos suena la campana de una boya.',
+      sisli:'Estás junto a un lago tranquilo en medio del bosque. El aire es fresco y húmedo y huele a pino. Cantan los grillos y las luciérnagas bailan a tu alrededor.',
+      kis:'Estás a la orilla de un lago nevado. Sopla un viento suave y se te enfría la nariz. Los copos de nieve caen sobre tus guantes. En esta agua helada solo viven peces especiales.'
+    },
+    fishDesc:{
+      sazan_yavru:'Pequeño, regordete y de color marrón dorado, con escamas redondas y lisas.',
+      levrek:'Un pez verdoso con rayas en el lomo y una aleta con pinchitos.',
+      sudak:'Largo y delgado, brilla como la plata. Nada muy rápido.',
+      alabalik:'Marrón y lleno de manchitas. Le encanta el agua limpia y fresca.',
+      yayin:'Gris y resbaladizo, con bigotes largos como los de un gato.',
+      mercan_sazan:'Naranja con manchas blancas. Sus grandes aletas ondean como un velo.',
+      ay_isigi:'Azul plateado, brilla a la luz de la luna. Solo sale de noche.',
+      gokkusagi:'Sus escamas brillan con todos los colores del arcoíris. Solo sale de día.',
+      altin_sazan:'Amarillo como el oro y muy brillante. ¡Un pez rarísimo!',
+      buz_alabaligi:'Azul hielo con manchas blancas. Vive en aguas frías.',
+      buzul_inci:'Blanco como una perla y resplandeciente. ¡El pez más misterioso del Lago de Invierno!'
+    }
+  }
+};
+function A(){ return A11Y[state.lang] || A11Y.tr; }
+
+/* Ekran okuyucuya ve (açıksa) anlatıcıya mesaj gönder */
+function announce(msg, polite){
+  if(!msg) return;
+  const el = document.getElementById(polite ? 'sr-polite' : 'sr-live');
+  if(el){
+    el.textContent = '';
+    clearTimeout(el._clr);
+    setTimeout(()=>{ el.textContent = msg; }, 60);
+    // Eski duyurular, parmakla gezinirken karşına çıkmasın
+    el._clr = setTimeout(()=>{ el.textContent = ''; }, 60 + Math.max(7000, msg.length*90));
+  }
+  speakOut(msg);
+}
+const SPEECH_LANG = {tr:'tr-TR', en:'en-US', es:'es-ES'};
+function speakOut(msg){
+  if(!state.narrator || !('speechSynthesis' in window)) return;
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(msg);
+    u.lang = SPEECH_LANG[state.lang] || 'tr-TR';
+    u.rate = 0.95; u.pitch = 1.1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* div'i gerçek düğme gibi davranır hale getir */
+function btnify(el, label){
+  if(!el) return;
+  if(el.tagName !== 'BUTTON'){
+    el.setAttribute('role','button');
+    el.setAttribute('tabindex','0');
+    if(!el._kb){
+      el._kb = true;
+      el.addEventListener('keydown', (e)=>{
+        if(e.key==='Enter' || e.key===' '){ e.preventDefault(); el.click(); }
+      });
+    }
+  }
+  if(label) el.setAttribute('aria-label', label);
+}
+
+function a11yApplyLabels(){
+  const a = A();
+  btnify(document.getElementById('btn-lang-loc'), a.langBtn(a.langName));
+  ['btn-shop-from-loc','btn-shop'].forEach(id=> btnify(document.getElementById(id), a.shop));
+  btnify(document.getElementById('btn-aquarium-from-loc'), a.aquarium);
+  ['btn-journal-from-loc','btn-journal'].forEach(id=> btnify(document.getElementById(id), a.journal));
+  ['btn-music-loc','btn-music'].forEach(id=> btnify(document.getElementById(id), state.musicOn ? a.musicOn : a.musicOff));
+  btnify(document.getElementById('btn-map'), a.map);
+  btnify(document.getElementById('btn-listen'), a.listen);
+  btnify(document.getElementById('btn-daynight'), state.timeOfDay==='night' ? a.night : a.day);
+  ['btn-journal-back','btn-shop-back','btn-aquarium-back'].forEach(id=> btnify(document.getElementById(id), a.close));
+  btnify(document.getElementById('btn-catch-photo'), a.photo);
+  const dn = document.getElementById('btn-daynight'); if(dn) dn.removeAttribute('title');
+  const set = (id, txt)=>{ const el=document.getElementById(id); if(el) el.textContent = txt; };
+  set('t-a11yBadge', a.badge);
+  set('t-a11yMode', a.mode); set('t-a11yModeHint', a.modeHint);
+  set('t-narrator', a.narrator); set('t-narratorHint', a.narratorHint);
+  const m = document.getElementById('btn-a11y-mode'); if(m) m.setAttribute('aria-pressed', state.a11yMode ? 'true':'false');
+  const n = document.getElementById('btn-narrator'); if(n) n.setAttribute('aria-pressed', state.narrator ? 'true':'false');
+  // Başlıktaki emoji ve satır sonu okunmasın
+  const title = document.getElementById('t-title');
+  if(title) title.setAttribute('aria-label', title.textContent.replace(/[^\p{L}\p{N}\s]/gu,'').replace(/\s+/g,' ').trim());
+  // Süs SVG'leri (para simgeleri vb.) gizle
+  document.querySelectorAll('svg.coin-icon').forEach(sv=> sv.setAttribute('aria-hidden','true'));
+}
+
+/* Görünmeyen ekranlar okunmasın, odak yeni ekrana gitsin */
+function a11yAfterScreen(id, noFocus){
+  if(!id || !screens[id]) return;
+  Object.keys(screens).forEach(k=>{
+    const on = (k===id);
+    screens[k].setAttribute('aria-hidden', on ? 'false' : 'true');
+    screens[k].inert = !on;
+  });
+  if(noFocus) return;
+  setTimeout(()=>{
+    let target;
+    if(id==='screen-game') target = document.getElementById('btn-cast');
+    else { target = screens[id].querySelector('h3, [role="heading"]'); if(target) target.setAttribute('tabindex','-1'); }
+    if(target) target.focus({preventScroll:true});
+  }, 350);
+}
+
+/* Bulunduğun yeri betimle */
+let sceneTimer = null;
+function describeScene(entering){
+  const loc = state.currentLoc;
+  const a = A();
+  const desc = a.locDesc[loc.id] || '';
+  const card = document.getElementById('scene-card');
+  document.getElementById('scene-name').textContent = locName(loc.id);
+  document.getElementById('scene-desc').textContent = desc;
+  card.classList.add('show');
+  clearTimeout(sceneTimer);
+  sceneTimer = setTimeout(()=> card.classList.remove('show'), 9000);
+  let msg = a.enter(locName(loc.id), desc);
+  if(state.timeOfDay==='night') msg += ' ' + a.nightMsg.split('. ')[0] + '.';
+  if(entering) msg += ' ' + a.castHelp;
+  // Odak düğmeye gidince VoiceOver önce düğmeyi okur, ardından bu betimlemeyi.
+  announce(msg, entering);
+}
+
+/* ----- Yeni ses işaretleri ----- */
+function nibbleSFX(){
+  if(!actx) return;
+  const now = actx.currentTime, d = sfxDest();
+  tone(620, now, 0.12, 'sine', 0.09, d);
+  tone(660, now+0.22, 0.12, 'sine', 0.09, d);
+}
+function biteSFX(){
+  if(!actx) return;
+  const now = actx.currentTime, d = sfxDest();
+  splashSFX();
+  tone(988, now+0.02, 0.5, 'triangle', 0.16, d);
+  tone(1319, now+0.16, 0.6, 'triangle', 0.16, d);
+  tone(988, now+0.42, 0.5, 'triangle', 0.12, d);
+}
+function missSFX(){
+  if(!actx) return;
+  const now = actx.currentTime, d = sfxDest();
+  tone(440, now, 0.3, 'sine', 0.08, d);
+  tone(370, now+0.18, 0.3, 'sine', 0.08, d);
+  tone(294, now+0.36, 0.5, 'sine', 0.08, d);
+}
+
+/* ----- Her yerin kendine özgü ortam sesi ----- */
+let ambNodes = [], ambTimer = null, noiseBuf = null;
+function getNoise(){
+  if(noiseBuf) return noiseBuf;
+  const len = actx.sampleRate*2;
+  noiseBuf = actx.createBuffer(1, len, actx.sampleRate);
+  const d = noiseBuf.getChannelData(0);
+  for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
+  return noiseBuf;
+}
+function stopAmbience(){
+  ambNodes.forEach(n=>{ try{ n.stop(); }catch(e){} });
+  ambNodes = []; clearTimeout(ambTimer); ambTimer = null;
+}
+function startAmbience(loc){
+  stopAmbience();
+  if(!actx || !state.musicOn || !loc) return;
+  const id = loc.id;
+  // Su / dalga sesi
+  const src = actx.createBufferSource(); src.buffer = getNoise(); src.loop = true;
+  const f = actx.createBiquadFilter(); f.type = 'lowpass';
+  f.frequency.value = id==='kayalik' ? 1100 : id==='kis' ? 380 : 520;
+  const g = actx.createGain(); g.gain.value = id==='kayalik' ? 0.07 : 0.05;
+  const lfo = actx.createOscillator(); lfo.frequency.value = id==='kayalik' ? 0.16 : 0.09;
+  const lg = actx.createGain(); lg.gain.value = 0.035;
+  lfo.connect(lg); lg.connect(g.gain);
+  src.connect(f); f.connect(g); g.connect(masterGain);
+  src.start(); lfo.start();
+  ambNodes.push(src, lfo);
+  function tick(){
+    if(!state.musicOn || !actx) return;
+    const now = actx.currentTime;
+    if(id==='iskele' || id==='kayalik') gullCall(now);
+    else if(id==='sisli') crickets(now);
+    else if(id==='gunbatimi') buoyBell(now);
+    else if(id==='kis') windGust(now);
+    ambTimer = setTimeout(tick, rand(3500, 8000));
+  }
+  ambTimer = setTimeout(tick, 1500);
+}
+function gullCall(now){
+  const calls = randInt(2,3);
+  for(let i=0;i<calls;i++){
+    const t0 = now + i*0.32;
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(1500, t0);
+    o.frequency.exponentialRampToValueAtTime(900, t0+0.26);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.025, t0+0.04);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0+0.28);
+    o.connect(g); g.connect(masterGain); o.start(t0); o.stop(t0+0.3);
+  }
+}
+function crickets(now){
+  const groups = randInt(2,4);
+  for(let gi=0; gi<groups; gi++){
+    for(let i=0;i<4;i++) tone(4300, now + gi*0.6 + i*0.07, 0.1, 'sine', 0.012);
+  }
+}
+function buoyBell(now){
+  tone(523, now, 2.6, 'sine', 0.035);
+  tone(1050, now, 1.6, 'sine', 0.01);
+}
+function windGust(now){
+  const src = actx.createBufferSource(); src.buffer = getNoise();
+  const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 2;
+  f.frequency.setValueAtTime(300, now);
+  f.frequency.linearRampToValueAtTime(900, now+1.5);
+  f.frequency.linearRampToValueAtTime(350, now+3);
+  const g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(0.05, now+1.2);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+3);
+  src.connect(f); f.connect(g); g.connect(masterGain);
+  src.start(now); src.stop(now+3.1);
+}
+
+function a11yInit(){
+  document.getElementById('btn-a11y-mode').addEventListener('click', ()=>{
+    state.a11yMode = !state.a11yMode;
+    saveState();
+    ensureAudio();
+    if(state.a11yMode && !state.musicOn) setMusic(true);
+    a11yApplyLabels();
+    announce(state.a11yMode ? A().modeOnMsg : A().modeOffMsg);
+  });
+  document.getElementById('btn-narrator').addEventListener('click', ()=>{
+    state.narrator = !state.narrator;
+    saveState();
+    a11yApplyLabels();
+    if(state.narrator) announce(A().narratorOnMsg);
+    else { try{ window.speechSynthesis.cancel(); }catch(e){} announce(A().narratorOffMsg); }
+  });
+  document.getElementById('btn-listen').addEventListener('click', ()=> describeScene(false));
+  document.getElementById('scene-card').addEventListener('click', ()=> document.getElementById('scene-card').classList.remove('show'));
+  // Klavyeyle oynayanlar için: Escape yakalama kartını kapatır
+  document.addEventListener('keydown', (e)=>{
+    if(e.key==='Escape' && document.getElementById('catch-overlay').classList.contains('show')){
+      document.getElementById('btn-catch-continue').click();
+    }
+  });
+  // Müzik tercihi kayıtlıysa düğme simgesini eşitle (ses, ilk dokunuşta başlar)
+  ['btn-music','btn-music-loc'].forEach(id=>{ const el=document.getElementById(id); if(el) el.textContent = state.musicOn ? '🔊' : '🔈'; });
+  document.getElementById('btn-start').addEventListener('click', ()=>{ if(state.musicOn) setMusic(true); });
+  a11yApplyLabels();
+  a11yAfterScreen('screen-title', true);
+}
+
+/* ================= INIT ================= */
+applyLanguage();
+updateCoinDisplays();
+updateQuestBanner();
+a11yInit();
+})();
+</script>
+</body>
+</html>

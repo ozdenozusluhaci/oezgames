@@ -146,6 +146,7 @@ section{padding:clamp(56px,8vw,96px) var(--pad)}
 .cabinet .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .cabinet h3{font-size:24px}
 .cabinet small{color:#C9D2E3;font-size:15px}
+.cabinet .a11y-badge{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;background:#F6EFE0;color:#121D36;font-size:13px;font-weight:700}
 
 /* ---------- Stage ---------- */
 .stage{background:radial-gradient(ellipse 520px 420px at 50% 0%,rgba(233,196,120,.28),transparent 70%),#0E1629;color:#F6EFE0;text-align:center}

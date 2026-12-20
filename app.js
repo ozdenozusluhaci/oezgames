@@ -182,7 +182,8 @@
     if (games) {
       games.innerHTML = (S.games || []).map(function (g) {
         return '<article class="cabinet"><div class="screen" style="background:' + esc(g.screen) + '">' + (ART[g.art] || '') + '</div>' +
-          '<div class="row"><div><h3>' + esc(g.name) + '</h3><small>' + esc(tx(g.tag)) + '</small></div>' +
+          '<div class="row"><div><h3>' + esc(g.name) + '</h3><small>' + esc(tx(g.tag)) + '</small>' +
+          (g.a11y ? '<span class="a11y-badge"><span aria-hidden="true">🔊 </span>' + t('a11yBadge') + '</span>' : '') + '</div>' +
           '<a class="btn small alt jelly" href="games/' + esc(g.folder) + '/?lang=' + lang + '" aria-label="' + esc(g.name + ' ' + t('playLabel')) + '">' + t('play') + '</a></div></article>';
       }).join('');
     }
