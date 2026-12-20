@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5eee3">
+<meta name="author" content="Özden Öz Uslu">
+<meta name="description" content="Mend & Wander — ASMR home repair game across 20 world cities. © Özden Öz Uslu · ozdenozuslu@gmail.com">
+<title>Mend &amp; Wander</title>
+<meta name="claude:search" content="Mend & Wander is a cozy ASMR home-repair game set in 20 studio apartments around the world. Players scrape, sand, paint, re-tile, seal and polish damaged spots step by step with different tools, then compare before and after, pick colours and collect passport stamps and postcards. Similar to restoration and satisfying cleaning games, playable in Turkish or English.">
+<style>:root{--bg:#f5eee3;--card:#fffaf2;--ink:#3a2e29;--mute:#7b6a60;--acc:#c4623a;--acc2:#2f6f73;--line:#e4d6c4;--gold:#d9a441;--ok:#3f8f5a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overscroll-behavior:none}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.screen{display:none;max-width:920px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 0 24px}
+.screen.on{display:block}
+.top{display:flex;align-items:center;gap:8px;padding:10px 12px;position:sticky;top:0;background:var(--bg);z-index:5}
+.top h2{flex:1;font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top h2 small{display:block;font:12px/1.2 -apple-system,sans-serif;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.ib{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;flex:0 0 auto;font-size:18px}
+.ib:focus-visible,.btn:focus-visible,.chip:focus-visible,.tool:focus-visible,.sw:focus-visible,.card:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.btn{border:0;border-radius:14px;padding:13px 18px;background:var(--acc);color:#fff;font-weight:600;font-size:16px;min-height:48px}
+.btn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--acc2)}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.pad{padding:0 14px}
+/* home */
+#home{position:relative;overflow:hidden;padding:0}
+.mont{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;opacity:.38;filter:saturate(.9);transform:rotate(-6deg) scale(1.35);animation:pan 60s linear infinite alternate}
+.mont img{width:100%;aspect-ratio:762/505;object-fit:cover;border-radius:10px}
+@keyframes pan{to{transform:rotate(-6deg) scale(1.35) translateY(-18%)}}
+.reduce .mont{animation:none}
+.hero{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px 22px;background:radial-gradient(ellipse at center,rgba(245,238,227,.94) 30%,rgba(245,238,227,.55) 75%)}
+.hero h1{font-size:46px;line-height:1.05;letter-spacing:-.01em}
+.hero h1 span{color:var(--acc)}
+.hero .sub{color:var(--mute);margin:8px 0 6px;font-size:15px;letter-spacing:.03em}
+.hero p{max-width:420px;margin:10px auto 22px}
+.menu{display:grid;gap:10px;width:min(320px,100%)}
+.foot{position:relative;text-align:center;font-size:12px;color:var(--mute);padding:10px}
+/* cities */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;padding:6px 14px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:16px;overflow:hidden;padding:0;text-align:left;position:relative}
+.card img{display:block;width:100%;aspect-ratio:762/505;object-fit:cover}
+.card .meta{padding:8px 10px 10px}
+.card b{display:block;font-family:Georgia,serif;font-size:16px}
+.card span{font-size:12px;color:var(--mute)}
+.card.lock img{filter:grayscale(1) brightness(.75)}
+.card .badge{position:absolute;top:8px;right:8px;background:rgba(255,250,242,.92);border-radius:20px;padding:3px 8px;font-size:12px;font-weight:600}
+.card.done .badge{background:var(--ok);color:#fff}
+/* room */
+.stage{position:relative;width:100%;background:#2a221e;touch-action:none;user-select:none;-webkit-user-select:none}
+.stage canvas{display:block;width:100%;height:100%}
+.mk{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff;background:rgba(196,98,58,.55);box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 1.8s infinite;padding:0;display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px}
+.mk.ok{background:rgba(63,143,90,.85);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.reduce .mk{animation:none}
+.panel{padding:12px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:30px;padding:9px 14px;min-height:44px;display:flex;align-items:center;gap:8px;font-size:15px}
+.chip i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:12px;font-weight:700}
+.chip.ok i{background:var(--ok)}
+.stepline{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stepline h3{font-size:18px}
+.stepline small{color:var(--mute);white-space:nowrap}
+.instr{margin:6px 0 10px;font-size:15px}
+.bar{height:10px;border-radius:10px;background:var(--line);overflow:hidden}
+.bar>div{height:100%;width:0;background:linear-gradient(90deg,var(--acc2),#56a3a6);transition:width .15s}
+.dots{display:flex;gap:6px;margin:10px 0}
+.dots span{flex:1;height:6px;border-radius:6px;background:var(--line)}
+.dots span.d{background:var(--ok)}.dots span.c{background:var(--acc)}
+.belt{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 10px;scrollbar-width:thin}
+.tool{flex:0 0 auto;width:72px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:6px 4px;font-size:11px;line-height:1.15;text-align:center}
+.tool svg{width:38px;height:38px;display:block;margin:0 auto 3px}
+.tool.sel{border-color:var(--acc2);background:#e6f1f0}
+.tool.hl{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,164,65,.35)}
+.curtool{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin:8px 0}
+.curtool svg{width:40px;height:40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:14px;font-size:14px;z-index:50;display:flex;align-items:center;gap:10px;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast svg{width:28px;height:28px;flex:0 0 auto;background:#fff;border-radius:8px}
+.sws{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 12px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--line);padding:0}
+.sw.sel{box-shadow:0 0 0 3px var(--acc2)}
+.sw.orig{background:conic-gradient(#ddd 0 25%,#999 0 50%,#ddd 0 75%,#999 0);font-size:10px}
+input[type=range]{width:100%;accent-color:var(--acc2);height:34px}
+.post{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:10px 0;position:relative;box-shadow:0 4px 14px rgba(60,40,30,.07)}
+.post.note{font-family:Georgia,serif;font-size:17px;background:repeating-linear-gradient(0deg,#fffaf2 0 27px,#efe3d2 27px 28px);padding-right:96px}
+.post .sig{display:block;text-align:right;margin-top:8px;font-style:italic}
+.post h3{font-size:16px;margin-bottom:6px}
+.stampbox{position:absolute;right:12px;top:12px;width:78px;height:78px}
+.stars{color:var(--gold);font-size:20px;letter-spacing:2px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;padding:8px 14px}
+.pslot{aspect-ratio:1;border:2px dashed var(--line);border-radius:16px;display:grid;place-items:center;background:var(--card);padding:6px;text-align:center;font-size:12px;color:var(--mute)}
+.pslot svg{width:100%;height:100%}
+.tlist{display:grid;gap:8px;padding:6px 14px}
+.trow{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.trow svg{width:44px;height:44px;flex:0 0 auto}
+.trow.lock svg{filter:brightness(0);opacity:.25}
+.trow small{display:block;color:var(--mute)}
+.set{display:grid;gap:14px;padding:6px 14px}
+.set fieldset,.set .box{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin:0}
+.set legend{font-weight:600;padding:0 4px}
+.set label{display:flex;align-items:center;gap:10px;min-height:40px}
+.set label small{display:block;color:var(--mute)}
+.set input[type=radio],.set input[type=checkbox]{width:22px;height:22px;accent-color:var(--acc2);flex:0 0 auto}
+.modal{position:fixed;inset:0;background:rgba(30,20,15,.55);display:none;align-items:flex-end;justify-content:center;z-index:40}
+.modal.on{display:flex}
+.modal .sheet{background:var(--bg);width:min(560px,100%);max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px}
+.baimg{width:100%;border-radius:12px;margin:8px 0}
+@media (min-width:760px){.hero h1{font-size:64px}.panel{padding:14px 4px}}
+@media (prefers-reduced-motion:reduce){.mont,.mk{animation:none}}
+</style>
+<script src="/badge-safe.js" defer></script>
+</head>
+<body>
+<div id="sr" class="sr" aria-live="polite"></div>
+<div id="srA" class="sr" aria-live="assertive"></div>
+
+<main id="home" class="screen on" aria-labelledby="h-home">
+  <div class="mont" id="mont" aria-hidden="true"></div>
+  <div class="hero">
+    <h1 id="h-home" tabindex="-1">Mend <span>&amp;</span> Wander</h1>
+    <div class="sub" data-t="subtitle"></div>
+    <p data-t="welcome"></p>
+    <div class="menu">
+      <button class="btn" data-go="cities" data-t="play"></button>
+      <button class="btn alt" data-go="passport" data-t="passport"></button>
+      <button class="btn alt" data-go="toolbox" data-t="toolbox"></button>
+      <div class="row" style="justify-content:center">
+        <button class="btn alt" style="flex:1" data-go="settings" data-t="settings"></button>
+        <button class="btn alt" style="flex:1" data-go="about" data-t="about"></button>
+      </div>
+    </div>
+    <div class="foot">© 2026 Özden Öz Uslu</div>
+  </div>
+</main>
+
+<section id="cities" class="screen" aria-labelledby="h-cities">
+  <div class="top"><button class="ib" data-go="home" data-tl="back" aria-label="Back">←</button><h2 id="h-cities" tabindex="-1" data-t="cities"></h2></div>
+  <div class="grid" id="cityGrid"></div>
+</section>
+
+<section id="room" class="screen" aria-labelledby="h-room">
+  <div class="top">
+    <button class="ib" id="roomBack" data-tl="back" aria-label="Back">←</button>
+    <h2 id="h-room" tabindex="-1"></h2>
+    <button class="ib" id="sndBtn" aria-pressed="true">🔊</button>
+  </div>
+  <div class="stage" id="stage" role="img"><canvas id="cv" aria-hidden="true"></canvas><div id="markers" aria-hidden="true"></div></div>
+  <div class="panel" id="panel"></div>
+</section>
+
+<section id="passport" class="screen" aria-labelledby="h-pass">
+  <div class="top"><button class="ib" data-go="home" data-tl="back" aria-label="Back">←</button><h2 id="h-pass" tabindex="-1" data-t="passport"></h2></div>
+  <div class="pgrid" id="pgrid"></div>
+</section>
+
+<section id="toolbox" class="screen" aria-labelledby="h-tool">
+  <div class="top"><button class="ib" data-go="home" data-tl="back" aria-label="Back">←</button><h2 id="h-tool" tabindex="-1" data-t="toolbox"></h2></div>
+  <div class="tlist" id="tlist"></div>
+</section>
+
+<section id="settings" class="screen" aria-labelledby="h-set">
+  <div class="top"><button class="ib" data-go="home" data-tl="back" aria-label="Back">←</button><h2 id="h-set" tabindex="-1" data-t="settings"></h2></div>
+  <div class="set" id="setBox"></div>
+</section>
+
+<section id="about" class="screen" aria-labelledby="h-about">
+  <div class="top"><button class="ib" data-go="home" data-tl="back" aria-label="Back">←</button><h2 id="h-about" tabindex="-1" data-t="about"></h2></div>
+  <div class="set" id="aboutBox"></div>
+</section>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="sheet" id="mSheet"></div></div>
+<script>const GEO=[{"id":11,"file":"11_Amsterdam_Kanal_Evi","spots":[{"t":"tile","r":[104,228,28,30],"c":true},{"t":"paint","r":[6,40,66,335],"c":true,"poly":[[6,44],[70,34],[72,376],[6,382]],"dz":[0,0.38,1,0.95]},{"t":"wood","r":[205,400,110,70]}]},{"id":12,"file":"12_Meksiko_Mor_Bahar","spots":[{"t":"crack","r":[575,15,55,90]},{"t":"tile","r":[430,372,40,30],"c":true},{"t":"wood","r":[505,265,100,80]}]},{"id":13,"file":"13_Jaipur_Pembe_Avlu","spots":[{"t":"carve","r":[600,120,30,34]},{"t":"paint","r":[662,50,40,200]},{"t":"crack","r":[560,420,120,60]}]},{"id":14,"file":"14_Cape_Town_Dag_Karsisi","spots":[{"t":"tile","r":[30,180,28,30],"c":true},{"t":"seal","r":[295,80,12,200]},{"t":"wood","r":[450,300,120,30]}]},{"id":15,"file":"15_New_Orleans_Demir_Balkon","spots":[{"t":"rust","r":[240,250,125,80]},{"t":"paint","r":[378,55,65,290],"c":true,"poly":[[378,58],[443,52],[443,345],[378,348]],"dz":[0,0.6,1,0.97]},{"t":"wood","r":[170,385,110,50]}]},{"id":16,"file":"16_Buenos_Aires_Art_Deco","spots":[{"t":"glass","r":[470,95,60,85]},{"t":"wood","r":[175,160,80,90]},{"t":"tile","r":[185,410,40,30],"c":true}]},{"id":17,"file":"17_Tiflis_Oyma_Balkon","spots":[{"t":"carve","r":[520,15,40,35]},{"t":"paint","r":[318,60,80,310],"c":true,"poly":[[318,62],[398,56],[398,372],[318,376]],"dz":[0,0.6,1,0.97]},{"t":"crack","r":[190,10,70,100]}]},{"id":18,"file":"18_Singapur_Yagmurdan_Sonra","spots":[{"t":"rust","r":[600,245,110,70]},{"t":"seal","r":[394,90,12,250]},{"t":"wood","r":[60,380,120,50]}]},{"id":19,"file":"19_Edinburgh_Kale_Penceresi","spots":[{"t":"glass","r":[610,60,75,110]},{"t":"crack","r":[385,15,65,150]},{"t":"wood","r":[400,400,130,70]}]},{"id":20,"file":"20_Sidney_Liman_Isigi","spots":[{"t":"tile","r":[450,225,30,30],"c":true},{"t":"crack","r":[360,20,110,90]},{"t":"seal","r":[496,80,12,210]}]},{"id":21,"file":"21_Havana_Mercan_Kepenkler","spots":[{"t":"paint","r":[220,60,36,280],"c":true,"poly":[[220,60],[256,62],[256,340],[220,342]]},{"t":"tile","r":[470,440,40,35],"c":true},{"t":"rust","r":[455,265,60,60]}]},{"id":22,"file":"22_Rio_de_Janeiro_Korfez","spots":[{"t":"wood","r":[60,40,85,120]},{"t":"seal","r":[384,95,12,170]},{"t":"crack","r":[180,10,140,70]}]},{"id":23,"file":"23_Reykjavik_Catilar","spots":[{"t":"wood","r":[80,40,120,60]},{"t":"seal","r":[262,268,250,12]},{"t":"wood","r":[480,420,120,60]}]},{"id":24,"file":"24_Prag_Kirislerin_Arasinda","spots":[{"t":"wood","r":[90,20,70,70]},{"t":"crack","r":[505,40,70,140]},{"t":"glass","r":[255,105,50,70]}]},{"id":25,"file":"25_Mumbai_Muson_Isigi","spots":[{"t":"tile","r":[430,400,40,35],"c":true},{"t":"rust","r":[380,255,120,40]},{"t":"wood","r":[262,110,60,140]}]},{"id":26,"file":"26_Maskat_Beyaz_Avlu","spots":[{"t":"carve","r":[100,210,35,35]},{"t":"crack","r":[448,90,45,180]},{"t":"tile","r":[585,225,26,26],"c":true}]},{"id":27,"file":"27_Bangkok_Nehrin_Kiyisinda","spots":[{"t":"wood","r":[340,330,110,45]},{"t":"crack","r":[705,170,45,110]},{"t":"carve","r":[510,320,35,35]}]},{"id":28,"file":"28_San_Francisco_Sisli_Cumba","spots":[{"t":"glass","r":[200,40,115,100]},{"t":"paint","r":[200,330,120,30]},{"t":"wood","r":[440,375,100,35]}]},{"id":29,"file":"29_Nairobi_Agac_Tepeleri","spots":[{"t":"crack","r":[705,90,50,200]},{"t":"seal","r":[628,130,12,230]},{"t":"wood","r":[50,175,140,25]}]},{"id":30,"file":"30_Quebec_Kar_Penceresi","spots":[{"t":"glass","r":[255,95,70,85]},{"t":"crack","r":[20,250,110,110]},{"t":"seal","r":[175,390,290,12]}]}];
+const ATLAS={"11":[[[0,0],[30,0],[60,0],[90,0],[120,0]],[[0,32],[68,32],[136,32],[204,32],[272,32]],[[0,369],[112,369],[224,369]]],"12":[[[0,0],[57,0],[114,0],[171,0]],[[0,92],[42,92],[84,92],[126,92],[168,92]],[[0,124],[102,124],[204,124]]],"13":[[[0,0],[32,0],[64,0]],[[0,36],[42,36],[84,36],[126,36],[168,36]],[[0,238],[122,238],[244,238],[366,238]]],"14":[[[0,0],[30,0],[60,0],[90,0],[120,0]],[[0,32],[14,32],[28,32]],[[0,234],[122,234],[244,234]]],"15":[[[0,0],[127,0],[254,0]],[[0,82],[67,82],[134,82],[201,82],[268,82]],[[0,374],[112,374],[224,374]]],"16":[[[0,0],[62,0],[124,0]],[[0,87],[82,87],[164,87]],[[0,179],[42,179],[84,179],[126,179],[168,179]]],"17":[[[0,0],[42,0],[84,0]],[[0,37],[82,37],[164,37],[246,37],[328,37]],[[0,349],[72,349],[144,349],[216,349]]],"18":[[[0,0],[112,0],[224,0]],[[0,72],[14,72],[28,72]],[[0,324],[122,324],[244,324]]],"19":[[[0,0],[77,0],[154,0]],[[0,112],[67,112],[134,112],[201,112]],[[0,264],[132,264],[264,264]]],"20":[[[0,0],[32,0],[64,0],[96,0],[128,0]],[[0,32],[112,32],[224,32],[336,32]],[[0,124],[14,124],[28,124]]],"21":[[[0,0],[38,0],[76,0],[114,0],[152,0]],[[0,282],[42,282],[84,282],[126,282],[168,282]],[[0,319],[62,319],[124,319]]],"22":[[[0,0],[87,0],[174,0]],[[0,122],[14,122],[28,122]],[[0,294],[142,294],[284,294],[426,294]]],"23":[[[0,0],[122,0],[244,0]],[[0,62],[252,62],[504,62]],[[0,76],[122,76],[244,76]]],"24":[[[0,0],[72,0],[144,0]],[[0,72],[72,72],[144,72],[216,72]],[[0,214],[52,214],[104,214]]],"25":[[[0,0],[42,0],[84,0],[126,0],[168,0]],[[0,37],[122,37],[244,37]],[[0,79],[62,79],[124,79]]],"26":[[[0,0],[37,0],[74,0]],[[0,37],[47,37],[94,37],[141,37]],[[0,219],[28,219],[56,219],[84,219],[112,219]]],"27":[[[0,0],[112,0],[224,0]],[[0,47],[47,47],[94,47],[141,47]],[[0,159],[37,159],[74,159]]],"28":[[[0,0],[117,0],[234,0]],[[0,102],[122,102],[244,102],[366,102],[488,102]],[[0,134],[102,134],[204,134]]],"29":[[[0,0],[52,0],[104,0],[156,0]],[[0,202],[14,202],[28,202]],[[0,434],[142,434],[284,434]]],"30":[[[0,0],[72,0],[144,0]],[[0,87],[112,87],[224,87],[336,87]],[[0,199],[292,199],[584,199]]]};
+// ---------- Mend & Wander · data ----------
+const TOOLS = {
+  spatula:  {tr:'Spatula', en:'Scraper'},
+  sander:   {tr:'Zımpara', en:'Sandpaper block'},
+  brush:    {tr:'Fırça', en:'Brush'},
+  roller:   {tr:'Rulo', en:'Paint roller'},
+  tape:     {tr:'Maskeleme bandı', en:'Masking tape'},
+  putty:    {tr:'Macun spatulası', en:'Putty knife'},
+  wirebrush:{tr:'Tel fırça', en:'Wire brush'},
+  spray:    {tr:'Sprey boya', en:'Spray paint'},
+  trowel:   {tr:'Taraklı mala', en:'Notched trowel'},
+  cutter:   {tr:'Karo kesici', en:'Tile cutter'},
+  float:    {tr:'Lastik mala', en:'Grout float'},
+  sponge:   {tr:'Sünger', en:'Sponge'},
+  knife:    {tr:'Maket bıçağı', en:'Utility knife'},
+  caulkgun: {tr:'Silikon tabancası', en:'Caulk gun'},
+  smoother: {tr:'Silikon spatulası', en:'Caulk smoother'},
+  duster:   {tr:'Toz fırçası', en:'Dust brush'},
+  chisel:   {tr:'Oyma bıçağı', en:'Carving chisel'},
+  cloth:    {tr:'Cila bezi', en:'Polishing cloth'},
+  gloves:   {tr:'İş eldiveni', en:'Work gloves'},
+  suction:  {tr:'Cam vantuzu', en:'Glass suction cup'},
+  squeegee: {tr:'Çekpas', en:'Squeegee'}
+};
+
+// Tool icons: simple 48x48 SVG drawings
+const ICONS = {
+  spatula:'<rect x="21" y="4" width="6" height="20" rx="3" fill="#8b5a2b"/><rect x="20" y="22" width="8" height="5" fill="#999"/><path d="M14 27h20l3 17H11z" fill="#cfd6dc" stroke="#7d8a94" stroke-width="1.5"/>',
+  sander:'<rect x="8" y="18" width="32" height="14" rx="4" fill="#d9a25f"/><rect x="8" y="30" width="32" height="6" rx="2" fill="#b98a4f"/><path d="M8 36h32" stroke="#6b4a26" stroke-width="2" stroke-dasharray="2 2"/>',
+  brush:'<rect x="21" y="3" width="6" height="22" rx="3" fill="#c0392b"/><rect x="18" y="24" width="12" height="6" fill="#bbb"/><path d="M17 30h14l1 14H16z" fill="#e9d6a8"/><path d="M19 32v11M24 32v11M29 32v11" stroke="#b89b62" stroke-width="1"/>',
+  roller:'<rect x="9" y="6" width="30" height="12" rx="6" fill="#f4f1e8" stroke="#b9b2a0" stroke-width="1.5"/><path d="M39 12h4v12H24v6" fill="none" stroke="#666" stroke-width="2.5"/><rect x="21" y="29" width="6" height="16" rx="3" fill="#2e86c1"/>',
+  tape:'<circle cx="24" cy="24" r="17" fill="#5c96d6"/><circle cx="24" cy="24" r="8" fill="#fff" stroke="#3c6fa8" stroke-width="2"/><path d="M38 30l8 10" stroke="#5c96d6" stroke-width="7"/>',
+  putty:'<rect x="21" y="3" width="6" height="20" rx="3" fill="#2c3e50"/><path d="M16 23h16l2 21H14z" fill="#dfe6e9" stroke="#8395a7" stroke-width="1.5"/><path d="M16 36h16" stroke="#fff" stroke-width="5"/>',
+  wirebrush:'<rect x="6" y="14" width="36" height="10" rx="3" fill="#8e5b34"/><path d="M10 24v12M14 24v12M18 24v12M22 24v12M26 24v12M30 24v12M34 24v12M38 24v12" stroke="#9aa3a8" stroke-width="2"/>',
+  spray:'<rect x="15" y="14" width="18" height="30" rx="4" fill="#c0392b"/><rect x="19" y="7" width="10" height="7" fill="#999"/><rect x="21" y="3" width="6" height="5" fill="#333"/><path d="M30 5l10-3M30 6h11M30 7l10 3" stroke="#ccc" stroke-width="1.2"/>',
+  trowel:'<rect x="21" y="3" width="6" height="14" rx="3" fill="#8b5a2b"/><path d="M24 17v6" stroke="#666" stroke-width="3"/><path d="M8 23h32v14l-2 4-2-4-2 4-2-4-2 4-2-4-2 4-2-4-2 4-2-4-2 4-2-4-2 4-2-4-2 4-2-4z" fill="#b2bec3" stroke="#636e72" stroke-width="1.2"/>',
+  cutter:'<rect x="4" y="30" width="40" height="8" rx="2" fill="#555"/><rect x="18" y="12" width="12" height="18" rx="2" fill="#f39c12"/><circle cx="24" cy="31" r="4" fill="#ddd" stroke="#888"/><rect x="22" y="3" width="4" height="10" fill="#333"/>',
+  float:'<rect x="16" y="6" width="16" height="12" rx="5" fill="#2d3436"/><rect x="7" y="18" width="34" height="8" rx="2" fill="#b2bec3"/><rect x="7" y="26" width="34" height="10" rx="3" fill="#e17055"/>',
+  sponge:'<rect x="6" y="14" width="36" height="22" rx="6" fill="#f6e58d" stroke="#d4b83a" stroke-width="1.5"/><circle cx="15" cy="22" r="2" fill="#d4b83a"/><circle cx="26" cy="28" r="2.5" fill="#d4b83a"/><circle cx="34" cy="20" r="1.6" fill="#d4b83a"/>',
+  knife:'<path d="M6 30l22-12 4 6-22 12z" fill="#f1c40f" stroke="#b7950b"/><path d="M28 18l14-6-6 10z" fill="#dfe6e9" stroke="#95a5a6"/>',
+  caulkgun:'<rect x="6" y="14" width="28" height="11" rx="5" fill="#ecf0f1" stroke="#95a5a6"/><path d="M34 19l10-2v4z" fill="#ecf0f1" stroke="#95a5a6"/><path d="M14 25l-3 16h7l2-16" fill="#c0392b"/><path d="M2 19h6" stroke="#555" stroke-width="2"/>',
+  smoother:'<path d="M8 34c4-14 28-14 32 0z" fill="#e84393"/><rect x="20" y="10" width="8" height="18" rx="4" fill="#fd79a8"/>',
+  duster:'<rect x="21" y="4" width="6" height="18" rx="3" fill="#6c5ce7"/><path d="M14 22h20l4 22H10z" fill="#f5f0e1"/><path d="M14 30h20M13 36h22" stroke="#d9cfb3"/>',
+  chisel:'<rect x="21" y="3" width="7" height="20" rx="3" fill="#a0522d"/><rect x="21" y="22" width="7" height="4" fill="#888"/><path d="M21 26h7l-1 18h-5z" fill="#bdc3c7" stroke="#7f8c8d"/>',
+  cloth:'<path d="M8 14c8-6 24 6 32-2v22c-8 8-24-4-32 2z" fill="#fab1a0" stroke="#e17055" stroke-width="1.2"/><path d="M12 22c8-3 16 3 24 0" stroke="#e17055" fill="none"/>',
+  gloves:'<path d="M14 44V24l-4-8 3-2 5 7V8a2 2 0 014 0v12V6a2 2 0 014 0v14V8a2 2 0 014 0v14l2-6a2 2 0 014 1l-3 12v15z" fill="#e67e22" stroke="#a04000" stroke-width="1.2"/>',
+  suction:'<path d="M8 36c0-10 32-10 32 0z" fill="#74b9ff" stroke="#0984e3"/><rect x="21" y="12" width="6" height="16" fill="#636e72"/><rect x="12" y="8" width="24" height="6" rx="3" fill="#2d3436"/>',
+  squeegee:'<rect x="6" y="16" width="36" height="7" rx="2" fill="#2d3436"/><rect x="6" y="23" width="36" height="3" fill="#111"/><rect x="21" y="26" width="6" height="18" rx="3" fill="#00b894"/>'
+};
+
+// Step pipelines per damage type
+const PIPE = {
+  paint: [
+    {k:'scrape', tool:'spatula', snd:'scrape', tr:'Kabaran boyayı spatulayla kazı', en:'Scrape off the flaking paint'},
+    {k:'sand', tool:'sander', snd:'sand', tr:'Yüzeyi zımparayla pürüzsüzleştir', en:'Sand the surface smooth'},
+    {k:'primer', tool:'brush', snd:'brush', tr:'Fırçayla astar sür', en:'Brush on the primer'},
+    {k:'paint', tool:'roller', snd:'roller', tr:'Rulo ile boya', en:'Roll on the paint'},
+    {k:'tape', tool:'tape', snd:'tape', tr:'Maskeleme bandını yavaşça sök', en:'Slowly peel off the masking tape'}],
+  crack: [
+    {k:'open', tool:'spatula', snd:'scrape', tr:'Çatlağı spatulayla aç ve temizle', en:'Open up and clean the crack'},
+    {k:'fill', tool:'putty', snd:'putty', tr:'Macunu çatlağa bastırarak doldur', en:'Press filler into the crack'},
+    {k:'sand', tool:'sander', snd:'sand', tr:'Kuruyan macunu zımparala', en:'Sand the dried filler flat'},
+    {k:'paint', tool:'brush', snd:'brush', tr:'Duvar rengiyle boya', en:'Paint to match the wall'}],
+  wood: [
+    {k:'sand', tool:'sander', snd:'sand', tr:'Yıpranmış ahşabı zımparala', en:'Sand back the worn wood'},
+    {k:'dust', tool:'duster', snd:'duster', tr:'Talaş tozunu fırçala', en:'Brush away the sawdust'},
+    {k:'varnish', tool:'brush', snd:'varnish', tr:'Lifler yönünde cila sür', en:'Apply varnish along the grain'}],
+  rust: [
+    {k:'wire', tool:'wirebrush', snd:'wire', tr:'Pası tel fırçayla temizle', en:'Scrub off the rust with the wire brush'},
+    {k:'primer', tool:'brush', snd:'brush', tr:'Pas önleyici astar sür', en:'Brush on anti-rust primer'},
+    {k:'paint', tool:'spray', snd:'spray', tr:'Sprey boyayla kapat', en:'Finish with spray paint'}],
+  tile: [
+    {k:'scrape', tool:'spatula', snd:'scrape', tr:'Eski yapıştırıcıyı ve kırıkları kazı', en:'Scrape out old adhesive and shards'},
+    {k:'adhesive', tool:'trowel', snd:'trowel', tr:'Taraklı malayla yapıştırıcı sür', en:'Spread adhesive with the notched trowel'},
+    {k:'place', tool:'cutter', snd:'cutter', tap:true, tr:'Karoyu kes ve yerine yerleştir', en:'Cut the tile and set it in place'},
+    {k:'grout', tool:'float', snd:'float', tr:'Derzi lastik malayla doldur', en:'Fill the joints with grout'},
+    {k:'wipe', tool:'sponge', snd:'sponge', tr:'Nemli süngerle sil', en:'Wipe clean with a damp sponge'}],
+  seal: [
+    {k:'cut', tool:'knife', snd:'knife', tr:'Eski silikonu maket bıçağıyla sök', en:'Cut out the old sealant'},
+    {k:'caulk', tool:'caulkgun', snd:'caulk', tr:'Yeni silikonu eşit sık', en:'Run a fresh, even bead of sealant'},
+    {k:'smooth', tool:'smoother', snd:'smooth', tr:'Silikonu spatulayla düzelt', en:'Smooth the bead'}],
+  carve: [
+    {k:'dust', tool:'duster', snd:'duster', tr:'Kırık oyuğun tozunu al', en:'Dust out the broken gap'},
+    {k:'place', tool:'chisel', snd:'chisel', tap:true, tr:'Yeni parçayı oy ve yerleştir', en:'Carve the new piece and fit it'},
+    {k:'polish', tool:'cloth', snd:'cloth', tr:'Parçayı cilalayarak eşitle', en:'Polish the piece to blend it in'}],
+  glass: [
+    {k:'remove', tool:'gloves', snd:'glass', tr:'Kırık camı eldivenle dikkatlice çıkar', en:'Carefully remove the broken glass'},
+    {k:'place', tool:'suction', snd:'suction', tap:true, tr:'Yeni camı vantuzla yerleştir', en:'Set the new pane with the suction cup'},
+    {k:'clean', tool:'squeegee', snd:'squeegee', tr:'Filmi sök, çekpasla parlat', en:'Peel the film and squeegee it clean'}]
+};
+
+const TYPE_NAMES = {
+  paint:{tr:'Dökülen boya', en:'Peeling paint'}, crack:{tr:'Çatlak', en:'Crack'}, wood:{tr:'Yıpranmış ahşap', en:'Worn wood'},
+  rust:{tr:'Pas', en:'Rust'}, tile:{tr:'Eksik karo', en:'Missing tile'}, seal:{tr:'Bozuk silikon', en:'Failed sealant'},
+  carve:{tr:'Kırık oyma', en:'Broken carving'}, glass:{tr:'Kırık cam', en:'Cracked glass'}
+};
+
+// ambient recipe keys: birds, rain, heavyrain, thunder, waves, gulls, wind, city, bikebell, foghorn, bells, cicadas, boat, fire, drips, crickets
+const ROOMS = [
+ {id:11, city:{tr:'Amsterdam',en:'Amsterdam'}, title:{tr:'Kanal Evi',en:'Canal House'}, amb:['birds','bikebell','water'],
+  spots:[{tr:'Delft çinisi',en:'Delft tile'},{tr:'Ön kapı',en:'Front door'},{tr:'Balıksırtı parke',en:'Herringbone floor'}],
+  host:'Femke',
+  note:{tr:'Çinilerim tamamlandı, kapım ilk günkü gibi! Kanaldan bisikletle geçerken pencereme el salla.', en:'My tiles are whole again and the door looks brand new! Wave at my window when you cycle past the canal.'},
+  fact:{tr:'Kanal evleri dar ve yüksektir; kanal boyundaki arsalar dar bölünmüştü. Çatıdaki kancalı kirişler, eşyaları dar merdivenler yerine pencereden içeri çekmek için kullanılır. Mavi-beyaz Delft çinileri 17. yüzyılda Çin porseleninden esinlenerek yapılmaya başlandı.',
+        en:'Canal houses are tall and narrow because canal-side plots were divided narrowly. The hook beams on the gables are used to hoist furniture in through the windows instead of up the steep stairs. Blue-and-white Delft tiles took off in the 17th century, inspired by Chinese porcelain.'}},
+ {id:12, city:{tr:'Meksiko',en:'Mexico City'}, title:{tr:'Mor Bahar',en:'Purple Spring'}, amb:['birds','city'],
+  spots:[{tr:'Sarı duvar',en:'Yellow wall'},{tr:'Saltillo karosu',en:'Saltillo floor tile'},{tr:'Mutfak dolabı',en:'Kitchen cabinet'}],
+  host:'Lucía',
+  note:{tr:'Jakarandalar açarken evim de çiçek açtı sanki. ¡Mil gracias!', en:'The jacarandas are blooming and so is my home. ¡Mil gracias!'},
+  fact:{tr:'Meksiko’da jakaranda ağaçları ilkbaharda şehri mora boyar. Sıcak tonlu Saltillo karoları kilden elle şekillendirilir, güneşte kurutulup fırınlanır; her biri biraz farklıdır.',
+        en:'In spring, jacaranda trees turn Mexico City purple. Warm-toned Saltillo tiles are shaped by hand from clay, sun-dried and kiln-fired, so no two are exactly alike.'}},
+ {id:13, city:{tr:'Jaipur',en:'Jaipur'}, title:{tr:'Pembe Avlu',en:'Pink Courtyard'}, amb:['birds','city'],
+  spots:[{tr:'Jali paravanı',en:'Jali screen'},{tr:'Pembe duvar',en:'Pink wall'},{tr:'Mermer zemin',en:'Marble floor'}],
+  host:'Ananya',
+  note:{tr:'Jali’den süzülen ışık yine dantel gibi düşüyor yere. Teşekkürler, usta!', en:'Light falls through the jali like lace again. Thank you, master!'},
+  fact:{tr:'Jaipur 1876’da Galler Prensi’nin ziyareti için pembeye boyandı ve “Pembe Şehir” adını aldı. Taş oyma jali paravanlar hem esinti hem gölge sağlar, içerisini meraklı bakışlardan korur.',
+        en:'Jaipur was painted pink in 1876 to welcome the Prince of Wales, earning the name “Pink City”. Carved stone jali screens let breezes through, cast shade and keep interiors private.'}},
+ {id:14, city:{tr:'Cape Town',en:'Cape Town'}, title:{tr:'Dağ Karşısı',en:'Facing the Mountain'}, amb:['wind','birds'],
+  spots:[{tr:'Duş karosu',en:'Shower tile'},{tr:'Pencere silikonu',en:'Window seal'},{tr:'Pencere önü bank',en:'Window bench'}],
+  host:'Thandi',
+  note:{tr:'Artık rüzgâr pencereden ıslık çalmıyor. Masa Dağı’nın örtüsünü huzurla izliyorum.', en:'The wind no longer whistles through the window. I can watch the mountain’s tablecloth in peace.'},
+  fact:{tr:'Masa Dağı’nın düz tepesini sık sık bir bulut örter; buna “masa örtüsü” denir. Güneydoğudan esen güçlü rüzgâra yerliler “Cape Doctor” der, bu yüzden iyi pencere yalıtımı burada çok önemlidir.',
+        en:'Table Mountain’s flat top is often draped in cloud called the “tablecloth”. Locals call the strong south-easterly wind the “Cape Doctor”, which makes good window seals essential here.'}},
+ {id:15, city:{tr:'New Orleans',en:'New Orleans'}, title:{tr:'Demir Balkon',en:'Iron Balcony'}, amb:['cicadas','birds'],
+  spots:[{tr:'Döküm demir korkuluk',en:'Cast-iron railing'},{tr:'Fransız kapı',en:'French door'},{tr:'Ahşap zemin',en:'Wooden floor'}],
+  host:'Celeste',
+  note:{tr:'Korkuluğum dantel gibi parlıyor! Akşam balkonda caz dinlerken seni anacağım.', en:'My railing shines like lace! I’ll think of you while I listen to jazz on the balcony tonight.'},
+  fact:{tr:'French Quarter’ın dantel gibi döküm demir balkonları 19. yüzyılda yaygınlaştı. Mahallenin büyük kısmı 1788 ve 1794 yangınlarından sonra İspanyol yönetimi döneminde yeniden yapıldı. Nemli hava demiri çabuk paslandırır.',
+        en:'The French Quarter’s lacy cast-iron balconies became fashionable in the 19th century. Much of the quarter was rebuilt under Spanish rule after the fires of 1788 and 1794. Humid air rusts iron quickly.'}},
+ {id:16, city:{tr:'Buenos Aires',en:'Buenos Aires'}, title:{tr:'Art Deco',en:'Art Deco'}, amb:['city','birds'],
+  spots:[{tr:'Çelik pencere camı',en:'Steel window pane'},{tr:'Ceviz dolap',en:'Walnut cabinet'},{tr:'Terrazzo zemin',en:'Terrazzo floor'}],
+  host:'Mateo',
+  note:{tr:'Bu daire yine 1930’ların zarafetinde. Bir tango borcum var sana!', en:'The flat has its 1930s elegance back. I owe you a tango!'},
+  fact:{tr:'Buenos Aires’te 1930’lar Art Deco’nun altın çağıydı. 1936’da tamamlanan Kavanagh Binası, bir dönem Güney Amerika’nın en yüksek betonarme binasıydı. İnce çelik pencere çerçeveleri ve geometrik zeminler bu dönemin imzasıdır.',
+        en:'The 1930s were Art Deco’s golden age in Buenos Aires. The Kavanagh Building, finished in 1936, was once the tallest reinforced-concrete building in South America. Slim steel windows and geometric floors are hallmarks of the era.'}},
+ {id:17, city:{tr:'Tiflis',en:'Tbilisi'}, title:{tr:'Oyma Balkon',en:'Carved Balcony'}, amb:['birds','city'],
+  spots:[{tr:'Oyma saçak',en:'Carved fretwork'},{tr:'Turkuaz kapı',en:'Turquoise door'},{tr:'Şeftali duvar',en:'Peach wall'}],
+  host:'Nino',
+  note:{tr:'Balkonumun oymaları yine tamam. Gaumarjos — şerefine!', en:'My balcony’s carvings are complete again. Gaumarjos — cheers to you!'},
+  fact:{tr:'Eski Tiflis’in oyma ahşap balkonları çoğunlukla 19. yüzyıldan kalmadır. Yamaçlara kurulu evlerde sokaklara taşan bu camlı balkonlar hem ışık hem manzara için yapılmıştır.',
+        en:'Old Tbilisi’s carved wooden balconies mostly date from the 19th century. On houses built into the hillsides, these glazed balconies hang over the streets for light and views.'}},
+ {id:18, city:{tr:'Singapur',en:'Singapore'}, title:{tr:'Yağmurdan Sonra',en:'After the Rain'}, amb:['drips','birds','rain'],
+  spots:[{tr:'Balkon korkuluğu',en:'Balcony railing'},{tr:'Sürgülü kapı silikonu',en:'Sliding door seal'},{tr:'Ahşap zemin',en:'Wooden floor'}],
+  host:'Wei Ling',
+  note:{tr:'Sağanak geldi geçti, içerisi kupkuru. Bahçemdeki eğrelti otları da teşekkür ediyor!', en:'The downpour came and went and it’s bone-dry inside. My ferns say thank you too!'},
+  fact:{tr:'Singapur tropik iklimdedir; yıl boyu sık sağanak yağış alır. Binalarda dikey bahçeler yaygındır. Nemli ve tuzlu hava metali çabuk paslandırdığı için korkulukların bakımı sık yapılır.',
+        en:'Singapore has a tropical climate with frequent downpours all year. Vertical gardens on buildings are common. Humid, salty air corrodes metal quickly, so railings need regular care.'}},
+ {id:19, city:{tr:'Edinburgh',en:'Edinburgh'}, title:{tr:'Kale Penceresi',en:'Castle Window'}, amb:['wind','rain'],
+  spots:[{tr:'Sürme pencere camı',en:'Sash window pane'},{tr:'Sıva çatlağı',en:'Plaster crack'},{tr:'Kitaplık dolabı',en:'Bookcase cabinet'}],
+  host:'Isla',
+  note:{tr:'Penceremden kale yine pırıl pırıl görünüyor. Gel de bir çay iç, yağmur nasılsa dinmez!', en:'The castle looks crystal clear from my window again. Come for tea — the rain won’t stop anyway!'},
+  fact:{tr:'Edinburgh’un Eski Şehri bir sırt üzerinde, surlarla sınırlı kaldığı için yukarı doğru büyüdü; 17. yüzyılda çok katlı taş apartmanlar yapıldı. Yukarı-aşağı kayan “sash” pencereler bu binaların simgesidir.',
+        en:'Confined to a ridge and its walls, Edinburgh’s Old Town grew upwards, with many-storey stone tenements by the 17th century. Up-and-down sliding sash windows are a symbol of these buildings.'}},
+ {id:20, city:{tr:'Sidney',en:'Sydney'}, title:{tr:'Liman Işığı',en:'Harbour Light'}, amb:['waves','gulls'],
+  spots:[{tr:'Mutfak karosu',en:'Kitchen tile'},{tr:'Tavan çatlağı',en:'Ceiling crack'},{tr:'Pencere silikonu',en:'Window seal'}],
+  host:'Olivia',
+  note:{tr:'Limanın ışığı artık kusursuz bir mutfağa düşüyor. Cheers, mate!', en:'The harbour light now falls on a flawless kitchen. Cheers, mate!'},
+  fact:{tr:'Sidney Opera Binası’nın yelken gibi kabukları bir milyondan fazla seramik karoyla kaplıdır. Şehrin tarihi binalarında yerel kum taşı çok kullanılmıştır.',
+        en:'The sail-like shells of the Sydney Opera House are covered in more than a million ceramic tiles. Local sandstone was widely used in the city’s historic buildings.'}},
+ {id:21, city:{tr:'Havana',en:'Havana'}, title:{tr:'Mercan Kepenkler',en:'Coral Shutters'}, amb:['waves','city'],
+  spots:[{tr:'Mercan kepenk',en:'Coral shutter'},{tr:'Desenli çini zemin',en:'Patterned cement tile'},{tr:'Balkon demiri',en:'Balcony ironwork'}],
+  host:'Yamilé',
+  note:{tr:'Kepenklerim yine deniz meltemine açılıyor. Malecón’da gün batımını birlikte izleyelim!', en:'My shutters open to the sea breeze again. Let’s watch the sunset on the Malecón!'},
+  fact:{tr:'Eski Havana’nın koloni evlerinde yüksek kapılar ve ahşap kepenkler serin hava akımı sağlar. Malecón’dan gelen tuzlu deniz serpintisi demiri hızla aşındırır. Zeminlerde renkli çimento karolar yaygındır.',
+        en:'Old Havana’s colonial houses use tall doors and wooden shutters for cooling cross-breezes. Salty spray from the Malecón quickly eats away at iron. Colourful cement tiles are common on the floors.'}},
+ {id:22, city:{tr:'Rio de Janeiro',en:'Rio de Janeiro'}, title:{tr:'Körfez',en:'The Bay'}, amb:['waves','birds'],
+  spots:[{tr:'Ahşap çıta duvar',en:'Slatted wood wall'},{tr:'Pencere silikonu',en:'Window seal'},{tr:'Duvar çatlağı',en:'Wall crack'}],
+  host:'Beatriz',
+  note:{tr:'Şekerkamışı Dağı’na bakan evim yine bir tablo gibi. Obrigada!', en:'My home facing Sugarloaf looks like a painting again. Obrigada!'},
+  fact:{tr:'Şekerkamışı Dağı (Pão de Açúcar) körfezden yükselen granit bir kayadır. Copacabana’nın dalga desenli kaldırımı peyzaj mimarı Roberto Burle Marx’ın 1970’teki tasarımıyla bugünkü haline geldi.',
+        en:'Sugarloaf Mountain is a granite peak rising from the bay. Copacabana’s wave-patterned promenade took its current form in Roberto Burle Marx’s 1970 design.'}},
+ {id:23, city:{tr:'Reykjavik',en:'Reykjavik'}, title:{tr:'Çatılar',en:'Rooftops'}, amb:['wind'],
+  spots:[{tr:'Ahşap tavan',en:'Wooden ceiling'},{tr:'Pencere silikonu',en:'Window seal'},{tr:'Ahşap zemin',en:'Wooden floor'}],
+  host:'Sigrún',
+  note:{tr:'Rüzgâr dışarıda kalsın, sıcaklık içeride. Takk fyrir!', en:'Let the wind stay outside and the warmth inside. Takk fyrir!'},
+  fact:{tr:'Reykjavik’in renkli evlerinde 19. yüzyılın sonlarından beri oluklu sac kaplama kullanılır; rüzgâra ve yağmura dayanıklıdır. Evlerin çoğu jeotermal sıcak suyla ısınır.',
+        en:'Since the late 19th century, Reykjavik’s colourful houses have been clad in corrugated iron that stands up to wind and rain. Most homes are heated with geothermal hot water.'}},
+ {id:24, city:{tr:'Prag',en:'Prague'}, title:{tr:'Kirişlerin Arasında',en:'Among the Beams'}, amb:['bells','city'],
+  spots:[{tr:'Ahşap kiriş',en:'Wooden beam'},{tr:'Kemer sıvası',en:'Arch plaster'},{tr:'Kemerli pencere camı',en:'Arched window pane'}],
+  host:'Tereza',
+  note:{tr:'Kemerli penceremden kuleler yine net görünüyor. Děkuji!', en:'The spires are clear again from my arched window. Děkuji!'},
+  fact:{tr:'Prag’a “Yüz Kuleli Şehir” denir. Eski evlerin birçoğunda ahşap kirişli tavanlar bulunur; bazılarında Rönesans döneminden kalma boyalı süslemeler vardır.',
+        en:'Prague is called the “City of a Hundred Spires”. Many old houses have wooden beam ceilings, some with painted decorations from the Renaissance.'}},
+ {id:25, city:{tr:'Mumbai',en:'Mumbai'}, title:{tr:'Muson Işığı',en:'Monsoon Light'}, amb:['heavyrain','thunder','waves'],
+  spots:[{tr:'Mozaik zemin',en:'Mosaic floor'},{tr:'Balkon korkuluğu',en:'Balcony railing'},{tr:'Ahşap panjur',en:'Wooden louvre'}],
+  host:'Priya',
+  note:{tr:'Muson bütün gücüyle geldi ama evim hazır. Kraliçe’nin Gerdanlığı bu gece daha parlak!', en:'The monsoon arrived in full force but my home is ready. The Queen’s Necklace shines brighter tonight!'},
+  fact:{tr:'Mumbai’de muson yağmurları genellikle haziran-eylül arasında yağar. Marine Drive’ın kıvrımlı sahili geceleri ışıklarıyla “Kraliçe’nin Gerdanlığı” diye anılır. Şehrin Viktorya Gotik ve Art Deco yapı topluluğu 2018’de UNESCO Dünya Mirası listesine girdi.',
+        en:'Mumbai’s monsoon usually runs from June to September. At night, Marine Drive’s curving seafront glows as the “Queen’s Necklace”. The city’s Victorian Gothic and Art Deco ensembles joined the UNESCO World Heritage list in 2018.'}},
+ {id:26, city:{tr:'Maskat',en:'Muscat'}, title:{tr:'Beyaz Avlu',en:'White Courtyard'}, amb:['waves','wind'],
+  spots:[{tr:'Kafes paravan',en:'Lattice screen'},{tr:'Beyaz duvar',en:'White wall'},{tr:'Mavi karo',en:'Blue tile'}],
+  host:'Aisha',
+  note:{tr:'Avlum yine bembeyaz ve serin. Bir fincan kahvem ve hurmam seni bekliyor!', en:'My courtyard is bright white and cool again. A cup of coffee and dates are waiting for you!'},
+  fact:{tr:'Maskat’taki binaların çoğu beyaz ya da açık renklidir ve alçak katlıdır; açık renkler güneşi yansıtır. Avlular ve kafesli paravanlar gölge ve hava akımı sağlar. Şehrin arkasında Hacer Dağları yükselir.',
+        en:'Most buildings in Muscat are white or light-coloured and low-rise; pale colours reflect the sun. Courtyards and lattice screens provide shade and airflow. The Hajar Mountains rise behind the city.'}},
+ {id:27, city:{tr:'Bangkok',en:'Bangkok'}, title:{tr:'Nehrin Kıyısında',en:'By the River'}, amb:['boat','water','birds'],
+  spots:[{tr:'Tik merdiven',en:'Teak stairs'},{tr:'Duvar çatlağı',en:'Wall crack'},{tr:'Hasır panel',en:'Rattan panel'}],
+  host:'Malee',
+  note:{tr:'Merdivenim tik gibi parlıyor, hasırım tamam. Khop khun kha!', en:'My stairs gleam like new teak and the rattan is whole. Khop khun kha!'},
+  fact:{tr:'Geleneksel Tay evleri sel ve yağmura karşı direkler üzerine, dik çatılı yapılır ve sıklıkla tik ağacı kullanılır. Chao Phraya Nehri’nin karşı kıyısında Wat Arun yükselir.',
+        en:'Traditional Thai houses stand on stilts with steep roofs against floods and rain, often built from teak. Wat Arun rises on the far bank of the Chao Phraya River.'}},
+ {id:28, city:{tr:'San Francisco',en:'San Francisco'}, title:{tr:'Sisli Cumba',en:'Foggy Bay Window'}, amb:['foghorn','waves','gulls'],
+  spots:[{tr:'Cumba camı',en:'Bay window pane'},{tr:'Pencere oturağı',en:'Window seat panel'},{tr:'Ahşap zemin',en:'Wooden floor'}],
+  host:'Grace',
+  note:{tr:'Sis geldiğinde bile cumbam ışık dolu. Fog horn’u duyunca beni hatırla!', en:'Even when the fog rolls in, my bay window is full of light. Think of me when you hear the foghorn!'},
+  fact:{tr:'San Francisco’nun Viktorya dönemi evlerindeki cumbalar, sisli şehirde daha çok ışık almak için tasarlandı. Yazın soğuk okyanus üzerinde oluşan sis körfeze akar; yerliler ona “Karl” adını takmıştır.',
+        en:'Bay windows on San Francisco’s Victorian houses were designed to catch more light in a foggy city. In summer, fog forms over the cold ocean and pours into the bay; locals have nicknamed it “Karl”.'}},
+ {id:29, city:{tr:'Nairobi',en:'Nairobi'}, title:{tr:'Ağaç Tepeleri',en:'Treetops'}, amb:['birds','crickets'],
+  spots:[{tr:'Toprak rengi duvar',en:'Terracotta wall'},{tr:'Pencere silikonu',en:'Window seal'},{tr:'Niş rafı',en:'Niche shelf'}],
+  host:'Wanjiru',
+  note:{tr:'Ağaçların üstünden doğan güneşi artık pırıl pırıl bir odadan izliyorum. Asante sana!', en:'Now I watch the sun rise over the treetops from a spotless room. Asante sana!'},
+  fact:{tr:'Nairobi adı Maasai dilinde “serin su” anlamına gelen bir ifadeden gelir. Nairobi Milli Parkı şehrin hemen kenarındadır; zürafaları gökdelenlerin önünde görmek mümkündür.',
+        en:'Nairobi’s name comes from a Maasai phrase meaning “cool water”. Nairobi National Park sits right at the city’s edge, where giraffes can be seen against the skyline.'}},
+ {id:30, city:{tr:'Quebec',en:'Quebec City'}, title:{tr:'Kar Penceresi',en:'Snow Window'}, amb:['wind','fire'],
+  spots:[{tr:'Pencere camı',en:'Window pane'},{tr:'Taş duvar harcı',en:'Stone wall mortar'},{tr:'Pencere eşiği silikonu',en:'Sill seal'}],
+  host:'Élise',
+  note:{tr:'Kar yağıyor ama içeriye tek bir esinti girmiyor. Merci mille fois!', en:'It’s snowing, but not a single draught gets in. Merci mille fois!'},
+  fact:{tr:'Eski Quebec, UNESCO Dünya Mirası listesindedir. Taş evlerin dik metal çatıları karın kaymasına yardım eder. Sert kışlarda pencerelerdeki küçük boşlukları kapatmak ısıyı içeride tutar.',
+        en:'Old Quebec is a UNESCO World Heritage site. Steep metal roofs on the stone houses help snow slide off. In harsh winters, sealing small gaps around windows keeps the heat inside.'}}
+];
+
+const SWATCHES = [null, '#c0392b', '#e67e22', '#f1c40f', '#27ae60', '#16a085', '#2e86c1', '#8e44ad', '#2c3e50'];
+
+const T = {
+  tr: {
+    subtitle:'Onar ve Gez · Dünya Evleri', play:'Oyna', passport:'Pasaport', toolbox:'Alet Çantası', settings:'Ayarlar', about:'Hakkında',
+    back:'Geri', cities:'Şehirler', locked:'Kilitli', done:'Tamamlandı', step:'Adım', of:'/', hint:'İpucu', apply:'Dokunarak uygula',
+    place:'Yerleştirmek için dokun', chooseTool:'Doğru aleti seç', wrongTool:'Bu adım için başka bir alet gerekiyor',
+    progress:'İlerleme', spotsLeft:'tamir noktası kaldı', roomDone:'Oda tamamlandı!', customize:'Kişisel dokunuş', original:'Orijinal',
+    customizeHint:'Tamir ettiğin parçanın rengini seç', next:'Devam', beforeAfter:'Önce / Sonra', before:'Önce', after:'Sonra',
+    saveImg:'Önce/Sonra görselini kaydet', postcard:'Kartpostal', fact:'Bu mimari neden böyle?', stampGot:'Pasaportuna damga eklendi',
+    nextCity:'Sonraki şehir', toCities:'Şehirlere dön', mode:'Oyun modu', relaxed:'Baskısız mod', relaxedD:'Süre yok, hata yok. Doğru alet otomatik seçilir.',
+    master:'Usta modu', masterD:'Aleti sen seçersin; yanlış alet ve ipucu yıldız kaybettirir.', language:'Dil', asmrVol:'ASMR sesleri', ambVol:'Ortam sesleri',
+    haptics:'Titreşim', unlockAll:'Tüm şehirleri aç', reset:'İlerlemeyi sıfırla', resetQ:'Tüm ilerleme silinsin mi?', newTool:'Yeni alet',
+    firstUse:'İlk kullanım', unknown:'Henüz keşfedilmedi', stars:'yıldız', tapSpot:'Tamir edilecek noktaya dokun', srRoom:'Oda görseli',
+    repairs:'Tamir noktaları', steps:'adım', completed:'tamamlandı', notCompleted:'tamamlanmadı', workArea:'Çalışma alanı. Parmağını sürükleyerek uygula ya da aşağıdaki düğmeyi kullan.',
+    percent:'yüzde', spotDone:'Tamir tamam!', privacy:'Gizlilik: Bu oyun kişisel veri toplamaz. İlerlemen yalnızca bu cihazda saklanır.',
+    credits:'Yapımcı, tasarım ve tüm haklar', contact:'İletişim', version:'Sürüm', soundOn:'Sesi aç', soundOff:'Sesi kapat', close:'Kapat',
+    welcome:'Dünyanın dört bir yanındaki evlere konuk ol, küçük tamirlerle onlara yeniden hayat ver.', passportEmpty:'Henüz damga yok. İlk şehrini tamamla!',
+    saved:'Görsel hazır', reduceMotion:'Hareketi azalt', hostSigned:'— ', rubHere:'Ovalayarak uygula', rights:'Tüm hakları saklıdır.', replay:'Odayı yeniden tamir et', colors:['Kırmızı','Turuncu','Sarı','Yeşil','Deniz yeşili','Mavi','Mor','Lacivert']
+  },
+  en: {
+    subtitle:'World Homes, One Repair at a Time', play:'Play', passport:'Passport', toolbox:'Tool Belt', settings:'Settings', about:'About',
+    back:'Back', cities:'Cities', locked:'Locked', done:'Completed', step:'Step', of:'/', hint:'Hint', apply:'Tap to apply',
+    place:'Tap to set it in place', chooseTool:'Pick the right tool', wrongTool:'This step needs a different tool',
+    progress:'Progress', spotsLeft:'repairs left', roomDone:'Room restored!', customize:'Personal touch', original:'Original',
+    customizeHint:'Choose a colour for the piece you repaired', next:'Continue', beforeAfter:'Before / After', before:'Before', after:'After',
+    saveImg:'Save before/after image', postcard:'Postcard', fact:'Why is it built like this?', stampGot:'Stamp added to your passport',
+    nextCity:'Next city', toCities:'Back to cities', mode:'Game mode', relaxed:'Relaxed mode', relaxedD:'No timer, no mistakes. The right tool is picked for you.',
+    master:'Master mode', masterD:'You pick the tool; wrong tools and hints cost stars.', language:'Language', asmrVol:'ASMR sounds', ambVol:'Ambient sounds',
+    haptics:'Vibration', unlockAll:'Unlock all cities', reset:'Reset progress', resetQ:'Delete all progress?', newTool:'New tool',
+    firstUse:'First used in', unknown:'Not discovered yet', stars:'stars', tapSpot:'Tap a spot that needs repair', srRoom:'Room picture',
+    repairs:'Repair spots', steps:'steps', completed:'done', notCompleted:'not done', workArea:'Work area. Drag your finger to apply, or use the button below.',
+    percent:'percent', spotDone:'Repair done!', privacy:'Privacy: this game collects no personal data. Your progress is stored only on this device.',
+    credits:'Created, designed and all rights by', contact:'Contact', version:'Version', soundOn:'Sound on', soundOff:'Sound off', close:'Close',
+    welcome:'Be a guest in homes around the world and bring them back to life with small repairs.', passportEmpty:'No stamps yet. Finish your first city!',
+    saved:'Image ready', reduceMotion:'Reduce motion', hostSigned:'— ', rubHere:'Rub to apply', rights:'All rights reserved.', replay:'Repair this room again', colors:['Red','Orange','Yellow','Green','Teal','Blue','Purple','Navy']
+  }
+};
+
+const I18N = {};
+
+I18N.de = {
+ name: "Deutsch",
+ ui: {subtitle:"Weltweit wohnen, Stück für Stück reparieren", play:"Spielen", passport:"Reisepass", toolbox:"Werkzeuggürtel", settings:"Einstellungen", about:"Info",
+  back:"Zurück", cities:"Städte", locked:"Gesperrt", done:"Fertig", step:"Schritt", of:"/", hint:"Tipp", apply:"Tippen zum Auftragen",
+  place:"Tippen zum Einsetzen", chooseTool:"Wähle das richtige Werkzeug", wrongTool:"Für diesen Schritt brauchst du ein anderes Werkzeug",
+  progress:"Fortschritt", spotsLeft:"Reparaturen übrig", roomDone:"Zimmer restauriert!", customize:"Persönliche Note", original:"Original",
+  customizeHint:"Wähle eine Farbe für das reparierte Teil", next:"Weiter", beforeAfter:"Vorher / Nachher", before:"Vorher", after:"Nachher",
+  saveImg:"Vorher/Nachher-Bild speichern", postcard:"Postkarte", fact:"Warum wird hier so gebaut?", stampGot:"Stempel in deinem Reisepass",
+  nextCity:"Nächste Stadt", toCities:"Zurück zu den Städten", mode:"Spielmodus", relaxed:"Entspannter Modus", relaxedD:"Keine Zeit, keine Fehler. Das richtige Werkzeug wird für dich gewählt.",
+  master:"Meistermodus", masterD:"Du wählst das Werkzeug; falsche Werkzeuge und Tipps kosten Sterne.", language:"Sprache", asmrVol:"ASMR-Geräusche", ambVol:"Umgebungsgeräusche",
+  haptics:"Vibration", unlockAll:"Alle Städte freischalten", reset:"Fortschritt zurücksetzen", resetQ:"Gesamten Fortschritt löschen?", newTool:"Neues Werkzeug",
+  firstUse:"Erster Einsatz", unknown:"Noch nicht entdeckt", stars:"Sterne", tapSpot:"Tippe auf eine Stelle, die repariert werden muss", srRoom:"Zimmerbild",
+  repairs:"Reparaturstellen", steps:"Schritte", completed:"fertig", notCompleted:"offen", workArea:"Arbeitsbereich. Wische mit dem Finger oder nutze die Taste unten.",
+  percent:"Prozent", spotDone:"Reparatur fertig!", privacy:"Datenschutz: Dieses Spiel sammelt keine persönlichen Daten. Dein Fortschritt wird nur auf diesem Gerät gespeichert.",
+  credits:"Idee, Gestaltung und alle Rechte", contact:"Kontakt", version:"Version", soundOn:"Ton an", soundOff:"Ton aus", close:"Schließen",
+  welcome:"Sei zu Gast in Wohnungen auf der ganzen Welt und erwecke sie mit kleinen Reparaturen zu neuem Leben.", passportEmpty:"Noch keine Stempel. Schließe deine erste Stadt ab!",
+  saved:"Bild bereit", reduceMotion:"Bewegung reduzieren", hostSigned:"— ", rubHere:"Reiben zum Auftragen", rights:"Alle Rechte vorbehalten.", replay:"Zimmer noch einmal reparieren",
+  colors:["Rot","Orange","Gelb","Grün","Petrol","Blau","Lila","Marineblau"]},
+ tools: {spatula:"Spachtel", sander:"Schleifklotz", brush:"Pinsel", roller:"Farbroller", tape:"Malerkrepp", putty:"Füllspachtel", wirebrush:"Drahtbürste", spray:"Sprühlack", trowel:"Zahnspachtel", cutter:"Fliesenschneider", float:"Fugbrett", sponge:"Schwamm", knife:"Cuttermesser", caulkgun:"Kartuschenpresse", smoother:"Fugenglätter", duster:"Staubpinsel", chisel:"Schnitzeisen", cloth:"Poliertuch", gloves:"Arbeitshandschuhe", suction:"Glassauger", squeegee:"Abzieher"},
+ types: {paint:"Abblätternde Farbe", crack:"Riss", wood:"Verwittertes Holz", rust:"Rost", tile:"Fehlende Fliese", seal:"Defekte Fuge", carve:"Beschädigte Schnitzerei", glass:"Gesprungenes Glas"},
+ steps: {"paint.scrape":"Lose Farbe abkratzen","paint.sand":"Fläche glatt schleifen","paint.primer":"Grundierung aufpinseln","paint.paint":"Mit dem Roller streichen","paint.tape":"Malerkrepp langsam abziehen",
+  "crack.open":"Riss öffnen und säubern","crack.fill":"Spachtelmasse eindrücken","crack.sand":"Getrocknete Masse glatt schleifen","crack.paint":"In Wandfarbe streichen",
+  "wood.sand":"Verwittertes Holz abschleifen","wood.dust":"Schleifstaub abbürsten","wood.varnish":"Lack in Faserrichtung auftragen",
+  "rust.wire":"Rost mit der Drahtbürste entfernen","rust.primer":"Rostschutzgrund aufpinseln","rust.paint":"Mit Sprühlack abschließen",
+  "tile.scrape":"Alten Kleber und Scherben auskratzen","tile.adhesive":"Kleber mit dem Zahnspachtel auftragen","tile.place":"Fliese schneiden und einsetzen","tile.grout":"Fugen mit dem Fugbrett füllen","tile.wipe":"Mit feuchtem Schwamm abwischen",
+  "seal.cut":"Alte Fuge herausschneiden","seal.caulk":"Neue Fuge gleichmäßig ziehen","seal.smooth":"Fuge glätten",
+  "carve.dust":"Lücke ausstauben","carve.place":"Neues Stück schnitzen und einpassen","carve.polish":"Stück polieren und angleichen",
+  "glass.remove":"Gesprungenes Glas vorsichtig entfernen","glass.place":"Neue Scheibe mit dem Sauger einsetzen","glass.clean":"Folie abziehen und blank abziehen"},
+ rooms: {
+  11:["Amsterdam","Grachtenhaus",["Delfter Fliese","Haustür","Fischgrätparkett"],"Meine Fliesen sind wieder vollständig und die Tür sieht aus wie neu! Wink meinem Fenster zu, wenn du an der Gracht vorbeiradelst.","Grachtenhäuser sind hoch und schmal, weil die Grundstücke an den Kanälen schmal geschnitten wurden. Mit den Hakenbalken am Giebel werden Möbel durchs Fenster hochgezogen statt über die steilen Treppen. Blau-weiße Delfter Fliesen kamen im 17. Jahrhundert auf, inspiriert von chinesischem Porzellan."],
+  12:["Mexiko-Stadt","Lila Frühling",["Gelbe Wand","Saltillo-Bodenfliese","Küchenschrank"],"Die Jacarandas blühen und mein Zuhause auch. ¡Mil gracias!","Im Frühling färben Jacaranda-Bäume Mexiko-Stadt lila. Warmtonige Saltillo-Fliesen werden von Hand aus Ton geformt, in der Sonne getrocknet und gebrannt – keine gleicht der anderen."],
+  13:["Jaipur","Rosa Innenhof",["Jali-Gitter","Rosa Wand","Marmorboden"],"Das Licht fällt wieder wie Spitze durch das Jali. Danke, Meisterin!","Jaipur wurde 1876 zum Besuch des Prince of Wales rosa gestrichen und heißt seitdem „Pink City“. Geschnitzte Jali-Steingitter lassen Luft durch, spenden Schatten und schützen vor Blicken."],
+  14:["Kapstadt","Mit Blick auf den Berg",["Duschfliese","Fensterfuge","Fensterbank"],"Der Wind pfeift nicht mehr durchs Fenster. Jetzt kann ich das Tischtuch des Berges in Ruhe beobachten.","Der flache Gipfel des Tafelbergs ist oft von einer Wolke bedeckt, dem „Tischtuch“. Den kräftigen Südostwind nennen die Einheimischen „Cape Doctor“ – gute Fensterdichtungen sind hier unverzichtbar."],
+  15:["New Orleans","Eisenbalkon",["Gusseisengeländer","Französische Tür","Holzboden"],"Mein Geländer glänzt wie Spitze! Heute Abend auf dem Balkon beim Jazz denke ich an dich.","Die spitzenartigen Gusseisenbalkone des French Quarter kamen im 19. Jahrhundert in Mode. Große Teile des Viertels wurden nach den Bränden von 1788 und 1794 unter spanischer Herrschaft neu gebaut. Feuchte Luft lässt Eisen schnell rosten."],
+  16:["Buenos Aires","Art déco",["Stahlfensterscheibe","Nussbaumschrank","Terrazzoboden"],"Die Wohnung hat ihre Eleganz der 1930er zurück. Ich schulde dir einen Tango!","Die 1930er waren das goldene Zeitalter des Art déco in Buenos Aires. Das 1936 fertiggestellte Kavanagh-Gebäude war einst das höchste Stahlbetongebäude Südamerikas. Schlanke Stahlfenster und geometrische Böden prägen die Epoche."],
+  17:["Tiflis","Geschnitzter Balkon",["Geschnitzter Fries","Türkisfarbene Tür","Pfirsichfarbene Wand"],"Die Schnitzereien meines Balkons sind wieder vollständig. Gaumarjos – auf dich!","Die geschnitzten Holzbalkone der Tifliser Altstadt stammen meist aus dem 19. Jahrhundert. An den Hanghäusern ragen diese verglasten Balkone für Licht und Aussicht über die Straßen."],
+  18:["Singapur","Nach dem Regen",["Balkongeländer","Schiebetürfuge","Holzboden"],"Der Wolkenbruch kam und ging, und drinnen ist alles trocken. Meine Farne sagen auch danke!","Singapur hat tropisches Klima mit häufigen Regengüssen das ganze Jahr über. Vertikale Gärten an Gebäuden sind verbreitet. Feuchte, salzige Luft greift Metall schnell an, daher brauchen Geländer regelmäßig Pflege."],
+  19:["Edinburgh","Burgfenster",["Schiebefensterscheibe","Putzriss","Bücherschrank"],"Die Burg ist von meinem Fenster aus wieder glasklar zu sehen. Komm auf einen Tee – der Regen hört ohnehin nicht auf!","Auf einen Bergrücken und seine Mauern beschränkt, wuchs Edinburghs Altstadt in die Höhe; im 17. Jahrhundert standen dort vielstöckige Steinhäuser. Auf und ab gleitende Schiebefenster sind ein Wahrzeichen dieser Bauten."],
+  20:["Sydney","Hafenlicht",["Küchenfliese","Deckenriss","Fensterfuge"],"Das Hafenlicht fällt jetzt auf eine makellose Küche. Cheers, mate!","Die segelartigen Schalen des Opernhauses von Sydney sind mit über einer Million Keramikfliesen bedeckt. In den historischen Gebäuden der Stadt wurde viel heimischer Sandstein verbaut."],
+  21:["Havanna","Korallenrote Fensterläden",["Korallenroter Laden","Gemusterte Zementfliese","Balkongitter"],"Meine Läden öffnen sich wieder zur Meeresbrise. Lass uns den Sonnenuntergang am Malecón ansehen!","Die Kolonialhäuser Alt-Havannas nutzen hohe Türen und Holzläden für kühlenden Durchzug. Salzige Gischt vom Malecón greift Eisen schnell an. Bunte Zementfliesen sind auf den Böden verbreitet."],
+  22:["Rio de Janeiro","Die Bucht",["Holzlattenwand","Fensterfuge","Wandriss"],"Mein Zuhause mit Blick auf den Zuckerhut sieht wieder aus wie ein Gemälde. Obrigada!","Der Zuckerhut ist ein Granitgipfel, der aus der Bucht aufragt. Die wellengemusterte Promenade der Copacabana erhielt ihre heutige Form durch Roberto Burle Marx’ Entwurf von 1970."],
+  23:["Reykjavík","Dächer",["Holzdecke","Fensterfuge","Holzboden"],"Der Wind soll draußen bleiben und die Wärme drinnen. Takk fyrir!","Seit dem späten 19. Jahrhundert sind Reykjavíks bunte Häuser mit Wellblech verkleidet, das Wind und Regen trotzt. Die meisten Häuser werden mit geothermischem Heißwasser geheizt."],
+  24:["Prag","Zwischen den Balken",["Holzbalken","Bogenputz","Bogenfensterscheibe"],"Die Türme sind von meinem Bogenfenster aus wieder klar zu sehen. Děkuji!","Prag nennt man die „Stadt der hundert Türme“. Viele alte Häuser haben Holzbalkendecken, manche mit bemalten Verzierungen aus der Renaissance."],
+  25:["Mumbai","Monsunlicht",["Mosaikboden","Balkongeländer","Holzlamellen"],"Der Monsun ist mit voller Wucht da, aber mein Zuhause ist bereit. Die Halskette der Königin leuchtet heute heller!","Mumbais Monsun dauert meist von Juni bis September. Nachts leuchtet die geschwungene Uferstraße Marine Drive als „Queen’s Necklace“. Die viktorianisch-gotischen und Art-déco-Ensembles der Stadt sind seit 2018 UNESCO-Welterbe."],
+  26:["Maskat","Weißer Innenhof",["Gitterwand","Weiße Wand","Blaue Fliese"],"Mein Innenhof ist wieder strahlend weiß und kühl. Eine Tasse Kaffee und Datteln warten auf dich!","Die meisten Gebäude in Maskat sind weiß oder hell und niedrig; helle Farben reflektieren die Sonne. Innenhöfe und Gitterwände spenden Schatten und sorgen für Luftzug. Hinter der Stadt erhebt sich das Hadschar-Gebirge."],
+  27:["Bangkok","Am Fluss",["Teaktreppe","Wandriss","Rattanpaneel"],"Meine Treppe glänzt wie neues Teak und das Rattan ist heil. Khop khun kha!","Traditionelle Thai-Häuser stehen zum Schutz vor Hochwasser und Regen auf Pfählen, mit steilen Dächern und oft aus Teakholz. Am anderen Ufer des Chao Phraya erhebt sich der Wat Arun."],
+  28:["San Francisco","Erker im Nebel",["Erkerscheibe","Fenstersitz-Paneel","Holzboden"],"Selbst wenn der Nebel kommt, ist mein Erker voller Licht. Denk an mich, wenn du das Nebelhorn hörst!","Die Erkerfenster der viktorianischen Häuser San Franciscos sollten in der nebligen Stadt mehr Licht einfangen. Im Sommer bildet sich Nebel über dem kalten Ozean und strömt in die Bucht; die Einheimischen nennen ihn „Karl“."],
+  29:["Nairobi","Baumwipfel",["Terrakottawand","Fensterfuge","Nischenregal"],"Jetzt sehe ich die Sonne über den Baumwipfeln aus einem blitzsauberen Zimmer aufgehen. Asante sana!","Der Name Nairobi stammt von einem Massai-Ausdruck für „kühles Wasser“. Der Nairobi-Nationalpark liegt direkt am Stadtrand – dort sieht man Giraffen vor der Skyline."],
+  30:["Québec","Schneefenster",["Fensterscheibe","Mauermörtel","Fensterbankfuge"],"Es schneit, aber kein einziger Luftzug kommt herein. Merci mille fois!","Alt-Québec ist UNESCO-Welterbe. Steile Metalldächer auf den Steinhäusern lassen den Schnee abrutschen. In harten Wintern hält das Abdichten kleiner Fensterritzen die Wärme drinnen."]
+ }
+};
+
+I18N.fr = {
+ name: "Français",
+ ui: {subtitle:"Des maisons du monde, une réparation à la fois", play:"Jouer", passport:"Passeport", toolbox:"Ceinture à outils", settings:"Réglages", about:"À propos",
+  back:"Retour", cities:"Villes", locked:"Verrouillé", done:"Terminé", step:"Étape", of:"/", hint:"Indice", apply:"Toucher pour appliquer",
+  place:"Toucher pour poser", chooseTool:"Choisis le bon outil", wrongTool:"Cette étape demande un autre outil",
+  progress:"Progression", spotsLeft:"réparations restantes", roomDone:"Pièce restaurée !", customize:"Touche personnelle", original:"Original",
+  customizeHint:"Choisis une couleur pour la pièce réparée", next:"Continuer", beforeAfter:"Avant / Après", before:"Avant", after:"Après",
+  saveImg:"Enregistrer l’image avant/après", postcard:"Carte postale", fact:"Pourquoi construit-on ainsi ?", stampGot:"Tampon ajouté à ton passeport",
+  nextCity:"Ville suivante", toCities:"Retour aux villes", mode:"Mode de jeu", relaxed:"Mode détente", relaxedD:"Pas de chrono, pas d’erreur. Le bon outil est choisi pour toi.",
+  master:"Mode maître", masterD:"Tu choisis l’outil ; les mauvais outils et les indices coûtent des étoiles.", language:"Langue", asmrVol:"Sons ASMR", ambVol:"Sons d’ambiance",
+  haptics:"Vibration", unlockAll:"Débloquer toutes les villes", reset:"Réinitialiser la progression", resetQ:"Effacer toute la progression ?", newTool:"Nouvel outil",
+  firstUse:"Première utilisation", unknown:"Pas encore découvert", stars:"étoiles", tapSpot:"Touche un endroit à réparer", srRoom:"Image de la pièce",
+  repairs:"Points à réparer", steps:"étapes", completed:"terminé", notCompleted:"à faire", workArea:"Zone de travail. Frotte avec le doigt ou utilise le bouton ci-dessous.",
+  percent:"pour cent", spotDone:"Réparation terminée !", privacy:"Confidentialité : ce jeu ne collecte aucune donnée personnelle. Ta progression est enregistrée uniquement sur cet appareil.",
+  credits:"Conception et tous droits", contact:"Contact", version:"Version", soundOn:"Activer le son", soundOff:"Couper le son", close:"Fermer",
+  welcome:"Sois l’invité de maisons du monde entier et redonne-leur vie avec de petites réparations.", passportEmpty:"Pas encore de tampon. Termine ta première ville !",
+  saved:"Image prête", reduceMotion:"Réduire les animations", hostSigned:"— ", rubHere:"Frotte pour appliquer", rights:"Tous droits réservés.", replay:"Réparer à nouveau cette pièce",
+  colors:["Rouge","Orange","Jaune","Vert","Bleu canard","Bleu","Violet","Bleu marine"]},
+ tools: {spatula:"Grattoir", sander:"Cale à poncer", brush:"Pinceau", roller:"Rouleau", tape:"Ruban de masquage", putty:"Couteau à enduire", wirebrush:"Brosse métallique", spray:"Bombe de peinture", trowel:"Peigne à colle", cutter:"Coupe-carreaux", float:"Raclette à joints", sponge:"Éponge", knife:"Cutter", caulkgun:"Pistolet à silicone", smoother:"Lisseur à joints", duster:"Pinceau à poussière", chisel:"Gouge", cloth:"Chiffon à polir", gloves:"Gants de travail", suction:"Ventouse à vitre", squeegee:"Raclette à vitres"},
+ types: {paint:"Peinture écaillée", crack:"Fissure", wood:"Bois usé", rust:"Rouille", tile:"Carreau manquant", seal:"Joint abîmé", carve:"Sculpture cassée", glass:"Vitre fêlée"},
+ steps: {"paint.scrape":"Gratter la peinture écaillée","paint.sand":"Poncer la surface","paint.primer":"Passer la sous-couche au pinceau","paint.paint":"Peindre au rouleau","paint.tape":"Retirer lentement le ruban",
+  "crack.open":"Ouvrir et nettoyer la fissure","crack.fill":"Presser l’enduit dans la fissure","crack.sand":"Poncer l’enduit sec","crack.paint":"Peindre de la couleur du mur",
+  "wood.sand":"Poncer le bois usé","wood.dust":"Brosser la sciure","wood.varnish":"Vernir dans le sens du fil",
+  "rust.wire":"Enlever la rouille à la brosse métallique","rust.primer":"Passer l’antirouille","rust.paint":"Finir à la bombe",
+  "tile.scrape":"Gratter la vieille colle et les éclats","tile.adhesive":"Étaler la colle au peigne","tile.place":"Couper le carreau et le poser","tile.grout":"Remplir les joints","tile.wipe":"Essuyer à l’éponge humide",
+  "seal.cut":"Découper l’ancien joint","seal.caulk":"Tirer un nouveau joint régulier","seal.smooth":"Lisser le joint",
+  "carve.dust":"Dépoussiérer le creux","carve.place":"Sculpter et ajuster la nouvelle pièce","carve.polish":"Polir pour l’harmoniser",
+  "glass.remove":"Retirer la vitre fêlée avec précaution","glass.place":"Poser la nouvelle vitre à la ventouse","glass.clean":"Retirer le film et faire briller"},
+ rooms: {
+  11:["Amsterdam","Maison du canal",["Carreau de Delft","Porte d’entrée","Parquet à chevrons"],"Mes carreaux sont complets et la porte est comme neuve ! Fais signe à ma fenêtre en passant à vélo le long du canal.","Les maisons des canaux sont hautes et étroites car les parcelles le long des canaux étaient découpées étroitement. Les poutres à crochet des pignons servent à hisser les meubles par les fenêtres plutôt que par les escaliers raides. Les carreaux bleus et blancs de Delft se sont répandus au XVIIe siècle, inspirés de la porcelaine chinoise."],
+  12:["Mexico","Printemps violet",["Mur jaune","Tomette de Saltillo","Placard de cuisine"],"Les jacarandas fleurissent, et ma maison aussi. ¡Mil gracias !","Au printemps, les jacarandas teintent Mexico de violet. Les tomettes chaudes de Saltillo sont façonnées à la main dans l’argile, séchées au soleil puis cuites : aucune n’est identique."],
+  13:["Jaipur","Cour rose",["Claustra jali","Mur rose","Sol en marbre"],"La lumière traverse à nouveau le jali comme une dentelle. Merci, maître !","Jaipur fut peinte en rose en 1876 pour accueillir le prince de Galles, d’où son nom de « Ville rose ». Les claustras jali en pierre sculptée laissent passer la brise, donnent de l’ombre et préservent l’intimité."],
+  14:["Le Cap","Face à la montagne",["Carreau de douche","Joint de fenêtre","Banquette de fenêtre"],"Le vent ne siffle plus par la fenêtre. Je peux admirer la nappe de la montagne en paix.","Le sommet plat de la montagne de la Table est souvent couvert d’un nuage appelé « la nappe ». Les habitants surnomment le fort vent du sud-est le « Cape Doctor » : de bons joints de fenêtre sont indispensables ici."],
+  15:["La Nouvelle-Orléans","Balcon de fer",["Garde-corps en fonte","Porte-fenêtre","Plancher en bois"],"Mon garde-corps brille comme une dentelle ! Je penserai à toi ce soir en écoutant du jazz sur le balcon.","Les balcons en fonte ajourée du Quartier français sont devenus à la mode au XIXe siècle. Une grande partie du quartier a été reconstruite sous domination espagnole après les incendies de 1788 et 1794. L’air humide fait rouiller le fer rapidement."],
+  16:["Buenos Aires","Art déco",["Vitre de fenêtre en acier","Meuble en noyer","Sol en terrazzo"],"L’appartement a retrouvé son élégance des années 1930. Je te dois un tango !","Les années 1930 furent l’âge d’or de l’Art déco à Buenos Aires. Achevé en 1936, l’immeuble Kavanagh fut un temps le plus haut bâtiment en béton armé d’Amérique du Sud. Fenêtres en acier fines et sols géométriques marquent l’époque."],
+  17:["Tbilissi","Balcon sculpté",["Frise sculptée","Porte turquoise","Mur pêche"],"Les sculptures de mon balcon sont de nouveau complètes. Gaumarjos, à ta santé !","Les balcons en bois sculpté du vieux Tbilissi datent pour la plupart du XIXe siècle. Sur les maisons accrochées aux collines, ces balcons vitrés surplombent les rues pour la lumière et la vue."],
+  18:["Singapour","Après la pluie",["Garde-corps du balcon","Joint de baie coulissante","Plancher en bois"],"L’averse est passée et tout est sec à l’intérieur. Mes fougères te remercient aussi !","Singapour a un climat tropical avec des averses fréquentes toute l’année. Les jardins verticaux sur les immeubles y sont courants. L’air humide et salé corrode vite le métal, les garde-corps demandent donc un entretien régulier."],
+  19:["Édimbourg","Fenêtre sur le château",["Vitre de fenêtre à guillotine","Fissure d’enduit","Bibliothèque"],"Le château se voit de nouveau parfaitement depuis ma fenêtre. Viens prendre le thé, la pluie ne s’arrêtera pas de toute façon !","Confinée sur une crête et derrière ses remparts, la vieille ville d’Édimbourg a grandi en hauteur, avec des immeubles en pierre de nombreux étages dès le XVIIe siècle. Les fenêtres à guillotine sont un symbole de ces bâtiments."],
+  20:["Sydney","Lumière du port",["Carreau de cuisine","Fissure au plafond","Joint de fenêtre"],"La lumière du port tombe maintenant sur une cuisine impeccable. Cheers, mate !","Les coques en forme de voiles de l’Opéra de Sydney sont couvertes de plus d’un million de carreaux de céramique. Le grès local a été largement utilisé dans les bâtiments historiques de la ville."],
+  21:["La Havane","Volets corail",["Volet corail","Carreau de ciment à motifs","Ferronnerie du balcon"],"Mes volets s’ouvrent de nouveau sur la brise marine. Allons voir le coucher de soleil sur le Malecón !","Les maisons coloniales de la Vieille Havane ont de hautes portes et des volets en bois pour créer des courants d’air frais. Les embruns salés du Malecón rongent vite le fer. Les carreaux de ciment colorés sont courants sur les sols."],
+  22:["Rio de Janeiro","La baie",["Mur à lattes de bois","Joint de fenêtre","Fissure murale"],"Ma maison face au Pain de Sucre ressemble de nouveau à un tableau. Obrigada !","Le Pain de Sucre est un pic de granit qui s’élève de la baie. La promenade aux motifs de vagues de Copacabana a pris sa forme actuelle avec le projet de Roberto Burle Marx en 1970."],
+  23:["Reykjavik","Toits",["Plafond en bois","Joint de fenêtre","Plancher en bois"],"Que le vent reste dehors et la chaleur dedans. Takk fyrir !","Depuis la fin du XIXe siècle, les maisons colorées de Reykjavik sont revêtues de tôle ondulée qui résiste au vent et à la pluie. La plupart des logements sont chauffés à l’eau chaude géothermique."],
+  24:["Prague","Entre les poutres",["Poutre en bois","Enduit de l’arche","Vitre de fenêtre cintrée"],"Les flèches se voient de nouveau nettement depuis ma fenêtre cintrée. Děkuji !","Prague est surnommée la « ville aux cent clochers ». Beaucoup de vieilles maisons ont des plafonds à poutres en bois, certains ornés de décors peints de la Renaissance."],
+  25:["Bombay","Lumière de mousson",["Sol en mosaïque","Garde-corps du balcon","Persienne en bois"],"La mousson est arrivée en force mais ma maison est prête. Le Collier de la Reine brille plus fort ce soir !","La mousson de Bombay dure généralement de juin à septembre. La nuit, le front de mer incurvé de Marine Drive s’illumine en « Collier de la Reine ». Les ensembles victoriens gothiques et Art déco de la ville sont inscrits au patrimoine mondial de l’UNESCO depuis 2018."],
+  26:["Mascate","Cour blanche",["Claustra","Mur blanc","Carreau bleu"],"Ma cour est de nouveau d’un blanc éclatant et fraîche. Un café et des dattes t’attendent !","La plupart des bâtiments de Mascate sont blancs ou clairs et de faible hauteur ; les couleurs claires renvoient le soleil. Cours et claustras apportent ombre et ventilation. Les monts Hajar se dressent derrière la ville."],
+  27:["Bangkok","Au bord du fleuve",["Escalier en teck","Fissure murale","Panneau en rotin"],"Mon escalier brille comme du teck neuf et le rotin est réparé. Khop khun kha !","Les maisons thaïes traditionnelles sont sur pilotis avec des toits pentus contre les crues et la pluie, souvent en teck. Le Wat Arun se dresse sur la rive opposée du Chao Phraya."],
+  28:["San Francisco","Bow-window dans la brume",["Vitre du bow-window","Panneau de banquette","Plancher en bois"],"Même quand la brume arrive, mon bow-window est plein de lumière. Pense à moi quand tu entendras la corne de brume !","Les bow-windows des maisons victoriennes de San Francisco ont été conçus pour capter plus de lumière dans une ville brumeuse. En été, le brouillard se forme sur l’océan froid et envahit la baie ; les habitants l’ont surnommé « Karl »."],
+  29:["Nairobi","Cimes des arbres",["Mur terre cuite","Joint de fenêtre","Étagère de niche"],"Je regarde maintenant le soleil se lever sur les cimes depuis une pièce impeccable. Asante sana !","Le nom de Nairobi vient d’une expression massaï signifiant « eau fraîche ». Le parc national de Nairobi touche la ville : on peut y voir des girafes devant les gratte-ciel."],
+  30:["Québec","Fenêtre sous la neige",["Vitre","Mortier du mur de pierre","Joint d’appui de fenêtre"],"Il neige, mais pas un seul courant d’air n’entre. Merci mille fois !","Le Vieux-Québec est inscrit au patrimoine mondial de l’UNESCO. Les toits en métal pentus des maisons de pierre aident la neige à glisser. Pendant les hivers rudes, calfeutrer les petites fentes autour des fenêtres garde la chaleur à l’intérieur."]
+ }
+};
+
+I18N.es = {
+ name: "Español",
+ ui: {subtitle:"Casas del mundo, una reparación a la vez", play:"Jugar", passport:"Pasaporte", toolbox:"Cinturón de herramientas", settings:"Ajustes", about:"Acerca de",
+  back:"Atrás", cities:"Ciudades", locked:"Bloqueado", done:"Completado", step:"Paso", of:"/", hint:"Pista", apply:"Toca para aplicar",
+  place:"Toca para colocar", chooseTool:"Elige la herramienta correcta", wrongTool:"Este paso necesita otra herramienta",
+  progress:"Progreso", spotsLeft:"reparaciones pendientes", roomDone:"¡Habitación restaurada!", customize:"Toque personal", original:"Original",
+  customizeHint:"Elige un color para la pieza reparada", next:"Continuar", beforeAfter:"Antes / Después", before:"Antes", after:"Después",
+  saveImg:"Guardar imagen antes/después", postcard:"Postal", fact:"¿Por qué se construye así?", stampGot:"Sello añadido a tu pasaporte",
+  nextCity:"Siguiente ciudad", toCities:"Volver a las ciudades", mode:"Modo de juego", relaxed:"Modo relajado", relaxedD:"Sin tiempo, sin errores. La herramienta correcta se elige por ti.",
+  master:"Modo maestro", masterD:"Tú eliges la herramienta; las herramientas equivocadas y las pistas cuestan estrellas.", language:"Idioma", asmrVol:"Sonidos ASMR", ambVol:"Sonidos ambientales",
+  haptics:"Vibración", unlockAll:"Desbloquear todas las ciudades", reset:"Reiniciar progreso", resetQ:"¿Borrar todo el progreso?", newTool:"Nueva herramienta",
+  firstUse:"Primer uso", unknown:"Aún sin descubrir", stars:"estrellas", tapSpot:"Toca un punto que necesite reparación", srRoom:"Imagen de la habitación",
+  repairs:"Puntos de reparación", steps:"pasos", completed:"hecho", notCompleted:"pendiente", workArea:"Zona de trabajo. Frota con el dedo o usa el botón de abajo.",
+  percent:"por ciento", spotDone:"¡Reparación lista!", privacy:"Privacidad: este juego no recoge datos personales. Tu progreso se guarda solo en este dispositivo.",
+  credits:"Creación, diseño y todos los derechos", contact:"Contacto", version:"Versión", soundOn:"Activar sonido", soundOff:"Silenciar", close:"Cerrar",
+  welcome:"Sé invitado en casas de todo el mundo y devuélveles la vida con pequeñas reparaciones.", passportEmpty:"Aún no hay sellos. ¡Completa tu primera ciudad!",
+  saved:"Imagen lista", reduceMotion:"Reducir movimiento", hostSigned:"— ", rubHere:"Frota para aplicar", rights:"Todos los derechos reservados.", replay:"Reparar esta habitación otra vez",
+  colors:["Rojo","Naranja","Amarillo","Verde","Verde azulado","Azul","Morado","Azul marino"]},
+ tools: {spatula:"Rasqueta", sander:"Taco de lija", brush:"Brocha", roller:"Rodillo", tape:"Cinta de carrocero", putty:"Espátula de masilla", wirebrush:"Cepillo de alambre", spray:"Pintura en aerosol", trowel:"Llana dentada", cutter:"Cortador de azulejos", float:"Llana de goma", sponge:"Esponja", knife:"Cúter", caulkgun:"Pistola de silicona", smoother:"Alisador de juntas", duster:"Brocha para polvo", chisel:"Gubia", cloth:"Paño de pulir", gloves:"Guantes de trabajo", suction:"Ventosa para vidrio", squeegee:"Limpiacristales"},
+ types: {paint:"Pintura descascarada", crack:"Grieta", wood:"Madera desgastada", rust:"Óxido", tile:"Azulejo faltante", seal:"Sellado dañado", carve:"Talla rota", glass:"Vidrio agrietado"},
+ steps: {"paint.scrape":"Raspar la pintura suelta","paint.sand":"Lijar la superficie","paint.primer":"Aplicar imprimación con brocha","paint.paint":"Pintar con rodillo","paint.tape":"Retirar despacio la cinta",
+  "crack.open":"Abrir y limpiar la grieta","crack.fill":"Presionar la masilla en la grieta","crack.sand":"Lijar la masilla seca","crack.paint":"Pintar del color de la pared",
+  "wood.sand":"Lijar la madera desgastada","wood.dust":"Cepillar el serrín","wood.varnish":"Barnizar a favor de la veta",
+  "rust.wire":"Quitar el óxido con el cepillo de alambre","rust.primer":"Aplicar imprimación antióxido","rust.paint":"Terminar con aerosol",
+  "tile.scrape":"Raspar el adhesivo viejo y los trozos","tile.adhesive":"Extender adhesivo con la llana dentada","tile.place":"Cortar el azulejo y colocarlo","tile.grout":"Rellenar las juntas","tile.wipe":"Limpiar con esponja húmeda",
+  "seal.cut":"Cortar el sellado viejo","seal.caulk":"Aplicar un cordón nuevo y uniforme","seal.smooth":"Alisar el cordón",
+  "carve.dust":"Quitar el polvo del hueco","carve.place":"Tallar la pieza nueva y encajarla","carve.polish":"Pulir para igualarla",
+  "glass.remove":"Retirar con cuidado el vidrio roto","glass.place":"Colocar el vidrio nuevo con la ventosa","glass.clean":"Quitar la película y abrillantar"},
+ rooms: {
+  11:["Ámsterdam","Casa del canal",["Azulejo de Delft","Puerta principal","Parqué en espiga"],"¡Mis azulejos están completos y la puerta parece nueva! Saluda a mi ventana cuando pases en bici por el canal.","Las casas de los canales son altas y estrechas porque las parcelas junto a los canales se dividieron estrechas. Las vigas con gancho de los frontones sirven para subir los muebles por las ventanas en lugar de por las escaleras empinadas. Los azulejos azules y blancos de Delft se popularizaron en el siglo XVII, inspirados en la porcelana china."],
+  12:["Ciudad de México","Primavera morada",["Pared amarilla","Baldosa de Saltillo","Mueble de cocina"],"Las jacarandas están en flor, y mi casa también. ¡Mil gracias!","En primavera, las jacarandas tiñen de morado la Ciudad de México. Las cálidas baldosas de Saltillo se moldean a mano en barro, se secan al sol y se cuecen; ninguna es igual a otra."],
+  13:["Jaipur","Patio rosa",["Celosía jali","Pared rosa","Suelo de mármol"],"La luz vuelve a caer por el jali como un encaje. ¡Gracias, maestra!","Jaipur se pintó de rosa en 1876 para recibir al príncipe de Gales y de ahí su nombre de «Ciudad Rosa». Las celosías jali de piedra tallada dejan pasar la brisa, dan sombra y protegen la intimidad."],
+  14:["Ciudad del Cabo","Frente a la montaña",["Azulejo de la ducha","Sellado de la ventana","Banco de la ventana"],"El viento ya no silba por la ventana. Puedo mirar el mantel de la montaña en paz.","La cima plana de la Montaña de la Mesa suele cubrirse con una nube llamada «el mantel». Los locales llaman «Cape Doctor» al fuerte viento del sureste, así que un buen sellado de ventanas es esencial aquí."],
+  15:["Nueva Orleans","Balcón de hierro",["Barandilla de hierro fundido","Puerta francesa","Suelo de madera"],"¡Mi barandilla brilla como un encaje! Esta noche pensaré en ti escuchando jazz en el balcón.","Los balcones de hierro fundido calado del Barrio Francés se pusieron de moda en el siglo XIX. Gran parte del barrio se reconstruyó bajo dominio español tras los incendios de 1788 y 1794. El aire húmedo oxida el hierro con rapidez."],
+  16:["Buenos Aires","Art déco",["Vidrio de ventana de acero","Mueble de nogal","Suelo de terrazo"],"El departamento recuperó su elegancia de los años treinta. ¡Te debo un tango!","Los años treinta fueron la época dorada del art déco en Buenos Aires. El edificio Kavanagh, terminado en 1936, fue durante un tiempo el edificio de hormigón armado más alto de Sudamérica. Las finas ventanas de acero y los suelos geométricos son sellos de la época."],
+  17:["Tiflis","Balcón tallado",["Friso tallado","Puerta turquesa","Pared melocotón"],"Las tallas de mi balcón vuelven a estar completas. ¡Gaumarjos, por ti!","Los balcones de madera tallada del viejo Tiflis son en su mayoría del siglo XIX. En las casas construidas en las laderas, estos balcones acristalados sobresalen sobre las calles para ganar luz y vistas."],
+  18:["Singapur","Después de la lluvia",["Barandilla del balcón","Sellado de la puerta corredera","Suelo de madera"],"El chaparrón vino y se fue, y dentro está todo seco. ¡Mis helechos también te dan las gracias!","Singapur tiene clima tropical con chaparrones frecuentes todo el año. Los jardines verticales en los edificios son habituales. El aire húmedo y salino corroe rápido el metal, así que las barandillas necesitan cuidado regular."],
+  19:["Edimburgo","Ventana al castillo",["Vidrio de ventana de guillotina","Grieta en el yeso","Librería"],"El castillo vuelve a verse nítido desde mi ventana. ¡Ven a tomar un té, total, la lluvia no va a parar!","Limitado a una cresta y a sus murallas, el casco antiguo de Edimburgo creció hacia arriba, con edificios de piedra de muchas plantas ya en el siglo XVII. Las ventanas de guillotina son un símbolo de estos edificios."],
+  20:["Sídney","Luz del puerto",["Azulejo de cocina","Grieta del techo","Sellado de la ventana"],"La luz del puerto cae ahora sobre una cocina impecable. Cheers, mate!","Las cubiertas en forma de vela de la Ópera de Sídney están revestidas con más de un millón de azulejos cerámicos. La arenisca local se usó mucho en los edificios históricos de la ciudad."],
+  21:["La Habana","Persianas de coral",["Persiana coral","Losa hidráulica","Herrería del balcón"],"Mis persianas vuelven a abrirse a la brisa del mar. ¡Veamos el atardecer en el Malecón!","Las casas coloniales de La Habana Vieja usan puertas altas y persianas de madera para crear corrientes frescas. La brisa salada del Malecón corroe el hierro con rapidez. Las coloridas losas hidráulicas son comunes en los suelos."],
+  22:["Río de Janeiro","La bahía",["Pared de listones de madera","Sellado de la ventana","Grieta en la pared"],"Mi casa frente al Pan de Azúcar vuelve a parecer un cuadro. Obrigada!","El Pan de Azúcar es un pico de granito que se alza desde la bahía. El paseo con dibujo de olas de Copacabana tomó su forma actual con el diseño de Roberto Burle Marx de 1970."],
+  23:["Reikiavik","Tejados",["Techo de madera","Sellado de la ventana","Suelo de madera"],"Que el viento se quede fuera y el calor dentro. Takk fyrir!","Desde finales del siglo XIX, las casas de colores de Reikiavik se revisten con chapa ondulada, resistente al viento y la lluvia. La mayoría de las viviendas se calientan con agua caliente geotérmica."],
+  24:["Praga","Entre las vigas",["Viga de madera","Yeso del arco","Vidrio de ventana en arco"],"Las agujas vuelven a verse claras desde mi ventana en arco. Děkuji!","A Praga la llaman la «ciudad de las cien torres». Muchas casas antiguas tienen techos con vigas de madera, algunos con decoraciones pintadas del Renacimiento."],
+  25:["Bombay","Luz del monzón",["Suelo de mosaico","Barandilla del balcón","Celosía de madera"],"El monzón llegó con toda su fuerza, pero mi casa está lista. ¡El Collar de la Reina brilla más esta noche!","El monzón de Bombay suele ir de junio a septiembre. De noche, el paseo curvo de Marine Drive se ilumina como el «Collar de la Reina». Los conjuntos victoriano-góticos y art déco de la ciudad son Patrimonio Mundial de la UNESCO desde 2018."],
+  26:["Mascate","Patio blanco",["Celosía","Pared blanca","Azulejo azul"],"Mi patio vuelve a estar blanco y fresco. ¡Te esperan un café y dátiles!","La mayoría de los edificios de Mascate son blancos o claros y bajos; los colores claros reflejan el sol. Los patios y las celosías dan sombra y ventilación. Detrás de la ciudad se alzan los montes Hajar."],
+  27:["Bangkok","A orillas del río",["Escalera de teca","Grieta en la pared","Panel de ratán"],"Mi escalera brilla como teca nueva y el ratán está entero. Khop khun kha!","Las casas tradicionales tailandesas se elevan sobre pilotes con tejados inclinados contra las crecidas y la lluvia, a menudo de teca. En la orilla opuesta del Chao Phraya se alza el Wat Arun."],
+  28:["San Francisco","Mirador en la niebla",["Vidrio del mirador","Panel del asiento de ventana","Suelo de madera"],"Incluso cuando llega la niebla, mi mirador está lleno de luz. ¡Acuérdate de mí cuando oigas la sirena de niebla!","Los miradores de las casas victorianas de San Francisco se diseñaron para captar más luz en una ciudad con niebla. En verano la niebla se forma sobre el océano frío y entra en la bahía; los locales la apodan «Karl»."],
+  29:["Nairobi","Copas de los árboles",["Pared de terracota","Sellado de la ventana","Estante del nicho"],"Ahora veo salir el sol sobre las copas desde una habitación impecable. Asante sana!","El nombre de Nairobi viene de una expresión masái que significa «agua fresca». El Parque Nacional de Nairobi está junto a la ciudad, donde se pueden ver jirafas con los rascacielos de fondo."],
+  30:["Quebec","Ventana de nieve",["Vidrio de la ventana","Mortero del muro de piedra","Sellado del alféizar"],"Nieva, pero no entra ni una corriente de aire. Merci mille fois!","El Viejo Quebec es Patrimonio Mundial de la UNESCO. Los empinados tejados metálicos de las casas de piedra ayudan a que la nieve resbale. En los inviernos duros, sellar las pequeñas rendijas de las ventanas mantiene el calor dentro."]
+ }
+};
+
+I18N.it = {
+ name: "Italiano",
+ ui: {subtitle:"Case del mondo, una riparazione alla volta", play:"Gioca", passport:"Passaporto", toolbox:"Cintura degli attrezzi", settings:"Impostazioni", about:"Info",
+  back:"Indietro", cities:"Città", locked:"Bloccato", done:"Completato", step:"Passo", of:"/", hint:"Suggerimento", apply:"Tocca per applicare",
+  place:"Tocca per posizionare", chooseTool:"Scegli l’attrezzo giusto", wrongTool:"Per questo passo serve un altro attrezzo",
+  progress:"Avanzamento", spotsLeft:"riparazioni rimaste", roomDone:"Stanza restaurata!", customize:"Tocco personale", original:"Originale",
+  customizeHint:"Scegli un colore per il pezzo riparato", next:"Continua", beforeAfter:"Prima / Dopo", before:"Prima", after:"Dopo",
+  saveImg:"Salva l’immagine prima/dopo", postcard:"Cartolina", fact:"Perché si costruisce così?", stampGot:"Timbro aggiunto al tuo passaporto",
+  nextCity:"Città successiva", toCities:"Torna alle città", mode:"Modalità di gioco", relaxed:"Modalità relax", relaxedD:"Niente tempo, niente errori. L’attrezzo giusto viene scelto per te.",
+  master:"Modalità maestro", masterD:"Scegli tu l’attrezzo; attrezzi sbagliati e suggerimenti costano stelle.", language:"Lingua", asmrVol:"Suoni ASMR", ambVol:"Suoni d’ambiente",
+  haptics:"Vibrazione", unlockAll:"Sblocca tutte le città", reset:"Azzera i progressi", resetQ:"Cancellare tutti i progressi?", newTool:"Nuovo attrezzo",
+  firstUse:"Primo uso", unknown:"Non ancora scoperto", stars:"stelle", tapSpot:"Tocca un punto da riparare", srRoom:"Immagine della stanza",
+  repairs:"Punti da riparare", steps:"passi", completed:"fatto", notCompleted:"da fare", workArea:"Area di lavoro. Strofina col dito o usa il pulsante qui sotto.",
+  percent:"per cento", spotDone:"Riparazione fatta!", privacy:"Privacy: questo gioco non raccoglie dati personali. I tuoi progressi restano solo su questo dispositivo.",
+  credits:"Ideazione, design e tutti i diritti", contact:"Contatto", version:"Versione", soundOn:"Attiva audio", soundOff:"Disattiva audio", close:"Chiudi",
+  welcome:"Sii ospite in case di tutto il mondo e riportale in vita con piccole riparazioni.", passportEmpty:"Ancora nessun timbro. Completa la tua prima città!",
+  saved:"Immagine pronta", reduceMotion:"Riduci movimento", hostSigned:"— ", rubHere:"Strofina per applicare", rights:"Tutti i diritti riservati.", replay:"Ripara di nuovo questa stanza",
+  colors:["Rosso","Arancione","Giallo","Verde","Verde acqua","Blu","Viola","Blu navy"]},
+ tools: {spatula:"Raschietto", sander:"Tampone abrasivo", brush:"Pennello", roller:"Rullo", tape:"Nastro di carta", putty:"Spatola per stucco", wirebrush:"Spazzola metallica", spray:"Vernice spray", trowel:"Spatola dentata", cutter:"Tagliapiastrelle", float:"Frattazzo in gomma", sponge:"Spugna", knife:"Taglierino", caulkgun:"Pistola per silicone", smoother:"Lisciatore per silicone", duster:"Pennello per polvere", chisel:"Sgorbia", cloth:"Panno per lucidare", gloves:"Guanti da lavoro", suction:"Ventosa per vetri", squeegee:"Tergivetro"},
+ types: {paint:"Vernice scrostata", crack:"Crepa", wood:"Legno consumato", rust:"Ruggine", tile:"Piastrella mancante", seal:"Sigillatura rovinata", carve:"Intaglio rotto", glass:"Vetro incrinato"},
+ steps: {"paint.scrape":"Raschiare la vernice scrostata","paint.sand":"Carteggiare la superficie","paint.primer":"Stendere il fondo a pennello","paint.paint":"Dipingere col rullo","paint.tape":"Togliere piano il nastro",
+  "crack.open":"Aprire e pulire la crepa","crack.fill":"Premere lo stucco nella crepa","crack.sand":"Carteggiare lo stucco asciutto","crack.paint":"Dipingere col colore della parete",
+  "wood.sand":"Carteggiare il legno consumato","wood.dust":"Spazzolare la segatura","wood.varnish":"Verniciare nel verso della venatura",
+  "rust.wire":"Togliere la ruggine con la spazzola metallica","rust.primer":"Stendere l’antiruggine","rust.paint":"Rifinire con lo spray",
+  "tile.scrape":"Raschiare colla vecchia e cocci","tile.adhesive":"Stendere la colla con la spatola dentata","tile.place":"Tagliare la piastrella e posarla","tile.grout":"Riempire le fughe","tile.wipe":"Pulire con la spugna umida",
+  "seal.cut":"Tagliare via il vecchio silicone","seal.caulk":"Stendere un nuovo cordone uniforme","seal.smooth":"Lisciare il cordone",
+  "carve.dust":"Spolverare il vuoto","carve.place":"Intagliare il nuovo pezzo e inserirlo","carve.polish":"Lucidare per uniformarlo",
+  "glass.remove":"Togliere con cura il vetro rotto","glass.place":"Posare il nuovo vetro con la ventosa","glass.clean":"Togliere la pellicola e lucidare"},
+ rooms: {
+  11:["Amsterdam","Casa sul canale",["Piastrella di Delft","Porta d’ingresso","Parquet a spina di pesce"],"Le mie piastrelle sono di nuovo complete e la porta sembra nuova! Saluta la mia finestra quando passi in bici lungo il canale.","Le case sui canali sono alte e strette perché i lotti lungo i canali erano divisi in strisce sottili. Le travi con gancio sui frontoni servono a issare i mobili dalle finestre invece che per le ripide scale. Le piastrelle bianche e blu di Delft si diffusero nel XVII secolo, ispirate alla porcellana cinese."],
+  12:["Città del Messico","Primavera viola",["Parete gialla","Piastrella di Saltillo","Mobile da cucina"],"Le jacarande sono in fiore, e anche la mia casa. ¡Mil gracias!","In primavera le jacarande tingono di viola Città del Messico. Le calde piastrelle di Saltillo sono modellate a mano nell’argilla, seccate al sole e cotte: nessuna è uguale all’altra."],
+  13:["Jaipur","Cortile rosa",["Grata jali","Parete rosa","Pavimento in marmo"],"La luce passa di nuovo dal jali come un merletto. Grazie, maestra!","Jaipur fu dipinta di rosa nel 1876 per accogliere il principe di Galles, da cui il nome «Città Rosa». Le grate jali in pietra intagliata lasciano passare la brezza, fanno ombra e proteggono la riservatezza."],
+  14:["Città del Capo","Di fronte alla montagna",["Piastrella della doccia","Sigillatura della finestra","Panca sotto la finestra"],"Il vento non fischia più dalla finestra. Ora posso guardare la tovaglia della montagna in pace.","La cima piatta della Table Mountain è spesso coperta da una nuvola chiamata «la tovaglia». Gli abitanti chiamano «Cape Doctor» il forte vento di sud-est: qui una buona sigillatura delle finestre è essenziale."],
+  15:["New Orleans","Balcone di ferro",["Ringhiera in ghisa","Porta-finestra","Pavimento in legno"],"La mia ringhiera brilla come un merletto! Stasera ti penserò ascoltando jazz sul balcone.","I balconi in ghisa traforata del French Quarter divennero di moda nel XIX secolo. Gran parte del quartiere fu ricostruita sotto il dominio spagnolo dopo gli incendi del 1788 e del 1794. L’aria umida fa arrugginire il ferro in fretta."],
+  16:["Buenos Aires","Art déco",["Vetro della finestra in acciaio","Mobile in noce","Pavimento alla veneziana"],"L’appartamento ha ritrovato l’eleganza degli anni Trenta. Ti devo un tango!","Gli anni Trenta furono l’età d’oro dell’Art déco a Buenos Aires. Il Kavanagh, completato nel 1936, fu per un periodo l’edificio in cemento armato più alto del Sud America. Finestre sottili in acciaio e pavimenti geometrici sono tipici dell’epoca."],
+  17:["Tbilisi","Balcone intagliato",["Fregio intagliato","Porta turchese","Parete color pesca"],"Gli intagli del mio balcone sono di nuovo completi. Gaumarjos, alla tua!","I balconi in legno intagliato della vecchia Tbilisi risalgono per lo più al XIX secolo. Sulle case costruite sulle colline, questi balconi vetrati sporgono sulle strade per luce e panorama."],
+  18:["Singapore","Dopo la pioggia",["Ringhiera del balcone","Sigillatura della porta scorrevole","Pavimento in legno"],"L’acquazzone è arrivato e passato, e dentro è tutto asciutto. Anche le mie felci ti ringraziano!","Singapore ha un clima tropicale con acquazzoni frequenti tutto l’anno. I giardini verticali sugli edifici sono comuni. L’aria umida e salmastra corrode presto il metallo, quindi le ringhiere richiedono cure regolari."],
+  19:["Edimburgo","Finestra sul castello",["Vetro della finestra a ghigliottina","Crepa nell’intonaco","Libreria"],"Il castello si vede di nuovo nitido dalla mia finestra. Vieni per un tè, tanto la pioggia non smetterà!","Stretta su un crinale e dentro le sue mura, la città vecchia di Edimburgo crebbe in altezza, con palazzi in pietra di molti piani già nel XVII secolo. Le finestre a ghigliottina sono un simbolo di questi edifici."],
+  20:["Sydney","Luce del porto",["Piastrella della cucina","Crepa nel soffitto","Sigillatura della finestra"],"La luce del porto ora cade su una cucina impeccabile. Cheers, mate!","I gusci a vela della Sydney Opera House sono rivestiti da oltre un milione di piastrelle in ceramica. L’arenaria locale fu molto usata negli edifici storici della città."],
+  21:["L’Avana","Persiane color corallo",["Persiana corallo","Piastrella di cemento decorata","Ringhiera del balcone"],"Le mie persiane si aprono di nuovo alla brezza marina. Guardiamo il tramonto sul Malecón!","Le case coloniali dell’Avana Vecchia hanno porte alte e persiane in legno per creare correnti fresche. Gli spruzzi salati del Malecón corrodono presto il ferro. Le colorate piastrelle di cemento sono comuni sui pavimenti."],
+  22:["Rio de Janeiro","La baia",["Parete a listelli di legno","Sigillatura della finestra","Crepa nel muro"],"La mia casa davanti al Pan di Zucchero sembra di nuovo un quadro. Obrigada!","Il Pan di Zucchero è un picco di granito che si alza dalla baia. Il lungomare a onde di Copacabana prese la forma attuale con il progetto di Roberto Burle Marx del 1970."],
+  23:["Reykjavík","Tetti",["Soffitto in legno","Sigillatura della finestra","Pavimento in legno"],"Che il vento resti fuori e il calore dentro. Takk fyrir!","Dalla fine del XIX secolo le case colorate di Reykjavík sono rivestite di lamiera ondulata, resistente a vento e pioggia. La maggior parte delle abitazioni è riscaldata con acqua calda geotermica."],
+  24:["Praga","Tra le travi",["Trave in legno","Intonaco dell’arco","Vetro della finestra ad arco"],"Le guglie si vedono di nuovo chiare dalla mia finestra ad arco. Děkuji!","Praga è detta la «città dalle cento torri». Molte case antiche hanno soffitti a travi di legno, alcuni con decorazioni dipinte del Rinascimento."],
+  25:["Mumbai","Luce del monsone",["Pavimento a mosaico","Ringhiera del balcone","Persiana in legno"],"Il monsone è arrivato con tutta la sua forza, ma la mia casa è pronta. La Collana della Regina brilla di più stasera!","Il monsone di Mumbai va di solito da giugno a settembre. Di notte il lungomare curvo di Marine Drive si illumina come la «Collana della Regina». Gli insiemi vittoriani gotici e Art déco della città sono Patrimonio dell’Umanità UNESCO dal 2018."],
+  26:["Mascate","Cortile bianco",["Grata","Parete bianca","Piastrella blu"],"Il mio cortile è di nuovo bianco e fresco. Ti aspettano un caffè e dei datteri!","La maggior parte degli edifici di Mascate è bianca o chiara e bassa; i colori chiari riflettono il sole. Cortili e grate danno ombra e ventilazione. Dietro la città si innalzano i monti Hajar."],
+  27:["Bangkok","Sul fiume",["Scala in teak","Crepa nel muro","Pannello in rattan"],"La mia scala brilla come teak nuovo e il rattan è intatto. Khop khun kha!","Le case thailandesi tradizionali poggiano su palafitte con tetti spioventi contro piene e pioggia, spesso in teak. Sulla riva opposta del Chao Phraya si erge il Wat Arun."],
+  28:["San Francisco","Bovindo nella nebbia",["Vetro del bovindo","Pannello della seduta","Pavimento in legno"],"Anche quando arriva la nebbia, il mio bovindo è pieno di luce. Pensami quando senti la sirena da nebbia!","I bovindi delle case vittoriane di San Francisco furono pensati per catturare più luce in una città nebbiosa. D’estate la nebbia si forma sull’oceano freddo e invade la baia; gli abitanti l’hanno soprannominata «Karl»."],
+  29:["Nairobi","Cime degli alberi",["Parete in terracotta","Sigillatura della finestra","Mensola della nicchia"],"Ora guardo il sole sorgere sulle cime degli alberi da una stanza splendente. Asante sana!","Il nome Nairobi deriva da un’espressione masai che significa «acqua fresca». Il Parco Nazionale di Nairobi confina con la città: si possono vedere giraffe con i grattacieli sullo sfondo."],
+  30:["Québec","Finestra sulla neve",["Vetro della finestra","Malta del muro in pietra","Sigillatura del davanzale"],"Nevica, ma non entra nemmeno uno spiffero. Merci mille fois!","La Vecchia Québec è Patrimonio dell’Umanità UNESCO. I ripidi tetti in metallo delle case in pietra aiutano la neve a scivolare. Negli inverni rigidi, sigillare le piccole fessure delle finestre tiene il calore dentro."]
+ }
+};
+
+I18N.pt = {
+ name: "Português",
+ ui: {subtitle:"Casas do mundo, uma reparação de cada vez", play:"Jogar", passport:"Passaporte", toolbox:"Cinto de ferramentas", settings:"Definições", about:"Sobre",
+  back:"Voltar", cities:"Cidades", locked:"Bloqueado", done:"Concluído", step:"Passo", of:"/", hint:"Dica", apply:"Toque para aplicar",
+  place:"Toque para encaixar", chooseTool:"Escolha a ferramenta certa", wrongTool:"Este passo precisa de outra ferramenta",
+  progress:"Progresso", spotsLeft:"reparações em falta", roomDone:"Divisão restaurada!", customize:"Toque pessoal", original:"Original",
+  customizeHint:"Escolha uma cor para a peça reparada", next:"Continuar", beforeAfter:"Antes / Depois", before:"Antes", after:"Depois",
+  saveImg:"Guardar imagem antes/depois", postcard:"Postal", fact:"Porque se constrói assim?", stampGot:"Carimbo adicionado ao seu passaporte",
+  nextCity:"Próxima cidade", toCities:"Voltar às cidades", mode:"Modo de jogo", relaxed:"Modo descontraído", relaxedD:"Sem tempo, sem erros. A ferramenta certa é escolhida por si.",
+  master:"Modo mestre", masterD:"Você escolhe a ferramenta; ferramentas erradas e dicas custam estrelas.", language:"Idioma", asmrVol:"Sons ASMR", ambVol:"Sons ambiente",
+  haptics:"Vibração", unlockAll:"Desbloquear todas as cidades", reset:"Repor progresso", resetQ:"Apagar todo o progresso?", newTool:"Nova ferramenta",
+  firstUse:"Primeiro uso", unknown:"Ainda por descobrir", stars:"estrelas", tapSpot:"Toque num ponto a reparar", srRoom:"Imagem da divisão",
+  repairs:"Pontos de reparação", steps:"passos", completed:"feito", notCompleted:"por fazer", workArea:"Área de trabalho. Esfregue com o dedo ou use o botão abaixo.",
+  percent:"por cento", spotDone:"Reparação concluída!", privacy:"Privacidade: este jogo não recolhe dados pessoais. O seu progresso fica guardado apenas neste dispositivo.",
+  credits:"Criação, design e todos os direitos", contact:"Contacto", version:"Versão", soundOn:"Ligar som", soundOff:"Desligar som", close:"Fechar",
+  welcome:"Seja hóspede em casas de todo o mundo e devolva-lhes a vida com pequenas reparações.", passportEmpty:"Ainda não há carimbos. Conclua a sua primeira cidade!",
+  saved:"Imagem pronta", reduceMotion:"Reduzir movimento", hostSigned:"— ", rubHere:"Esfregue para aplicar", rights:"Todos os direitos reservados.", replay:"Reparar esta divisão outra vez",
+  colors:["Vermelho","Laranja","Amarelo","Verde","Verde-azulado","Azul","Roxo","Azul-marinho"]},
+ tools: {spatula:"Raspador", sander:"Taco de lixa", brush:"Pincel", roller:"Rolo", tape:"Fita de pintor", putty:"Espátula de massa", wirebrush:"Escova de aço", spray:"Tinta em spray", trowel:"Talocha dentada", cutter:"Corta-azulejos", float:"Talocha de borracha", sponge:"Esponja", knife:"X-ato", caulkgun:"Pistola de silicone", smoother:"Alisador de silicone", duster:"Pincel de pó", chisel:"Goiva", cloth:"Pano de polir", gloves:"Luvas de trabalho", suction:"Ventosa para vidro", squeegee:"Rodo"},
+ types: {paint:"Tinta a descascar", crack:"Fissura", wood:"Madeira gasta", rust:"Ferrugem", tile:"Azulejo em falta", seal:"Vedação estragada", carve:"Talha partida", glass:"Vidro rachado"},
+ steps: {"paint.scrape":"Raspar a tinta solta","paint.sand":"Lixar a superfície","paint.primer":"Aplicar primário a pincel","paint.paint":"Pintar com o rolo","paint.tape":"Retirar devagar a fita",
+  "crack.open":"Abrir e limpar a fissura","crack.fill":"Pressionar a massa na fissura","crack.sand":"Lixar a massa seca","crack.paint":"Pintar na cor da parede",
+  "wood.sand":"Lixar a madeira gasta","wood.dust":"Escovar o pó","wood.varnish":"Envernizar no sentido do veio",
+  "rust.wire":"Tirar a ferrugem com a escova de aço","rust.primer":"Aplicar primário antiferrugem","rust.paint":"Acabar com spray",
+  "tile.scrape":"Raspar cola velha e cacos","tile.adhesive":"Espalhar cola com a talocha dentada","tile.place":"Cortar o azulejo e encaixá-lo","tile.grout":"Preencher as juntas","tile.wipe":"Limpar com esponja húmida",
+  "seal.cut":"Cortar a vedação antiga","seal.caulk":"Aplicar um cordão novo e uniforme","seal.smooth":"Alisar o cordão",
+  "carve.dust":"Tirar o pó do vazio","carve.place":"Talhar a peça nova e encaixá-la","carve.polish":"Polir para a igualar",
+  "glass.remove":"Retirar com cuidado o vidro partido","glass.place":"Colocar o vidro novo com a ventosa","glass.clean":"Tirar a película e dar brilho"},
+ rooms: {
+  11:["Amesterdão","Casa do canal",["Azulejo de Delft","Porta da frente","Soalho em espinha"],"Os meus azulejos estão completos e a porta parece nova! Acene à minha janela quando passar de bicicleta pelo canal.","As casas dos canais são altas e estreitas porque os lotes junto aos canais foram divididos de forma estreita. As vigas com gancho nas empenas servem para içar os móveis pelas janelas em vez de pelas escadas íngremes. Os azulejos azuis e brancos de Delft espalharam-se no século XVII, inspirados na porcelana chinesa."],
+  12:["Cidade do México","Primavera roxa",["Parede amarela","Ladrilho de Saltillo","Armário de cozinha"],"Os jacarandás estão em flor, e a minha casa também. ¡Mil gracias!","Na primavera, os jacarandás pintam a Cidade do México de roxo. Os ladrilhos quentes de Saltillo são moldados à mão em barro, secos ao sol e cozidos; não há dois iguais."],
+  13:["Jaipur","Pátio cor-de-rosa",["Treliça jali","Parede cor-de-rosa","Chão de mármore"],"A luz volta a passar pelo jali como renda. Obrigada, mestre!","Jaipur foi pintada de cor-de-rosa em 1876 para receber o Príncipe de Gales, daí o nome «Cidade Rosa». As treliças jali de pedra talhada deixam passar a brisa, dão sombra e protegem a privacidade."],
+  14:["Cidade do Cabo","Virada para a montanha",["Azulejo do duche","Vedação da janela","Banco da janela"],"O vento já não assobia pela janela. Posso ver a toalha da montanha em paz.","O topo plano da Montanha da Mesa é muitas vezes coberto por uma nuvem chamada «a toalha». Os locais chamam «Cape Doctor» ao forte vento de sudeste, por isso uma boa vedação das janelas é essencial aqui."],
+  15:["Nova Orleães","Varanda de ferro",["Gradeamento de ferro fundido","Porta francesa","Soalho de madeira"],"O meu gradeamento brilha como renda! Esta noite vou pensar em si a ouvir jazz na varanda.","As varandas de ferro fundido rendilhado do French Quarter entraram na moda no século XIX. Grande parte do bairro foi reconstruída sob domínio espanhol depois dos incêndios de 1788 e 1794. O ar húmido enferruja o ferro depressa."],
+  16:["Buenos Aires","Art déco",["Vidro da janela de aço","Móvel de nogueira","Chão de terrazzo"],"O apartamento recuperou a elegância dos anos 30. Fico a dever-lhe um tango!","Os anos 30 foram a época de ouro da Art déco em Buenos Aires. O Edifício Kavanagh, concluído em 1936, foi durante algum tempo o edifício de betão armado mais alto da América do Sul. Janelas finas de aço e chãos geométricos marcam a época."],
+  17:["Tbilisi","Varanda talhada",["Friso talhado","Porta turquesa","Parede cor de pêssego"],"Os entalhes da minha varanda estão outra vez completos. Gaumarjos, à sua!","As varandas de madeira talhada da velha Tbilisi são, na maioria, do século XIX. Nas casas construídas nas encostas, estas varandas envidraçadas avançam sobre as ruas para ganhar luz e vista."],
+  18:["Singapura","Depois da chuva",["Gradeamento da varanda","Vedação da porta de correr","Soalho de madeira"],"A chuvada veio e foi, e lá dentro está tudo seco. Os meus fetos também agradecem!","Singapura tem clima tropical com chuvadas frequentes todo o ano. Os jardins verticais nos edifícios são comuns. O ar húmido e salgado corrói o metal depressa, por isso os gradeamentos precisam de cuidados regulares."],
+  19:["Edimburgo","Janela para o castelo",["Vidro da janela de guilhotina","Fissura no estuque","Estante"],"O castelo volta a ver-se nítido da minha janela. Venha tomar um chá, a chuva não vai parar de qualquer forma!","Confinada a uma crista e às suas muralhas, a cidade velha de Edimburgo cresceu em altura, com prédios de pedra de muitos andares já no século XVII. As janelas de guilhotina são um símbolo destes edifícios."],
+  20:["Sydney","Luz do porto",["Azulejo da cozinha","Fissura no teto","Vedação da janela"],"A luz do porto cai agora sobre uma cozinha impecável. Cheers, mate!","As cascas em forma de vela da Ópera de Sydney estão cobertas por mais de um milhão de azulejos cerâmicos. O arenito local foi muito usado nos edifícios históricos da cidade."],
+  21:["Havana","Portadas cor de coral",["Portada coral","Ladrilho hidráulico","Ferro da varanda"],"As minhas portadas voltam a abrir-se à brisa do mar. Vamos ver o pôr do sol no Malecón!","As casas coloniais de Havana Velha usam portas altas e portadas de madeira para criar correntes de ar frescas. A maresia do Malecón corrói o ferro depressa. Os ladrilhos hidráulicos coloridos são comuns nos chãos."],
+  22:["Rio de Janeiro","A baía",["Parede ripada de madeira","Vedação da janela","Fissura na parede"],"A minha casa virada para o Pão de Açúcar parece outra vez um quadro. Obrigada!","O Pão de Açúcar é um pico de granito que se ergue da baía. O calçadão ondulado de Copacabana ganhou a forma atual com o projeto de Roberto Burle Marx de 1970."],
+  23:["Reiquiavique","Telhados",["Teto de madeira","Vedação da janela","Soalho de madeira"],"Que o vento fique lá fora e o calor cá dentro. Takk fyrir!","Desde o fim do século XIX, as casas coloridas de Reiquiavique são revestidas a chapa ondulada, resistente ao vento e à chuva. A maioria das casas é aquecida com água quente geotérmica."],
+  24:["Praga","Entre as vigas",["Viga de madeira","Estuque do arco","Vidro da janela em arco"],"As torres voltam a ver-se nítidas da minha janela em arco. Děkuji!","Praga é chamada a «cidade das cem torres». Muitas casas antigas têm tetos de vigas de madeira, alguns com decorações pintadas do Renascimento."],
+  25:["Bombaim","Luz da monção",["Chão de mosaico","Gradeamento da varanda","Persiana de madeira"],"A monção chegou com toda a força, mas a minha casa está pronta. O Colar da Rainha brilha mais esta noite!","A monção de Bombaim vai normalmente de junho a setembro. À noite, a marginal curva de Marine Drive ilumina-se como o «Colar da Rainha». Os conjuntos vitorianos góticos e Art déco da cidade são Património Mundial da UNESCO desde 2018."],
+  26:["Mascate","Pátio branco",["Treliça","Parede branca","Azulejo azul"],"O meu pátio está outra vez branco e fresco. Um café e tâmaras esperam por si!","A maioria dos edifícios de Mascate é branca ou clara e baixa; as cores claras refletem o sol. Pátios e treliças dão sombra e ventilação. Atrás da cidade erguem-se as montanhas Hajar."],
+  27:["Banguecoque","À beira do rio",["Escada de teca","Fissura na parede","Painel de vime"],"A minha escada brilha como teca nova e o vime está inteiro. Khop khun kha!","As casas tradicionais tailandesas assentam em estacas, com telhados inclinados contra cheias e chuva, muitas vezes em teca. Na margem oposta do Chao Phraya ergue-se o Wat Arun."],
+  28:["São Francisco","Janela saliente no nevoeiro",["Vidro da janela saliente","Painel do assento","Soalho de madeira"],"Mesmo quando chega o nevoeiro, a minha janela está cheia de luz. Lembre-se de mim quando ouvir a sirene de nevoeiro!","As janelas salientes das casas vitorianas de São Francisco foram pensadas para captar mais luz numa cidade de nevoeiro. No verão, o nevoeiro forma-se sobre o oceano frio e entra na baía; os locais chamam-lhe «Karl»."],
+  29:["Nairóbi","Copas das árvores",["Parede de terracota","Vedação da janela","Prateleira do nicho"],"Agora vejo o sol nascer sobre as copas a partir de um quarto impecável. Asante sana!","O nome Nairóbi vem de uma expressão massai que significa «água fresca». O Parque Nacional de Nairóbi fica mesmo junto à cidade, onde se veem girafas com os arranha-céus ao fundo."],
+  30:["Quebeque","Janela de neve",["Vidro da janela","Argamassa do muro de pedra","Vedação do parapeito"],"Está a nevar, mas não entra nem uma corrente de ar. Merci mille fois!","O Velho Quebeque é Património Mundial da UNESCO. Os telhados de metal inclinados das casas de pedra ajudam a neve a escorregar. Nos invernos rigorosos, vedar as pequenas frestas das janelas mantém o calor dentro."]
+ }
+};
+
+I18N.nl = {
+ name: "Nederlands",
+ ui: {subtitle:"Huizen van de wereld, één reparatie per keer", play:"Spelen", passport:"Paspoort", toolbox:"Gereedschapsriem", settings:"Instellingen", about:"Over",
+  back:"Terug", cities:"Steden", locked:"Vergrendeld", done:"Klaar", step:"Stap", of:"/", hint:"Tip", apply:"Tik om aan te brengen",
+  place:"Tik om te plaatsen", chooseTool:"Kies het juiste gereedschap", wrongTool:"Voor deze stap heb je ander gereedschap nodig",
+  progress:"Voortgang", spotsLeft:"reparaties over", roomDone:"Kamer hersteld!", customize:"Persoonlijk tintje", original:"Origineel",
+  customizeHint:"Kies een kleur voor het gerepareerde deel", next:"Verder", beforeAfter:"Voor / Na", before:"Voor", after:"Na",
+  saveImg:"Voor/na-afbeelding opslaan", postcard:"Ansichtkaart", fact:"Waarom wordt hier zo gebouwd?", stampGot:"Stempel in je paspoort",
+  nextCity:"Volgende stad", toCities:"Terug naar de steden", mode:"Spelmodus", relaxed:"Ontspannen modus", relaxedD:"Geen tijd, geen fouten. Het juiste gereedschap wordt voor je gekozen.",
+  master:"Meestermodus", masterD:"Jij kiest het gereedschap; verkeerd gereedschap en tips kosten sterren.", language:"Taal", asmrVol:"ASMR-geluiden", ambVol:"Omgevingsgeluiden",
+  haptics:"Trillen", unlockAll:"Alle steden ontgrendelen", reset:"Voortgang wissen", resetQ:"Alle voortgang wissen?", newTool:"Nieuw gereedschap",
+  firstUse:"Eerste gebruik", unknown:"Nog niet ontdekt", stars:"sterren", tapSpot:"Tik op een plek die gerepareerd moet worden", srRoom:"Afbeelding van de kamer",
+  repairs:"Reparatieplekken", steps:"stappen", completed:"klaar", notCompleted:"nog te doen", workArea:"Werkgebied. Wrijf met je vinger of gebruik de knop hieronder.",
+  percent:"procent", spotDone:"Reparatie klaar!", privacy:"Privacy: dit spel verzamelt geen persoonsgegevens. Je voortgang wordt alleen op dit apparaat bewaard.",
+  credits:"Bedacht, ontworpen en alle rechten", contact:"Contact", version:"Versie", soundOn:"Geluid aan", soundOff:"Geluid uit", close:"Sluiten",
+  welcome:"Wees te gast in huizen over de hele wereld en blaas ze nieuw leven in met kleine reparaties.", passportEmpty:"Nog geen stempels. Rond je eerste stad af!",
+  saved:"Afbeelding klaar", reduceMotion:"Beweging beperken", hostSigned:"— ", rubHere:"Wrijf om aan te brengen", rights:"Alle rechten voorbehouden.", replay:"Deze kamer opnieuw repareren",
+  colors:["Rood","Oranje","Geel","Groen","Petrol","Blauw","Paars","Marineblauw"]},
+ tools: {spatula:"Plamuurmes", sander:"Schuurblok", brush:"Kwast", roller:"Verfroller", tape:"Afplaktape", putty:"Vulmes", wirebrush:"Staalborstel", spray:"Spuitverf", trowel:"Lijmkam", cutter:"Tegelsnijder", float:"Voegspaan", sponge:"Spons", knife:"Afbreekmes", caulkgun:"Kitpistool", smoother:"Kitspaan", duster:"Stofkwast", chisel:"Guts", cloth:"Poetsdoek", gloves:"Werkhandschoenen", suction:"Glaszuiger", squeegee:"Trekker"},
+ types: {paint:"Afbladderende verf", crack:"Scheur", wood:"Versleten hout", rust:"Roest", tile:"Ontbrekende tegel", seal:"Kapotte kitvoeg", carve:"Gebroken houtsnijwerk", glass:"Gebarsten glas"},
+ steps: {"paint.scrape":"Losse verf wegkrabben","paint.sand":"Oppervlak glad schuren","paint.primer":"Grondverf aanbrengen met de kwast","paint.paint":"Verven met de roller","paint.tape":"Afplaktape langzaam lostrekken",
+  "crack.open":"Scheur openmaken en schoonmaken","crack.fill":"Vulmiddel in de scheur drukken","crack.sand":"Droog vulmiddel glad schuren","crack.paint":"Verven in de kleur van de muur",
+  "wood.sand":"Versleten hout schuren","wood.dust":"Schuurstof wegborstelen","wood.varnish":"Lakken met de nerf mee",
+  "rust.wire":"Roest wegborstelen met de staalborstel","rust.primer":"Roestwerende grondverf aanbrengen","rust.paint":"Afwerken met spuitverf",
+  "tile.scrape":"Oude lijm en scherven wegkrabben","tile.adhesive":"Lijm opbrengen met de lijmkam","tile.place":"Tegel snijden en plaatsen","tile.grout":"Voegen vullen","tile.wipe":"Afnemen met een vochtige spons",
+  "seal.cut":"Oude kit wegsnijden","seal.caulk":"Een nieuwe, gelijkmatige kitvoeg spuiten","seal.smooth":"Kitvoeg gladstrijken",
+  "carve.dust":"Gat stofvrij maken","carve.place":"Nieuw stuk snijden en passen","carve.polish":"Stuk poetsen zodat het opgaat",
+  "glass.remove":"Gebarsten glas voorzichtig verwijderen","glass.place":"Nieuwe ruit plaatsen met de glaszuiger","glass.clean":"Folie eraf en blinkend trekken"},
+ rooms: {
+  11:["Amsterdam","Grachtenpand",["Delfts blauwe tegel","Voordeur","Visgraatvloer"],"Mijn tegels zijn weer compleet en de deur ziet eruit als nieuw! Zwaai naar mijn raam als je langs de gracht fietst.","Grachtenpanden zijn hoog en smal omdat de kavels langs de grachten smal werden verdeeld. Met de hijsbalk in de gevel worden meubels door de ramen naar binnen gehesen in plaats van via de steile trappen. Blauw-witte Delftse tegels werden in de 17e eeuw populair, geïnspireerd op Chinees porselein."],
+  12:["Mexico-Stad","Paarse lente",["Gele muur","Saltillo-vloertegel","Keukenkast"],"De jacaranda’s bloeien, en mijn huis ook. ¡Mil gracias!","In de lente kleuren jacarandabomen Mexico-Stad paars. Warme Saltillo-tegels worden met de hand uit klei gevormd, in de zon gedroogd en gebakken; geen twee zijn gelijk."],
+  13:["Jaipur","Roze binnenplaats",["Jali-scherm","Roze muur","Marmeren vloer"],"Het licht valt weer als kant door de jali. Dank je, meester!","Jaipur werd in 1876 roze geschilderd voor het bezoek van de Prins van Wales en heet sindsdien de ‘Roze Stad’. Uitgehouwen stenen jali-schermen laten de bries door, geven schaduw en bieden privacy."],
+  14:["Kaapstad","Uitzicht op de berg",["Douchetegel","Raamkit","Vensterbank"],"De wind fluit niet meer door het raam. Nu kan ik rustig naar het tafelkleed van de berg kijken.","De platte top van de Tafelberg is vaak bedekt met een wolk die het ‘tafelkleed’ heet. De harde zuidoostenwind noemen de bewoners de ‘Cape Doctor’, dus goede raamkit is hier onmisbaar."],
+  15:["New Orleans","IJzeren balkon",["Gietijzeren balustrade","Openslaande deur","Houten vloer"],"Mijn balustrade glanst als kant! Vanavond denk ik aan je terwijl ik op het balkon naar jazz luister.","De kanten gietijzeren balkons van het French Quarter raakten in de 19e eeuw in de mode. Een groot deel van de wijk werd onder Spaans bestuur herbouwd na de branden van 1788 en 1794. Vochtige lucht laat ijzer snel roesten."],
+  16:["Buenos Aires","Art deco",["Stalen raam","Notenhouten kast","Terrazzovloer"],"Het appartement heeft zijn elegantie uit de jaren dertig terug. Ik ben je een tango schuldig!","De jaren dertig waren de gouden eeuw van de art deco in Buenos Aires. Het Kavanagh-gebouw, voltooid in 1936, was een tijd het hoogste gebouw van gewapend beton in Zuid-Amerika. Slanke stalen ramen en geometrische vloeren zijn kenmerkend voor die tijd."],
+  17:["Tbilisi","Gesneden balkon",["Gesneden fries","Turquoise deur","Perzikkleurige muur"],"Het snijwerk van mijn balkon is weer compleet. Gaumarjos, proost!","De houten balkons met snijwerk in het oude Tbilisi stammen meestal uit de 19e eeuw. Bij de huizen tegen de heuvels steken deze beglaasde balkons boven de straat uit voor licht en uitzicht."],
+  18:["Singapore","Na de regen",["Balkonhek","Kit van de schuifpui","Houten vloer"],"De stortbui kwam en ging, en binnen is alles kurkdroog. Mijn varens bedanken je ook!","Singapore heeft een tropisch klimaat met het hele jaar door vaak stortbuien. Verticale tuinen aan gebouwen zijn gewoon. Vochtige, zoute lucht tast metaal snel aan, dus hekken hebben regelmatig onderhoud nodig."],
+  19:["Edinburgh","Kasteelraam",["Ruit van het schuifraam","Scheur in het pleisterwerk","Boekenkast"],"Het kasteel is vanuit mijn raam weer haarscherp te zien. Kom thee drinken, de regen stopt toch niet!","Beperkt tot een heuvelrug en zijn stadsmuren groeide de oude binnenstad van Edinburgh de hoogte in, met stenen woongebouwen van vele verdiepingen al in de 17e eeuw. Op en neer schuivende schuiframen zijn een symbool van deze gebouwen."],
+  20:["Sydney","Havenlicht",["Keukentegel","Scheur in het plafond","Raamkit"],"Het havenlicht valt nu op een smetteloze keuken. Cheers, mate!","De zeilvormige schalen van het Sydney Opera House zijn bedekt met meer dan een miljoen keramische tegels. Lokale zandsteen werd veel gebruikt in de historische gebouwen van de stad."],
+  21:["Havana","Koraalrode luiken",["Koraalrood luik","Cementtegel met patroon","Balkonsmeedwerk"],"Mijn luiken gaan weer open voor de zeebries. Laten we samen naar de zonsondergang op de Malecón kijken!","De koloniale huizen van Oud-Havana hebben hoge deuren en houten luiken voor verkoelende doorstroming. Zout zeewater van de Malecón tast ijzer snel aan. Kleurrijke cementtegels zijn gewoon op de vloeren."],
+  22:["Rio de Janeiro","De baai",["Houten latwand","Raamkit","Scheur in de muur"],"Mijn huis met uitzicht op de Suikerbroodberg ziet er weer uit als een schilderij. Obrigada!","De Suikerbroodberg is een granieten top die uit de baai oprijst. De boulevard met golfpatroon van Copacabana kreeg zijn huidige vorm met het ontwerp van Roberto Burle Marx uit 1970."],
+  23:["Reykjavik","Daken",["Houten plafond","Raamkit","Houten vloer"],"Laat de wind buiten en de warmte binnen. Takk fyrir!","Sinds het eind van de 19e eeuw zijn de kleurrijke huizen van Reykjavik bekleed met golfplaat, dat bestand is tegen wind en regen. De meeste woningen worden verwarmd met geothermisch heet water."],
+  24:["Praag","Tussen de balken",["Houten balk","Pleisterwerk van de boog","Ruit van het boograam"],"De torens zijn vanuit mijn boograam weer helder te zien. Děkuji!","Praag heet de ‘stad van de honderd torens’. Veel oude huizen hebben plafonds met houten balken, sommige met beschilderde versieringen uit de renaissance."],
+  25:["Mumbai","Moessonlicht",["Mozaïekvloer","Balkonhek","Houten lamellen"],"De moesson is met volle kracht gekomen, maar mijn huis is klaar. Het Halssnoer van de Koningin straalt vanavond feller!","De moesson in Mumbai duurt meestal van juni tot september. ’s Nachts licht de gebogen boulevard Marine Drive op als het ‘Queen’s Necklace’. De Victoriaans-gotische en art-decoensembles van de stad staan sinds 2018 op de UNESCO-Werelderfgoedlijst."],
+  26:["Muscat","Witte binnenplaats",["Latwerkscherm","Witte muur","Blauwe tegel"],"Mijn binnenplaats is weer stralend wit en koel. Een kop koffie en dadels wachten op je!","De meeste gebouwen in Muscat zijn wit of licht van kleur en laag; lichte kleuren weerkaatsen de zon. Binnenplaatsen en latwerkschermen geven schaduw en ventilatie. Achter de stad rijzen de Hajargebergten op."],
+  27:["Bangkok","Aan de rivier",["Teakhouten trap","Scheur in de muur","Rotan paneel"],"Mijn trap glanst als nieuw teakhout en het rotan is heel. Khop khun kha!","Traditionele Thaise huizen staan op palen, met steile daken tegen overstromingen en regen, vaak van teakhout. Aan de overkant van de Chao Phraya verrijst de Wat Arun."],
+  28:["San Francisco","Erker in de mist",["Ruit van de erker","Paneel van de vensterbank","Houten vloer"],"Zelfs als de mist komt, zit mijn erker vol licht. Denk aan me als je de misthoorn hoort!","De erkers van de Victoriaanse huizen in San Francisco werden ontworpen om meer licht te vangen in een mistige stad. ’s Zomers ontstaat de mist boven de koude oceaan en stroomt de baai in; de bewoners noemen hem ‘Karl’."],
+  29:["Nairobi","Boomtoppen",["Terracotta muur","Raamkit","Nisplank"],"Nu zie ik de zon opkomen boven de boomtoppen vanuit een brandschone kamer. Asante sana!","De naam Nairobi komt van een Masai-uitdrukking die ‘koel water’ betekent. Het Nationaal Park Nairobi ligt direct aan de rand van de stad; daar zie je giraffen met de skyline op de achtergrond."],
+  30:["Quebec","Sneeuwraam",["Ruit","Metselspecie van de stenen muur","Kit van de vensterbank"],"Het sneeuwt, maar er komt geen enkele tocht binnen. Merci mille fois!","Oud-Quebec staat op de UNESCO-Werelderfgoedlijst. Steile metalen daken op de stenen huizen laten de sneeuw afglijden. In strenge winters houdt het dichten van kleine kieren rond de ramen de warmte binnen."]
+ }
+};
+
+
+const LANGS = ['tr', 'en', 'de', 'fr', 'es', 'it', 'pt', 'nl'];
+const LANG_NAMES = {tr: 'Türkçe', en: 'English'};
+Object.keys(I18N).forEach(c => {
+  const X = I18N[c]; LANG_NAMES[c] = X.name;
+  T[c] = X.ui;
+  Object.keys(X.tools).forEach(k => TOOLS[k][c] = X.tools[k]);
+  Object.keys(X.types).forEach(k => TYPE_NAMES[k][c] = X.types[k]);
+  Object.keys(PIPE).forEach(ty => PIPE[ty].forEach(st => { const v = X.steps[ty + '.' + st.k]; if (v) st[c] = v; }));
+  ROOMS.forEach(r => { const x = X.rooms[r.id]; if (!x) return; r.city[c] = x[0]; r.title[c] = x[1]; x[2].forEach((n, i) => r.spots[i][c] = n); r.note[c] = x[3]; r.fact[c] = x[4]; });
+});
+
+// ---------- Mend & Wander · synthesized audio (no sound files) ----------
+const AudioFX = (() => {
+  let ctx = null, master, asmrBus, ambBus, noiseW, noiseP, noiseB;
+  let ambNodes = [], ambTimers = [];
+  let rub = null;
+  const vol = {asmr: 0.9, amb: 0.6, on: true};
+
+  function mkNoise(type) {
+    const len = ctx.sampleRate * 3, b = ctx.createBuffer(1, len, ctx.sampleRate), d = b.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0, last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (type === 'w') d[i] = w;
+      else if (type === 'p') { b0 = .997 * b0 + w * .029; b1 = .985 * b1 + w * .032; b2 = .95 * b2 + w * .048; d[i] = (b0 + b1 + b2 + w * .02) * 3; }
+      else { last = (last + .02 * w) / 1.02; d[i] = last * 3.5; }
+    }
+    return b;
+  }
+  function init() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = vol.on ? 1 : 0;
+    const comp = ctx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 3;
+    master.connect(comp); comp.connect(ctx.destination);
+    asmrBus = ctx.createGain(); asmrBus.gain.value = vol.asmr; asmrBus.connect(master);
+    ambBus = ctx.createGain(); ambBus.gain.value = vol.amb; ambBus.connect(master);
+    noiseW = mkNoise('w'); noiseP = mkNoise('p'); noiseB = mkNoise('b');
+  }
+  function src(buf, loop = true) { const s = ctx.createBufferSource(); s.buffer = buf; s.loop = loop; s.loopStart = Math.random(); return s; }
+  function filt(type, f, q = 1) { const b = ctx.createBiquadFilter(); b.type = type; b.frequency.value = f; b.Q.value = q; return b; }
+  function g(v) { const n = ctx.createGain(); n.gain.value = v; return n; }
+  function tone(freq, dur, type = 'sine', vel = .3, bus, when = 0, slide = 0) {
+    if (!ctx) return; const t = ctx.currentTime + when, o = ctx.createOscillator(), e = g(0);
+    o.type = type; o.frequency.setValueAtTime(freq, t); if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(20, freq * slide), t + dur);
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel, t + .008); e.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    o.connect(e); e.connect(bus || asmrBus); o.start(t); o.stop(t + dur + .05);
+  }
+  function burst(dur, ftype, f, q, vel, bus, when = 0, buf) {
+    if (!ctx) return; const t = ctx.currentTime + when, s = src(buf || noiseW, false), fl = filt(ftype, f, q), e = g(0);
+    e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(vel, t + .004); e.gain.exponentialRampToValueAtTime(.0001, t + dur);
+    s.connect(fl); fl.connect(e); e.connect(bus || asmrBus); s.start(t, Math.random() * 2); s.stop(t + dur + .05);
+  }
+
+  // ---- rubbing tool voices ----
+  const PROF = {
+    scrape:  {ft:'bandpass', f:2300, q:.9, v:.55, grain:35, gf:3200, gv:.22},
+    sand:    {ft:'bandpass', f:1500, q:.6, v:.65, am:16},
+    brush:   {ft:'lowpass', f:1000, q:.4, v:.55, buf:'p'},
+    varnish: {ft:'lowpass', f:800, q:.5, v:.5, buf:'p', grain:6, gf:500, gv:.05},
+    roller:  {ft:'bandpass', f:520, q:.8, v:.7, grain:18, gf:350, gv:.12, buf:'p'},
+    tape:    {ft:'highpass', f:2800, q:.5, v:.35, grain:90, gf:4500, gv:.2},
+    putty:   {ft:'lowpass', f:520, q:2, v:.6, grain:9, gf:300, gv:.18, buf:'p'},
+    wire:    {ft:'highpass', f:4200, q:.7, v:.45, grain:70, gf:6000, gv:.15},
+    spray:   {ft:'highpass', f:4800, q:.4, v:.5, steady:true},
+    trowel:  {ft:'bandpass', f:900, q:.8, v:.6, am:22, buf:'p'},
+    float:   {ft:'bandpass', f:700, q:1, v:.55, squeak:950, buf:'p'},
+    sponge:  {ft:'lowpass', f:700, q:1.5, v:.6, grain:22, gf:420, gv:.12, buf:'p', drip:true},
+    knife:   {ft:'bandpass', f:3500, q:3, v:.35, grain:40, gf:2600, gv:.15},
+    caulk:   {ft:'lowpass', f:420, q:3, v:.65, buf:'b', click:.45},
+    smooth:  {ft:'lowpass', f:650, q:1, v:.5, buf:'p'},
+    duster:  {ft:'lowpass', f:1700, q:.3, v:.35, buf:'p'},
+    cloth:   {ft:'bandpass', f:1100, q:.5, v:.45, buf:'p', am:3},
+    glass:   {ft:'highpass', f:3000, q:.5, v:.15, ping:true},
+    squeegee:{ft:'bandpass', f:1600, q:1, v:.3, squeak:1250}
+  };
+  function rubStart(key) {
+    if (!ctx || !vol.on) return; rubStop();
+    const p = PROF[key] || PROF.scrape;
+    const s = src(p.buf === 'p' ? noiseP : p.buf === 'b' ? noiseB : noiseW), f = filt(p.ft, p.f, p.q), out = g(0);
+    s.connect(f); let last = f;
+    let am = null;
+    if (p.am) { am = g(.6); const lfo = ctx.createOscillator(); lfo.frequency.value = p.am; const lg = g(.4); lfo.connect(lg); lg.connect(am.gain); lfo.start(); f.connect(am); last = am; am._lfo = lfo; }
+    last.connect(out); out.connect(asmrBus); s.start(0, Math.random() * 2);
+    let sq = null;
+    if (p.squeak) { sq = ctx.createOscillator(); sq.type = 'triangle'; sq.frequency.value = p.squeak; const sg = g(0); sq.connect(sg); sg.connect(asmrBus); sq.start(); sq._g = sg; }
+    rub = {p, s, out, am, sq, speed: 0, gt: 0, ct: 0};
+    if (p.steady) out.gain.setTargetAtTime(p.v, ctx.currentTime, .03);
+  }
+  function rubSpeed(sp) { // sp 0..1
+    if (!rub || !ctx) return;
+    const p = rub.p, t = ctx.currentTime;
+    rub.speed = sp;
+    if (!p.steady) rub.out.gain.setTargetAtTime(p.v * Math.min(1, sp * 1.2), t, .04);
+    if (rub.sq) { rub.sq._g.gain.setTargetAtTime(sp > .25 ? .03 * sp : 0, t, .05); rub.sq.frequency.setTargetAtTime(p.squeak * (0.85 + sp * .4 + Math.random() * .1), t, .05); }
+    // grains
+    if (p.grain && sp > .05) {
+      const n = Math.round(p.grain * sp * 0.08 + Math.random() * .6);
+      for (let i = 0; i < n; i++) burst(.012 + Math.random() * .02, 'bandpass', p.gf * (0.7 + Math.random() * .6), 2, p.gv * (0.5 + Math.random()), asmrBus, Math.random() * .08);
+    }
+    if (p.ping && sp > .1 && Math.random() < .35 * sp) tone(3000 + Math.random() * 3500, .25, 'sine', .05, asmrBus);
+    if (p.drip && Math.random() < .03) tone(900 + Math.random() * 500, .12, 'sine', .08, asmrBus, 0, .5);
+    if (p.click && t - rub.ct > p.click && sp > .1) { rub.ct = t; burst(.03, 'bandpass', 1800, 3, .3); }
+  }
+  function rubStop() {
+    if (!rub || !ctx) return; const r = rub; rub = null; const t = ctx.currentTime;
+    r.out.gain.setTargetAtTime(0, t, .05);
+    setTimeout(() => { try { r.s.stop(); r.sq && r.sq.stop(); r.am && r.am._lfo.stop(); } catch (e) {} }, 300);
+  }
+  // short burst used by accessible "tap to apply" button
+  function rubPulse(key) { rubStart(key); let k = 0; const iv = setInterval(() => { rubSpeed(.55 + Math.sin(k++) * .3); }, 60); setTimeout(() => { clearInterval(iv); rubStop(); }, 380); }
+
+  // ---- tap / event sounds ----
+  const FX = {
+    cutter() { burst(.5, 'bandpass', 3000, 4, .25); burst(.06, 'lowpass', 900, 1, .5, null, .55); tone(180, .15, 'sine', .3, null, .55); },
+    chisel() { for (let i = 0; i < 4; i++) { burst(.05, 'bandpass', 1200 + Math.random() * 600, 3, .45, null, i * .16); tone(420, .08, 'triangle', .12, null, i * .16); } },
+    suction() { tone(90, .2, 'sine', .4); burst(.08, 'bandpass', 600, 2, .3); burst(.05, 'highpass', 2000, 1, .25, null, .35); tone(700, .06, 'sine', .2, null, .35, 1.6); },
+    place() { tone(520, .12, 'triangle', .25); burst(.04, 'bandpass', 2200, 3, .4); tone(1040, .25, 'sine', .08, null, .02); },
+    step() { tone(880, .3, 'sine', .14); tone(1320, .4, 'sine', .1, null, .09); },
+    spot() { [660, 880, 1100, 1320, 1760].forEach((f, i) => tone(f, .5, 'sine', .12, null, i * .07)); },
+    room() { [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => tone(f, .7, i % 2 ? 'triangle' : 'sine', .16, null, i * .11)); burst(1.2, 'highpass', 6000, .5, .06, null, .6); },
+    wrong() { tone(180, .22, 'square', .05); tone(150, .25, 'square', .05, null, .12); },
+    stamp() { tone(70, .3, 'sine', .5); burst(.12, 'lowpass', 500, 1, .5); },
+    ui() { tone(1200, .06, 'sine', .06); },
+    tool() { burst(.05, 'bandpass', 2500, 4, .2); tone(1800, .05, 'sine', .05); }
+  };
+  function fx(n) { if (ctx && vol.on && FX[n]) FX[n](); }
+
+  // ---- ambient ----
+  function loopNoise(buf, ftype, f, q, v, lfoRate = 0, lfoDepth = 0) {
+    const s = src(buf), fl = filt(ftype, f, q), e = g(v); s.connect(fl); fl.connect(e); e.connect(ambBus); s.start(0, Math.random() * 2);
+    let lfo = null;
+    if (lfoRate) { lfo = ctx.createOscillator(); lfo.frequency.value = lfoRate; const lg = g(v * lfoDepth); lfo.connect(lg); lg.connect(e.gain); lfo.start(); }
+    ambNodes.push(s); if (lfo) ambNodes.push(lfo);
+  }
+  function every(minS, maxS, fn) {
+    let alive = true;
+    const tick = () => { if (!alive) return; fn(); const id = setTimeout(tick, (minS + Math.random() * (maxS - minS)) * 1000); ambTimers.push(id); };
+    const id = setTimeout(tick, Math.random() * maxS * 500); ambTimers.push(id);
+    ambTimers.push({stop: () => alive = false});
+  }
+
+  const AMB = {
+    birds() { every(1.5, 5, () => { const base = 2500 + Math.random() * 2500, n = 2 + (Math.random() * 5 | 0); for (let i = 0; i < n; i++) tone(base * (0.9 + Math.random() * .3), .09, 'sine', .035, ambBus, i * .11, 1.3 + Math.random() * .4); }); },
+    rain() { loopNoise(noiseP, 'highpass', 1200, .3, .12); every(.05, .2, () => burst(.02, 'bandpass', 3000 + Math.random() * 3000, 2, .02, ambBus)); },
+    heavyrain() { loopNoise(noiseP, 'bandpass', 1500, .3, .35, .07, .3); loopNoise(noiseB, 'lowpass', 300, .5, .2); },
+    thunder() { every(14, 28, () => { const t = ctx.currentTime, s = src(noiseB, false), f = filt('lowpass', 140, .7), e = g(0); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.7, t + .3); e.gain.exponentialRampToValueAtTime(.001, t + 5); s.connect(f); f.connect(e); e.connect(ambBus); s.start(t, Math.random()); s.stop(t + 5.2); }); },
+    waves() { loopNoise(noiseB, 'lowpass', 600, .5, .35, .09, .8); loopNoise(noiseP, 'highpass', 2500, .3, .03, .09, .9); },
+    water() { loopNoise(noiseB, 'lowpass', 450, .6, .15, .25, .5); every(.8, 2.5, () => tone(500 + Math.random() * 400, .1, 'sine', .03, ambBus, 0, 1.5)); },
+    gulls() { every(6, 14, () => { for (let i = 0; i < 3; i++) tone(1300 - i * 60, .35, 'sawtooth', .012, ambBus, i * .35, .6); }); },
+    wind() { loopNoise(noiseP, 'bandpass', 500, .9, .22, .06, .7); loopNoise(noiseW, 'bandpass', 1400, 4, .015, .11, .9); },
+    city() { loopNoise(noiseB, 'lowpass', 220, .5, .25); every(6, 15, () => { const t = ctx.currentTime, s = src(noiseP, false), f = filt('bandpass', 700, .7), e = g(0); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.08, t + 1.2); e.gain.linearRampToValueAtTime(0, t + 3); s.connect(f); f.connect(e); e.connect(ambBus); s.start(t); s.stop(t + 3.1); }); },
+    bikebell() { every(9, 20, () => { [0, .14].forEach(w => { tone(2100, .9, 'sine', .05, ambBus, w); tone(5300, .5, 'sine', .02, ambBus, w); }); }); },
+    foghorn() { every(14, 26, () => { tone(98, 2.6, 'sawtooth', .05, ambBus); tone(147, 2.6, 'sawtooth', .025, ambBus); }); },
+    bells() { every(16, 30, () => { for (let i = 0; i < 4; i++) [1, 2.76, 5.4].forEach((m, k) => tone(330 * m, 3, 'sine', .03 / (k + 1), ambBus, i * 1.1)); }); },
+    cicadas() { const s = src(noiseW), f = filt('bandpass', 5200, 6), e = g(.05), lfo = ctx.createOscillator(), lg = g(.05); lfo.frequency.value = 38; lfo.connect(lg); lg.connect(e.gain); s.connect(f); f.connect(e); e.connect(ambBus); s.start(); lfo.start(); ambNodes.push(s, lfo); },
+    crickets() { every(.6, 1.4, () => { for (let i = 0; i < 3; i++) tone(4400, .04, 'sine', .02, ambBus, i * .06); }); },
+    boat() { every(18, 30, () => { const t = ctx.currentTime, o = ctx.createOscillator(), f = filt('lowpass', 300, 1), e = g(0); o.type = 'sawtooth'; o.frequency.value = 55; e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.05, t + 3); e.gain.linearRampToValueAtTime(0, t + 8); o.connect(f); f.connect(e); e.connect(ambBus); o.start(t); o.stop(t + 8.2); }); },
+    fire() { loopNoise(noiseB, 'lowpass', 400, .5, .1); every(.05, .4, () => burst(.01 + Math.random() * .02, 'bandpass', 1500 + Math.random() * 2500, 2, .06 * Math.random(), ambBus)); },
+    drips() { every(.4, 1.6, () => tone(1200 + Math.random() * 900, .08, 'sine', .04, ambBus, 0, .45)); }
+  };
+  function ambStart(keys) {
+    if (!ctx) return; ambStop();
+    (keys || []).forEach(k => AMB[k] && AMB[k]());
+  }
+  function ambStop() {
+    ambNodes.forEach(n => { try { n.stop(); } catch (e) {} }); ambNodes = [];
+    ambTimers.forEach(t => { if (typeof t === 'object') t.stop(); else clearTimeout(t); }); ambTimers = [];
+  }
+  function setVol(k, v) { vol[k] = v; if (!ctx) return; if (k === 'asmr') asmrBus.gain.value = v; if (k === 'amb') ambBus.gain.value = v; if (k === 'on') master.gain.setTargetAtTime(v ? 1 : 0, ctx.currentTime, .05); }
+  return {init, rubStart, rubSpeed, rubStop, rubPulse, fx, ambStart, ambStop, setVol, vol, get ready() { return !!ctx; }};
+})();
+
+// ---------- Mend & Wander · game ----------
+(() => {
+'use strict';
+const IW = 762, IH = 505;
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, html) => { const e = document.createElement(tag); for (const k in attrs) { if (k === 'on') for (const ev in attrs.on) e.addEventListener(ev, attrs.on[ev]); else if (k === 'class') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (html != null) e.innerHTML = html; return e; };
+const svgIcon = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${ICONS[k]}</svg>`;
+GEO.forEach(g => { const r = ROOMS.find(r => r.id === g.id); r.geo = g; r.atlas = ATLAS[g.id]; });
+
+// ---------- save ----------
+const KEY = 'mendwander.v1';
+const navL = (navigator.language || 'en').toLowerCase().slice(0, 2);
+let S = {lang: LANGS.includes(navL) ? navL : 'en', mode: 'relaxed', asmr: .9, amb: .6, sound: true, haptics: true, reduce: false, unlockAll: false, rooms: {}, tools: []};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+if (!LANGS.includes(S.lang)) S.lang = 'en';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && !('reduceSet' in S)) S.reduce = true;
+const t = k => (T[S.lang] && T[S.lang][k]) || T.en[k] || k;
+const L = o => o ? (o[S.lang] || o.en) : '';
+const say = (msg, assertive) => { const n = assertive ? $('#srA') : $('#sr'); n.textContent = ''; setTimeout(() => n.textContent = msg, 30); };
+const buzz = ms => { if (S.haptics && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} };
+const rstate = id => (S.rooms[id] = S.rooms[id] || {done: false, stars: 0, spots: [0, 0, 0], tints: {}, wrong: 0, hints: 0});
+const unlocked = idx => S.unlockAll || idx === 0 || (rstate(ROOMS[idx - 1].id).done) || rstate(ROOMS[idx].id).done;
+
+// ---------- toasts ----------
+let toastQ = [], toastOn = false;
+function toast(html, ms = 2200) { toastQ.push([html, ms]); if (!toastOn) nextToast(); }
+function nextToast() { const it = toastQ.shift(); if (!it) { toastOn = false; return; } toastOn = true; const d = el('div', {class: 'toast', role: 'status'}, it[0]); document.body.appendChild(d); setTimeout(() => { d.remove(); nextToast(); }, it[1]); }
+
+// ---------- screens ----------
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  window.scrollTo(0, 0);
+  if (id !== 'room') { AudioFX.ambStop(); AudioFX.rubStop(); stopLoop(); }
+  ({cities: renderCities, passport: renderPassport, toolbox: renderTools, settings: renderSettings, about: renderAbout}[id] || (() => {}))();
+  const h = document.querySelector('#' + id + ' [tabindex="-1"]'); if (h) setTimeout(() => h.focus({preventScroll: true}), 50);
+}
+function applyLang() {
+  document.documentElement.lang = S.lang;
+  document.querySelectorAll('[data-t]').forEach(n => n.textContent = t(n.dataset.t));
+  document.querySelectorAll('[data-tl]').forEach(n => n.setAttribute('aria-label', t(n.dataset.tl)));
+  document.body.classList.toggle('reduce', !!S.reduce);
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { AudioFX.init(); AudioFX.fx('ui'); show(b.dataset.go); } });
+
+// montage
+ROOMS.forEach(r => $('#mont').appendChild(el('img', {src: `assets/r${r.id}.jpg`, alt: '', loading: 'lazy'})));
+
+// ---------- cities ----------
+function renderCities() {
+  const g = $('#cityGrid'); g.innerHTML = '';
+  ROOMS.forEach((r, i) => {
+    const st = rstate(r.id), open = unlocked(i);
+    const b = el('button', {class: 'card' + (open ? '' : ' lock') + (st.done ? ' done' : '')});
+    const status = st.done ? t('done') : open ? `${st.spots.filter((s, k) => s >= PIPE[r.geo.spots[k].t].length).length}/3` : t('locked');
+    b.innerHTML = `<img src="assets/r${r.id}.jpg" alt=""><div class="badge">${st.done ? '✓' : open ? status : '🔒'}</div><div class="meta"><b>${L(r.city)}</b><span>${L(r.title)}</span></div>`;
+    b.setAttribute('aria-label', `${L(r.city)}, ${L(r.title)}. ${status}${st.done && S.mode === 'master' && st.stars ? ', ' + st.stars + ' ' + t('stars') : ''}`);
+    if (!open) b.setAttribute('aria-disabled', 'true');
+    b.onclick = () => { AudioFX.init(); if (!open) { AudioFX.fx('wrong'); say(t('locked')); return; } AudioFX.fx('ui'); openRoom(i); };
+    g.appendChild(b);
+  });
+}
+
+// ---------- assets ----------
+const cache = {};
+function loadImg(src) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; }); }
+async function loadRoom(r) {
+  if (cache[r.id]) return cache[r.id];
+  const [img, atl] = await Promise.all([loadImg(`assets/r${r.id}.jpg`), loadImg(`assets/l${r.id}.png`)]);
+  const base = document.createElement('canvas'); base.width = IW; base.height = IH; const bx = base.getContext('2d'); bx.drawImage(img, 0, 0);
+  const basePix = bx.getImageData(0, 0, IW, IH);
+  const spots = r.geo.spots.map((s, si) => {
+    const [x, y, w, h] = s.r;
+    const layers = r.atlas[si].map(([ax, ay]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; c.getContext('2d').drawImage(atl, ax, ay, w, h, 0, 0, w, h); return c; });
+    const MS = Math.max(2, Math.min(5, Math.round(170 / Math.max(w, h))));
+    // damage bbox (union of all layer alphas) for camera framing
+    let bx0 = w, by0 = h, bx1 = 0, by1 = 0;
+    layers.forEach(c => { const d = c.getContext('2d').getImageData(0, 0, w, h).data; for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) if (d[(yy * w + xx) * 4 + 3] > 30) { if (xx < bx0) bx0 = xx; if (xx > bx1) bx1 = xx; if (yy < by0) by0 = yy; if (yy > by1) by1 = yy; } });
+    if (bx1 < bx0) { bx0 = 0; by0 = 0; bx1 = w - 1; by1 = h - 1; }
+    return {def: s, x, y, w, h, layers, MS, tintCache: {}, bb: [x + bx0, y + by0, bx1 - bx0 + 1, by1 - by0 + 1]};
+  });
+  return (cache[r.id] = {img, base, basePix, spots});
+}
+
+// ---------- room state ----------
+let R = null; // current room runtime
+const cv = $('#cv'), cx = cv.getContext('2d');
+const tmp = document.createElement('canvas'), tx = tmp.getContext('2d');
+
+async function openRoom(idx) {
+  const r = ROOMS[idx];
+  show('room');
+  $('#h-room').innerHTML = `${L(r.city)}<small>${L(r.title)}</small>`;
+  $('#panel').innerHTML = '<p>…</p>';
+  const data = await loadRoom(r);
+  const st = rstate(r.id);
+  R = {idx, r, data, st, phase: 'pick', active: -1, cam: {x: 0, y: 0, w: IW, h: IH}, camT: {x: 0, y: 0, w: IW, h: IH}, tool: null, parts: [], anim: null, ba: .5};
+  // tools unlock
+  const need = [...new Set(r.geo.spots.flatMap(s => PIPE[s.t].map(p => p.tool)))];
+  const fresh = need.filter(k => !S.tools.includes(k));
+  if (fresh.length) { S.tools.push(...fresh); const names = fresh.map(k => L(TOOLS[k])).join(', '); toast(`<span style="display:grid;grid-template-columns:repeat(4,28px);gap:3px;flex:0 0 auto">${fresh.slice(0, 8).map(svgIcon).join('')}</span><span><b>${t('newTool')}:</b> ${names}</span>`, 3200); say(`${t('newTool')}: ${names}`); }
+  save();
+  AudioFX.init(); AudioFX.setVol('asmr', S.asmr); AudioFX.setVol('amb', S.amb); AudioFX.setVol('on', S.sound);
+  AudioFX.ambStart(r.amb);
+  updSnd();
+  sizeStage(); buildMarkers();
+  if (st.done) { R.phase = 'post'; }
+  renderPanel(); startLoop();
+  setTimeout(() => $('#h-room').focus({preventScroll: true}), 60);
+}
+$('#roomBack').onclick = () => { AudioFX.fx('ui'); if (R && R.phase === 'work') { exitWork(); } else { show('cities'); } };
+function updSnd() { const b = $('#sndBtn'); b.textContent = S.sound ? '🔊' : '🔇'; b.setAttribute('aria-pressed', String(!!S.sound)); b.setAttribute('aria-label', S.sound ? t('soundOff') : t('soundOn')); }
+$('#sndBtn').onclick = () => { S.sound = !S.sound; save(); AudioFX.init(); AudioFX.setVol('on', S.sound); updSnd(); };
+
+function sizeStage() {
+  const st = $('#stage'), w = st.clientWidth || window.innerWidth;
+  let h = w * IH / IW; const maxH = window.innerHeight * 0.58; if (h > maxH) h = maxH;
+  st.style.height = h + 'px';
+  const dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+  R && (R.dpr = dpr, R.cw = w, R.ch = h);
+  if (R) { const f = fitCam(R.phase === 'work' ? spotCam(R.active) : {x: 0, y: 0, w: IW, h: IH}); R.camT = f; R.cam = {...f}; }
+  dirty = true;
+}
+window.addEventListener('resize', () => { if (R && $('#room').classList.contains('on')) { sizeStage(); placeMarkers(); } });
+function fitCam(c) { // expand to stage aspect, clamp in image
+  const a = R.cw / R.ch; let {x, y, w, h} = c;
+  if (w / h < a) { const nw = h * a; x -= (nw - w) / 2; w = nw; } else { const nh = w / a; y -= (nh - h) / 2; h = nh; }
+  if (w > IW || h > IH) { const k = Math.min(IW / w, IH / h); const cxm = x + w / 2, cym = y + h / 2; w *= k; h *= k; x = cxm - w / 2; y = cym - h / 2; }
+  x = Math.max(0, Math.min(IW - w, x)); y = Math.max(0, Math.min(IH - h, y));
+  return {x, y, w, h};
+}
+function spotCam(i) { const s = R.data.spots[i], [bx, by, bw, bh] = s.bb; const pad = Math.max(bw, bh) * .15 + 12; let w = bw + pad * 2, h = bh + pad * 2; const minW = IW / 3.4; if (w < minW && h < minW / (R.cw / R.ch)) { const k = minW / w; w *= k; h *= k; } return {x: bx + bw / 2 - w / 2, y: by + bh / 2 - h / 2, w, h}; }
+function camTf() { const c = R.cam, sc = Math.min(R.cw / c.w, R.ch / c.h); const ox = (R.cw - c.w * sc) / 2 - c.x * sc, oy = (R.ch - c.h * sc) / 2 - c.y * sc; return {sc, ox, oy}; }
+function toImg(px, py) { const {sc, ox, oy} = camTf(); return [(px - ox) / sc, (py - oy) / sc]; }
+function toScr(ix, iy) { const {sc, ox, oy} = camTf(); return [ix * sc + ox, iy * sc + oy]; }
+
+// ---------- markers ----------
+function buildMarkers() {
+  const m = $('#markers'); m.innerHTML = '';
+  R.data.spots.forEach((s, i) => { const b = el('button', {class: 'mk', tabindex: '-1'}, String(i + 1)); b.onclick = () => enterWork(i); m.appendChild(b); });
+  placeMarkers();
+}
+function spotDone(i) { return R.st.spots[i] >= R.data.spots[i].layers.length; }
+function placeMarkers() {
+  if (!R) return;
+  [...$('#markers').children].forEach((b, i) => {
+    const s = R.data.spots[i], [bx, by, bw, bh] = s.bb; const [px, py] = toScr(bx + bw / 2, by + bh / 2);
+    b.style.left = px + 'px'; b.style.top = py + 'px';
+    b.classList.toggle('ok', spotDone(i));
+    b.textContent = spotDone(i) ? '✓' : String(i + 1);
+    b.style.display = R.phase === 'pick' ? '' : 'none';
+  });
+  const names = R.r.spots.map((n, i) => `${i + 1}: ${L(n)} (${spotDone(i) ? t('completed') : t('notCompleted')})`).join(', ');
+  $('#stage').setAttribute('aria-label', `${t('srRoom')}: ${L(R.r.city)}, ${L(R.r.title)}. ${t('repairs')}: ${names}.`);
+}
+
+// ---------- remain masks ----------
+function prepMask(i) {
+  const s = R.data.spots[i], li = R.st.spots[i];
+  const mw = s.w * s.MS, mh = s.h * s.MS;
+  const m = document.createElement('canvas'); m.width = mw; m.height = mh; const mx = m.getContext('2d');
+  mx.fillStyle = '#fff'; mx.fillRect(0, 0, mw, mh);
+  // layer alpha map at mask res
+  const a = document.createElement('canvas'); a.width = mw; a.height = mh; const ax = a.getContext('2d');
+  ax.drawImage(s.layers[li], 0, 0, mw, mh);
+  const d = ax.getImageData(0, 0, mw, mh).data; const la = new Uint8Array(mw * mh); let cnt = 0;
+  for (let k = 0; k < la.length; k++) if (d[k * 4 + 3] > 30) { la[k] = 1; cnt++; }
+  s.mask = m; s.mx = mx; s.la = la; s.cnt = Math.max(1, cnt); s.band = 0; s.prog = 0;
+}
+function measure(i) {
+  const s = R.data.spots[i]; const d = s.mx.getImageData(0, 0, s.mask.width, s.mask.height).data; let rem = 0;
+  for (let k = 0; k < s.la.length; k++) if (s.la[k] && d[k * 4 + 3] > 110) rem++;
+  s.prog = 1 - rem / s.cnt; return s.prog;
+}
+
+// ---------- work mode ----------
+function curStep() { const s = R.data.spots[R.active]; return PIPE[s.def.t][R.st.spots[R.active]]; }
+function enterWork(i) {
+  if (!R || R.phase !== 'pick' || spotDone(i)) return;
+  AudioFX.init(); AudioFX.fx('ui');
+  R.active = i; R.phase = 'work';
+  R.camT = fitCam(spotCam(i));
+  prepMask(i);
+  R.tool = S.mode === 'relaxed' ? curStep().tool : (R.tool && S.tools.includes(R.tool) ? R.tool : null);
+  placeMarkers(); renderPanel();
+  say(`${L(R.r.spots[i])}. ${L(TYPE_NAMES[R.data.spots[i].def.t])}. ${stepSay()}`);
+}
+function exitWork() {
+  AudioFX.rubStop();
+  R.phase = 'pick'; R.active = -1; R.camT = fitCam({x: 0, y: 0, w: IW, h: IH});
+  placeMarkers(); renderPanel();
+}
+function stepSay() { const st = curStep(), n = PIPE[R.data.spots[R.active].def.t].length; return `${t('step')} ${R.st.spots[R.active] + 1} ${t('of')} ${n}: ${L(st)}. ${S.mode === 'relaxed' ? L(TOOLS[st.tool]) : t('chooseTool')}.`; }
+
+function advanceStep() {
+  const i = R.active, s = R.data.spots[i];
+  R.st.spots[i]++; save();
+  burst(i, 'spark');
+  buzz(25);
+  if (R.st.spots[i] >= s.layers.length) {
+    AudioFX.fx('spot'); say(`${L(R.r.spots[i])}: ${t('spotDone')}`, true);
+    renderPanel(true);
+    setTimeout(() => { if (!R) return; const all = R.data.spots.every((_, k) => spotDone(k)); exitWork(); if (all) roomComplete(); }, 1100);
+  } else {
+    AudioFX.fx('step'); prepMask(i);
+    if (S.mode === 'relaxed') R.tool = curStep().tool;
+    renderPanel(); say(stepSay());
+  }
+}
+
+// rubbing
+let rubbing = false, lastP = null, lastT = 0, speedS = 0, measT = 0, lastBuzz = 0;
+const stage = $('#stage');
+stage.addEventListener('pointerdown', e => {
+  if (!R || R.phase !== 'work' || R.anim) return;
+  AudioFX.init();
+  const st = curStep(); if (!st) return;
+  if (S.mode === 'master' && R.tool !== st.tool) { wrongTool(); return; }
+  if (st.tap) { doTap(); return; }
+  rubbing = true; stage.setPointerCapture(e.pointerId);
+  const r = stage.getBoundingClientRect(); lastP = [e.clientX - r.left, e.clientY - r.top]; lastT = performance.now();
+  R.cursor = lastP;
+  AudioFX.rubStart(st.snd); erase(lastP, lastP);
+});
+stage.addEventListener('pointermove', e => {
+  const r = stage.getBoundingClientRect(), p = [e.clientX - r.left, e.clientY - r.top];
+  if (R && R.phase === 'work') { R.cursor = p; dirty = true; }
+  if (!rubbing) return;
+  const now = performance.now(), dt = Math.max(1, now - lastT), dist = Math.hypot(p[0] - lastP[0], p[1] - lastP[1]);
+  const sp = Math.min(1, dist / dt * 1000 / 700); speedS = speedS * .7 + sp * .3;
+  AudioFX.rubSpeed(speedS);
+  erase(lastP, p); lastP = p; lastT = now;
+  if (speedS > .1 && now - lastBuzz > 90) { buzz(4); lastBuzz = now; }
+  if (now - measT > 120) { measT = now; checkProg(); }
+});
+const endRub = () => { if (!rubbing) return; rubbing = false; AudioFX.rubStop(); speedS = 0; if (R) { R.cursor = null; checkProg(); } };
+stage.addEventListener('pointerup', endRub); stage.addEventListener('pointercancel', endRub); stage.addEventListener('pointerleave', e => { if (R) R.cursor = null; dirty = true; });
+
+function erase(p0, p1) {
+  const i = R.active, s = R.data.spots[i];
+  const a = toImg(p0[0], p0[1]), b = toImg(p1[0], p1[1]);
+  const mn = Math.min(s.bb[2], s.bb[3]), mxd = Math.max(s.bb[2], s.bb[3]); const rad = Math.max(5, Math.min(16, Math.max(mn * .4, mxd * .06), mxd * .2)) * s.MS * (S.mode === 'relaxed' ? 1.25 : 1);
+  const steps = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) * s.MS / (rad * .35)));
+  const mx = s.mx; mx.globalCompositeOperation = 'destination-out';
+  for (let k = 0; k <= steps; k++) {
+    const u = k / steps, X = ((a[0] + (b[0] - a[0]) * u) - s.x) * s.MS, Y = ((a[1] + (b[1] - a[1]) * u) - s.y) * s.MS;
+    const gr = mx.createRadialGradient(X, Y, 0, X, Y, rad); gr.addColorStop(0, 'rgba(0,0,0,.8)'); gr.addColorStop(.65, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    mx.fillStyle = gr; mx.beginPath(); mx.arc(X, Y, rad, 0, 6.283); mx.fill();
+  }
+  mx.globalCompositeOperation = 'source-over';
+  // particles
+  const st = curStep(); if (!st) return; const ip = b;
+  if (ip[0] > s.x - 4 && ip[0] < s.x + s.w + 4 && ip[1] > s.y - 4 && ip[1] < s.y + s.h + 4 && Math.random() < .6) emit(ip[0], ip[1], st.k);
+  dirty = true;
+}
+function checkProg() {
+  if (!R || R.phase !== 'work' || !curStep()) return;
+  const p = measure(R.active);
+  updBar(p);
+  if (p > .86) { const s = R.data.spots[R.active]; s.mx.clearRect(0, 0, s.mask.width, s.mask.height); endRubNow(); advanceStep(); }
+}
+function endRubNow() { if (rubbing) { rubbing = false; AudioFX.rubStop(); } }
+function updBar(p) { const b = $('#pbar'); if (b) { b.style.width = Math.round(p * 100) + '%'; b.parentNode.setAttribute('aria-valuenow', Math.round(p * 100)); } }
+
+// accessible / tap-to-apply: clears one band per press
+function applyPress() {
+  if (!R || R.phase !== 'work' || R.anim) return;
+  AudioFX.init();
+  const st = curStep(); if (!st) return;
+  if (S.mode === 'master' && R.tool !== st.tool) { wrongTool(); return; }
+  if (st.tap) { doTap(); return; }
+  const s = R.data.spots[R.active]; const n = 4, bh = s.mask.height / n;
+  s.mx.save(); s.mx.globalCompositeOperation = 'destination-out'; s.mx.fillStyle = '#000';
+  s.mx.fillRect(0, s.band * bh - 1, s.mask.width, bh + 2); s.mx.restore(); s.band++;
+  AudioFX.rubPulse(st.snd); buzz(10);
+  for (let k = 0; k < 6; k++) emit(s.x + Math.random() * s.w, s.y + (s.band - .5) / n * s.h, st.k);
+  dirty = true;
+  const p = measure(R.active); updBar(p);
+  if (p > .9 || s.band >= n) { s.mx.clearRect(0, 0, s.mask.width, s.mask.height); setTimeout(advanceStep, 300); }
+  else say(`${L(st)} ${t('percent')} ${Math.round(p * 100)}`);
+}
+function doTap() {
+  const st = curStep(); AudioFX.fx(st.tool === 'cutter' ? 'cutter' : st.tool === 'chisel' ? 'chisel' : 'suction');
+  const delay = st.tool === 'cutter' ? 550 : st.tool === 'chisel' ? 600 : 300;
+  R.anim = {i: R.active, t0: performance.now() + delay, dur: 650};
+  buzz(15);
+  setTimeout(() => AudioFX.fx('place'), delay + 600);
+  setTimeout(() => { if (!R) return; R.anim = null; const s = R.data.spots[R.active]; s.mx.clearRect(0, 0, s.mask.width, s.mask.height); advanceStep(); }, delay + 700);
+}
+function wrongTool() {
+  AudioFX.fx('wrong'); buzz([20, 40, 20]); R.st.wrong++; save();
+  say(t('wrongTool'), true);
+  const n = $('#instr'); if (n) { n.textContent = t('wrongTool'); n.style.color = 'var(--acc)'; setTimeout(() => { if ($('#instr')) { $('#instr').style.color = ''; const cs = curStep(); $('#instr').textContent = cs ? (S.mode === 'master' && R.tool !== cs.tool ? t('chooseTool') : L(cs)) : ''; } }, 1400); }
+}
+function useHint() {
+  const st = curStep(); if (!st) return; R.st.hints++; save(); AudioFX.fx('ui');
+  const n = $('#instr'); if (n) n.textContent = `${L(st)} — ${L(TOOLS[st.tool])}`;
+  document.querySelectorAll('.tool').forEach(b => b.classList.toggle('hl', b.dataset.k === st.tool));
+  say(`${L(st)}. ${L(TOOLS[st.tool])}`, true);
+}
+
+// ---------- particles ----------
+const PCOL = {scrape: ['#e9dfcf', '#cfc2ad'], sand: ['#efe4d0', '#d8c8a8'], dust: ['#f1e6d0'], wire: ['#b5652e', '#8a4a22'], open: ['#ece6dc'], cut: ['#d8cc9e'], wipe: ['#bfe3ff', '#ffffff'], remove: ['#e8f6ff', '#c9e6f5'], polish: ['#fff6d8'], tape: ['#5c96d6'], paint: ['#ffffff'], primer: ['#ffffff'], varnish: ['#ffe8b0'], grout: ['#cfcac2'], adhesive: ['#b8b3aa'], fill: ['#f2f0ea'], caulk: ['#ffffff'], smooth: ['#ffffff'], clean: ['#d8f0ff']};
+function emit(x, y, k) { if (S.reduce) return; const cols = PCOL[k] || ['#eee']; for (let n = 0; n < 2; n++) R.parts.push({x, y, vx: (Math.random() - .5) * 1.2, vy: -Math.random() * 1.2, life: 1, c: cols[(Math.random() * cols.length) | 0], r: .6 + Math.random() * 1.3}); if (R.parts.length > 300) R.parts.splice(0, 60); }
+function burst(i, kind) { if (S.reduce) return; const s = R.data.spots[i]; for (let n = 0; n < 40; n++) { const a = Math.random() * 6.283, v = .5 + Math.random() * 2.2; R.parts.push({x: s.x + s.w / 2, y: s.y + s.h / 2, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1.4, c: ['#ffd76a', '#fff3c4', '#ffffff', '#f6b26b'][n % 4], r: .8 + Math.random() * 1.4, star: true}); } }
+
+// ---------- tint (personal touch) ----------
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function tinted(i, col) {
+  const s = R.data.spots[i]; if (s.tintCache[col]) return s.tintCache[col];
+  const c = document.createElement('canvas'); c.width = s.w; c.height = s.h; const x = c.getContext('2d');
+  const src = R.data.basePix, out = x.createImageData(s.w, s.h), [cr, cg, cb] = hexRgb(col);
+  // mask
+  const mk = document.createElement('canvas'); mk.width = s.w; mk.height = s.h; const mkx = mk.getContext('2d');
+  mkx.fillStyle = '#fff';
+  if (s.def.poly) { mkx.beginPath(); s.def.poly.forEach(([px, py], k) => k ? mkx.lineTo(px - s.x, py - s.y) : mkx.moveTo(px - s.x, py - s.y)); mkx.closePath(); mkx.fill(); }
+  else mkx.fillRect(0, 0, s.w, s.h);
+  const md = mkx.getImageData(0, 0, s.w, s.h).data;
+  let sum = 0, n = 0;
+  for (let yy = 0; yy < s.h; yy++) for (let xx = 0; xx < s.w; xx++) { const k = ((s.y + yy) * IW + s.x + xx) * 4; if (md[(yy * s.w + xx) * 4 + 3] > 128) { sum += .3 * src.data[k] + .59 * src.data[k + 1] + .11 * src.data[k + 2]; n++; } }
+  const mean = Math.max(8, sum / Math.max(1, n));
+  for (let yy = 0; yy < s.h; yy++) for (let xx = 0; xx < s.w; xx++) {
+    const k = ((s.y + yy) * IW + s.x + xx) * 4, o = (yy * s.w + xx) * 4;
+    const l = .3 * src.data[k] + .59 * src.data[k + 1] + .11 * src.data[k + 2];
+    const f = Math.min(1.6, Math.max(.25, .35 + .65 * l / mean));
+    out.data[o] = Math.min(255, cr * f); out.data[o + 1] = Math.min(255, cg * f); out.data[o + 2] = Math.min(255, cb * f); out.data[o + 3] = md[o + 3];
+  }
+  x.putImageData(out, 0, 0);
+  return (s.tintCache[col] = c);
+}
+
+// ---------- render loop ----------
+let dirty = true, raf = 0, lastFrame = 0;
+function startLoop() { if (!raf) raf = requestAnimationFrame(frame); }
+function stopLoop() { cancelAnimationFrame(raf); raf = 0; }
+function frame(now) {
+  raf = requestAnimationFrame(frame);
+  if (!R) return;
+  const c = R.cam, g = R.camT, k = S.reduce ? 1 : .16;
+  const moving = Math.abs(c.x - g.x) + Math.abs(c.y - g.y) + Math.abs(c.w - g.w) > .3;
+  if (moving) { c.x += (g.x - c.x) * k; c.y += (g.y - c.y) * k; c.w += (g.w - c.w) * k; c.h += (g.h - c.h) * k; placeMarkers(); dirty = true; }
+  if (R.parts.length || R.anim) dirty = true;
+  if (!dirty) return; dirty = false;
+  draw(now);
+}
+function drawSpotState(ctx, i, ba) {
+  const s = R.data.spots[i], li = R.st.spots[i], n = s.layers.length;
+  if (ba === 'before') { ctx.drawImage(s.layers[0], s.x, s.y); return; }
+  if (li >= n || ba === 'after') { const col = R.st.tints[i]; if (col) ctx.drawImage(tinted(i, col), s.x, s.y); return; }
+  if (i === R.active && s.mask) {
+    if (li + 1 < n) ctx.drawImage(s.layers[li + 1], s.x, s.y);
+    tmp.width = s.mask.width; tmp.height = s.mask.height;
+    tx.globalCompositeOperation = 'source-over'; tx.drawImage(s.layers[li], 0, 0, tmp.width, tmp.height);
+    tx.globalCompositeOperation = 'destination-in'; tx.drawImage(s.mask, 0, 0); tx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(tmp, s.x, s.y, s.w, s.h);
+  } else ctx.drawImage(s.layers[li], s.x, s.y);
+}
+function draw(now) {
+  const {sc, ox, oy} = camTf(), d = R.dpr;
+  cx.setTransform(1, 0, 0, 1, 0, 0); cx.fillStyle = '#2a221e'; cx.fillRect(0, 0, cv.width, cv.height);
+  cx.setTransform(d * sc, 0, 0, d * sc, d * ox, d * oy);
+  cx.imageSmoothingQuality = 'high';
+  cx.drawImage(R.data.img, 0, 0);
+  if (R.phase === 'ba') {
+    const split = R.ba * IW;
+    cx.save(); cx.beginPath(); cx.rect(0, 0, split, IH); cx.clip();
+    R.data.spots.forEach((_, i) => drawSpotState(cx, i, 'before')); cx.restore();
+    cx.save(); cx.beginPath(); cx.rect(split, 0, IW - split, IH); cx.clip();
+    R.data.spots.forEach((_, i) => drawSpotState(cx, i, 'after')); cx.restore();
+    cx.fillStyle = '#fff'; cx.fillRect(split - 1, 0, 2, IH);
+    cx.beginPath(); cx.arc(split, IH / 2, 13, 0, 6.283); cx.fill(); cx.fillStyle = '#3a2e29'; cx.font = 'bold 13px sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('⇆', split, IH / 2 + 1);
+    lbl(t('before'), 8, 8, 'left'); lbl(t('after'), IW - 8, 8, 'right');
+    return;
+  }
+  R.data.spots.forEach((_, i) => drawSpotState(cx, i));
+  // tap animation: new piece slides in
+  if (R.anim) {
+    const a = R.anim, s = R.data.spots[a.i], u = Math.max(0, Math.min(1, (now - a.t0) / a.dur));
+    if (u > 0) {
+      const e = 1 - Math.pow(1 - u, 3), off = (1 - e) * (s.h + 30), li = R.st.spots[a.i];
+      cx.save(); cx.globalAlpha = Math.min(1, u * 2);
+      cx.drawImage(R.data.base, s.x, s.y, s.w, s.h, s.x, s.y + off, s.w, s.h);
+      if (li + 1 < s.layers.length) cx.drawImage(s.layers[li + 1], s.x, s.y + off);
+      cx.strokeStyle = 'rgba(0,0,0,.35)'; cx.lineWidth = .6; cx.strokeRect(s.x, s.y + off, s.w, s.h);
+      cx.restore();
+    }
+  }
+  // active outline
+  if (R.phase === 'work' && R.active >= 0) {
+    const s = R.data.spots[R.active]; cx.save(); cx.setLineDash([3, 3]); cx.strokeStyle = 'rgba(255,255,255,.55)'; cx.lineWidth = 1 / sc * 1.5; cx.strokeRect(s.x - 3, s.y - 3, s.w + 6, s.h + 6); cx.restore();
+  }
+  // particles
+  R.parts = R.parts.filter(p => (p.life -= .025) > 0);
+  R.parts.forEach(p => { p.x += p.vx; p.y += p.vy; p.vy += .05; cx.globalAlpha = Math.min(1, p.life); cx.fillStyle = p.c; cx.beginPath(); cx.arc(p.x, p.y, p.r * (p.star ? 1.2 : 1), 0, 6.283); cx.fill(); });
+  cx.globalAlpha = 1;
+  // tool cursor
+  if (R.phase === 'work' && R.cursor && R.tool) {
+    const im = toolImg(R.tool); if (im.complete) { cx.setTransform(d, 0, 0, d, 0, 0); cx.drawImage(im, R.cursor[0] + 6, R.cursor[1] - 52, 48, 48); }
+  }
+}
+function lbl(txt, x, y, al) { cx.font = '600 15px -apple-system,sans-serif'; const w = cx.measureText(txt).width + 16; const X = al === 'left' ? x : x - w; cx.fillStyle = 'rgba(30,22,18,.7)'; cx.fillRect(X, y, w, 26); cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText(txt, X + 8, y + 13); }
+const timgs = {};
+function toolImg(k) { if (!timgs[k]) { const i = new Image(); i.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">${ICONS[k]}</svg>`); timgs[k] = i; } return timgs[k]; }
+Object.keys(ICONS).forEach(toolImg);
+
+// ---------- panel ----------
+function renderPanel(justDone) {
+  const p = $('#panel'); if (!R) return;
+  if (R.phase === 'pick') {
+    const left = R.data.spots.filter((_, i) => !spotDone(i)).length;
+    p.innerHTML = `<div class="stepline"><h3>${t('tapSpot')}</h3><small>${left} ${t('spotsLeft')}</small></div><div class="chips" role="group" id="spotList"></div>`;
+    R.data.spots.forEach((s, i) => {
+      const done = spotDone(i), n = s.layers.length;
+      const b = el('button', {class: 'chip' + (done ? ' ok' : '')}, `<i>${done ? '✓' : i + 1}</i>${L(R.r.spots[i])}`);
+      b.setAttribute('aria-label', `${i + 1}. ${L(R.r.spots[i])}, ${L(TYPE_NAMES[s.def.t])}, ${n} ${t('steps')}, ${done ? t('completed') : t('notCompleted')}`);
+      if (done) b.setAttribute('aria-disabled', 'true'); else b.onclick = () => enterWork(i);
+      $('#spotList').appendChild(b);
+    });
+    return;
+  }
+  if (R.phase === 'work') {
+    const s = R.data.spots[R.active], pipe = PIPE[s.def.t], li = Math.min(R.st.spots[R.active], pipe.length - 1), st = pipe[li];
+    const finished = R.st.spots[R.active] >= pipe.length;
+    p.innerHTML = `
+      <div class="stepline"><h3>${L(R.r.spots[R.active])}</h3><small>${t('step')} ${Math.min(li + 1, pipe.length)}${t('of')}${pipe.length}</small></div>
+      <div class="dots" aria-hidden="true">${pipe.map((_, k) => `<span class="${k < R.st.spots[R.active] ? 'd' : k === li && !finished ? 'c' : ''}"></span>`).join('')}</div>
+      <p class="instr" id="instr">${finished ? '✨ ' + t('spotDone') : S.mode === 'master' ? t('chooseTool') : L(st)}</p>
+      <div class="bar" role="progressbar" aria-label="${t('progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pbar"></div></div>
+      <div id="toolArea"></div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn teal" id="applyBtn" style="flex:2">${st.tap ? t('place') : t('apply')}</button>
+        <button class="btn alt" id="hintBtn" style="flex:1">💡 ${t('hint')}</button>
+      </div>
+      <p class="sr">${t('workArea')}</p>`;
+    if (finished) { $('#applyBtn').disabled = true; $('#hintBtn').disabled = true; }
+    const ta = $('#toolArea');
+    if (S.mode === 'master') {
+      ta.innerHTML = `<div class="belt" role="radiogroup" aria-label="${t('toolbox')}"></div>`;
+      const belt = ta.firstChild;
+      S.tools.forEach(k => {
+        const b = el('button', {class: 'tool' + (R.tool === k ? ' sel' : ''), role: 'radio', 'aria-checked': String(R.tool === k), 'data-k': k}, svgIcon(k) + L(TOOLS[k]));
+        b.onclick = () => { R.tool = k; AudioFX.fx('tool'); belt.querySelectorAll('.tool').forEach(x => { x.classList.toggle('sel', x.dataset.k === k); x.setAttribute('aria-checked', String(x.dataset.k === k)); }); if (k === curStep().tool) { $('#instr').textContent = L(curStep()); } };
+        belt.appendChild(b);
+      });
+    } else {
+      ta.innerHTML = `<div class="curtool">${svgIcon(st.tool)}<div><b>${L(TOOLS[st.tool])}</b><br><small>${st.tap ? t('place') : t('rubHere')}</small></div></div>`;
+    }
+    $('#applyBtn').onclick = applyPress;
+    $('#hintBtn').onclick = useHint;
+    if (s.prog) updBar(s.prog);
+    return;
+  }
+  if (R.phase === 'custom') return renderCustom();
+  if (R.phase === 'ba') return renderBA();
+  if (R.phase === 'post') return renderPost();
+}
+
+// ---------- completion flow ----------
+function roomComplete() {
+  AudioFX.fx('room'); buzz([30, 60, 30, 60, 80]);
+  const st = R.st;
+  st.stars = S.mode === 'master' ? Math.max(1, 3 - Math.floor(st.wrong / 3) - st.hints) : 0;
+  st.done = true; st.date = new Date().toISOString().slice(0, 10); st.mode = S.mode; save();
+  say(t('roomDone'), true);
+  const hasCustom = R.data.spots.some(s => s.def.c);
+  R.phase = hasCustom ? 'custom' : 'ba';
+  if (R.phase === 'ba') R.camT = fitCam({x: 0, y: 0, w: IW, h: IH});
+  placeMarkers(); renderPanel(); dirty = true;
+}
+function renderCustom() {
+  const p = $('#panel');
+  p.innerHTML = `<div class="stepline"><h3>🎉 ${t('roomDone')}</h3></div><p class="instr">${t('customize')}: ${t('customizeHint')}</p><div id="custBox"></div><button class="btn" id="custNext" style="width:100%">${t('next')}</button>`;
+  R.data.spots.forEach((s, i) => {
+    if (!s.def.c) return;
+    const box = el('div', {role: 'radiogroup', 'aria-label': L(R.r.spots[i])}, `<b>${L(R.r.spots[i])}</b><div class="sws"></div>`);
+    SWATCHES.forEach(col => {
+      const sel = (R.st.tints[i] || null) === col;
+      const b = el('button', {class: 'sw' + (col ? '' : ' orig') + (sel ? ' sel' : ''), role: 'radio', 'aria-checked': String(sel), 'aria-label': col ? (t('colors')[SWATCHES.indexOf(col) - 1] || col) : t('original')});
+      if (col) b.style.background = col;
+      b.onclick = () => { if (col) R.st.tints[i] = col; else delete R.st.tints[i]; save(); AudioFX.fx('ui'); box.querySelectorAll('.sw').forEach(x => { x.classList.remove('sel'); x.setAttribute('aria-checked', 'false'); }); b.classList.add('sel'); b.setAttribute('aria-checked', 'true'); R.camT = fitCam(spotCam(i)); dirty = true; };
+      box.querySelector('.sws').appendChild(b);
+    });
+    $('#custBox').appendChild(box);
+  });
+  $('#custNext').onclick = () => { AudioFX.fx('ui'); R.phase = 'ba'; R.camT = fitCam({x: 0, y: 0, w: IW, h: IH}); renderPanel(); dirty = true; };
+}
+function renderBA() {
+  const p = $('#panel');
+  p.innerHTML = `<div class="stepline"><h3>${t('beforeAfter')}</h3></div>
+    <label class="sr" for="baR">${t('beforeAfter')}</label>
+    <input type="range" id="baR" min="0" max="100" value="${Math.round(R.ba * 100)}" aria-valuetext="${t('before')} ${Math.round(R.ba * 100)}%">
+    <div class="row"><button class="btn alt" id="baSave" style="flex:1">📷 ${t('saveImg')}</button><button class="btn" id="baNext" style="flex:1">${t('next')}</button></div><div id="baOut"></div>`;
+  $('#baR').oninput = e => { R.ba = e.target.value / 100; e.target.setAttribute('aria-valuetext', `${t('before')} ${e.target.value}%`); dirty = true; };
+  $('#baSave').onclick = exportBA;
+  $('#baNext').onclick = () => { AudioFX.fx('ui'); R.phase = 'post'; renderPanel(); dirty = true; };
+  // drag on stage moves the slider too
+
+}
+stage.addEventListener('pointerdown', e => { if (R && R.phase === 'ba') { const r = stage.getBoundingClientRect(); const [ix] = toImg(e.clientX - r.left, e.clientY - r.top); R.ba = Math.max(0, Math.min(1, ix / IW)); const rr = $('#baR'); if (rr) rr.value = Math.round(R.ba * 100); dirty = true; R.baDrag = true; } });
+stage.addEventListener('pointermove', e => { if (R && R.phase === 'ba' && R.baDrag) { const r = stage.getBoundingClientRect(); const [ix] = toImg(e.clientX - r.left, e.clientY - r.top); R.ba = Math.max(0, Math.min(1, ix / IW)); const rr = $('#baR'); if (rr) rr.value = Math.round(R.ba * 100); dirty = true; } });
+window.addEventListener('pointerup', () => { if (R) R.baDrag = false; });
+
+function exportBA() {
+  AudioFX.fx('ui');
+  const W = IW * 2 + 30, H = IH + 110, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  x.fillStyle = '#f5eee3'; x.fillRect(0, 0, W, H);
+  x.fillStyle = '#3a2e29'; x.font = '600 30px Georgia,serif'; x.textBaseline = 'middle'; x.fillText(`Mend & Wander · ${L(R.r.city)}`, 15, 34);
+  [['before', 0], ['after', IW + 30]].forEach(([k, ox]) => {
+    x.save(); x.translate(ox, 66); x.drawImage(R.data.img, 0, 0);
+    R.data.spots.forEach((_, i) => drawSpotState(x, i, k)); x.restore();
+    x.fillStyle = 'rgba(30,22,18,.75)'; x.fillRect(ox + 10, 76, 110, 34); x.fillStyle = '#fff'; x.font = '600 18px sans-serif'; x.fillText(t(k), ox + 22, 93);
+  });
+  x.fillStyle = '#7b6a60'; x.font = '15px sans-serif'; x.fillText('© Özden Öz Uslu · ozdenozuslu@gmail.com', 15, H - 22);
+  c.toBlob(async blob => {
+    const name = `MendWander_${R.r.geo.file}.png`;
+    try { const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (dl) { await dl.save({filename: name, data: blob}); say(t('saved')); return; } } catch (e) { if (e && e.code === 'declined') return; }
+    try { const f = new File([blob], name, {type: 'image/png'}); if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f], title: 'Mend & Wander'}); return; } } catch (e) {}
+    const url = URL.createObjectURL(blob);
+    $('#baOut').innerHTML = `<img class="baimg" src="${url}" alt="${t('beforeAfter')}: ${L(R.r.city)}"><a class="btn alt" style="display:block;text-align:center;text-decoration:none" href="${url}" download="${name}">⬇ ${name}</a>`;
+    say(t('saved'));
+  }, 'image/png');
+}
+function stampSVG(r, st, size = 78) {
+  const col = ['#b03a2e', '#1f618d', '#117a65', '#7d3c98', '#a04000'][r.id % 5], rot = ((r.id * 37) % 30) - 15;
+  const city = L(r.city).toUpperCase();
+  return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" role="img" aria-label="${L(r.city)} ${st.date || ''}"><g transform="rotate(${rot} 50 50)" fill="none" stroke="${col}" opacity=".85">
+  <circle cx="50" cy="50" r="45" stroke-width="3"/><circle cx="50" cy="50" r="38" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <path id="arc${r.id}" d="M18 50a32 32 0 0 1 64 0" stroke="none"/>
+  <text font-family="Georgia,serif" font-size="${city.length > 10 ? 9 : 11}" font-weight="700" fill="${col}" stroke="none" letter-spacing="1"><textPath href="#arc${r.id}" startOffset="50%" text-anchor="middle">${city}</textPath></text>
+  <text x="50" y="58" text-anchor="middle" font-size="16" fill="${col}" stroke="none">✦ M&amp;W ✦</text>
+  <text x="50" y="74" text-anchor="middle" font-size="9" fill="${col}" stroke="none">${st.date || ''}</text></g></svg>`;
+}
+function renderPost() {
+  const p = $('#panel'), r = R.r, st = R.st;
+  const nextIdx = R.idx + 1 < ROOMS.length ? R.idx + 1 : -1;
+  p.innerHTML = `
+    <div class="post note"><div class="stampbox">${stampSVG(r, st)}</div><h3 id="mTitle">✉ ${t('postcard')}</h3>${L(r.note)}<span class="sig">${t('hostSigned')}${r.host}, ${L(r.city)}</span></div>
+    ${S.mode === 'master' && st.stars ? `<p class="stars" aria-label="${st.stars} ${t('stars')}">${'★'.repeat(st.stars)}${'☆'.repeat(3 - st.stars)}</p>` : ''}
+    <div class="post"><h3>🏛 ${t('fact')}</h3>${L(r.fact)}</div>
+    <p class="instr">✓ ${t('stampGot')}</p>
+    <div class="row">${nextIdx >= 0 ? `<button class="btn" id="nextCity" style="flex:1">${t('nextCity')}: ${L(ROOMS[nextIdx].city)} →</button>` : ''}<button class="btn alt" id="toCities" style="flex:1">${t('toCities')}</button></div>`;
+  if (!R.stamped) { R.stamped = true; setTimeout(() => AudioFX.fx('stamp'), 300); }
+  if (nextIdx >= 0) $('#nextCity').onclick = () => { AudioFX.fx('ui'); openRoom(nextIdx); };
+  $('#toCities').onclick = () => { AudioFX.fx('ui'); show('cities'); };
+  if (st.done && R.phase === 'post') { /* replay allowed */ const b = el('button', {class: 'btn alt', style: 'width:100%;margin-top:10px'}, '↺ ' + t('replay')); b.onclick = () => { st.spots = [0, 0, 0]; st.wrong = 0; st.hints = 0; save(); R.phase = 'pick'; R.stamped = false; placeMarkers(); renderPanel(); dirty = true; }; p.appendChild(b); }
+}
+
+// ---------- passport ----------
+function renderPassport() {
+  const g = $('#pgrid'); g.innerHTML = '';
+  const any = ROOMS.some(r => rstate(r.id).done);
+  if (!any) g.appendChild(el('p', {style: 'grid-column:1/-1'}, t('passportEmpty')));
+  ROOMS.forEach(r => {
+    const st = rstate(r.id);
+    if (st.done) {
+      const b = el('button', {class: 'pslot', 'aria-label': `${L(r.city)}, ${t('postcard')}`}, stampSVG(r, st, 120));
+      b.onclick = () => openModal(`<h3 id="mTitle">${L(r.city)} · ${L(r.title)}</h3><div class="post note">${L(r.note)}<span class="sig">${t('hostSigned')}${r.host}</span></div><div class="post"><h3>🏛 ${t('fact')}</h3>${L(r.fact)}</div>`);
+      g.appendChild(b);
+    } else g.appendChild(el('div', {class: 'pslot', 'aria-label': `${L(r.city)}: ${t('locked')}`}, `<span>？<br>${L(r.city)}</span>`));
+  });
+}
+function openModal(html, after) {
+  const m = $('#modal'); $('#mSheet').innerHTML = html + `<button class="btn" id="mClose" style="width:100%;margin-top:10px">${t('close')}</button>`;
+  m.classList.add('on'); const prev = document.activeElement;
+  const close = () => { m.classList.remove('on'); prev && prev.focus && prev.focus(); };
+  $('#mClose').onclick = close; m.onclick = e => { if (e.target === m) close(); };
+  m.onkeydown = e => { if (e.key === 'Escape') close(); };
+  if (after) after();
+  setTimeout(() => $('#mClose').focus(), 30);
+}
+
+// ---------- toolbox ----------
+function renderTools() {
+  const l = $('#tlist'); l.innerHTML = '';
+  Object.keys(TOOLS).forEach(k => {
+    const has = S.tools.includes(k);
+    const first = ROOMS.find(r => r.geo.spots.some(s => PIPE[s.t].some(p => p.tool === k)));
+    l.appendChild(el('div', {class: 'trow' + (has ? '' : ' lock'), role: 'group', 'aria-label': has ? L(TOOLS[k]) : t('unknown')}, `${svgIcon(k)}<div><b>${has ? L(TOOLS[k]) : '???'}</b><small>${has ? '' : t('unknown') + ' · '}${t('firstUse')}: ${L(first.city)}</small></div>`));
+  });
+}
+
+// ---------- settings ----------
+function renderSettings() {
+  const b = $('#setBox');
+  b.innerHTML = `
+  <fieldset><legend>${t('language')}</legend>
+    ${LANGS.map(c => `<label><input type="radio" name="lang" value="${c}" ${S.lang === c ? 'checked' : ''}> ${LANG_NAMES[c]}</label>`).join('')}</fieldset>
+  <fieldset><legend>${t('mode')}</legend>
+    <label><input type="radio" name="mode" value="relaxed" ${S.mode === 'relaxed' ? 'checked' : ''}><span>${t('relaxed')}<small>${t('relaxedD')}</small></span></label>
+    <label><input type="radio" name="mode" value="master" ${S.mode === 'master' ? 'checked' : ''}><span>${t('master')}<small>${t('masterD')}</small></span></label></fieldset>
+  <div class="box">
+    <label for="vA" style="display:block">${t('asmrVol')}</label><input id="vA" type="range" min="0" max="100" value="${Math.round(S.asmr * 100)}">
+    <label for="vB" style="display:block">${t('ambVol')}</label><input id="vB" type="range" min="0" max="100" value="${Math.round(S.amb * 100)}">
+    <label><input type="checkbox" id="cH" ${S.haptics ? 'checked' : ''}> ${t('haptics')}</label>
+    <label><input type="checkbox" id="cR" ${S.reduce ? 'checked' : ''}> ${t('reduceMotion')}</label>
+    <label><input type="checkbox" id="cU" ${S.unlockAll ? 'checked' : ''}> ${t('unlockAll')}</label></div>
+  <button class="btn alt" id="rst">${t('reset')}</button>`;
+  b.querySelectorAll('input[name=lang]').forEach(i => i.onchange = () => { S.lang = i.value; save(); applyLang(); renderSettings(); });
+  b.querySelectorAll('input[name=mode]').forEach(i => i.onchange = () => { S.mode = i.value; save(); });
+  $('#vA').oninput = e => { S.asmr = e.target.value / 100; AudioFX.init(); AudioFX.setVol('asmr', S.asmr); save(); };
+  $('#vA').onchange = () => AudioFX.rubPulse('sand');
+  $('#vB').oninput = e => { S.amb = e.target.value / 100; AudioFX.init(); AudioFX.setVol('amb', S.amb); save(); };
+  $('#cH').onchange = e => { S.haptics = e.target.checked; save(); buzz(20); };
+  $('#cR').onchange = e => { S.reduce = e.target.checked; S.reduceSet = true; save(); applyLang(); };
+  $('#cU').onchange = e => { S.unlockAll = e.target.checked; save(); };
+  $('#rst').onclick = () => openModal(`<h3 id="mTitle">${t('resetQ')}</h3><button class="btn" id="rstYes" style="width:100%;margin-top:12px">${t('reset')}</button>`, () => { $('#rstYes').onclick = () => { S.rooms = {}; S.tools = []; save(); $('#mClose').click(); say('OK'); }; });
+}
+function renderAbout() {
+  $('#aboutBox').innerHTML = `
+  <div class="box"><h3 style="font-size:24px">Mend &amp; Wander</h3><p style="color:var(--mute);margin:4px 0 10px">${t('subtitle')}</p><p>${t('welcome')}</p></div>
+  <div class="box"><b>${t('credits')}</b><p style="margin:4px 0">Özden Öz Uslu</p><b>${t('contact')}</b><p style="margin:4px 0"><a href="mailto:ozdenozuslu@gmail.com">ozdenozuslu@gmail.com</a></p><b>${t('version')}</b><p style="margin:4px 0">1.0.0</p></div>
+  <div class="box"><p style="margin:0">${t('privacy')}</p></div>
+  <p style="text-align:center;color:var(--mute);font-size:13px">© 2026 Özden Öz Uslu. ${t('rights')}</p>`;
+}
+
+window.__mw = {get R() { return R; }, toScr};
+applyLang();
+document.addEventListener('pointerdown', () => AudioFX.init(), {once: true});
+})();
+</script>
+</body>
+</html>
