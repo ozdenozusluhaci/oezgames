@@ -1,5 +1,5 @@
 /* Offline cache for the web/PWA version (not used inside the native app). */
-const CACHE = 'shelter-knight-v1.3.2';
+const CACHE = 'shelter-knight-v1.4.0';
 const FILES = ['./', 'index.html', 'privacy.html', 'css/styles.css', 'js/config.js', 'js/i18n.js', 'js/privacy-page.js', 'js/art.js', 'js/game.js',
   'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

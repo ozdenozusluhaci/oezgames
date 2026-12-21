@@ -1,6 +1,6 @@
 /* Tek yerden ayarlar. */
 window.SK_CONFIG = {
-  VERSION: '1.3.2',
+  VERSION: '1.4.0',
   CONTACT_EMAIL: 'ozdenozuslu@gmail.com',
   PRIVACY_UPDATED: '2026-12-21',
   COPYRIGHT: '© 2026 Özden Öz Uslu'
