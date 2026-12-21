@@ -1,0 +1,21 @@
+GERÇEK DOĞA SESLERİ
+===================
+
+Oyun, bu klasörde aşağıdaki adlarla bir ses dosyası bulursa o yerde
+bilgisayarla üretilen ortam sesi yerine gerçek kaydı çalar.
+Dosya yoksa üretilen sesler (dalga, martı, cırcır böceği, rüzgâr, çan) çalar.
+
+  iskele.mp3     → Sakin İskele: hafif dalga + uzak martılar
+  kayalik.mp3    → Kayalık Koy: kayaya vuran dalgalar + martılar
+  gunbatimi.mp3  → Gün Batımı Sahili: sakin dalga + uzak şamandıra çanı
+  sisli.mp3      → Sisli Orman Gölü: gece, cırcır böcekleri, göl
+  kis.mp3        → Kış Gölü: rüzgâr, karda sessizlik
+
+Öneriler:
+- 30-60 saniyelik, başı ve sonu birbirine bağlanan (döngüye uygun) kayıtlar seçin.
+- Dosya başına 1 MB'ın altında tutun (mp3, 96-128 kbps, mono yeterli).
+- Telifsiz (CC0) kayıt kaynakları: freesound.org (lisans filtresi: Creative Commons 0),
+  pixabay.com/sound-effects. Kaynağı ve lisansı aşağıya not edin.
+
+Kaynaklar / lisanslar:
+-

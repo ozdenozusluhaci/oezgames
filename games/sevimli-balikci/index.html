@@ -230,6 +230,36 @@ p{margin:0;}
 .aq-empty{color:#fffdf7; text-align:center; font-weight:700; font-size:14px; text-shadow:0 2px 6px rgba(0,0,0,.3); max-width:260px; display:none;}
 
 
+
+.dir-row{display:flex; gap:8px; width:100%; max-width:340px;}
+.dir-row[hidden], .cast-btn[hidden], #btn-hear[hidden]{display:none!important;}
+.dir-btn{flex:1; font-family:var(--font-display); font-weight:800; font-size:16px; color:#fff; border:none; border-radius:20px; padding:16px 6px; cursor:pointer;
+  background:linear-gradient(180deg,var(--accent),#c9702b); box-shadow:0 7px 0 #9c5620, 0 12px 20px rgba(0,0,0,.22); display:flex; flex-direction:column; align-items:center; gap:2px; line-height:1.1;}
+.dir-btn .arr{font-size:22px;}
+.dir-btn:active{transform:translateY(4px); box-shadow:0 3px 0 #9c5620;}
+#btn-hear{padding:8px 14px; font-size:13px;}
+.spot-bubbles{position:absolute; top:41%; left:50%; width:46px; height:30px; transform:translate(-50%,-50%); z-index:2; pointer-events:none; opacity:0;}
+.spot-bubbles i{position:absolute; bottom:0; width:9px; height:9px; border-radius:50%; border:2px solid rgba(255,255,255,.85);}
+.spot-bubbles i:nth-child(1){left:6px;} .spot-bubbles i:nth-child(2){left:20px; width:12px; height:12px;} .spot-bubbles i:nth-child(3){left:34px; width:7px; height:7px;}
+.spot-bubbles.show{animation:spotFade 1.6s ease-out;}
+.spot-bubbles.show i{animation:bubbleUp 1.4s ease-out;}
+.spot-bubbles.show i:nth-child(2){animation-delay:.15s;} .spot-bubbles.show i:nth-child(3){animation-delay:.3s;}
+@keyframes spotFade{0%{opacity:0;}15%{opacity:1;}80%{opacity:1;}100%{opacity:0;}}
+@keyframes bubbleUp{0%{transform:translateY(8px) scale(.4);}100%{transform:translateY(-14px) scale(1);}}
+.marti{position:absolute; left:8px; bottom:200px; z-index:6; display:flex; align-items:flex-end; gap:4px; pointer-events:none; max-width:calc(100% - 16px);}
+.marti-bird{flex:none; width:62px; height:62px; animation:martiBob 3s ease-in-out infinite; filter:drop-shadow(0 4px 6px rgba(0,0,0,.25));}
+@keyframes martiBob{0%,100%{transform:translateY(0);}50%{transform:translateY(-3px);}}
+.marti-bubble{margin-bottom:34px; max-width:250px; background:#fffdf7; color:var(--ink); border:2px solid var(--panel-border); border-radius:16px 16px 16px 4px; padding:8px 11px; font-size:13px; font-weight:700; line-height:1.35; box-shadow:var(--shadow);
+  opacity:0; transform:scale(.85); transform-origin:bottom left; transition:opacity .25s, transform .25s;}
+.marti.talk .marti-bubble{opacity:1; transform:scale(1);}
+.tale-card{max-height:84vh; overflow-y:auto; text-align:left;}
+.tale-card .catch-name{text-align:center;}
+.tale-ic{font-size:40px; text-align:center;}
+.tale-text{font-size:15px; line-height:1.55; margin-top:8px; color:var(--ink);}
+.tale-list{display:flex; flex-direction:column; gap:8px; padding-bottom:18px;}
+.tale-item{display:block; width:100%; text-align:left; font-family:var(--font-body); font-weight:800; font-size:14px; color:var(--ink); background:var(--panel); border:2px solid var(--panel-border); border-radius:16px; padding:12px 14px; box-shadow:var(--shadow); cursor:pointer;}
+.tale-item.locked{opacity:.7; cursor:default; font-weight:700; font-size:13px;}
+.jcard[role="button"]{cursor:pointer;}
 /* ===== Erişilebilirlik ===== */
 .sr-only{position:absolute!important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;}
 :focus-visible{outline:3px solid #ffce54; outline-offset:3px;}
@@ -315,6 +345,7 @@ p{margin:0;}
       <div class="ripple" id="ripple"></div>
       <div class="bobber" id="bobber"></div>
       <div class="bite-mark" id="bite-mark">!</div>
+      <div class="spot-bubbles" id="spot-bubbles"><i></i><i></i><i></i></div>
     </div>
     <div class="topbar">
       <div class="pill"><svg class="coin-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#e8b93f" stroke="#b6811f" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#fff3c9" stroke-width="1.5"/></svg><span id="coin-count-game">0</span></div>
@@ -337,7 +368,28 @@ p{margin:0;}
         <circle class="bg" cx="30" cy="30" r="24"></circle>
         <circle class="fg" id="reel-ring-fg" cx="30" cy="30" r="24" stroke-dasharray="150.8" stroke-dashoffset="0"></circle>
       </svg>
-      <button class="cast-btn" id="btn-cast">Oltayı At</button>
+      <div class="dir-row" id="dir-row" role="group" aria-label="Oltayı nereye atalım?">
+        <button class="dir-btn" data-dir="0"><span class="arr" aria-hidden="true">⬅️</span><span class="dl">Sola at</span></button>
+        <button class="dir-btn" data-dir="1"><span class="arr" aria-hidden="true">⬆️</span><span class="dl">Ortaya at</span></button>
+        <button class="dir-btn" data-dir="2"><span class="arr" aria-hidden="true">➡️</span><span class="dl">Sağa at</span></button>
+      </div>
+      <button class="cast-btn" id="btn-cast" hidden>ÇEK!</button>
+      <button class="ghost-btn" id="btn-hear"><span aria-hidden="true">🔁 </span><span id="t-hear">Balığın sesini tekrar dinle</span></button>
+    </div>
+    <div class="marti" id="marti" aria-hidden="true">
+      <svg class="marti-bird" viewBox="0 0 80 80">
+        <ellipse cx="38" cy="58" rx="22" ry="14" fill="#fff" stroke="#c9d3d6" stroke-width="2"/>
+        <path d="M20 54 Q34 42 50 55 Q36 63 20 54Z" fill="#9fb1b8"/>
+        <path d="M16 56 L6 50 L14 60Z" fill="#9fb1b8"/>
+        <circle cx="52" cy="38" r="13" fill="#fff" stroke="#c9d3d6" stroke-width="2"/>
+        <circle cx="56" cy="36" r="2.3" fill="#2f3a3a"/>
+        <path d="M64 39 L77 42 L64 45 Z" fill="#f2a33a"/>
+        <path d="M38 29 Q52 14 66 29 Z" fill="#1f3b5c"/>
+        <rect x="35" y="27" width="34" height="5" rx="2.5" fill="#152a44"/>
+        <circle cx="52" cy="23" r="2.6" fill="#e8b93f"/>
+        <path d="M32 71 L29 77 M44 71 L46 77" stroke="#f2a33a" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <div class="marti-bubble" id="marti-bubble"></div>
     </div>
   </div>
 
@@ -351,6 +403,8 @@ p{margin:0;}
     <div class="content">
       <h3 class="loc-heading" id="t-journalTitle">Balık Defterim</h3>
       <div class="journal-grid" id="journal-grid"></div>
+      <h4 class="shop-section-title" id="t-talesHeading">Masallarım</h4>
+      <div class="tale-list" id="tale-list"></div>
     </div>
   </div>
 
@@ -399,6 +453,19 @@ p{margin:0;}
       <div class="card-btn-row">
         <button class="ghost-btn" id="btn-catch-photo">📷</button>
         <button class="big-btn" id="btn-catch-continue">Devam Et</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TALE OVERLAY ===================== -->
+  <div class="overlay" id="tale-overlay" role="dialog" aria-modal="true" aria-labelledby="tale-title" aria-hidden="true">
+    <div class="card tale-card">
+      <div class="tale-ic" aria-hidden="true">📜</div>
+      <h2 class="catch-name" id="tale-title" tabindex="-1"></h2>
+      <p class="tale-text" id="tale-text"></p>
+      <div class="card-btn-row">
+        <button class="ghost-btn" id="btn-tale-read">🔊 Sesli oku</button>
+        <button class="big-btn" id="btn-tale-close">Kapat</button>
       </div>
     </div>
   </div>
@@ -599,7 +666,7 @@ let state = {
   coins:0, journal:{}, musicOn:false, currentLoc:LOCATIONS[0], lang:'tr',
   rodTier:0, ownedRods:[0], activeBait:null,
   quest:null, streak:{lastDate:null, count:0}, timeOfDay:'day',
-  a11yMode:false, narrator:false
+  a11yMode:false, narrator:false, locCatches:{}, tales:[], martiMet:false
 };
 
 function loadState(){
@@ -611,7 +678,8 @@ function loadState(){
         coins:p.coins||0, journal:p.journal||{}, lang:p.lang||'tr',
         rodTier:p.rodTier||0, ownedRods:p.ownedRods||[0], activeBait:p.activeBait||null,
         quest:p.quest||null, streak:p.streak||{lastDate:null,count:0}, timeOfDay:p.timeOfDay||'day',
-        a11yMode:!!p.a11yMode, narrator:!!p.narrator, musicOn:!!p.musicOn
+        a11yMode:!!p.a11yMode, narrator:!!p.narrator, musicOn:!!p.musicOn,
+        locCatches:p.locCatches||{}, tales:p.tales||[], martiMet:!!p.martiMet
       });
     }
   }catch(e){}
@@ -622,7 +690,8 @@ function saveState(){
       coins:state.coins, journal:state.journal, lang:state.lang,
       rodTier:state.rodTier, ownedRods:state.ownedRods, activeBait:state.activeBait,
       quest:state.quest, streak:state.streak, timeOfDay:state.timeOfDay,
-      a11yMode:state.a11yMode, narrator:state.narrator, musicOn:state.musicOn
+      a11yMode:state.a11yMode, narrator:state.narrator, musicOn:state.musicOn,
+      locCatches:state.locCatches, tales:state.tales, martiMet:state.martiMet
     }));
   }catch(e){}
 }
@@ -1004,8 +1073,6 @@ function applyLanguage(){
   if(screens['screen-aquarium'].classList.contains('active')) buildAquarium();
   if(screens['screen-game'].classList.contains('active')){
     setHint(t('ui.hintIdle'));
-    const cb = document.getElementById('btn-cast');
-    if(castState==='idle') cb.textContent = t('ui.castBtn');
     updateBuffTag();
   }
   updateQuestBanner();
@@ -1142,7 +1209,7 @@ function updateBuffTag(){
   }
 }
 
-const rodEls = ['line','ripple','bobber','bite-mark'].map(id=> document.getElementById(id));
+const rodEls = ['line','ripple','bobber','bite-mark','spot-bubbles'].map(id=> document.getElementById(id));
 function enterGame(loc){
   const bg = document.getElementById('bg-game');
   renderBackdrop(bg, loc);
@@ -1158,7 +1225,7 @@ function enterGame(loc){
   if(state.musicOn){ ensureAudio(); startAmbience(loc); }
 }
 document.getElementById('btn-map').addEventListener('click', ()=>{
-  clearTimeout(biteTimeout); clearTimeout(nibbleTimeout); cancelAnimationFrame(reelRAF); resetRod();
+  cancelAnimationFrame(reelRAF); resetRod(); clearTimeout(spotTimer);
   stopAmbience();
   buildLocationGrid();
   renderBackdrop(document.getElementById('bg-locations'), state.currentLoc);
@@ -1175,44 +1242,112 @@ document.getElementById('btn-daynight').addEventListener('click', ()=>{
   document.getElementById('btn-daynight').textContent = state.timeOfDay==='night' ? '🌙' : '☀️';
   a11yApplyLabels();
   announce(state.timeOfDay==='night' ? A().nightMsg : A().dayMsg);
+  if(castState==='idle') resetRod();
 });
 
 function setHint(txt){ document.getElementById('hint-text').textContent = txt; }
 
-function resetRod(){
+/* ===== Balık yeri: bekleyen balık soldan / ortadan / sağdan ses verir ===== */
+const DIR_X = ['22%','50%','78%'];
+const DIR_PAN = [-0.9, 0, 0.9];
+let spot = {dir:1, pending:null};
+let castDir = 1;
+let spotTimer = null;
+function prepareSpot(){
+  spot.dir = randInt(0,2);
+  spot.pending = Math.random() < 0.14 ? {junk:pick(JUNK)} : {species:pickFish()};
+}
+function gameIsIdle(){
+  return castState==='idle' && screens['screen-game'].classList.contains('active')
+    && !document.getElementById('catch-overlay').classList.contains('show')
+    && !document.getElementById('tale-overlay').classList.contains('show');
+}
+function callFromSpot(){
+  if(!spot.pending) return;
+  ensureAudio();
+  playFishCall(spot.pending, DIR_PAN[spot.dir], 1);
+  const bub = document.getElementById('spot-bubbles');
+  bub.style.left = DIR_X[spot.dir];
+  bub.classList.remove('show'); void bub.offsetWidth; bub.classList.add('show');
+}
+function scheduleSpotCalls(first){
+  clearTimeout(spotTimer);
+  spotTimer = setTimeout(function loop(){
+    if(gameIsIdle()) callFromSpot();
+    if(screens['screen-game'].classList.contains('active')) spotTimer = setTimeout(loop, rand(2600, 3600));
+  }, first ? 900 : rand(2600, 3600));
+}
+
+function resetRod(keepSpot){
   castState='idle';
+  clearTimeout(biteTimeout); clearTimeout(nibbleTimeout);
   const line=document.getElementById('line'), bobber=document.getElementById('bobber'), bite=document.getElementById('bite-mark');
   line.style.height='0'; bobber.style.opacity='0'; bobber.classList.remove('bob-idle');
   bite.classList.remove('show');
   const btn=document.getElementById('btn-cast');
-  btn.textContent=t('ui.castBtn'); btn.classList.remove('waiting','bite'); btn.disabled=false;
+  btn.textContent=t('ui.reelBtn'); btn.classList.remove('waiting','bite'); btn.disabled=false;
+  btn.hidden = true;
+  document.getElementById('dir-row').hidden = false;
+  document.getElementById('btn-hear').hidden = false;
   document.getElementById('reel-ring').classList.remove('show');
+  if(!keepSpot) prepareSpot();
+  scheduleSpotCalls(true);
+}
+function focusCastControl(){
+  const btn = document.getElementById('btn-cast');
+  const target = btn.hidden ? document.querySelector('#dir-row .dir-btn[data-dir="'+castDir+'"]') : btn;
+  if(target) target.focus({preventScroll:true});
 }
 
+document.querySelectorAll('#dir-row .dir-btn').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    ensureAudio();
+    if(castState==='idle') startCast(Number(b.getAttribute('data-dir')));
+  });
+});
+document.getElementById('btn-hear').addEventListener('click', ()=>{
+  if(castState==='idle'){ callFromSpot(); scheduleSpotCalls(false); }
+});
 document.getElementById('btn-cast').addEventListener('click', ()=>{
   ensureAudio();
-  if(castState==='idle'){ startCast(); }
-  else if(castState==='biting'){ resolveReel(); }
+  if(castState==='biting'){ resolveReel(); }
   else if(castState==='waiting'){ announce(A().notYet); }
 });
 
-function startCast(){
+function startCast(dir){
   castState='dropping';
+  castDir = dir;
+  clearTimeout(spotTimer);
+  document.getElementById('dir-row').hidden = true;
+  document.getElementById('btn-hear').hidden = true;
   const btn=document.getElementById('btn-cast');
+  btn.hidden = false;
   btn.classList.add('waiting'); btn.textContent=t('ui.waitingBtn');
+  setTimeout(()=> btn.focus({preventScroll:true}), 30);
   setHint(t('ui.hintDropped'));
-  const line=document.getElementById('line'), bobber=document.getElementById('bobber'), ripple=document.getElementById('ripple');
+  const line=document.getElementById('line'), bobber=document.getElementById('bobber'), ripple=document.getElementById('ripple'), bite=document.getElementById('bite-mark');
+  [line,bobber,ripple,bite].forEach(el=> el.style.left = DIR_X[dir]);
   line.style.height = '38%';
   bobber.style.top='38%'; bobber.style.opacity='1';
   splashSFX();
   ripple.style.top='38%'; ripple.classList.remove('play'); void ripple.offsetWidth; ripple.classList.add('play');
   setTimeout(()=>{ bobber.classList.add('bob-idle'); }, 550);
-
-  const waitFor = rand(2200, 4800);
-  biteTimeout = setTimeout(triggerBite, waitFor);
-  nibbleTimeout = setTimeout(()=>{ if(castState==='waiting'){ nibbleSFX(); setHint(A().nibbleHint); } }, waitFor-1000);
   castState='waiting';
-  announce(A().cast);
+  if(dir===spot.dir){
+    const waitFor = rand(2000, 3800);
+    biteTimeout = setTimeout(triggerBite, waitFor);
+    nibbleTimeout = setTimeout(()=>{ if(castState==='waiting'){ nibbleSFX(DIR_PAN[dir]); setHint(A().nibbleHint); } }, waitFor-1000);
+    announce(A().cast);
+  } else {
+    announce(A().cast);
+    biteTimeout = setTimeout(()=>{
+      if(castState!=='waiting') return;
+      resetRod(true);
+      setHint(A().wrongHint);
+      marti(pick(A().marti.wrong)(A().dirFrom[spot.dir]));
+      setTimeout(()=>{ if(gameIsIdle()) callFromSpot(); focusCastControl(); }, 400);
+    }, rand(2600, 3400));
+  }
 }
 
 function triggerBite(){
@@ -1226,6 +1361,7 @@ function triggerBite(){
   bite.style.top='38%'; bite.classList.remove('show'); void bite.offsetWidth; bite.classList.add('show');
   setHint(t('ui.hintBite'));
   biteSFX();
+  if(spot.pending) setTimeout(()=> playFishCall(spot.pending, DIR_PAN[castDir], 1.3), 450);
   try{ if(navigator.vibrate) navigator.vibrate([150,80,150]); }catch(e){}
   announce(A().bite);
 
@@ -1248,25 +1384,26 @@ function triggerBite(){
 function missCatch(){
   castState='idle';
   cancelAnimationFrame(reelRAF);
+  resetRod(true);
   setHint(t('ui.hintMissed'));
-  resetRod();
   missSFX();
-  announce(A().missed);
+  announce(A().missed, false, pick(A().marti.missed));
+  setTimeout(focusCastControl, 200);
 }
 
 let lastCatchData=null;
 function resolveReel(){
   cancelAnimationFrame(reelRAF);
   castState='idle';
-  const isJunk = Math.random() < 0.14;
+  const caught = spot.pending || {species:pickFish()};
   resetRod();
-  if(isJunk){
-    const junkId = pick(JUNK);
-    lastCatchData = {junk:junkId};
+  if(caught.junk){
+    lastCatchData = {junk:caught.junk};
     showCatch(lastCatchData);
     junkSFX();
   } else {
-    const species = pickFish();
+    const species = caught.species;
+    const firstTime = !state.journal[species.id];
     const size = Math.round(rand(species.size[0], species.size[1]));
     const sizeRatio = (size-species.size[0])/(species.size[1]-species.size[0]||1);
     const coin = Math.round(species.coin[0] + sizeRatio*(species.coin[1]-species.coin[0]));
@@ -1276,11 +1413,17 @@ function resolveReel(){
       state.activeBait.usesLeft--;
       if(state.activeBait.usesLeft<=0) state.activeBait=null;
     }
+    const locId = state.currentLoc.id;
+    state.locCatches[locId] = (state.locCatches[locId]||0)+1;
+    if(state.locCatches[locId] >= TALE_GOAL && !state.tales.includes(locId)){
+      state.tales.push(locId);
+      pendingTale = locId;
+    }
     saveState();
     updateCoinDisplays();
     updateBuffTag();
     registerCatchForQuest();
-    lastCatchData = {species:species, size:size, coin:coin};
+    lastCatchData = {species:species, size:size, coin:coin, firstTime:firstTime};
     showCatch(lastCatchData);
     catchSFX(species.rarity);
   }
@@ -1317,13 +1460,19 @@ function showCatch(data){
   let msg = data.junk ? A().junk(junkName(data.junk), junkFlavor(data.junk))
     : A().caught(fishName(data.species.id), rarityLabel(data.species.rarity), data.size, data.coin, A().fishDesc[data.species.id]||'');
   if(questJustDone){ msg += ' ' + A().questDone; questJustDone=false; }
-  announce(msg);
+  const M = A().marti;
+  let martiMsg = data.junk ? pick(M.junk) : data.species.rarity==='legendary' ? pick(M.legendary) : pick(M.praise);
+  if(data.firstTime) martiMsg += ' ' + M.firstFish(fishName(data.species.id));
+  if(pendingTale) martiMsg += ' ' + M.taleUnlocked(A().tales[pendingTale].title);
+  martiShow(martiMsg);
+  announce(msg, false, martiMsg);
   setTimeout(()=>{ const b=document.getElementById('btn-catch-continue'); if(b) b.focus({preventScroll:true}); }, 120);
 }
 document.getElementById('btn-catch-continue').addEventListener('click', ()=>{
   const ov = document.getElementById('catch-overlay');
   ov.classList.remove('show'); ov.setAttribute('aria-hidden','true');
   setHint(t('ui.hintIdle'));
+  if(pendingTale){ const id = pendingTale; pendingTale = null; openTale(id); return; }
   a11yAfterScreen(Object.keys(screens).find(k=>screens[k].classList.contains('active')));
 });
 document.getElementById('btn-catch-photo').addEventListener('click', ()=>{
@@ -1334,7 +1483,6 @@ document.getElementById('btn-catch-photo').addEventListener('click', ()=>{
 function buildJournal(){
   const grid = document.getElementById('journal-grid');
   grid.innerHTML='';
-  grid.setAttribute('role','list');
   FISH.forEach(sp=>{
     const caught = state.journal[sp.id]||0;
     const card = document.createElement('div');
@@ -1344,9 +1492,13 @@ function buildJournal(){
       <span>${rarityLabel(sp.rarity)}</span>
       <div class="count">${caught? ('x'+caught) : t('ui.notCaughtYet')}</div>`;
     card.querySelector('.fish-stage').setAttribute('aria-hidden','true');
-    card.setAttribute('role','listitem');
-    card.setAttribute('tabindex','0');
-    card.setAttribute('aria-label', caught ? A().jcard(fishName(sp.id), rarityLabel(sp.rarity), caught, A().fishDesc[sp.id]||'') : A().locked(rarityLabel(sp.rarity)));
+    if(caught){
+      btnify(card, A().jcard(fishName(sp.id), rarityLabel(sp.rarity), caught, A().fishDesc[sp.id]||'') + ' ' + A().soundHint);
+      card.addEventListener('click', ()=>{ ensureAudio(); playFishCall({species:sp}, 0, 1.2); });
+    } else {
+      card.setAttribute('role','img');
+      card.setAttribute('aria-label', A().locked(rarityLabel(sp.rarity)));
+    }
     Array.from(card.children).forEach(ch=> ch.setAttribute('aria-hidden','true'));
     grid.appendChild(card);
   });
@@ -1354,6 +1506,7 @@ function buildJournal(){
 function openJournal(){
   renderBackdrop(document.getElementById('bg-journal'), state.currentLoc);
   buildJournal();
+  buildTaleList();
   updateCoinDisplays();
   showScreen('screen-journal');
 }
@@ -1718,27 +1871,31 @@ const A11Y = {
 function A(){ return A11Y[state.lang] || A11Y.tr; }
 
 /* Ekran okuyucuya ve (açıksa) anlatıcıya mesaj gönder */
-function announce(msg, polite){
-  if(!msg) return;
+function announce(msg, polite, martiMsg){
+  const text = [msg, martiMsg].filter(Boolean).join(' ');
+  if(!text) return;
   const el = document.getElementById(polite ? 'sr-polite' : 'sr-live');
   if(el){
     el.textContent = '';
     clearTimeout(el._clr);
-    setTimeout(()=>{ el.textContent = msg; }, 60);
+    setTimeout(()=>{ el.textContent = text; }, 60);
     // Eski duyurular, parmakla gezinirken karşına çıkmasın
-    el._clr = setTimeout(()=>{ el.textContent = ''; }, 60 + Math.max(7000, msg.length*90));
+    el._clr = setTimeout(()=>{ el.textContent = ''; }, 60 + Math.max(7000, text.length*90));
   }
-  speakOut(msg);
+  speakOut([msg && {text:msg, pitch:1.1, rate:0.95}, martiMsg && {text:martiMsg, pitch:1.55, rate:1.02}].filter(Boolean));
 }
 const SPEECH_LANG = {tr:'tr-TR', en:'en-US', es:'es-ES'};
-function speakOut(msg){
+function speakOut(parts){
   if(!state.narrator || !('speechSynthesis' in window)) return;
+  if(typeof parts === 'string') parts = [{text:parts, pitch:1.1, rate:0.95}];
   try{
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(msg);
-    u.lang = SPEECH_LANG[state.lang] || 'tr-TR';
-    u.rate = 0.95; u.pitch = 1.1;
-    window.speechSynthesis.speak(u);
+    parts.forEach(pt=>{
+      const u = new SpeechSynthesisUtterance(pt.text);
+      u.lang = SPEECH_LANG[state.lang] || 'tr-TR';
+      u.rate = pt.rate; u.pitch = pt.pitch;
+      window.speechSynthesis.speak(u);
+    });
   }catch(e){}
 }
 
@@ -1758,6 +1915,7 @@ function btnify(el, label){
   if(label) el.setAttribute('aria-label', label);
 }
 
+function set0(id, txt){ const el=document.getElementById(id); if(el) el.textContent = txt; }
 function a11yApplyLabels(){
   const a = A();
   btnify(document.getElementById('btn-lang-loc'), a.langBtn(a.langName));
@@ -1770,6 +1928,11 @@ function a11yApplyLabels(){
   btnify(document.getElementById('btn-daynight'), state.timeOfDay==='night' ? a.night : a.day);
   ['btn-journal-back','btn-shop-back','btn-aquarium-back'].forEach(id=> btnify(document.getElementById(id), a.close));
   btnify(document.getElementById('btn-catch-photo'), a.photo);
+  if(a.dirBtns){
+    document.querySelectorAll('#dir-row .dir-btn').forEach((b,i)=>{ b.querySelector('.dl').textContent = a.dirBtns[i]; });
+    document.getElementById('dir-row').setAttribute('aria-label', a.dirGroup);
+    set0('t-hear', a.hear);
+  }
   const dn = document.getElementById('btn-daynight'); if(dn) dn.removeAttribute('title');
   const set = (id, txt)=>{ const el=document.getElementById(id); if(el) el.textContent = txt; };
   set('t-a11yBadge', a.badge);
@@ -1795,8 +1958,8 @@ function a11yAfterScreen(id, noFocus){
   if(noFocus) return;
   setTimeout(()=>{
     let target;
-    if(id==='screen-game') target = document.getElementById('btn-cast');
-    else { target = screens[id].querySelector('h3, [role="heading"]'); if(target) target.setAttribute('tabindex','-1'); }
+    if(id==='screen-game'){ focusCastControl(); return; }
+    target = screens[id].querySelector('h3, [role="heading"]'); if(target) target.setAttribute('tabindex','-1');
     if(target) target.focus({preventScroll:true});
   }, 350);
 }
@@ -1815,15 +1978,24 @@ function describeScene(entering){
   sceneTimer = setTimeout(()=> card.classList.remove('show'), 9000);
   let msg = a.enter(locName(loc.id), desc);
   if(state.timeOfDay==='night') msg += ' ' + a.nightMsg.split('. ')[0] + '.';
-  if(entering) msg += ' ' + a.castHelp;
+  let martiMsg = '';
+  if(entering){
+    martiMsg = state.martiMet ? pick(a.marti.back) + ' ' + a.castHelp : a.marti.intro;
+    if(!state.martiMet){ state.martiMet = true; saveState(); }
+    setTimeout(()=>{ martiShow(martiMsg); squawkSFX(); }, 600);
+  } else {
+    msg += ' ' + a.castHelp;
+  }
   // Odak düğmeye gidince VoiceOver önce düğmeyi okur, ardından bu betimlemeyi.
-  announce(msg, entering);
+  announce(msg, entering, martiMsg);
 }
 
 /* ----- Yeni ses işaretleri ----- */
-function nibbleSFX(){
+function nibbleSFX(pan){
   if(!actx) return;
-  const now = actx.currentTime, d = sfxDest();
+  const now = actx.currentTime;
+  let d = sfxDest();
+  if(actx.createStereoPanner){ const sp = actx.createStereoPanner(); sp.pan.value = pan||0; sp.connect(d); d = sp; }
   tone(620, now, 0.12, 'sine', 0.09, d);
   tone(660, now+0.22, 0.12, 'sine', 0.09, d);
 }
@@ -1853,27 +2025,72 @@ function getNoise(){
   for(let i=0;i<len;i++) d[i] = Math.random()*2-1;
   return noiseBuf;
 }
+let waveTimer = null, ambToken = 0, brownBuf = null;
+function getBrown(){
+  if(brownBuf) return brownBuf;
+  const len = actx.sampleRate*3;
+  brownBuf = actx.createBuffer(1, len, actx.sampleRate);
+  const d = brownBuf.getChannelData(0);
+  let last = 0;
+  for(let i=0;i<len;i++){ const w = Math.random()*2-1; last = (last + 0.02*w)/1.02; d[i] = last*3.5; }
+  return brownBuf;
+}
 function stopAmbience(){
   ambNodes.forEach(n=>{ try{ n.stop(); }catch(e){} });
-  ambNodes = []; clearTimeout(ambTimer); ambTimer = null;
+  ambNodes = []; clearTimeout(ambTimer); ambTimer = null; clearTimeout(waveTimer); waveTimer = null;
+}
+function waveSwell(now, strong){
+  // Bir dalga: yavaşça yükselir, kıyıya vurur, köpürerek çekilir
+  const dur = strong ? 4.2 : 5.2;
+  const src = actx.createBufferSource(); src.buffer = getBrown();
+  const f = actx.createBiquadFilter(); f.type = 'lowpass';
+  f.frequency.setValueAtTime(220, now);
+  f.frequency.exponentialRampToValueAtTime(strong ? 1800 : 1000, now+dur*0.45);
+  f.frequency.exponentialRampToValueAtTime(260, now+dur);
+  const g = actx.createGain();
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(strong ? 0.22 : 0.13, now+dur*0.42);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+dur);
+  let out = g;
+  if(actx.createStereoPanner){ const sp = actx.createStereoPanner(); sp.pan.value = rand(-0.5, 0.5); g.connect(sp); out = sp; }
+  src.connect(f); f.connect(g); out.connect(masterGain);
+  src.start(now, rand(0, 1.5)); src.stop(now+dur+0.1);
+  if(strong){
+    // Kayaya çarpan köpük
+    const s2 = actx.createBufferSource(); s2.buffer = getNoise();
+    const hp = actx.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1500;
+    const g2 = actx.createGain();
+    const t = now + dur*0.42;
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(0.05, t+0.08);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t+1.4);
+    s2.connect(hp); hp.connect(g2); g2.connect(masterGain);
+    s2.start(t); s2.stop(t+1.5);
+  }
 }
 function startAmbience(loc){
   stopAmbience();
   if(!actx || !state.musicOn || !loc) return;
-  const id = loc.id;
-  // Su / dalga sesi
-  const src = actx.createBufferSource(); src.buffer = getNoise(); src.loop = true;
-  const f = actx.createBiquadFilter(); f.type = 'lowpass';
-  f.frequency.value = id==='kayalik' ? 1100 : id==='kis' ? 380 : 520;
-  const g = actx.createGain(); g.gain.value = id==='kayalik' ? 0.07 : 0.05;
-  const lfo = actx.createOscillator(); lfo.frequency.value = id==='kayalik' ? 0.16 : 0.09;
-  const lg = actx.createGain(); lg.gain.value = 0.035;
-  lfo.connect(lg); lg.connect(g.gain);
-  src.connect(f); f.connect(g); g.connect(masterGain);
-  src.start(); lfo.start();
-  ambNodes.push(src, lfo);
+  const id = loc.id, token = ++ambToken;
+  if(REAL_AMB[id]){ playRealAmbience(REAL_AMB[id]); return; }
+  tryRealAmbience(id).then(buf=>{
+    if(buf && token===ambToken && state.musicOn){ stopAmbience(); playRealAmbience(buf); }
+  });
+  // Sürekli, kısık bir su uğultusu
+  const bed = actx.createBufferSource(); bed.buffer = getBrown(); bed.loop = true;
+  const bf = actx.createBiquadFilter(); bf.type = 'lowpass'; bf.frequency.value = id==='kis' ? 300 : 420;
+  const bg = actx.createGain(); bg.gain.value = id==='kis' ? 0.025 : 0.04;
+  bed.connect(bf); bf.connect(bg); bg.connect(masterGain); bed.start();
+  ambNodes.push(bed);
+  const strong = id==='kayalik';
+  function waves(){
+    if(!state.musicOn || !actx || token!==ambToken) return;
+    if(id!=='kis') waveSwell(actx.currentTime, strong);
+    waveTimer = setTimeout(waves, rand(strong ? 3800 : 5000, strong ? 6000 : 8000));
+  }
+  waveTimer = setTimeout(waves, 300);
   function tick(){
-    if(!state.musicOn || !actx) return;
+    if(!state.musicOn || !actx || token!==ambToken) return;
     const now = actx.currentTime;
     if(id==='iskele' || id==='kayalik') gullCall(now);
     else if(id==='sisli') crickets(now);
@@ -1882,6 +2099,12 @@ function startAmbience(loc){
     ambTimer = setTimeout(tick, rand(3500, 8000));
   }
   ambTimer = setTimeout(tick, 1500);
+}
+function playRealAmbience(buf){
+  const src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
+  const g = actx.createGain(); g.gain.value = 0.6;
+  src.connect(g); g.connect(masterGain); src.start();
+  ambNodes.push(src);
 }
 function gullCall(now){
   const calls = randInt(2,3);
@@ -1938,11 +2161,16 @@ function a11yInit(){
     else { try{ window.speechSynthesis.cancel(); }catch(e){} announce(A().narratorOffMsg); }
   });
   document.getElementById('btn-listen').addEventListener('click', ()=> describeScene(false));
+  document.getElementById('btn-tale-read').addEventListener('click', readTale);
+  document.getElementById('btn-tale-close').addEventListener('click', closeTale);
+  if(!('speechSynthesis' in window)) document.getElementById('btn-tale-read').hidden = true;
   document.getElementById('scene-card').addEventListener('click', ()=> document.getElementById('scene-card').classList.remove('show'));
   // Klavyeyle oynayanlar için: Escape yakalama kartını kapatır
   document.addEventListener('keydown', (e)=>{
     if(e.key==='Escape' && document.getElementById('catch-overlay').classList.contains('show')){
       document.getElementById('btn-catch-continue').click();
+    } else if(e.key==='Escape' && document.getElementById('tale-overlay').classList.contains('show')){
+      closeTale();
     }
   });
   // Müzik tercihi kayıtlıysa düğme simgesini eşitle (ses, ilk dokunuşta başlar)
@@ -1950,6 +2178,246 @@ function a11yInit(){
   document.getElementById('btn-start').addEventListener('click', ()=>{ if(state.musicOn) setMusic(true); });
   a11yApplyLabels();
   a11yAfterScreen('screen-title', true);
+}
+
+/* ================= KAPTAN MARTI, BALIK SESLERİ, MASALLAR ================= */
+const TALE_GOAL = 3;
+let pendingTale = null;
+
+const A11Y_EXTRA = {
+  tr:{
+    dirBtns:['Sola at','Ortaya at','Sağa at'], dirGroup:'Oltayı nereye atalım?', hear:'Balığın sesini tekrar dinle',
+    dirFrom:['soldan','ortadan','sağdan'],
+    castHelp:'Balığın sesini dinle. Ses soldan mı, ortadan mı, sağdan mı geliyor? Oltayı o tarafa at.',
+    wrongHint:'Bu tarafta balık yok… sesi dinle!',
+    soundHint:'Sesini dinlemek için dokun',
+    talesHeading:'Masallarım',
+    taleLocked:(loc,n,g)=>loc+': '+g+' balık tut, masal açılsın ('+n+'/'+g+')',
+    taleBtn:(title)=>title+'. Dinlemek için dokun',
+    readAloud:'Sesli oku', stopReading:'Durdur', close:'Kapat',
+    marti:{
+      intro:'Ahoy, küçük kaptan! Ben Kaptan Martı. Balıklar suda ses çıkarır, blup blup! Sesi dinle: soldan mı, ortadan mı, sağdan mı geliyor? Oltanı o tarafa at. Kulaklık takarsan çok daha iyi duyarsın!',
+      back:['Yine geldin, kaptan! Hadi bakalım, balığın sesini dinle.','Rüzgâr tam balık tutmalık! Sesi dinle ve oltanı at.','Hoş geldin! Balıklar seni bekliyordu.'],
+      praise:['Bravo kaptan!','Vay canına, ne yakalayış!','Sen doğuştan balıkçısın!','Kanatlarımı çırpıyorum, yaşasın!','Kulakların tam bir kaptan kulağı!'],
+      legendary:['İnanamıyorum! Efsanevi bir balık! Tüylerim diken diken oldu!','Bunu bütün martılara anlatacağım! Efsanevi bir yakalayış!'],
+      junk:['Hah! Balık değil ama denizi temizledin. Aferin sana!','Denizdeki çöpleri toplamak da kahramanlıktır!'],
+      missed:['Hay aksi, kaçtı! Bir dahakine kesin yakalarsın.','Balıklar da saklambaç oynamayı sever. Tekrar dene!','Çok yaklaştın! Bir daha deneyelim.'],
+      wrong:[(d)=>'Bu tarafta balık yokmuş. Blup sesi '+d+' geliyordu! Bir daha dinle.',(d)=>'Hımm, burası sessiz. Balık '+d+' ses veriyor, kulak ver!'],
+      firstFish:(name)=>'Yepyeni bir balık! '+name+' defterine eklendi. Sesini balık defterinden dinleyebilirsin.',
+      taleUnlocked:(title)=>'Bir masal açıldı: '+title+'! Devam Et\'e dokun, hemen anlatayım.'
+    },
+    tales:{
+      iskele:{title:'Kaptan Martı\'nın Şapkası', text:'Çok eskiden bu iskelede yaşlı bir balıkçı otururdu. Her sabah oltasını atar, yakaladığı ilk balığı denize geri bırakırdı. Bir gün kanadını incitmiş küçük bir martı yavrusu iskelenin ucuna düştü. Yaşlı balıkçı yarasını sardı ve ona balıkların sesini dinlemeyi öğretti: "Gözlerini kapat, suyun konuşmasını dinle" dedi. Martı iyileşince balıkçı ona kendi kaptan şapkasını hediye etti. O martı işte bendim! O günden beri buraya gelen her çocuğa aynı sırrı öğretirim: Su konuşur, yeter ki dinlemesini bil.'},
+      kayalik:{title:'Dalgaları Sayan Yengeç', text:'Kayalık Koy\'da Pıtpıt adında küçük bir yengeç yaşardı. Pıtpıt dalgaları saymayı çok severdi: bir, iki, üç… ama hep yedide şaşırırdı. Bir gece fırtına çıktı, dalgalar kocaman oldu. Pıtpıt korkmadı, dalgaların sesini dinledi: büyük dalga gümlüyor, küçük dalga fısıldıyordu. Saklanacak kayayı sesinden buldu ve bütün arkadaşlarını oraya çağırdı. Sabah olunca herkes ona teşekkür etti. Pıtpıt hâlâ yedide şaşırıyor ama kimse aldırmıyor, çünkü o, koyun en iyi dinleyicisi.'},
+      gunbatimi:{title:'Güneşi Uyutan Kayık', text:'Gün Batımı Sahili\'nde her akşam küçük bir kayık denize açılırmış. Kayığın içinde kimsenin görmediği bir ninni saklıymış. Güneş yorulunca kayık ninnisini söylermiş, dalgalar da eşlik edermiş: şıp, şıp, şıp. Güneş esneyip denizin altındaki yumuşacık yatağına uzanırmış. Şamandıranın çanı da "iyi geceler" diye bir kez çalarmış. Bu sahilde balık tutarken çanı duyarsan bil ki güneş uykuya dalıyor. Sen de ona usulca iyi geceler diyebilirsin.'},
+      sisli:{title:'Cırcır Böceklerinin Şarkısı', text:'Bir gece Sisli Orman Gölü\'nde sis öyle yoğunlaştı ki, yavru bir balık yolunu kaybetti. Annesini çağırdı ama sesi sise takıldı. Bunu duyan ateş böcekleri toplanıp suyun üstünde ışıktan bir yol yaptılar. Cırcır böcekleri de hep birlikte öttü ve şarkıları da bir yol oldu. Yavru balık ışığı göremese bile şarkıyı takip etti ve annesine kavuştu. O günden beri bu gölde cırcır böcekleri hiç susmaz. Kaybolan biri olursa şarkı onu evine götürsün diye.'},
+      kis:{title:'Buzul İncisi\'nin Sırrı', text:'Kış Gölü\'nün en derin yerinde bembeyaz bir balık yaşar: Buzul İncisi. Derler ki kışın ilk kar tanesinden doğmuştur. Çok utangaçtır, gürültüden korkar. Ama sessizce ve sabırla bekleyen birinin oltasına bir kez yaklaşır. Pulları ay ışığı gibi parlar, sesi kristal bardakların şıngırtısına benzer. Onu bulan çocuk bir dilek tutar. Çünkü Buzul İncisi\'nin sırrı şudur: En güzel hazineler, paylaşıldıkça çoğalır.'}
+    }
+  },
+  en:{
+    dirBtns:['Cast left','Cast middle','Cast right'], dirGroup:'Where shall we cast?', hear:'Hear the fish again',
+    dirFrom:['from the left','from the middle','from the right'],
+    castHelp:'Listen for the fish. Is the sound coming from the left, the middle or the right? Cast your line that way.',
+    wrongHint:'No fish over here… listen!',
+    soundHint:'Tap to hear its sound',
+    talesHeading:'My Stories',
+    taleLocked:(loc,n,g)=>loc+': catch '+g+' fish to unlock a story ('+n+'/'+g+')',
+    taleBtn:(title)=>title+'. Tap to listen',
+    readAloud:'Read aloud', stopReading:'Stop', close:'Close',
+    marti:{
+      intro:'Ahoy, little captain! I am Captain Gull. Fish make sounds in the water, bloop bloop! Listen: is it coming from the left, the middle or the right? Cast your line that way. With headphones you will hear it even better!',
+      back:['You are back, captain! Come on, listen for the fish.','Perfect fishing wind! Listen and cast.','Welcome! The fish were waiting for you.'],
+      praise:['Bravo, captain!','Wow, what a catch!','You are a born fisher!','I am flapping my wings, hooray!','You have real captain ears!'],
+      legendary:['I can not believe it! A legendary fish! My feathers are tingling!','I will tell every gull about this! A legendary catch!'],
+      junk:['Ha! Not a fish, but you cleaned the sea. Well done!','Picking up litter from the sea is heroic too!'],
+      missed:['Oh dear, it got away! You will get it next time.','Fish love playing hide and seek. Try again!','So close! Let us try once more.'],
+      wrong:[(d)=>'No fish here. The bloop was coming '+d+'! Listen again.',(d)=>'Hmm, it is quiet here. The fish is calling '+d+', listen closely!'],
+      firstFish:(name)=>'A brand new fish! The '+name+' is in your journal. You can hear its sound there.',
+      taleUnlocked:(title)=>'A story is unlocked: '+title+'! Tap Continue and I will tell it.'
+    },
+    tales:{
+      iskele:{title:'Captain Gull\'s Hat', text:'Long ago, an old fisherman used to sit on this pier. Every morning he cast his line and let the first fish he caught go back into the sea. One day a little gull chick with a hurt wing fell onto the end of the pier. The old fisherman bandaged its wing and taught it to listen to the fish: "Close your eyes and hear the water talk," he said. When the gull got better, the fisherman gave it his own captain\'s hat. That gull was me! Since then I teach every child who comes here the same secret: the water talks, if you know how to listen.'},
+      kayalik:{title:'The Crab Who Counted Waves', text:'In Rocky Cove lived a little crab called Pitpat. Pitpat loved counting waves: one, two, three… but always got muddled at seven. One night a storm came and the waves grew huge. Pitpat was not scared. He listened: the big waves boomed and the small waves whispered. He found a safe rock by its sound and called all his friends to it. In the morning everyone thanked him. Pitpat still gets muddled at seven, but nobody minds, because he is the best listener in the cove.'},
+      gunbatimi:{title:'The Boat That Sings the Sun to Sleep', text:'Every evening at Sunset Beach, a little boat sailed out to sea. Inside the boat was a lullaby nobody could see. When the sun grew tired, the boat sang its lullaby and the waves joined in: splish, splish, splash. The sun yawned and lay down in its soft bed under the sea. Then the buoy bell rang once to say good night. If you hear the bell while fishing here, the sun is falling asleep. You can whisper good night too.'},
+      sisli:{title:'The Crickets\' Song', text:'One night the fog on Misty Forest Lake grew so thick that a baby fish lost its way. It called for its mother, but its voice got stuck in the fog. The fireflies heard and made a path of light across the water. The crickets all sang together, and their song became a path too. Even without seeing the light, the baby fish followed the song and found its mother. Since then, the crickets on this lake never stop singing, so their song can guide anyone who is lost back home.'},
+      kis:{title:'The Secret of the Glacier Pearl', text:'In the deepest part of Winter Lake lives a pure white fish: the Glacier Pearl. They say it was born from the first snowflake of winter. It is very shy and afraid of noise. But it will come close, just once, to someone who waits quietly and patiently. Its scales shine like moonlight and its voice sounds like clinking crystal glasses. The child who finds it makes a wish. Because the secret of the Glacier Pearl is this: the most beautiful treasures grow when they are shared.'}
+    }
+  },
+  es:{
+    dirBtns:['Lanzar a la izquierda','Lanzar al centro','Lanzar a la derecha'], dirGroup:'¿Dónde lanzamos?', hear:'Escuchar al pez otra vez',
+    dirFrom:['por la izquierda','por el centro','por la derecha'],
+    castHelp:'Escucha al pez. ¿El sonido viene de la izquierda, del centro o de la derecha? Lanza la caña hacia allí.',
+    wrongHint:'Aquí no hay peces… ¡escucha!',
+    soundHint:'Toca para oír su sonido',
+    talesHeading:'Mis cuentos',
+    taleLocked:(loc,n,g)=>loc+': pesca '+g+' peces para abrir un cuento ('+n+'/'+g+')',
+    taleBtn:(title)=>title+'. Toca para escuchar',
+    readAloud:'Leer en voz alta', stopReading:'Parar', close:'Cerrar',
+    marti:{
+      intro:'¡Ahoy, pequeño capitán! Soy el Capitán Gaviota. Los peces hacen ruido en el agua, ¡blup blup! Escucha: ¿viene de la izquierda, del centro o de la derecha? Lanza la caña hacia allí. ¡Con auriculares lo oirás mucho mejor!',
+      back:['¡Has vuelto, capitán! Vamos, escucha al pez.','¡Viento perfecto para pescar! Escucha y lanza.','¡Bienvenido! Los peces te estaban esperando.'],
+      praise:['¡Bravo, capitán!','¡Guau, qué captura!','¡Eres un pescador nato!','¡Estoy aleteando de alegría!','¡Tienes oídos de capitán!'],
+      legendary:['¡No me lo creo! ¡Un pez legendario! ¡Se me erizan las plumas!','¡Se lo contaré a todas las gaviotas! ¡Una captura legendaria!'],
+      junk:['¡Ja! No es un pez, pero limpiaste el mar. ¡Muy bien!','¡Recoger basura del mar también es de héroes!'],
+      missed:['¡Vaya, se escapó! La próxima vez seguro que lo pescas.','A los peces les encanta jugar al escondite. ¡Inténtalo otra vez!','¡Casi! Probemos otra vez.'],
+      wrong:[(d)=>'Aquí no hay peces. ¡El blup venía '+d+'! Escucha otra vez.',(d)=>'Mmm, aquí hay silencio. El pez llama '+d+', ¡presta atención!'],
+      firstFish:(name)=>'¡Un pez nuevo! '+name+' ya está en tu diario. Allí puedes oír su sonido.',
+      taleUnlocked:(title)=>'¡Se abrió un cuento: '+title+'! Toca Continuar y te lo cuento.'
+    },
+    tales:{
+      iskele:{title:'El sombrero del Capitán Gaviota', text:'Hace mucho tiempo, un viejo pescador se sentaba en este muelle. Cada mañana lanzaba la caña y devolvía al mar el primer pez que pescaba. Un día, una gaviota pequeña con un ala herida cayó al final del muelle. El viejo pescador le vendó el ala y le enseñó a escuchar a los peces: "Cierra los ojos y oye hablar al agua", le dijo. Cuando la gaviota se curó, el pescador le regaló su propio sombrero de capitán. ¡Esa gaviota era yo! Desde entonces enseño el mismo secreto a cada niño que viene: el agua habla, si sabes escuchar.'},
+      kayalik:{title:'El cangrejo que contaba olas', text:'En la Cala Rocosa vivía un cangrejito llamado Tiquitac. A Tiquitac le encantaba contar olas: una, dos, tres… pero siempre se liaba en el siete. Una noche llegó una tormenta y las olas se hicieron enormes. Tiquitac no tuvo miedo. Escuchó: las olas grandes retumbaban y las pequeñas susurraban. Encontró una roca segura por su sonido y llamó a todos sus amigos. Por la mañana todos le dieron las gracias. Tiquitac todavía se lía en el siete, pero a nadie le importa, porque es el mejor oyente de la cala.'},
+      gunbatimi:{title:'La barca que dormía al sol', text:'Cada tarde, en la Playa del Atardecer, una barquita salía al mar. Dentro llevaba una nana que nadie podía ver. Cuando el sol se cansaba, la barca cantaba su nana y las olas la acompañaban: chip, chip, chap. El sol bostezaba y se acostaba en su cama blandita bajo el mar. Entonces la campana de la boya sonaba una vez para decir buenas noches. Si oyes la campana mientras pescas aquí, el sol se está durmiendo. Tú también puedes susurrarle buenas noches.'},
+      sisli:{title:'La canción de los grillos', text:'Una noche, la niebla del Lago del Bosque Brumoso se hizo tan espesa que un pececito se perdió. Llamó a su mamá, pero su voz se quedó atrapada en la niebla. Las luciérnagas lo oyeron e hicieron un camino de luz sobre el agua. Los grillos cantaron todos juntos y su canción también se convirtió en un camino. Aunque no veía la luz, el pececito siguió la canción y encontró a su mamá. Desde entonces, los grillos de este lago nunca dejan de cantar, para que su canción lleve a casa a quien se pierda.'},
+      kis:{title:'El secreto de la Perla Glaciar', text:'En lo más hondo del Lago de Invierno vive un pez blanquísimo: la Perla Glaciar. Dicen que nació del primer copo de nieve del invierno. Es muy tímida y le asusta el ruido. Pero se acerca, solo una vez, a quien espera en silencio y con paciencia. Sus escamas brillan como la luz de la luna y su voz suena como copas de cristal. El niño que la encuentra pide un deseo. Porque el secreto de la Perla Glaciar es este: los tesoros más bonitos crecen cuando se comparten.'}
+    }
+  }
+};
+Object.keys(A11Y_EXTRA).forEach(k=> Object.assign(A11Y[k], A11Y_EXTRA[k]));
+
+/* ----- Kaptan Martı ----- */
+let martiTimer = null;
+function martiShow(msg){
+  const box = document.getElementById('marti'), bub = document.getElementById('marti-bubble');
+  if(!box || !msg) return;
+  bub.textContent = msg;
+  box.classList.add('talk');
+  clearTimeout(martiTimer);
+  martiTimer = setTimeout(()=> box.classList.remove('talk'), Math.max(5000, msg.length*70));
+}
+function marti(msg){
+  martiShow(msg);
+  squawkSFX();
+  announce('', false, msg);
+}
+function squawkSFX(){
+  if(!actx) return;
+  const now = actx.currentTime, d = sfxDest();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(1300, now);
+  o.frequency.exponentialRampToValueAtTime(950, now+0.18);
+  g.gain.setValueAtTime(0.0001, now);
+  g.gain.exponentialRampToValueAtTime(0.06, now+0.03);
+  g.gain.exponentialRampToValueAtTime(0.0001, now+0.2);
+  o.connect(g); g.connect(d); o.start(now); o.stop(now+0.22);
+}
+
+/* ----- Her balığın kendine özgü sesi ----- */
+function blup(t, f0, f1, dur, g, d){
+  const o = actx.createOscillator(), a = actx.createGain();
+  o.type = 'sine';
+  o.frequency.setValueAtTime(f0, t);
+  o.frequency.exponentialRampToValueAtTime(f1, t+dur);
+  a.gain.setValueAtTime(0.0001, t);
+  a.gain.exponentialRampToValueAtTime(g, t+0.015);
+  a.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(a); a.connect(d); o.start(t); o.stop(t+dur+0.03);
+}
+function swish(t, dur, f0, f1, g, d){
+  const src = actx.createBufferSource(); src.buffer = getNoise();
+  const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 3;
+  f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t+dur);
+  const a = actx.createGain();
+  a.gain.setValueAtTime(0.0001, t);
+  a.gain.exponentialRampToValueAtTime(g, t+dur*0.3);
+  a.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  src.connect(f); f.connect(a); a.connect(d); src.start(t); src.stop(t+dur+0.05);
+}
+function ping(t, f, dur, g, d, type){ tone(f, t, dur, type||'sine', g, d); }
+const FISH_CALLS = {
+  sazan_yavru:(t,d)=>{ blup(t,450,900,.12,.35,d); blup(t+.2,500,1000,.12,.35,d); },
+  levrek:(t,d)=>{ [0,.16,.32].forEach(x=> blup(t+x,300,600,.13,.3,d)); },
+  sudak:(t,d)=>{ swish(t,.4,500,2600,.3,d); blup(t+.35,800,1300,.09,.25,d); },
+  alabalik:(t,d)=>{ blup(t,380,760,.1,.3,d); swish(t+.12,.25,2000,600,.35,d); },
+  yayin:(t,d)=>{ blup(t,160,70,.4,.55,d); blup(t+.45,140,60,.45,.55,d); },
+  mercan_sazan:(t,d)=>{ ping(t,392,1.3,.18,d); ping(t+.05,587,1.1,.12,d); },
+  ay_isigi:(t,d)=>{ [880,1109,1319,1760].forEach((f,i)=> ping(t+i*.11,f,.6,.12,d)); },
+  gokkusagi:(t,d)=>{ [523,659,784,988,1175].forEach((f,i)=> ping(t+i*.08,f,.35,.14,d,'triangle')); },
+  altin_sazan:(t,d)=>{ [1568,2093,2637,2093,2637,3136].forEach((f,i)=> ping(t+i*.07,f,.25,.1,d,'triangle')); },
+  buz_alabaligi:(t,d)=>{ [2637,3136,2637].forEach((f,i)=> ping(t+i*.13,f,.3,.09,d)); },
+  buzul_inci:(t,d)=>{ [1047,1319,1568].forEach(f=> ping(t,f,1.5,.08,d)); ping(t+.2,2093,1.2,.06,d); }
+};
+function junkCall(t,d){ blup(t,180,90,.22,.35,d); swish(t,.15,400,200,.2,d); }
+function playFishCall(p, pan, vol){
+  if(!actx || !p) return;
+  const out = actx.createGain(); out.gain.value = vol||1;
+  if(actx.createStereoPanner){
+    const sp = actx.createStereoPanner(); sp.pan.value = pan||0;
+    out.connect(sp); sp.connect(sfxDest());
+  } else out.connect(sfxDest());
+  const t = actx.currentTime + 0.02;
+  if(p.junk) junkCall(t, out);
+  else (FISH_CALLS[p.species.id] || FISH_CALLS.sazan_yavru)(t, out);
+}
+
+/* ----- Masallar ----- */
+let taleSpeaking = false;
+function openTale(id){
+  const tale = A().tales[id]; if(!tale) return;
+  const ov = document.getElementById('tale-overlay');
+  document.getElementById('tale-title').textContent = tale.title;
+  document.getElementById('tale-text').textContent = tale.text;
+  document.getElementById('btn-tale-read').textContent = '🔊 ' + A().readAloud;
+  document.getElementById('btn-tale-close').textContent = A().close;
+  ov.classList.add('show'); ov.setAttribute('aria-hidden','false');
+  Object.values(screens).forEach(sc=>{ sc.setAttribute('aria-hidden','true'); sc.inert = true; });
+  clearTimeout(spotTimer);
+  setTimeout(()=> document.getElementById('tale-title').focus({preventScroll:true}), 120);
+  if(state.narrator) readTale();
+}
+function readTale(){
+  if(!('speechSynthesis' in window)) return;
+  const btn = document.getElementById('btn-tale-read');
+  if(taleSpeaking){ window.speechSynthesis.cancel(); taleSpeaking=false; btn.textContent='🔊 '+A().readAloud; return; }
+  try{
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(document.getElementById('tale-title').textContent + '. ' + document.getElementById('tale-text').textContent);
+    u.lang = SPEECH_LANG[state.lang] || 'tr-TR'; u.rate = 0.9; u.pitch = 1.05;
+    u.onend = ()=>{ taleSpeaking=false; btn.textContent='🔊 '+A().readAloud; };
+    taleSpeaking = true; btn.textContent = '⏹ ' + A().stopReading;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function closeTale(){
+  try{ window.speechSynthesis.cancel(); }catch(e){}
+  taleSpeaking = false;
+  const ov = document.getElementById('tale-overlay');
+  ov.classList.remove('show'); ov.setAttribute('aria-hidden','true');
+  const active = Object.keys(screens).find(k=>screens[k].classList.contains('active'));
+  a11yAfterScreen(active);
+  if(active==='screen-game') scheduleSpotCalls(true);
+  if(active==='screen-journal') buildJournal();
+}
+function buildTaleList(){
+  const list = document.getElementById('tale-list'); if(!list) return;
+  list.innerHTML = '';
+  document.getElementById('t-talesHeading').textContent = A().talesHeading;
+  LOCATIONS.forEach(loc=>{
+    const unlocked = state.tales.includes(loc.id);
+    const el = document.createElement(unlocked ? 'button' : 'div');
+    el.className = 'tale-item' + (unlocked ? '' : ' locked');
+    if(unlocked){
+      el.innerHTML = '<span aria-hidden="true">📜</span> ' + A().tales[loc.id].title;
+      el.setAttribute('aria-label', A().taleBtn(A().tales[loc.id].title));
+      el.addEventListener('click', ()=> openTale(loc.id));
+    } else {
+      el.innerHTML = '<span aria-hidden="true">🔒</span> ' + A().taleLocked(locName(loc.id), Math.min(state.locCatches[loc.id]||0, TALE_GOAL), TALE_GOAL);
+    }
+    list.appendChild(el);
+  });
+}
+
+/* ----- Gerçek doğa sesleri: sounds/<yer>.mp3 varsa onu çalar ----- */
+const REAL_AMB = {};
+async function tryRealAmbience(id){
+  if(id in REAL_AMB) return REAL_AMB[id];
+  REAL_AMB[id] = false;
+  try{
+    const r = await fetch('sounds/' + id + '.mp3');
+    if(r.ok){ REAL_AMB[id] = await actx.decodeAudioData(await r.arrayBuffer()); }
+  }catch(e){ REAL_AMB[id] = false; }
+  return REAL_AMB[id];
 }
 
 /* ================= INIT ================= */
