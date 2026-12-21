@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ff9f43">
+  <meta name="description" content="Shelter Knight — adopt a shelter dog, name it and care for it. Offline, no ads, no data collection.">
+  <title>Shelter Knight</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/styles.css">
+<script src="/badge-safe.js" defer></script>
+</head>
+<body>
+  <div id="app" aria-hidden="true">
+    <header class="topbar">
+      <div class="chip title-chip"><span aria-hidden="true">🛡️</span><b id="uiTitle"></b></div>
+      <div class="chip coin-chip" id="coinChip"><span aria-hidden="true">🪙</span><b id="uiCoins">0</b></div>
+      <button class="chip icon-btn" id="btnAlbum"><span aria-hidden="true">🏡</span><b id="uiAdopted">0</b></button>
+      <button class="chip icon-btn" id="btnSettings"><span aria-hidden="true">⚙️</span></button>
+    </header>
+
+    <main class="scene" id="scene">
+      <div class="scene-bg" id="sceneBg"></div>
+      <div class="stage" id="stage"></div>
+      <div class="dog-wrap hidden" id="dogWrap" role="button" tabindex="0"><div class="dog-holder" id="dogHolder"></div><div class="groom-layer" id="groomLayer"></div></div>
+      <div class="need-bubble hidden" id="needBubble" aria-hidden="true"></div>
+      <div class="nameplate hidden" id="nameplate"><b id="dogName"></b><span id="dogMood"></span></div>
+      <div class="closeup hidden" id="closeup">
+        <div class="cu-face" id="cuFace"></div>
+        <div class="cu-glass" aria-hidden="true"></div>
+        <div class="cu-fog" aria-hidden="true"></div>
+        <div class="cu-hint" id="cuHint"></div>
+        <button class="cu-close icon-btn" id="cuClose">✕</button>
+      </div>
+      <div class="paw-view hidden" id="pawView">
+        <div class="paw-pic" id="pawPic"></div>
+        <div class="paw-count" id="pawCount"></div>
+        <button class="cu-close icon-btn" id="pawClose">✕</button>
+      </div>
+      <div class="stats-sheet hidden" id="statsSheet"></div>
+      <span class="tool-cursor hidden" id="toolCursor" aria-hidden="true"></span>
+      <div id="fx" aria-hidden="true"></div>
+      <div id="flash" aria-hidden="true"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+      <div class="alarm hidden" id="alarm" role="alert"></div>
+    </main>
+
+    <section class="panel">
+      <button class="stats-bar hidden" id="statsBar" aria-expanded="false"></button>
+      <div class="actions" id="actions"></div>
+      <nav class="strip" id="strip" role="tablist"></nav>
+    </section>
+  </div>
+
+  <div id="splash" class="overlay">
+    <div class="splash-card">
+      <div class="splash-dog" id="splashDog"></div>
+      <h1 id="splashTitle"></h1>
+      <p id="splashTagline"></p>
+      <button class="big-btn" id="btnPlay"></button>
+      <div class="lang-grid small" id="splashLangs"></div>
+    </div>
+  </div>
+
+  <div id="modal" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon-btn close-x" id="modalClose">✕</button></div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/art.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
