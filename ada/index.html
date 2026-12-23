@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OEZ Studio · Özden Öz Uslu</title>
+<meta name="claude:search" content="A playful 3D island website for a small game studio. Visitors glide down through pastel clouds to a red steam train at a station, pick a destination on a split-flap departure board, and ride to a game village where an open car drives them to each game's house. Works with screen readers; like a toy train set or a cozy island game.">
+<meta name="description" content="OEZ Studio — Özden Öz Uslu'nun oyun adası. Trenle gezin ya da doğrudan gitmek istediğiniz yere inin.">
+<style>
+  :root { --navy:#1d2340; --ink:#2b2018; --cream:#fff8ee; --red:#d8402f; --flap:#ffd25e; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#ffd9e3; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--ink); }
+  #scene { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
+  .ui { position:fixed; z-index:5; }
+  button { font:inherit; cursor:pointer; }
+  button:focus-visible, a:focus-visible, [tabindex]:focus-visible { outline:3px solid #ffd25e; outline-offset:3px; }
+
+  /* top bar */
+  #topbar { top:max(12px, env(safe-area-inset-top)); left:12px; right:12px; display:flex; justify-content:space-between; align-items:center; pointer-events:none; }
+  #topbar > * { pointer-events:auto; }
+  .chip { background:rgba(255,248,238,.92); border:0; border-radius:999px; padding:10px 16px; font-weight:700; color:var(--ink); box-shadow:0 4px 14px rgba(60,30,20,.18); display:inline-flex; gap:8px; align-items:center; font-size:15px; }
+  #brand { font-weight:800; letter-spacing:.3px; }
+  .hidden { display:none !important; }
+
+  /* announcement */
+  #announce { top:72px; left:50%; transform:translateX(-50%); max-width:min(92vw,520px); background:rgba(29,35,64,.9); color:#fff; padding:12px 18px; border-radius:16px; font-weight:700; font-size:17px; text-align:center; box-shadow:0 8px 24px rgba(0,0,0,.25); transition:opacity .4s; }
+  #announce .bell { margin-inline-end:6px; }
+
+  /* intro */
+  #introTitle { left:0; right:0; top:28%; text-align:center; color:#fff; text-shadow:0 4px 30px rgba(120,60,90,.55); pointer-events:none; transition:opacity 1s; }
+  #introTitle h1 { margin:0; font-size:clamp(44px, 11vw, 96px); font-weight:900; letter-spacing:-1px; }
+  #introTitle p { margin:6px 0 0; font-size:clamp(16px,4vw,22px); font-weight:600; opacity:.95; }
+  #skip { right:16px; bottom:max(20px, env(safe-area-inset-bottom)); }
+
+  /* departure board */
+  #board { left:50%; bottom:max(16px, env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(94vw, 480px); background:linear-gradient(#232a4d,#161b33); border-radius:20px; padding:14px 14px 12px; box-shadow:0 18px 50px rgba(10,10,30,.45), inset 0 0 0 3px #3a4270; color:#fff; }
+  #board h2 { margin:0 4px 10px; font-size:15px; letter-spacing:2px; text-transform:uppercase; color:#aab3e6; display:flex; justify-content:space-between; }
+  #board h2:focus { outline:none; }
+  .row { width:100%; display:grid; grid-template-columns: 1fr auto; gap:10px; align-items:center; background:#0f1328; border:0; border-radius:12px; padding:10px 12px; margin:6px 0; color:var(--flap); text-align:start; box-shadow: inset 0 -2px 0 rgba(255,255,255,.04); }
+  .row:hover { background:#1a2043; }
+  .flap { font-family: ui-monospace, "DejaVu Sans Mono", Menlo, monospace; font-weight:800; font-size:clamp(17px,4.6vw,21px); letter-spacing:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .flap span { display:inline-block; min-width:.62em; text-align:center; background:linear-gradient(#1b2142 50%, #141933 50%); border-radius:3px; margin-inline-end:1px; }
+  .plat { font-family: ui-monospace, "DejaVu Sans Mono", monospace; font-weight:800; color:#fff; background:#d8402f; border-radius:8px; padding:4px 10px; font-size:15px; }
+  .row.tour { color:#9ff0c9; }
+  .row.tour .plat { background:#1e8f5a; }
+
+  /* village strip */
+  #strip { left:0; right:0; bottom:max(12px, env(safe-area-inset-bottom)); padding:0 12px; }
+  #strip h2 { margin:0 6px 8px; color:#fff; font-size:16px; text-shadow:0 2px 8px rgba(0,0,0,.4); }
+  #stripList { display:flex; gap:10px; overflow-x:auto; padding:4px 4px 8px; scroll-snap-type:x mandatory; list-style:none; margin:0; }
+  #stripList li { flex:0 0 auto; scroll-snap-align:start; }
+  .gbtn { display:flex; align-items:center; gap:10px; background:rgba(255,248,238,.95); border:0; border-radius:16px; padding:8px 14px 8px 8px; box-shadow:0 6px 16px rgba(40,20,10,.2); font-weight:700; color:var(--ink); max-width:250px; }
+  .gbtn .dot { width:42px; height:42px; border-radius:12px; flex:0 0 42px; background-size:cover; background-position:center; }
+  .gbtn .nm { font-size:14px; text-align:start; line-height:1.15; }
+
+  /* card */
+  #card { left:50%; bottom:max(14px, env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(94vw, 440px); background:var(--cream); border-radius:22px; overflow:hidden; box-shadow:0 20px 60px rgba(30,15,5,.4); }
+  #card .cv { width:100%; aspect-ratio:4/3; background-size:cover; background-position:center; display:flex; align-items:center; justify-content:center; font-size:64px; color:#fff; font-weight:900; }
+  #card .bd { padding:14px 18px 16px; }
+  #card h2 { margin:0 0 6px; font-size:22px; }
+  #card h2:focus { outline:none; }
+  #card p { margin:0 0 10px; font-size:16px; line-height:1.4; color:#5a4636; }
+  .badge { display:inline-block; background:#1d2340; color:#fff; font-size:13px; font-weight:700; border-radius:999px; padding:5px 11px; margin-bottom:12px; }
+  .acts { display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { border:0; border-radius:14px; padding:12px 18px; font-weight:800; font-size:16px; text-decoration:none; display:inline-flex; align-items:center; gap:6px; }
+  .btn.pri { background:var(--red); color:#fff; box-shadow:0 4px 0 #a52a1d; }
+  .btn.sec { background:#efe3d2; color:var(--ink); }
+
+  #tourBar { left:50%; bottom:max(16px, env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:10px; }
+
+  /* panel */
+  #panel { left:50%; bottom:max(12px, env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(94vw, 520px); max-height:62vh; overflow:auto; background:rgba(255,248,238,.97); border-radius:22px; padding:14px 16px 12px; box-shadow:0 20px 60px rgba(30,15,5,.4); }
+  .ph { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .ph h2 { margin:0; font-size:21px; } .ph h2:focus { outline:none; }
+  #tabs { display:flex; gap:6px; margin:10px 0 4px; overflow-x:auto; }
+  .tab { border:0; border-radius:999px; padding:9px 14px; background:#efe3d2; color:var(--ink); font-weight:700; font-size:14px; white-space:nowrap; }
+  .tab[aria-selected="true"] { background:var(--navy); color:#fff; }
+  .hint { margin:6px 2px 8px; color:#6b5646; font-size:15px; }
+  .note { margin:10px 2px 0; font-size:13px; color:#8a7464; }
+  .btn.sm { padding:8px 12px; font-size:14px; border-radius:12px; }
+  .items { list-style:none; margin:0; padding:0; display:grid; gap:10px; }
+  .items li { display:grid; grid-template-columns:58px 1fr; gap:12px; background:#fff; border-radius:16px; padding:10px; box-shadow:0 3px 10px rgba(60,30,10,.08); }
+  .tile { width:58px; height:74px; border-radius:8px 12px 12px 8px; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow: inset 6px 0 0 rgba(0,0,0,.12); }
+  .it h3 { margin:0 0 3px; font-size:16px; } .it p { margin:0 0 6px; font-size:14px; color:#5a4636; line-height:1.35; }
+  .tag { display:inline-block; font-size:12px; font-weight:800; border-radius:999px; padding:3px 9px; margin-bottom:8px; }
+  .tag.free { background:#d7f5e3; color:#16683d; } .tag.paid { background:#ffe1d9; color:#a3321f; }
+  .it .acts { gap:6px; }
+  .fly li { animation: fly .9s cubic-bezier(.2,.9,.3,1.2) both; animation-delay:var(--d); }
+  @keyframes fly { 0% { transform: translate(70vw,-50vh) rotate(-25deg) scale(.4); opacity:0; } 60% { transform: translate(-8px,6px) rotate(4deg) scale(1.03); opacity:1; } 100% { transform:none; } }
+  .fly .tile { animation: flap .35s ease-in-out 3; animation-delay:var(--d); }
+  @keyframes flap { 50% { transform: scaleX(.7) rotate(-6deg); } }
+  .pop li { transform-origin: 50% 100%; animation: pop .7s cubic-bezier(.3,1.4,.5,1) both; animation-delay:var(--d); }
+  @keyframes pop { 0% { transform: perspective(600px) rotateX(-88deg); opacity:.2; } 100% { transform:none; opacity:1; } }
+  .drawer li { animation: drawer .55s ease-out both; animation-delay:var(--d); background:linear-gradient(#fffaf2,#f6ead8); border:2px solid #d8bf9a; }
+  @keyframes drawer { 0% { transform: translateX(-105%); } 100% { transform:none; } }
+  .hexes { display:flex; flex-direction:column; align-items:center; padding:4px 0 8px; }
+  .hexrow { display:flex; gap:6px; margin-bottom:-22px; } .hexrow:last-child { margin-bottom:0; }
+  .hex { width:118px; height:136px; border:0; clip-path: polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%); background:linear-gradient(160deg, rgba(255,255,255,.95), color-mix(in srgb, var(--c) 55%, #fff)); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:12px; color:var(--ink); }
+  .hex:hover, .hex:focus-visible { background:linear-gradient(160deg,#fff, var(--c)); }
+  .he { font-size:34px; } .hn { font-size:12.5px; font-weight:800; text-align:center; line-height:1.15; }
+  .prose { font-size:16px; line-height:1.5; margin:6px 2px 10px; }
+  .form { display:grid; gap:6px; } .form label { font-weight:700; font-size:14px; margin-top:4px; }
+  .form input, .form textarea { font:inherit; font-size:16px; border:2px solid #e3d3bd; border-radius:12px; padding:10px 12px; background:#fff; color:var(--ink); }
+  .form button { margin-top:8px; justify-self:start; }
+  .ok { background:#d7f5e3; color:#16683d; border-radius:12px; padding:10px 12px; font-weight:700; }
+  @media (max-width:380px) { .hex { width:100px; height:116px; } .hexrow { margin-bottom:-18px; } }
+  .sr { position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
+  @media (prefers-reduced-motion: reduce) { * { transition:none !important; animation:none !important; } }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div id="introTitle" class="ui" aria-hidden="true"><h1>OEZ Studio</h1><p>Özden Öz Uslu</p></div>
+<button id="skip" class="ui chip" type="button"></button>
+
+<header id="topbar" class="ui hidden">
+  <button id="home" class="chip" type="button"></button>
+  <span id="brand" class="chip" aria-hidden="true">OEZ Studio</span>
+  <button id="sound" class="chip" type="button" aria-pressed="false"></button>
+</header>
+
+<div id="announce" class="ui hidden" aria-hidden="true"></div>
+<div id="live" class="sr" aria-live="polite"></div>
+
+<main>
+  <section id="board" class="ui hidden" aria-labelledby="boardTitle">
+    <h2 id="boardTitle" tabindex="-1"><span id="boardTitleTxt"></span><span aria-hidden="true">🚉</span></h2>
+    <div id="rows"></div>
+  </section>
+
+  <section id="strip" class="ui hidden" aria-labelledby="stripTitle">
+    <h2 id="stripTitle"></h2>
+    <ul id="stripList"></ul>
+  </section>
+
+  <section id="card" class="ui hidden" aria-labelledby="cardTitle" role="dialog">
+    <div class="cv" id="cardCover" aria-hidden="true"></div>
+    <div class="bd">
+      <h2 id="cardTitle" tabindex="-1"></h2>
+      <p id="cardText"></p>
+      <span id="cardBadge" class="badge hidden"></span>
+      <div class="acts" id="cardActs"></div>
+    </div>
+  </section>
+
+  <section id="panel" class="ui hidden" role="dialog" aria-labelledby="panelTitle">
+    <div class="ph"><h2 id="panelTitle" tabindex="-1"></h2><button id="panelClose" class="btn sec sm" type="button" aria-label="İstasyon">🏠</button></div>
+    <div id="tabs" role="tablist"></div>
+    <p id="panelHint" class="hint"></p>
+    <div id="panelBody"></div>
+    <p id="panelNote" class="note"></p>
+  </section>
+
+  <div id="tourBar" class="ui hidden">
+    <button id="tourOff" class="btn pri" type="button"></button>
+    <button id="tourOn" class="btn sec" type="button"></button>
+  </div>
+</main>
+
+<noscript><p style="position:fixed;inset:20px;background:#fff;padding:20px">OEZ Studio — <a href="/">OEZ Games</a></p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

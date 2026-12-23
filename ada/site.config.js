@@ -1,0 +1,142 @@
+// =====================================================================
+//  OEZ ADASI · AYAR DOSYASI  (site.config.js)
+//  Sitedeki isimler, başlıklar, yazılar, oyunlar, kitaplar ve vitrin
+//  bu dosyadadır. Kodlara dokunmadan yalnızca bu dosyayı değiştirin.
+//  Kural: tırnak işaretleri (' ') ve satır sonlarındaki virgüller kalmalı.
+//  {brand} yazan yere otomatik olarak marka adı gelir.
+// =====================================================================
+
+// ---- 1. MARKA ----
+export const BRAND = {
+  name: 'OEZ Studio',          // bulutlardan inerken büyük yazan ad, üst köşedeki ad
+  owner: 'Özden Öz Uslu',       // adın altındaki küçük satır
+  email: 'ozdenozuslu@gmail.com',
+  copyright: '© 2026 Özden Öz Uslu'
+};
+
+// ---- 2. YAZILAR (Türkçe ve İngilizce) ----
+// Durak adları: village, library, vitrin, stage, atelier, station
+export const TEXTS = {
+  tr: {
+    skip: 'Geç ⏭', home: '🏠 İstasyon', soundOn: '🔊 Ses açık', soundOff: '🔈 Ses kapalı',
+    board: 'Kalkışlar', platform: 'Peron', tour: 'Ada Turu',
+    next: 'Sıradaki durak: {s}', arrived: '{s} durağına hoş geldiniz.',
+    welcome: '{brand} istasyonuna hoş geldiniz. Kalkış tablosundan gitmek istediğiniz yeri seçin.',
+    village: 'Oyun Köyü', library: 'Kütüphane', stage: 'Sahne', atelier: 'Atölye', station: 'İstasyon',
+    carHint: 'Köy arabasına geçtiniz. Bir oyun evi seçin, araba sizi kapısına götürsün.',
+    stripTitle: 'Oyun Köyü · bir oyun evi seçin',
+    play: '▶ Oyna', backVillage: '⟵ Köye dön', backStation: '🏠 İstasyona dön',
+    badge: '◉ Ekran okuyucuyla oynanabilir',
+    getOff: '⏏ Burada in', keepGoing: 'Devam et ⏭',
+    soon: {
+      library: 'Kitaplarım burada olacak: rafta dokunduğunuz kitap açılacak, özetini ve satın alma bağlantısını göreceksiniz.',
+      stage: 'Stand-up gösterilerim burada: perde açılacak, kısa videolar ve bilet bağlantısı olacak.',
+      atelier: 'Benim hikâyem: psikolog, yazar ve yapay zekâyla oyun geliştiren bir tasarımcı. İletişim bilgileri burada olacak.'
+    },
+    soonTag: 'Yakında', tourEnd: 'Ada turu bitti. İstasyona döndük.', arrivingAt: '{g} kapısına geldiniz.',
+    vitrin: 'Vitrin', capsule: 'Kristal kapsüle geçtiniz; kürenin içine gidiyoruz.',
+    vitrinTitle: 'Vitrin · kristal küre', vitrinHint: 'Bir peteğe dokunun, içindeki öne gelsin.',
+    libHint: 'Dev kitap açıldı. Bir bölüm seçin.',
+    secKids: 'Çocuk Kitapları', secAdult: 'Yetişkin Kitapları', secSci: 'Bilimsel Yayınlar',
+    free: 'Ücretsiz', paid: 'Ücretli', pdf: '⬇ PDF indir', buyVitrin: '💎 Vitrin\'de satın al', amazon: 'Amazon\'da', listen: '🎧 Yazarın sesinden dinle',
+    listenSoon: 'Ses kaydı yakında: bu kitaptan kısa bir bölümü yazarın sesinden dinleyebileceksiniz.',
+    sample: 'Ücretsiz PDF\'ler ve bilimsel yayınlar yakında eklenecek.',
+    emptySection: 'Bu bölüm yakında dolacak.',
+    store: 'Mağazada', soonShort: 'Yakında', close: 'Kapat', back: '⟵ Geri',
+    tabStory: 'Hikâyem', tabAcademy: 'Akademi', tabMail: 'Mektup Kutusu',
+    story: 'Psikoloğum; 2001\'den beri Yeditepe Üniversitesi\'ndeyim ve 2002\'den beri ders veriyorum. 2005\'ten bu yana kitap yazıyorum, stand-up gösterileri yapıyorum ve yapay zekâyla oyunlar tasarlıyorum. Bu adadaki her şey, herkesin aynı keyifle gezebilmesi için yapıldı.',
+    academy: 'Seminerler ve eğitimler: Engeller ve Ayrımcılıkla Mücadele, iletişim, liderlik, verimlilik ve lider akademisyen / lider öğretmen eğitimleri. Kurumunuz için eğitim talebini Mektup Kutusu\'ndan iletebilirsiniz.',
+    mailIntro: 'Bir mesaj, öneri ya da eğitim talebi bırakın; doğrudan bana ulaşır.',
+    sentOk: 'Teşekkürler! Mesajınız bana ulaştı.', mailEmpty: 'Lütfen önce mesajınızı yazın.',
+    fName: 'Adınız', fMail: 'E-posta adresiniz', fMsg: 'Mesajınız', send: '✉ Gönder',
+    sentDemo: 'Teşekkürler! Bu deneme sürümünde mesajlar henüz gönderilmiyor; gerçek sitede doğrudan e-postama gelecek. Şimdilik: ozdenozuslu@gmail.com',
+    stageText: 'Stand-up gösterilerim burada olacak: "Mükemmel Babandır" ve "Aşkın Kanunu". Perde açılınca kısa videolar ve bilet bağlantıları çıkacak.'
+  },
+  en: {
+    skip: 'Skip ⏭', home: '🏠 Station', soundOn: '🔊 Sound on', soundOff: '🔈 Sound off',
+    board: 'Departures', platform: 'Platform', tour: 'Island Tour',
+    next: 'Next stop: {s}', arrived: 'Welcome to {s}.',
+    welcome: 'Welcome to {brand} station. Choose where to go on the departure board.',
+    village: 'Game Village', library: 'Library', stage: 'Stage', atelier: 'Atelier', station: 'Station',
+    carHint: 'You are in the village car. Pick a game house and the car takes you to its door.',
+    stripTitle: 'Game Village · pick a game house',
+    play: '▶ Play', backVillage: '⟵ Back to village', backStation: '🏠 Back to station',
+    badge: '◉ Playable with a screen reader',
+    getOff: '⏏ Get off here', keepGoing: 'Keep going ⏭',
+    soon: {
+      library: 'My books will live here: tap a book on the shelf to open it, read a summary and find where to buy it.',
+      stage: 'My stand-up shows: the curtain opens on short clips and ticket links.',
+      atelier: 'My story: a psychologist, author and game designer who builds with AI. Contact details will be here.'
+    },
+    soonTag: 'Coming soon', tourEnd: 'The island tour is over. We are back at the station.', arrivingAt: 'You have arrived at {g}.',
+    vitrin: 'Showcase', capsule: 'You are in the crystal capsule, heading into the dome.',
+    vitrinTitle: 'Showcase · crystal dome', vitrinHint: 'Tap a cell to bring what is inside to the front.',
+    libHint: 'The giant book has opened. Choose a section.',
+    secKids: 'Children\'s Books', secAdult: 'Books for Adults', secSci: 'Research Papers',
+    free: 'Free', paid: 'Paid', pdf: '⬇ Download PDF', buyVitrin: '💎 Buy in the Showcase', amazon: 'On Amazon', listen: '🎧 Hear it read by the author',
+    listenSoon: 'Recording coming soon: you will be able to hear a short passage read by the author.',
+    sample: 'Free PDFs and research papers are coming soon.',
+    emptySection: 'This section is coming soon.',
+    store: 'In the store', soonShort: 'Soon', close: 'Close', back: '⟵ Back',
+    tabStory: 'My story', tabAcademy: 'Academy', tabMail: 'Mailbox',
+    story: 'I am a psychologist at Yeditepe University since 2001 and have taught there since 2002. I have written books since 2005, perform stand-up, and design games with AI. Everything on this island is made so that everyone can explore it with the same joy.',
+    academy: 'Seminars and trainings: combating barriers and discrimination, communication, leadership, productivity, and leader-academic / leader-teacher programmes. Request a training for your organisation through the Mailbox.',
+    mailIntro: 'Leave a message, an idea or a training request; it comes straight to me.',
+    sentOk: 'Thank you! Your message has reached me.', mailEmpty: 'Please write your message first.',
+    fName: 'Your name', fMail: 'Your email', fMsg: 'Your message', send: '✉ Send',
+    sentDemo: 'Thank you! In this trial version messages are not sent yet; on the real site they will reach my inbox. For now: ozdenozuslu@gmail.com',
+    stageText: 'My stand-up shows will be here: "Mükemmel Babandır" and "Aşkın Kanunu". When the curtain opens you will find short clips and ticket links.'
+  }
+};
+
+// ---- 3. OYUNLAR, KİTAPLAR, VİTRİN ----
+// Kitaplarda price: 'free' = ücretsiz, 'paid' = ücretli, 'soon' = yakında
+// links: satış bağlantıları; pdf: ücretsiz PDF dosyasının adresi
+export const GAMES = [
+  { f: 'shelter-knight', n: 'Shelter Knight', c: '#e98a4a', roof: '#a8502a', cover: 'covers/shelter-knight.jpg', a11y: true, e: '🐶',
+    tr: 'Barınaktan bir köpek sahiplen: besle, yıka, eğit, parkta oyna.', en: 'Adopt a shelter dog: feed, bathe, train and play in the park.' },
+  { f: 'bao', n: 'BAO’s Ice Cream Sort', c: '#ff9fc4', roof: '#e0608f', cover: 'covers/bao.jpg', a11y: true, e: '🍦',
+    tr: 'Dondurma toplarını doğru külahlara diz; tatlı bir bulmaca.', en: 'Sort the scoops into the right cones — a sweet puzzle.' },
+  { f: 'chiki', n: 'Chiki – My Talking Parrot', c: '#5fc46a', roof: '#2f8f45', cover: 'covers/chiki.jpg', a11y: true, e: '🦜',
+    tr: 'Papağanını besle, onunla oyna ve ona konuşmayı öğret.', en: 'Feed your parrot, play with it and teach it to talk.' },
+  { f: 'wipe-and-wander', n: 'Wipe & Wander', c: '#4a6fa5', roof: '#2e4a75', cover: 'covers/wipe-and-wander.jpg', a11y: true, e: '🧽',
+    tr: 'Dünyanın şirin odaları: temizlik oyunu.', en: 'Cozy rooms of the world: a cleaning game.' },
+  { f: 'mend-and-wander', n: 'Mend & Wander', c: '#c4643a', roof: '#8a3f20', cover: 'covers/mend-and-wander.jpg', a11y: true, e: '🔨',
+    tr: 'Dünya evleri: küçük tamirlerle odaları canlandır.', en: 'World homes: bring rooms back to life with small repairs.' },
+  { f: 'arkeon', n: 'ARKEON', c: '#c9a46a', roof: '#8a6a3a', e: '🏺',
+    tr: 'Kazı yap, eserleri onar, kayıp yazıları çöz: sekiz bölüm.', en: 'Dig, restore and decipher lost scripts: eight chapters.' },
+  { f: 'misket-mahallesi', n: 'Marble Lane', c: '#8fb8e8', roof: '#4f7fbf', e: '🔵',
+    tr: 'Mahallede misket oyunu: nişan al, vur, kazan.', en: 'Marbles in the neighbourhood: aim, flick, win.' },
+  { f: 'american-uniforms', n: 'American Battle Uniforms', c: '#6c84b8', roof: '#3f5a8a', e: '🎨',
+    tr: 'Sayılarla boyama: tarih boyunca Amerikan üniformaları.', en: 'Paint by numbers: American uniforms through history.' }
+];
+export const GAMES_ADDRESS = '/games/';
+export const AMAZON_AUTHOR = 'https://www.amazon.com/s?k=%C3%96zden+%C3%96z+Uslu';
+export const BOOKS = [
+  // ÇOCUK KİTAPLARI (sec: 'kids')
+  { sec: 'kids', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
+    tr: 'Çiçek bahçesinde geçen, dokunarak okunan resimli bir çocuk kitabı.', en: 'A touch-and-read picture book set in a flower garden.',
+    links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
+  { sec: 'kids', n: 'Little Learners', e: '🖍', c: '#ffd25e', price: 'soon',
+    tr: 'Yazdırılabilir boyama ve etkinlik sayfaları. Ücretsiz PDF hazırlanıyor.', en: 'Printable colouring and activity pages. Free PDF in preparation.' },
+  // YETİŞKİN KİTAPLARI (sec: 'adult')
+  { sec: 'adult', n: 'Mükemmel Babandır!', e: '🎭', c: '#e4572e', price: 'paid',
+    tr: 'İstek Yayınları’ndan çıkan kitabım.', en: 'My book published by İstek Yayınları (in Turkish).',
+    links: [{ label: 'D&R', url: 'https://www.dr.com.tr/yazar/ozden-oz-uslu/s=10091950' }, { label: 'Kitapyurdu', url: 'https://www.kitapyurdu.com/index.php?route=product/search&filter_name=M%C3%BCkemmel%20Baband%C4%B1r' }] },
+  { sec: 'adult', n: 'Wake Think Act', e: '🌅', c: '#f2a65a', price: 'paid',
+    tr: 'Kendini tanımak ve insanları anlamak isteyenler için üç kitaplık psikoloji serisi.', en: 'A three-book psychology series for readers who want to know themselves and understand people.',
+    links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
+  { sec: 'adult', n: 'Amazon’daki tüm kitaplarım', e: '📚', c: '#232f3e', price: 'paid',
+    tr: 'Amazon’da yayımlanan bütün kitaplarımın listesi.', en: 'All my books published on Amazon.',
+    links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
+  // BİLİMSEL YAYINLAR (sec: 'sci') — makaleleriniz buraya eklenecek
+];
+export const SHOWCASE = [
+  { n: 'Wake Think Act', e: '🌅', c: '#f2a65a', kind: 'book', link: AMAZON_AUTHOR, tr: 'Üç kitaplık psikoloji serisi · Amazon', en: 'Three-book psychology series · Amazon' },
+  { n: 'The Team Lab', e: '🧩', c: '#6c84b8', kind: 'book', tr: 'İş yeri psikolojisi · yakında', en: 'Workplace psychology · coming soon' },
+  { n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', kind: 'book', tr: 'Resimli çocuk kitabı', en: 'Picture book for children' },
+  { n: 'Little Learners PDF', e: '🖍', c: '#ffd25e', kind: 'pdf', tr: 'Etkinlik sayfaları paketi · PDF', en: 'Activity pages bundle · PDF' },
+  { n: 'Birdy NamNam', e: '🦜', c: '#5fc46a', kind: 'game', link: 'https://play.google.com/store/search?q=Birdy%20NamNam&c=apps', tr: 'Google Play\'de', en: 'On Google Play' },
+  { n: 'Uniform Color', e: '🎨', c: '#6c84b8', kind: 'game', link: 'https://play.google.com/store/search?q=Uniform%20Color%20Army&c=apps', tr: 'Google Play\'de', en: 'On Google Play' },
+  { n: 'Shelter Knight', e: '🐶', c: '#e98a4a', kind: 'game', tr: 'App Store ve Google Play · yakında', en: 'App Store and Google Play · coming soon' }
+];
