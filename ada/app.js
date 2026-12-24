@@ -2,11 +2,17 @@ import * as THREE from './three.module.min.js';
 
 // ---------- language ----------
 let savedLang = null; try { savedLang = localStorage.getItem('oez.lang'); } catch (e) { /* ignore */ }
-const LANG = savedLang || ((navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en');
+const LANGS = [['tr','Türkçe'],['en','English'],['de','Deutsch'],['es','Español'],['fr','Français'],['it','Italiano'],['nl','Nederlands']];
+const OK = LANGS.map(l => l[0]);
+const navL = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => OK.includes(x));
+const LANG = OK.includes(savedLang) ? savedLang : (navL || 'en');
 document.documentElement.lang = LANG;
+import { MORE_TEXTS, GAME_TEXTS } from './lang.js';
 import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
-const S = fillBrand(TEXTS[LANG] || TEXTS.en);
+const deep = (b, o) => { const r = { ...b }; for (const k in (o || {})) r[k] = (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) ? deep(b[k] || {}, o[k]) : o[k]; return r; };
+const S = fillBrand(deep(TEXTS.en, TEXTS[LANG] || MORE_TEXTS[LANG]));
+const L = (x) => (x && (x[LANG] || (GAME_TEXTS[x.f] || {})[LANG] || x.en)) || '';
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
 
 // ---------- dom ----------
@@ -639,7 +645,7 @@ const studio = {};
     NEWS.slice(0, 4).forEach((it, i) => { const px = 20 + (i % 2) * 250, py = 70 + Math.floor(i / 2) * 132;
       x.save(); x.translate(px + 112, py + 58); x.rotate((i % 2 ? 1 : -1) * 0.05); x.fillStyle = cols[i % 4]; x.fillRect(-112, -58, 224, 116);
       x.fillStyle = '#2b2018'; x.font = '700 20px system-ui'; x.textAlign = 'left';
-      const words = String(it[LANG]).split(' '); let line = '', yy = -28;
+      const words = String(L(it)).split(' '); let line = '', yy = -28;
       for (const w of words) { if (x.measureText(line + w).width > 200) { x.fillText(line, -100, yy); line = ''; yy += 24; if (yy > 50) break; } line += w + ' '; }
       if (yy <= 50) x.fillText(line, -100, yy);
       x.fillStyle = '#d8402f'; x.beginPath(); x.arc(0, -62, 8, 0, 7); x.fill(); x.restore(); });
@@ -1060,7 +1066,7 @@ async function driveTo(i) {
 function openGame(g) {
   $('cardCover').style.background = g.cover ? `center/cover url(${g.cover})` : g.c;
   $('cardCover').textContent = g.cover ? '' : g.e;
-  $('cardTitle').textContent = g.n; $('cardText').textContent = g[LANG];
+  $('cardTitle').textContent = g.n; $('cardText').textContent = L(g);
   $('cardBadge').textContent = S.badge; show('cardBadge', !!g.a11y);
   const acts = $('cardActs'); acts.innerHTML = '';
   const a = document.createElement('a'); a.className = 'btn pri'; a.href = GAMES_ADDRESS + g.f + '/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = S.play; acts.appendChild(a);
@@ -1127,7 +1133,7 @@ function renderBooks(secs, anims) {
   return (i, el) => {
       const list = BOOKS.filter(x => x.sec === secs[i]);
       el.innerHTML = `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
-        <div class="it"><h3>${esc(x.n)}</h3><p>${esc(x[LANG])}</p>
+        <div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
         <span class="tag ${x.price === 'free' ? 'free' : 'paid'}">${x.price === 'free' ? S.free : x.price === 'soon' ? S.soonShort : S.paid}</span>
         <div class="acts">${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download>${S.pdf}</a>` : ''}
         ${(x.links || []).map(l => `<a class="btn ${x.pdf ? 'sec' : 'pri'} sm" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + l.label)}">${esc(l.label)}</a>`).join('')}
@@ -1149,7 +1155,7 @@ function openKids() {
 }
 function openApps() {
   openPanel({ title: '💡 ' + S.eduApps, hint: S.appsHint, back: backToVillageBtn(), render: (i, el) => {
-    el.innerHTML = '<ul class="items">' + EDU_APPS.map(x => `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3><p>${esc(x[LANG])}</p>
+    el.innerHTML = '<ul class="items">' + EDU_APPS.map(x => `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
       ${x.link ? `<div class="acts"><a class="btn pri sm" href="${esc(x.link)}" target="_blank" rel="noopener">${S.open}</a></div>` : `<span class="tag paid">${S.soonShort}</span>`}</div></li>`).join('') + '</ul>';
   } });
 }
@@ -1172,14 +1178,14 @@ async function enterVitrin() {
   busy = false;
   openPanel({ title: '💎 ' + S.vitrinTitle, hint: S.vitrinHint, note: S.sample, render: (i, el) => {
     const rows = []; let k = 0, w = 3; while (k < SHOWCASE.length) { rows.push(SHOWCASE.slice(k, k + w)); k += w; w = w === 3 ? 2 : 3; }
-    el.innerHTML = '<div class="hexes">' + rows.map(r => '<div class="hexrow">' + r.map(it => { const idx = SHOWCASE.indexOf(it); return `<button type="button" class="hex" data-i="${idx}" style="--c:${it.c}" aria-label="${esc(it.n + ', ' + it[LANG])}"><span aria-hidden="true" class="he">${it.e}</span><span aria-hidden="true" class="hn">${esc(it.n)}</span></button>`; }).join('') + '</div>').join('') + '</div>';
+    el.innerHTML = '<div class="hexes">' + rows.map(r => '<div class="hexrow">' + r.map(it => { const idx = SHOWCASE.indexOf(it); return `<button type="button" class="hex" data-i="${idx}" style="--c:${it.c}" aria-label="${esc(it.n + ', ' + L(it))}"><span aria-hidden="true" class="he">${it.e}</span><span aria-hidden="true" class="hn">${esc(it.n)}</span></button>`; }).join('') + '</div>').join('') + '</div>';
     el.querySelectorAll('.hex').forEach(b => b.addEventListener('click', () => showItem(SHOWCASE[+b.dataset.i])));
   } });
 }
 function showItem(it) {
   chime();
   $('cardCover').style.background = it.c; $('cardCover').textContent = it.e;
-  $('cardTitle').textContent = it.n; $('cardText').textContent = it[LANG]; show('cardBadge', false);
+  $('cardTitle').textContent = it.n; $('cardText').textContent = L(it); show('cardBadge', false);
   const acts = $('cardActs'); acts.innerHTML = '';
   if (it.link) { const a = document.createElement('a'); a.className = 'btn pri'; a.href = it.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it.kind === 'game' ? S.store : S.amazon; acts.appendChild(a); }
   else { const sp = document.createElement('span'); sp.className = 'btn sec'; sp.textContent = S.soonShort; acts.appendChild(sp); }
@@ -1215,7 +1221,7 @@ function openAtelier() {
     cur = i; if (studio.target === 1 && studio.open > 0.95) studioLook(keys[i]);
     if (i === 0) el.innerHTML = `<p class="prose">${esc(S.story)}</p>`;
     if (i === 1) el.innerHTML = `<p class="prose">${esc(S.making)}</p>`;
-    if (i === 3) el.innerHTML = '<ul class="items">' + NEWS.map(x => `<li><span class="tile" style="background:#fff59d" aria-hidden="true">📌</span><div class="it"><h3>${esc(x.date)}</h3><p>${esc(x[LANG])}</p></div></li>`).join('') + '</ul>';
+    if (i === 3) el.innerHTML = '<ul class="items">' + NEWS.map(x => `<li><span class="tile" style="background:#fff59d" aria-hidden="true">📌</span><div class="it"><h3>${esc(x.date)}</h3><p>${esc(L(x))}</p></div></li>`).join('') + '</ul>';
     if (i === 4) el.innerHTML = `<p class="prose">${esc(S.contactText)}</p><p class="prose"><a class="btn pri" href="mailto:${BRAND.email}">✉ ${BRAND.email}</a></p>` +
       '<ul class="items">' + SOCIAL.map(x => `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3>${x.url ? `<div class="acts"><a class="btn pri sm" href="${esc(x.url)}" target="_blank" rel="noopener">${S.open}</a></div>` : `<span class="tag paid">${S.soonShort}</span>`}</div></li>`).join('') + '</ul>';
     if (i === 2) {
@@ -1248,9 +1254,9 @@ function openStage() {
   camGoalPos.copy(g.position).addScaledVector(f, 8.5).add(new THREE.Vector3(0, 6.5, 0));
   camGoalLook.copy(g.position).add(new THREE.Vector3(0, 2.0, 0));
   openPanel({ title: '🎭 ' + S.stage, hint: S.stageHint, tabs: [S.tabShows, S.tabVideos], render: (i, el) => {
-    if (i === 0) el.innerHTML = '<ul class="shows">' + SHOWS.map(x => `<li><img src="${x.img}" alt="${esc(x.alt[LANG])}" loading="lazy"><div class="it"><h3>${esc(x.title)}</h3><p>${esc(x[LANG])}</p></div></li>`).join('') + '</ul>';
+    if (i === 0) el.innerHTML = '<ul class="shows">' + SHOWS.map(x => `<li><img src="${x.img}" alt="${esc(L(x.alt))}" loading="lazy"><div class="it"><h3>${esc(x.title)}</h3><p>${esc(L(x))}</p></div></li>`).join('') + '</ul>';
     if (i === 1) el.innerHTML = `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${YT.uploads}" title="${esc(S.ytTitle)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-      <div class="acts" style="margin-top:10px">${YT.channels.map(c => `<a class="btn sec sm" href="${esc(c.url)}" target="_blank" rel="noopener">▶ ${esc(c[LANG])}</a>`).join(' ')}</div>`;
+      <div class="acts" style="margin-top:10px">${YT.channels.map(c => `<a class="btn sec sm" href="${esc(c.url)}" target="_blank" rel="noopener">▶ ${esc(L(c))}</a>`).join(' ')}</div>`;
   } });
 }
 
@@ -1282,7 +1288,7 @@ async function goHome() {
   busy = false; atStation();
 }
 $('home').addEventListener('click', goHome);
-{ const lb = $('langBtn'); if (lb) { lb.textContent = LANG === 'tr' ? 'EN' : 'TR'; lb.setAttribute('aria-label', LANG === 'tr' ? 'Switch to English' : 'Türkçeye geç'); lb.addEventListener('click', () => { try { localStorage.setItem('oez.lang', LANG === 'tr' ? 'en' : 'tr'); } catch (e) { /* ignore */ } location.reload(); }); } }
+{ const lb = $('langBtn'); if (lb) { lb.innerHTML = LANGS.map(([c, n]) => `<option value="${c}"${c === LANG ? ' selected' : ''}>${c.toUpperCase()} · ${n}</option>`).join(''); lb.setAttribute('aria-label', 'Language / Dil'); lb.addEventListener('change', () => { try { localStorage.setItem('oez.lang', lb.value); } catch (e) { /* ignore */ } location.reload(); }); } }
 $('sound').addEventListener('click', () => { initAudio(); setSound(!soundOn); });
 
 // ---------- intro ----------
