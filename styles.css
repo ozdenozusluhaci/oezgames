@@ -245,7 +245,7 @@ html.big .btn{font-size:19px}
 h2{position:relative}
 section > .head h2::after,.about h2::after,.island h2::after{content:"";display:block;width:64px;height:3px;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .top .links a.nav-island{color:var(--gold);font-weight:800}
-.top .links a.nav-island::before{content:"◆ ";font-size:.7em;vertical-align:.15em}
+.top .links a.nav-island::before{content:"◆ " / "";font-size:.7em;vertical-align:.15em}
 .kicker.gold{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:14px}
 .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14213D;border:2px solid #14213D}
 .btn.gold:hover{color:#14213D}

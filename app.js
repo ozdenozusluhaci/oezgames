@@ -351,3 +351,29 @@
   set(on);
   document.querySelectorAll('[data-textsize]').forEach(function (b) { b.addEventListener('click', function () { on = !on; set(on); try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) {} }); });
 })();
+
+/* VoiceOver süsleri okumasın: metindeki emoji ve süs okları aria-hidden olur (ör. 🏝️ "ıssız ada" diye okunmasın). */
+(function () {
+  var RE = /((?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|[⟵⟶◆★])(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}]|[\u{1F1E6}-\u{1F1FF}])*)/u;
+  var REg = new RegExp(RE.source, 'gu');
+  function fix(root) {
+    var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
+    while ((n = w.nextNode())) {
+      var p = n.parentNode; if (!p || p.closest && (p.closest('[aria-hidden="true"]') || p.closest('script,style,svg,textarea,input,option,select,title'))) continue;
+      if (RE.test(n.nodeValue)) list.push(n);
+    }
+    list.forEach(function (t) {
+      var frag = document.createDocumentFragment();
+      t.nodeValue.split(REg).forEach(function (part, i) {
+        if (!part) return;
+        if (i % 2) { var s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = part; frag.appendChild(s); }
+        else frag.appendChild(document.createTextNode(part));
+      });
+      t.parentNode.replaceChild(frag, t);
+    });
+  }
+  var busy = false;
+  function run(nodes) { if (busy) return; busy = true; try { nodes.forEach(function (x) { if (x.nodeType === 1) fix(x); else if (x.nodeType === 3 && x.parentNode) fix(x.parentNode); }); } finally { busy = false; } }
+  function start() { run([document.body]); new MutationObserver(function (ms) { var a = []; ms.forEach(function (m) { if (m.type === 'characterData') a.push(m.target); else m.addedNodes.forEach(function (x) { a.push(x); }); }); run(a); }).observe(document.body, { childList: true, subtree: true, characterData: true }); }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
