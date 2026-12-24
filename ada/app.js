@@ -248,7 +248,7 @@ const park = {};
   for (const sg of [-1, 1]) { const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 3.6, 10), mat(sg < 0 ? '#ff9fc4' : '#7fd3ef')); pil.position.copy(gp).addScaledVector(pS, sg * 2.1).setY(TOP + 1.8); add(pil);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 8), mat('#ffd25e', { flatShading: false, emissive: '#ffb02e', emissiveIntensity: 0.4 })); ball.position.copy(pil.position).setY(TOP + 3.8); add(ball); }
   const beam = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.5, 0.3), mat('#d8402f')); beam.position.copy(gp).setY(TOP + 3.5); faceOut(beam); add(beam);
-  const lab = labelSprite('🎡 ' + S.village.toLocaleUpperCase(LANG === 'tr' ? 'tr-TR' : 'en-US'), { bg: '#d8402f', fg: '#fff', size: 64, scale: 0.95 }); lab.position.copy(gp).setY(TOP + 4.6); scene.add(lab);
+  const lab = labelSprite('🎡 GAMES', { bg: '#d8402f', fg: '#fff', size: 64, scale: 0.95 }); lab.position.copy(gp).setY(TOP + 4.6); scene.add(lab);
 }
 { // ticket booth
   const g = new THREE.Group(); g.position.copy(PP(6.5, 0));
