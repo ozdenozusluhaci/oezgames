@@ -1,5 +1,5 @@
 // =====================================================================
-//  OEZ ADASI · AYAR DOSYASI  (site.config.js)
+//  ÖZDEN STUDIO ADASI · AYAR DOSYASI  (site.config.js)
 //  Sitedeki isimler, başlıklar, yazılar, oyunlar, kitaplar ve vitrin
 //  bu dosyadadır. Kodlara dokunmadan yalnızca bu dosyayı değiştirin.
 //  Kural: tırnak işaretleri (' ') ve satır sonlarındaki virgüller kalmalı.
@@ -8,7 +8,7 @@
 
 // ---- 1. MARKA ----
 export const BRAND = {
-  name: 'OEZ Studio',          // bulutlardan inerken büyük yazan ad, üst köşedeki ad
+  name: 'Özden Studio',          // bulutlardan inerken büyük yazan ad, üst köşedeki ad
   owner: 'Özden Öz Uslu',       // adın altındaki küçük satır
   email: 'ozdenozuslu@gmail.com',
   copyright: '© 2026 Özden Öz Uslu'

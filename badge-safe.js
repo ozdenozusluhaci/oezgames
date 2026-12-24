@@ -1,4 +1,4 @@
-/* OEZ Games – Netlify rozeti oyun düğmelerini örtmesin.
+/* Özden Studio – Netlify rozeti oyun düğmelerini örtmesin.
    Netlify'ın ücretsiz planda eklediği "Powered by Netlify" rozeti ekranın sağ altına sabitlenir.
    Bu betik rozeti gizlemez; rozet varsa sayfanın altında ona yer açar:
    ekranın altına yapışık sabit çubukları ve tam ekran oyun alanlarını rozetin yüksekliği kadar yukarı alır. */

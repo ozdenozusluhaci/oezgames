@@ -176,7 +176,7 @@ function platform(stop, color = '#e9d6b8') {
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.6, 1), mat('#7a4b2a')); door.position.set(-2.01, 0.8, 0); house.add(door);
   house.position.copy(st.g.position).addScaledVector(st.n, 4.5); house.position.y = TOP;
   house.lookAt(house.position.clone().addScaledVector(st.n, -1)); add(house);
-  const sign = labelSprite('OEZ Studio', { bg: '#d8402f', fg: '#fff', size: 72, scale: 1.5 });
+  const sign = labelSprite(BRAND.name, { bg: '#d8402f', fg: '#fff', size: 72, scale: 1.5 });
   sign.position.copy(house.position).add(new THREE.Vector3(0, 6.6, 0)); scene.add(sign);
 }
 platform(stopBy('village'), '#f1e2c8');
