@@ -29,7 +29,7 @@ export const TEXTS = {
     gardenText: 'Dokunarak, dinleyerek ve koklayarak gezilen bir bahçe: engelli çocuklar, gençler ve yaşlılar için hazırladığım çalışmalar burada olacak. Herkes girebilir, herkes gezebilir.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'Kütüphanenin şöminesi çıtır çıtır yanıyor',
     stageHint: 'Sahneye hoş geldiniz: geçmiş gösterilerim ve videolarım.', tabShows: 'Geçmiş Gösteriler', tabVideos: 'Videolar', ytTitle: 'YouTube kanalımdaki videolar',
-    ticket: 'Bilet Gişesi', boardL: 'Çocuk & Aile', boardR: 'Gençler & Yetişkinler', backPark: '⟵ Panoya dön',
+    buy: '🛒 Satın al', chooseStore: 'Hangi ülkenin Amazon mağazası?', ticket: 'Bilet Gişesi', boardL: 'Çocuk & Aile', boardR: 'Gençler & Yetişkinler', backPark: '⟵ Panoya dön',
     cats: { art: 'Sanat & Boyama', sim: 'Simülasyon & Bakım', adv: 'Macera & Gizem', puzzle: 'Bulmaca & Beceri' }, ageTag: '{a} yaş ve üzeri', gamesCount: '{n} oyun',
     stripTitle: 'Oyunlar',
     play: '▶ Oyna', backVillage: '⟵ Köye dön', backStation: '🏠 İstasyona dön',
@@ -74,7 +74,7 @@ export const TEXTS = {
     gardenText: 'A garden to explore by touch, sound and scent: my work for disabled children, young people and older adults will live here. Everyone is welcome.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'The library fire is crackling',
     stageHint: 'Welcome to the stage: my past shows and my videos.', tabShows: 'Past Shows', tabVideos: 'Videos', ytTitle: 'Videos from my YouTube channel',
-    ticket: 'Ticket Booth', boardL: 'Children & Family', boardR: 'Teens & Adults', backPark: '⟵ Back to the board',
+    buy: '🛒 Buy', chooseStore: 'Which country’s Amazon store?', ticket: 'Ticket Booth', boardL: 'Children & Family', boardR: 'Teens & Adults', backPark: '⟵ Back to the board',
     cats: { art: 'Art & Painting', sim: 'Simulation & Care', adv: 'Adventure & Mystery', puzzle: 'Puzzle & Skill' }, ageTag: 'Ages {a}', gamesCount: '{n} games',
     stripTitle: 'Games',
     play: '▶ Play', backVillage: '⟵ Back to village', backStation: '🏠 Back to station',
@@ -146,6 +146,8 @@ export const GAMES = [
 ];
 export const GAMES_ADDRESS = '/games/';
 export const AMAZON_AUTHOR = 'https://www.amazon.com/Ozden-Oz-Uslu/e/B0H3249H7G';
+// Amazon mağazaları (ülke kodu, alan adı). Yeni ülke eklemek için bir satır yeter.
+export const AMAZON_STORES = [['US','amazon.com'],['GB','amazon.co.uk'],['DE','amazon.de'],['FR','amazon.fr'],['ES','amazon.es'],['IT','amazon.it'],['NL','amazon.nl'],['CA','amazon.ca'],['AU','amazon.com.au'],['JP','amazon.co.jp']];
 export const BOOKS = [
   // ÇOCUK KİTAPLARI (sec: 'kids')
   { sec: 'kids', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
@@ -157,9 +159,13 @@ export const BOOKS = [
   { sec: 'adult', n: 'Mükemmel Babandır!', e: '🎭', c: '#e4572e', price: 'paid',
     tr: 'İstek Yayınları’ndan çıkan kitabım.', en: 'My book published by İstek Yayınları (in Turkish).',
     links: [{ label: 'D&R', url: 'https://www.dr.com.tr/yazar/ozden-oz-uslu/s=10091950' }, { label: 'Kitapyurdu', url: 'https://www.kitapyurdu.com/index.php?route=product/search&filter_name=M%C3%BCkemmel%20Baband%C4%B1r' }] },
-  { sec: 'adult', n: 'Wake Think Act', e: '🌅', c: '#f2a65a', price: 'paid',
-    tr: 'Kendini tanımak ve insanları anlamak isteyenler için üç kitaplık psikoloji serisi.', en: 'A three-book psychology series for readers who want to know themselves and understand people.',
-    links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
+  // Amazon kitapları: asin yeterli; "Satın al" düğmesi ülke menüsünü kendisi kurar (AMAZON_STORES).
+  { sec: 'adult', n: 'WAKE · Wake Think Act 1', e: '🌅', c: '#f2a65a', price: 'paid', asin: 'B0H7TCW8WP',
+    tr: 'Wake Think Act serisinin ilk kitabı: uyanmak, kendini fark etmek.', en: 'Book one of the Wake Think Act series: waking up and noticing yourself.' },
+  { sec: 'adult', n: 'THINK · Wake Think Act 2', e: '💭', c: '#7a9cc6', price: 'paid', asin: 'B0H7XF32XS',
+    tr: 'Serinin ikinci kitabı: düşünmek, kendini ve insanları anlamak.', en: 'Book two: thinking, understanding yourself and other people.' },
+  { sec: 'adult', n: 'ACT · Wake Think Act 3', e: '🚀', c: '#5fae7a', price: 'paid', asin: 'B0H8TL1P98',
+    tr: 'Serinin üçüncü kitabı: harekete geçmek.', en: 'Book three: taking action.' },
   { sec: 'adult', n: 'Amazon’daki tüm kitaplarım', e: '📚', c: '#232f3e', price: 'paid',
     tr: 'Amazon’da yayımlanan bütün kitaplarımın listesi.', en: 'All my books published on Amazon.',
     links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },

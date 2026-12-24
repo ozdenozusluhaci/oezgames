@@ -1,6 +1,8 @@
 // Ek diller (Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe). Eksik metinler İngilizceye döner.
 export const MORE_TEXTS = {
  "de": {
+  "buy": "🛒 Kaufen",
+  "chooseStore": "Amazon-Shop welches Landes?",
   "skip": "Überspringen ⏭",
   "home": "🏠 Bahnhof",
   "soundOn": "🔊 Ton an",
@@ -104,6 +106,8 @@ export const MORE_TEXTS = {
   "stageText": "Hier werden meine Stand-up-Shows zu sehen sein."
  },
  "es": {
+  "buy": "🛒 Comprar",
+  "chooseStore": "¿Tienda de Amazon de qué país?",
   "skip": "Saltar ⏭",
   "home": "🏠 Estación",
   "soundOn": "🔊 Sonido activado",
@@ -207,6 +211,8 @@ export const MORE_TEXTS = {
   "stageText": "Aquí estarán mis espectáculos de stand-up."
  },
  "fr": {
+  "buy": "🛒 Acheter",
+  "chooseStore": "Boutique Amazon de quel pays ?",
   "skip": "Passer ⏭",
   "home": "🏠 Gare",
   "soundOn": "🔊 Son activé",
@@ -310,6 +316,8 @@ export const MORE_TEXTS = {
   "stageText": "Mes spectacles de stand-up seront ici."
  },
  "it": {
+  "buy": "🛒 Acquista",
+  "chooseStore": "Negozio Amazon di quale paese?",
   "skip": "Salta ⏭",
   "home": "🏠 Stazione",
   "soundOn": "🔊 Audio attivo",
@@ -413,6 +421,8 @@ export const MORE_TEXTS = {
   "stageText": "Qui ci saranno i miei spettacoli di stand-up."
  },
  "nl": {
+  "buy": "🛒 Kopen",
+  "chooseStore": "Amazon-winkel van welk land?",
   "skip": "Overslaan ⏭",
   "home": "🏠 Station",
   "soundOn": "🔊 Geluid aan",

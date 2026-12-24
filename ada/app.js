@@ -8,7 +8,7 @@ const navL = (navigator.languages || [navigator.language || 'en']).map(x => Stri
 const LANG = OK.includes(savedLang) ? savedLang : (navL || 'en');
 document.documentElement.lang = LANG;
 import { MORE_TEXTS, GAME_TEXTS } from './lang.js';
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const deep = (b, o) => { const r = { ...b }; for (const k in (o || {})) r[k] = (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) ? deep(b[k] || {}, o[k]) : o[k]; return r; };
 const S = fillBrand(deep(TEXTS.en, TEXTS[LANG] || MORE_TEXTS[LANG]));
@@ -1129,13 +1129,17 @@ function enterSchool() {
   setTimeout(() => $('stripTitle').setAttribute('tabindex', '-1') || $('stripTitle').focus({ preventScroll: true }), 100);
 }
 function backToVillageBtn() { return { label: S.backVillage, fn: () => { hideAll(); closeBook(); schoolOverview(); show('strip'); $('stripList').querySelector('button')?.focus(); } }; }
+let regionNames = null; try { regionNames = new Intl.DisplayNames([LANG], { type: 'region' }); } catch (e) { /* ignore */ }
+const flag = (cc) => String.fromCodePoint(...[...cc].map(ch => 0x1F1A5 + ch.charCodeAt(0)));
+const buyMenu = (x) => `<details class="buy"><summary class="btn pri sm" aria-label="${esc(x.n + ' · ' + S.buy)}">${esc(S.buy)}</summary>
+  <div class="stores" role="group" aria-label="${esc(S.chooseStore)}"><p>${esc(S.chooseStore)}</p>${AMAZON_STORES.map(([cc, d]) => `<a class="btn sec sm" href="https://www.${d}/dp/${encodeURIComponent(x.asin)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · Amazon ' + (regionNames ? regionNames.of(cc) : cc))}"><span aria-hidden="true">${flag(cc)}</span> ${esc(regionNames ? regionNames.of(cc) : cc)}</a>`).join('')}</div></details>`;
 function renderBooks(secs, anims) {
   return (i, el) => {
       const list = BOOKS.filter(x => x.sec === secs[i]);
       el.innerHTML = `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
         <div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
         <span class="tag ${x.price === 'free' ? 'free' : 'paid'}">${x.price === 'free' ? S.free : x.price === 'soon' ? S.soonShort : S.paid}</span>
-        <div class="acts">${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download>${S.pdf}</a>` : ''}
+        <div class="acts">${x.asin ? buyMenu(x) : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download>${S.pdf}</a>` : ''}
         ${(x.links || []).map(l => `<a class="btn ${x.pdf ? 'sec' : 'pri'} sm" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + l.label)}">${esc(l.label)}</a>`).join('')}
         ${x.sec !== 'sci' ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + (list.length ? '' : `<li><div class="it"><p>${esc(S.emptySection)}</p></div></li>`) + '</ul>';
       el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => go('vitrin')));
