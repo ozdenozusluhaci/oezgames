@@ -1267,7 +1267,7 @@ function openAtelier() {
     if (i === 0) el.innerHTML = `<p class="prose">${esc(S.story)}</p>`;
     if (i === 1) el.innerHTML = `<p class="prose">${esc(S.making)}</p>`;
     if (i === 3) el.innerHTML = '<ul class="items">' + NEWS.map(x => `<li><span class="tile" style="background:#fff59d" aria-hidden="true">📌</span><div class="it"><h3>${esc(x.date)}</h3><p>${esc(L(x))}</p></div></li>`).join('') + '</ul>';
-    if (i === 4) el.innerHTML = `<p class="prose">${esc(S.contactText)}</p><p class="prose"><a class="btn pri" href="mailto:${BRAND.email}">✉ ${BRAND.email}</a></p>` +
+    if (i === 4) el.innerHTML = `<p class="prose">${esc(S.contactText)}</p><p class="prose"><a class="btn pri" href="mailto:${BRAND.email}">✉ ${BRAND.email}</a></p><p class="prose"><a href="/gizlilik/">🔒 Gizlilik · Privacy · KVKK</a></p>` +
       '<ul class="items">' + SOCIAL.map(x => `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3>${x.url ? `<div class="acts"><a class="btn pri sm" href="${esc(x.url)}" target="_blank" rel="noopener">${S.open}</a></div>` : `<span class="tag paid">${S.soonShort}</span>`}</div></li>`).join('') + '</ul>';
     if (i === 2) {
       el.innerHTML = `<p class="prose">${esc(S.mailIntro)}</p><form id="mailForm" class="form" novalidate>

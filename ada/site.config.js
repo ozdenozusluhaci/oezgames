@@ -10,7 +10,7 @@
 export const BRAND = {
   name: 'Özden Studio',          // bulutlardan inerken büyük yazan ad, üst köşedeki ad
   owner: 'Özden Öz Uslu',       // adın altındaki küçük satır
-  email: 'ozdenozuslu@gmail.com',
+  email: 'info@ozdenozuslu.com',
   copyright: '© 2026 Özden Öz Uslu'
 };
 
