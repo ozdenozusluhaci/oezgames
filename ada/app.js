@@ -5,7 +5,9 @@ let savedLang = null; try { savedLang = localStorage.getItem('oez.lang'); } catc
 const LANGS = [['tr','Türkçe'],['en','English'],['de','Deutsch'],['es','Español'],['fr','Français'],['it','Italiano'],['nl','Nederlands']];
 const OK = LANGS.map(l => l[0]);
 const navL = (navigator.languages || [navigator.language || 'en']).map(x => String(x).slice(0, 2).toLowerCase()).find(x => OK.includes(x));
-const LANG = OK.includes(savedLang) ? savedLang : (navL || 'en');
+let urlLang = null; try { urlLang = new URLSearchParams(location.search).get('lang'); } catch (e) { /* ignore */ }
+if (OK.includes(urlLang)) { try { localStorage.setItem('oez.lang', urlLang); } catch (e) { /* ignore */ } }
+const LANG = OK.includes(urlLang) ? urlLang : OK.includes(savedLang) ? savedLang : (navL || 'en');
 document.documentElement.lang = LANG;
 import { MORE_TEXTS, GAME_TEXTS } from './lang.js';
 import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, FREE_READS } from './site.config.js';

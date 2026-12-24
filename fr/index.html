@@ -40,6 +40,7 @@
 <header class="top">
   <a class="brand" href="fr/" data-site-name>Özden<span> Studio</span></a>
   <nav class="links" aria-label="Ana menü">
+    <a class="nav-island" href="ada/?lang=fr" data-i18n="navIsland">Ada</a>
     <a href="fr/#kitaplar" data-i18n="navBooks">Books</a>
     <a href="fr/#oyunlar" data-i18n="navGames">Games</a>
     <a href="fr/#sahne" data-i18n="navStage">Stage</a>
@@ -48,6 +49,7 @@
   </nav>
   <div class="tools">
     <div class="seg" role="group" aria-label="Dil" data-i18n-label="langLabel" data-langs></div>
+    <button class="icon-btn tap textsize" data-textsize aria-pressed="false" data-i18n-label="textSize">A+</button>
     <button class="icon-btn tap sound" data-sound aria-pressed="false" data-i18n-label="sound"></button>
     <button class="icon-btn tap menu-btn" data-menu-open aria-expanded="false" aria-controls="drawer" data-i18n-label="menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
@@ -72,6 +74,7 @@
     </button>
   </div>
   <nav aria-label="Mobil menü">
+    <a class="nav-island" href="ada/?lang=fr" data-i18n="navIsland">Ada</a>
     <a href="fr/#kitaplar" data-i18n="navBooks">Books</a>
     <a href="fr/#oyunlar" data-i18n="navGames">Games</a>
     <a href="fr/#sahne" data-i18n="navStage">Stage</a>
@@ -139,11 +142,49 @@
     </div>
   </section>
 
+  <section class="island" id="ada" aria-labelledby="islandTitle">
+    <div class="island-card wrap">
+      <div class="island-art" aria-hidden="true">
+        <svg viewBox="0 0 420 300">
+          <defs><linearGradient id="isky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A4B"/><stop offset="1" stop-color="#2C4270"/></linearGradient></defs>
+          <rect width="420" height="300" rx="22" fill="url(#isky)"/>
+          <circle cx="320" cy="70" r="34" fill="#E2B94F"/><circle cx="320" cy="70" r="48" fill="#E2B94F" opacity=".18"/>
+          <g fill="#F7F1E3" opacity=".9"><ellipse cx="90" cy="60" rx="46" ry="14"/><ellipse cx="120" cy="52" rx="30" ry="14"/><ellipse cx="230" cy="96" rx="36" ry="10"/></g>
+          <path d="M0 214 q60 -10 120 0 t120 0 t120 0 t60 0 V300 H0z" fill="#3E6C8F"/>
+          <path d="M70 216 q70 -70 150 -64 q70 4 120 64z" fill="#7FA36C"/>
+          <path d="M120 200 q50 -40 100 -38 q40 2 70 38z" fill="#93B97E"/>
+          <rect x="268" y="118" width="16" height="70" fill="#F7F1E3"/><rect x="268" y="132" width="16" height="10" fill="#B8402E"/><rect x="268" y="156" width="16" height="10" fill="#B8402E"/>
+          <path d="M264 118 h24 l-12 -16z" fill="#1B2A4B"/><circle cx="276" cy="112" r="5" fill="#E2B94F"/>
+          <path d="M150 168 a26 26 0 0 1 52 0z" fill="#CFE6F2" opacity=".85" stroke="#E2B94F" stroke-width="2"/>
+          <path d="M100 204 h110" stroke="#1B2A4B" stroke-width="3"/><rect x="112" y="190" width="30" height="13" rx="4" fill="#B8402E"/><rect x="144" y="192" width="24" height="11" rx="3" fill="#E2B94F"/>
+          <path d="M0 236 q60 -8 120 0 t120 0 t120 0 t60 0" stroke="#F7F1E3" stroke-width="2" fill="none" opacity=".5"/>
+        </svg>
+      </div>
+      <div class="island-text">
+        <p class="kicker gold" data-i18n="islandKicker">Bir tercih daha</p>
+        <h2 id="islandTitle" data-i18n="islandTitle">Özden’in Adası’nı gezin</h2>
+        <p data-i18n="islandText"></p>
+        <a class="btn gold press" href="ada/?lang=fr" data-i18n="islandBtn">🏝️ Adayı gezmeye başla</a>
+        <p class="small" data-i18n="islandNote"></p>
+      </div>
+    </div>
+  </section>
+
+
   <div class="about" id="ben">
     <div class="photo" data-photo></div>
     <div>
       <h2 data-i18n="aboutTitle">Me in 30 seconds</h2>
-      <p class="muted" data-bio></p>
+      <p class="motto" data-i18n="motto"></p>
+      <p class="muted bio" data-bio></p>
+      <div class="method" id="yontem">
+        <h3 data-i18n="mTitle">Yöntemim</h3>
+        <p data-i18n="mLead"></p>
+        <ol class="layers">
+          <li data-i18n="m1"></li><li data-i18n="m2"></li><li data-i18n="m3"></li><li data-i18n="m4"></li><li data-i18n="m5"></li>
+        </ol>
+        <p class="mbody" data-i18n="mBody"></p>
+      </div>
       <div class="stats" data-stats></div>
       <h3 style="font-size:22px;margin-bottom:12px" data-i18n="cvTitle">Short CV</h3>
       <ul class="timeline" data-timeline></ul>

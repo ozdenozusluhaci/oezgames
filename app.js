@@ -342,3 +342,12 @@
     window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
   }
 })();
+
+/* Yazı boyutu (A+) */
+(function () {
+  var r = document.documentElement, k = 'oez.big';
+  function set(on) { r.classList.toggle('big', on); document.querySelectorAll('[data-textsize]').forEach(function (b) { b.setAttribute('aria-pressed', String(on)); }); }
+  var on = false; try { on = localStorage.getItem(k) === '1'; } catch (e) {}
+  set(on);
+  document.querySelectorAll('[data-textsize]').forEach(function (b) { b.addEventListener('click', function () { on = !on; set(on); try { localStorage.setItem(k, on ? '1' : '0'); } catch (e) {} }); });
+})();
