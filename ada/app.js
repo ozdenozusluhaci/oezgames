@@ -1,9 +1,10 @@
 import * as THREE from './three.module.min.js';
 
 // ---------- language ----------
-const LANG = (navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+let savedLang = null; try { savedLang = localStorage.getItem('oez.lang'); } catch (e) { /* ignore */ }
+const LANG = savedLang || ((navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en');
 document.documentElement.lang = LANG;
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const S = fillBrand(TEXTS[LANG] || TEXTS.en);
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -541,7 +542,17 @@ function placeCapsule(t) { const p = spur.getPointAt(t), tg = spur.getTangentAt(
   const arch = new THREE.Mesh(new THREE.TorusGeometry(3.2, 0.3, 8, 20, Math.PI), mat('#d8402f')); arch.position.y = 0.8; g.add(arch);
   const cL = new THREE.Mesh(new THREE.BoxGeometry(1.6, 3, 0.2), mat('#c0263a')); cL.position.set(-2.1, 2.3, 0); g.add(cL);
   const cR = cL.clone(); cR.position.x = 2.1; g.add(cR);
-  g.position.copy(p); g.lookAt(0, TOP, 0); g.rotateY(Math.PI); add(g); treeSpots.push([p.x, p.z]);
+  const tl = new THREE.TextureLoader();
+  SHOWS.slice(0, 2).forEach((sh, i) => {
+    const tx = tl.load(sh.img); tx.colorSpace = THREE.SRGBColorSpace;
+    const bd = new THREE.Group(); bd.position.set(i ? 4.6 : -4.6, 0, 0.8); bd.rotation.y = i ? -0.35 : 0.35;
+    const w = 1.6, h = 1.6 * (sh.ratio || 1);
+    const pn = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, h + 0.12, 0.08), [mat('#2b2018'), mat('#2b2018'), mat('#2b2018'), mat('#2b2018'), new THREE.MeshBasicMaterial({ map: tx }), mat('#2b2018')]);
+    pn.position.y = 1.0 + h / 2; bd.add(pn);
+    for (const x of [-w / 2 + 0.1, w / 2 - 0.1]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.1, 6), mat('#2b2018')); leg.position.set(x, 0.55, -0.02); bd.add(leg); }
+    g.add(bd);
+  });
+  g.position.copy(p); g.lookAt(0, TOP, 0); g.rotateY(Math.PI); add(g); treeSpots.push([p.x, p.z]); window.__stage = g;
 }
 { // atelier: lighthouse on the shore
   const p = track.getPointAt(stopBy('atelier').t); const n = outward(p); const lp = p.clone().addScaledVector(n, 7.5).setY(1.6);
@@ -716,6 +727,7 @@ for (let i = 0; i < 160 && treeSpots.length < 60; i++) {
   if (Math.hypot(x - VC2.x, z - VC2.z) < 10.5) continue;
   if (Math.hypot(x - studio.g.position.x, z - studio.g.position.z) < 7) continue;
   if (Math.hypot(x - castle.p.x, z - castle.p.z) < 6) continue;
+  if (window.__stage && Math.hypot(x - window.__stage.position.x, z - window.__stage.position.z) < 7.5) continue;
   if (Math.hypot(x - domeC.x, z - domeC.z) < DOME_R + 3) continue;
   if (window.__book && Math.hypot(x - window.__book.g.position.x, z - window.__book.g.position.z) < 8) continue;
   { let near = false; for (let k = 0; k <= 20; k++) { const q = spur.getPointAt(k / 20); if (Math.hypot(q.x - x, q.z - z) < 3) { near = true; break; } } if (near) continue; }
@@ -996,6 +1008,7 @@ function arrive(k) {
   if (k === 'library') { enterSchool(); return; }
   if (k === 'vitrin') { enterVitrin(); return; }
   if (k === 'atelier') { openAtelier(); return; }
+  if (k === 'stage') { openStage(); return; }
   openSoon(k);
 }
 
@@ -1229,6 +1242,18 @@ function openAtelier() {
   } });
 }
 
+function openStage() {
+  camMode = 'free';
+  const g = window.__stage; const f = new THREE.Vector3(0, 0, 1).applyQuaternion(g.quaternion);
+  camGoalPos.copy(g.position).addScaledVector(f, 8.5).add(new THREE.Vector3(0, 6.5, 0));
+  camGoalLook.copy(g.position).add(new THREE.Vector3(0, 2.0, 0));
+  openPanel({ title: '🎭 ' + S.stage, hint: S.stageHint, tabs: [S.tabShows, S.tabVideos], render: (i, el) => {
+    if (i === 0) el.innerHTML = '<ul class="shows">' + SHOWS.map(x => `<li><img src="${x.img}" alt="${esc(x.alt[LANG])}" loading="lazy"><div class="it"><h3>${esc(x.title)}</h3><p>${esc(x[LANG])}</p></div></li>`).join('') + '</ul>';
+    if (i === 1) el.innerHTML = `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${YT.uploads}" title="${esc(S.ytTitle)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+      <div class="acts" style="margin-top:10px">${YT.channels.map(c => `<a class="btn sec sm" href="${esc(c.url)}" target="_blank" rel="noopener">▶ ${esc(c[LANG])}</a>`).join(' ')}</div>`;
+  } });
+}
+
 async function tour() {
   tourActive = true;
   const order = ['village', 'library', 'vitrin', 'stage', 'atelier'];
@@ -1257,6 +1282,7 @@ async function goHome() {
   busy = false; atStation();
 }
 $('home').addEventListener('click', goHome);
+{ const lb = $('langBtn'); if (lb) { lb.textContent = LANG === 'tr' ? 'EN' : 'TR'; lb.setAttribute('aria-label', LANG === 'tr' ? 'Switch to English' : 'Türkçeye geç'); lb.addEventListener('click', () => { try { localStorage.setItem('oez.lang', LANG === 'tr' ? 'en' : 'tr'); } catch (e) { /* ignore */ } location.reload(); }); } }
 $('sound').addEventListener('click', () => { initAudio(); setSound(!soundOn); });
 
 // ---------- intro ----------

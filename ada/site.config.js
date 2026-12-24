@@ -28,6 +28,7 @@ export const TEXTS = {
     college: 'Akademi & Kütüphane', collegeHint: 'Kolej binasındasınız: seminerlerim, kitaplarım ve bilimsel yayınlarım burada.', kidsCorner: 'Çocuk Köşesi', eduApps: 'Eğitim Uygulamaları', appsHint: 'Eğitim için hazırladığım uygulamalar.', garden: 'Duyu Bahçesi', open: '▶ Aç',
     gardenText: 'Dokunarak, dinleyerek ve koklayarak gezilen bir bahçe: engelli çocuklar, gençler ve yaşlılar için hazırladığım çalışmalar burada olacak. Herkes girebilir, herkes gezebilir.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'Kütüphanenin şöminesi çıtır çıtır yanıyor',
+    stageHint: 'Sahneye hoş geldiniz: geçmiş gösterilerim ve videolarım.', tabShows: 'Geçmiş Gösteriler', tabVideos: 'Videolar', ytTitle: 'YouTube kanalımdaki videolar',
     ticket: 'Bilet Gişesi', boardL: 'Çocuk & Aile', boardR: 'Gençler & Yetişkinler', backPark: '⟵ Panoya dön',
     cats: { art: 'Sanat & Boyama', sim: 'Simülasyon & Bakım', adv: 'Macera & Gizem', puzzle: 'Bulmaca & Beceri' }, ageTag: '{a} yaş ve üzeri', gamesCount: '{n} oyun',
     stripTitle: 'Lunapark',
@@ -72,6 +73,7 @@ export const TEXTS = {
     college: 'Academy & Library', collegeHint: 'You are at the college: my seminars, books and research papers live here.', kidsCorner: "Children's Corner", eduApps: 'Learning Apps', appsHint: 'Apps I made for learning.', garden: 'Sensory Garden', open: '▶ Open',
     gardenText: 'A garden to explore by touch, sound and scent: my work for disabled children, young people and older adults will live here. Everyone is welcome.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'The library fire is crackling',
+    stageHint: 'Welcome to the stage: my past shows and my videos.', tabShows: 'Past Shows', tabVideos: 'Videos', ytTitle: 'Videos from my YouTube channel',
     ticket: 'Ticket Booth', boardL: 'Children & Family', boardR: 'Teens & Adults', backPark: '⟵ Back to the board',
     cats: { art: 'Art & Painting', sim: 'Simulation & Care', adv: 'Adventure & Mystery', puzzle: 'Puzzle & Skill' }, ageTag: 'Ages {a}', gamesCount: '{n} games',
     stripTitle: 'Funfair',
@@ -143,7 +145,7 @@ export const GAMES = [
     tr: 'Prensesi giydir, kendi tarzını yarat.', en: 'Dress up the princess in your own style.' }
 ];
 export const GAMES_ADDRESS = '/games/';
-export const AMAZON_AUTHOR = 'https://www.amazon.com/s?k=%C3%96zden+%C3%96z+Uslu';
+export const AMAZON_AUTHOR = 'https://www.amazon.com/Ozden-Oz-Uslu/e/B0H3249H7G';
 export const BOOKS = [
   // ÇOCUK KİTAPLARI (sec: 'kids')
   { sec: 'kids', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
@@ -184,9 +186,12 @@ export const EDU_APPS = [
 // ---- 5. BAĞLANTILAR (Studio · mantar pano) ----
 // url boşsa "Yakında" görünür
 export const SOCIAL = [
-  { n: 'YouTube', e: '▶️', c: '#ff5a5a', url: '' },
-  { n: 'Instagram', e: '📷', c: '#c49bff', url: '' },
-  { n: 'LinkedIn', e: '💼', c: '#6fa8dc', url: '' }
+  { n: 'YouTube (Türkçe)', e: '▶️', c: '#ff5a5a', url: 'https://www.youtube.com/channel/UC6wkxqsQmjzJuPtkUa09w2g' },
+  { n: 'YouTube (English)', e: '▶️', c: '#ff5a5a', url: 'https://www.youtube.com/@ozdenozusluenglish' },
+  { n: 'Instagram', e: '📷', c: '#c49bff', url: 'https://www.instagram.com/ozdenozuslu/' },
+  { n: 'LinkedIn', e: '💼', c: '#6fa8dc', url: 'https://www.linkedin.com/in/%C3%B6zden-%C3%B6z-uslu-bba0898a/' },
+  { n: 'X', e: '✖️', c: '#2b2018', url: 'https://x.com/Ozdenozuslu' },
+  { n: 'Amazon', e: '📚', c: '#232f3e', url: 'https://www.amazon.com/Ozden-Oz-Uslu/e/B0H3249H7G' }
 ];
 
 // ---- 6. DUYURULAR (Studio · mantar pano) — en yeni en üstte; panoda ilk 4'ü görünür ----
@@ -196,3 +201,20 @@ export const NEWS = [
   { date: 'Aralık 2026', tr: 'Shelter Knight yeni çizimleriyle güncellendi.', en: 'Shelter Knight got brand-new drawings.' },
   { date: 'Aralık 2026', tr: 'Eğitim ve Kültür Köyü kuruldu.', en: 'The Learning & Culture Village is built.' }
 ];
+
+// ---- 7. SAHNE: geçmiş gösteriler (afişler ada/posters klasöründe) ve YouTube ----
+export const SHOWS = [
+  { title: 'Psikomedi · Mükemmel Babandır', img: 'posters/mukemmel-babandir-ark-2022.jpg', ratio: 1,
+    tr: 'Stand-up gösterisi · ARK Music & Gigs · 6 Temmuz 2022', en: 'Stand-up show · ARK Music & Gigs · 6 July 2022',
+    alt: { tr: 'Afiş: mavi sahne perdesi önünde güneş gözlüklü, gülümseyen Özden Öz Uslu; üstte Psikomedi, Mükemmel Babandır, Stand Up Show yazıyor.', en: 'Poster: Özden Öz Uslu smiling in sunglasses in front of a blue stage curtain, with the words Psikomedi, Mükemmel Babandır, Stand Up Show.' } },
+  { title: 'Psikomedi · Mükemmel Babandır', img: 'posters/mukemmel-babandir-if-2019.jpg', ratio: 1.39,
+    tr: 'Stand-up gösterisi · IF Performance Hall Ataşehir · 19 Kasım 2019', en: 'Stand-up show · IF Performance Hall Ataşehir · 19 November 2019',
+    alt: { tr: 'Afiş: elinde mikrofonla gülen, güneş gözlüklü Özden Öz Uslu; yanında Psikomedi Mükemmel Babandır, Stand Up Show, 19 Kasım yazıyor.', en: 'Poster: Özden Öz Uslu laughing with a microphone, in sunglasses, beside the words Psikomedi Mükemmel Babandır, Stand Up Show, 19 November.' } }
+];
+export const YT = {
+  uploads: 'UU6wkxqsQmjzJuPtkUa09w2g', // Türkçe kanalın tüm videoları (kanal kimliği UC... → UU...)
+  channels: [
+    { url: 'https://www.youtube.com/channel/UC6wkxqsQmjzJuPtkUa09w2g', tr: 'Türkçe kanal', en: 'Turkish channel' },
+    { url: 'https://www.youtube.com/@ozdenozusluenglish', tr: 'İngilizce kanal', en: 'English channel' }
+  ]
+};
