@@ -3,7 +3,7 @@ import * as THREE from './three.module.min.js';
 // ---------- language ----------
 const LANG = (navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
 document.documentElement.lang = LANG;
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const S = fillBrand(TEXTS[LANG] || TEXTS.en);
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -208,9 +208,13 @@ let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 214748364
 const vStop = stopBy('village');
 const vP = track.getPointAt(vStop.t);
 const VC = outward(vP).multiplyScalar(11.5); VC.y = TOP;
+// education & culture village centre (at the old library stop) and its little ring road for the open car
+const sP = track.getPointAt(stopBy('library').t);
+const VC2 = outward(sP).multiplyScalar(17); VC2.y = TOP;
+const ROAD_R = 3.9;
 const roadPts = [];
-for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; roadPts.push(new THREE.Vector3(VC.x + Math.cos(a) * 6, TOP + 0.06, VC.z + Math.sin(a) * 6)); }
-const road = new THREE.CatmullRomCurve3(roadPts, true); // kept for the (unused) open car
+for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2; roadPts.push(new THREE.Vector3(VC2.x + Math.cos(a) * ROAD_R, TOP + 0.06, VC2.z + Math.sin(a) * ROAD_R)); }
+const road = new THREE.CatmullRomCurve3(roadPts, true);
 const PARK_R = 8.2;
 const pF = new THREE.Vector3(vP.x - VC.x, 0, vP.z - VC.z).normalize(); // towards the gate / railway
 const pS = new THREE.Vector3().crossVectors(UP, pF).normalize();
@@ -344,11 +348,67 @@ park.boards = [];
   g.lookAt(g.position.clone().add(pF).add(pS.clone().multiplyScalar(0.6))); add(g); park.bao = { s1, s2, cherry };
   const lab = labelSprite("🍦 BAO's Ice Cream", { bg: '#ff7aa8', fg: '#fff', size: 56, scale: 0.95 }); lab.position.copy(g.position).setY(TOP + 4.6); scene.add(lab);
 }
-const houses = []; // the village houses were replaced by the funfair boards
 // placeholder landmarks for other stops
 function nearStop(k, inward) { const p = track.getPointAt(stopBy(k).t); const n = outward(p); return p.clone().addScaledVector(n, -inward).setY(TOP); }
+// ---------- education & culture village ----------
+const sF = new THREE.Vector3(sP.x - VC2.x, 0, sP.z - VC2.z).normalize(); // towards the railway
+const sS = new THREE.Vector3().crossVectors(UP, sF).normalize();
+const SV = (a, b, y = 0) => VC2.clone().addScaledVector(sF, a).addScaledVector(sS, b).setY(TOP + y);
+const faceCentre = (o) => { o.lookAt(VC2.x, o.position.y, VC2.z); return o; };
+hills.forEach(h => { if (Math.hypot(h.position.x - VC2.x, h.position.z - VC2.z) < h.userData.r + 9) h.visible = false; });
+{ // ring road + green
+  const n = 160, pos = [], idx = [];
+  for (let i = 0; i <= n; i++) { const t = (i % n) / n, q = road.getPointAt(t), tg = road.getTangentAt(t), sd = new THREE.Vector3().crossVectors(tg, UP).normalize();
+    const p1 = q.clone().addScaledVector(sd, 0.75), p2 = q.clone().addScaledVector(sd, -0.75); pos.push(p1.x, p1.y, p1.z, p2.x, p2.y, p2.z);
+    if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#e8d3a8', roughness: 0.95, side: THREE.DoubleSide })));
+  const lawn = new THREE.Mesh(new THREE.CylinderGeometry(ROAD_R - 0.8, ROAD_R - 0.8, 0.08, 32), mat('#8fd16f', { flatShading: false })); lawn.position.copy(VC2).setY(TOP + 0.04); add(lawn);
+  const statue = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.5, 1.4, 8), mat('#e6dccb')); statue.position.copy(VC2).setY(TOP + 0.7); add(statue);
+  const orb = new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 10), mat('#ffd25e', { flatShading: false, emissive: '#ffb02e', emissiveIntensity: 0.3 })); orb.position.copy(VC2).setY(TOP + 1.75); add(orb);
+}
+const school = {};
+{ // Cambridge-style college: long hall, gatehouse with two turrets, pinnacles, great arched window
+  const g = new THREE.Group(); g.position.copy(SV(-1.5, -6.8));
+  const stone = mat('#e8dcc4'), stone2 = mat('#d9c9a8'), slate = mat('#6c7a8c');
+  const hall = new THREE.Mesh(new THREE.BoxGeometry(7.6, 3.0, 2.6), stone); hall.position.y = 1.5; g.add(hall);
+  const roof = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 1.6, 7.6, 4, 1), slate); roof.rotation.z = Math.PI / 2; roof.rotation.x = Math.PI / 4; roof.scale.set(1, 1, 0.85); roof.position.y = 3.55; g.add(roof);
+  for (const x of [-3.8, -1.9, 1.9, 3.8]) { const pin = new THREE.Mesh(new THREE.BoxGeometry(0.32, 4.2, 0.32), stone2); pin.position.set(x, 2.1, 1.3); g.add(pin);
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.9, 4), stone2); tip.position.set(x, 4.65, 1.3); g.add(tip); }
+  for (let i = 0; i < 6; i++) { const x = -3.0 + i * 1.2; if (Math.abs(x) < 1.0) continue;
+    const w = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.3, 0.05), new THREE.MeshStandardMaterial({ color: '#7fb3d5', emissive: '#3f7aa1', emissiveIntensity: 0.25 })); w.position.set(x, 1.7, 1.32); g.add(w);
+    const wa = new THREE.Mesh(new THREE.CircleGeometry(0.25, 10, 0, Math.PI), w.material); wa.position.set(x, 2.35, 1.33); g.add(wa); }
+  // gatehouse
+  const gate = new THREE.Mesh(new THREE.BoxGeometry(2.4, 4.6, 2.9), stone); gate.position.set(0, 2.3, 0.2); g.add(gate);
+  for (const x of [-1.25, 1.25]) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.46, 6.0, 8), stone2); t.position.set(x, 3.0, 1.55); g.add(t);
+    const c = new THREE.Mesh(new THREE.ConeGeometry(0.5, 1.2, 8), slate); c.position.set(x, 6.6, 1.55); g.add(c); }
+  const arch = new THREE.Mesh(new THREE.CircleGeometry(0.75, 16, 0, Math.PI), new THREE.MeshStandardMaterial({ color: '#ffe9a8', emissive: '#ffcf6a', emissiveIntensity: 0.5 })); arch.position.set(0, 3.2, 1.66); g.add(arch);
+  const archW = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.2), arch.material); archW.position.set(0, 2.6, 1.66); g.add(archW);
+  const door = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.4, 0.05), mat('#7a4b2a')); door.position.set(0, 0.7, 1.67); g.add(door);
+  const crest = new THREE.Mesh(new THREE.CircleGeometry(0.35, 6), mat('#a32638')); crest.position.set(0, 4.2, 1.67); g.add(crest);
+  faceCentre(g); add(g); school.college = g;
+}
+{ // education apps house: small modern studio with a big screen
+  const g = new THREE.Group(); g.position.copy(SV(1.0, 6.4));
+  const b = new THREE.Mesh(new THREE.BoxGeometry(3.0, 2.2, 2.4), mat('#f6f1ff')); b.position.y = 1.1; g.add(b);
+  const r = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.25, 2.7), mat('#8a5a9e')); r.position.y = 2.3; g.add(r);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.2), new THREE.MeshStandardMaterial({ color: '#bfe3ff', emissive: '#5fa8e8', emissiveIntensity: 0.45 })); scr.position.set(0, 1.25, 1.21); g.add(scr);
+  faceCentre(g); add(g); school.apps = g;
+}
+{ // sensory garden: flower beds, a little fountain and wind chimes
+  const g = new THREE.Group(); g.position.copy(SV(5.6, -1.5));
+  const bed = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.18, 24), mat('#7cc562')); bed.position.y = 0.09; g.add(bed);
+  const fc = ['#ff9fc4', '#ffd25e', '#c49bff', '#ff9a6b', '#7fd3ef'];
+  for (let i = 0; i < 22; i++) { const a = i * 2.39, r = 0.6 + (i % 5) * 0.25; const f = new THREE.Mesh(new THREE.IcosahedronGeometry(0.16, 0), mat(fc[i % 5])); f.position.set(Math.cos(a) * r, 0.32, Math.sin(a) * r); g.add(f); }
+  const fn = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 0.4, 14), mat('#e6d3b8')); fn.position.y = 0.38; g.add(fn);
+  const wt = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.05, 14), new THREE.MeshStandardMaterial({ color: '#7fd3ef', roughness: 0.2 })); wt.position.y = 0.6; g.add(wt);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.6, 6), mat('#7a4b2a')); pole.position.set(1.3, 1.3, -0.6); g.add(pole);
+  school.chimes = [];
+  for (let i = 0; i < 5; i++) { const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.5 + i * 0.1, 6), mat('#d8c27a', { flatShading: false, metalness: 0.6, roughness: 0.3 })); ch.position.set(1.3 + (i - 2) * 0.13, 2.2, -0.6); g.add(ch); school.chimes.push(ch); }
+  add(g); school.garden = g;
+}
 { // library: giant pop-up book
-  const p = nearStop('library', 8); const g = new THREE.Group();
+  const p = SV(-5.8, 1.5); const g = new THREE.Group();
   const paper = new THREE.MeshStandardMaterial({ color: '#fffaf0', roughness: 0.95, side: THREE.DoubleSide });
   const cover = mat('#8a5a9e', { flatShading: false, roughness: 0.6 });
   for (const sgn of [-1, 1]) {
@@ -375,10 +435,24 @@ function nearStop(k, inward) { const p = track.getPointAt(stopBy(k).t); const n 
   const cab = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.2, 0.9), mat('#a86b3c')); cab.position.set(0.9, 0.6, 2.4); pops.add(cab);
   for (let i = 0; i < 3; i++) { const dr = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.3, 0.05), mat('#f0dcc0')); dr.position.set(0.9, 0.25 + i * 0.38, 2.86); pops.add(dr); }
   pops.scale.y = 0.02;
-  g.position.copy(p); g.lookAt(0, TOP, 0); add(g); treeSpots.push([p.x, p.z]);
+  g.scale.setScalar(0.55); g.position.copy(p); g.lookAt(VC2.x, TOP, VC2.z); add(g); treeSpots.push([p.x, p.z]);
   hills.forEach(h => { if (Math.hypot(h.position.x - p.x, h.position.z - p.z) < h.userData.r + 6) h.visible = false; });
   window.__book = { g, pops };
 }
+// village destinations for the open car
+const houses = [];
+function addDest(obj, key, n, e, c, open) {
+  const hp = obj.position.clone();
+  const ang = Math.atan2(hp.z - VC2.z, hp.x - VC2.x); let t = ((ang / (Math.PI * 2)) % 1 + 1) % 1;
+  // road points are laid from angle 0 anticlockwise, so t follows the angle
+  const rp = road.getPointAt(t).clone();
+  const lab = labelSprite(e + ' ' + n, { size: 54, scale: 0.85 }); lab.position.copy(hp).setY(TOP + (key === 'college' ? 7.2 : 3.6)); scene.add(lab);
+  houses.push({ gm: { n, e, c }, key, t, rp, hp, g: obj, open });
+}
+addDest(school.college, 'college', S.college, '🎓', '#a32638', () => openCollege());
+addDest(window.__book.g, 'kids', S.kidsCorner, '📖', '#8a5a9e', () => openKids());
+addDest(school.apps, 'apps', S.eduApps, '💡', '#8a5a9e', () => openApps());
+addDest(school.garden, 'garden', S.garden, '🌸', '#7cc562', () => openGarden());
 // ---------- crystal dome (honeycomb / Goldberg sphere) ----------
 const vitP = track.getPointAt(stopBy('vitrin').t);
 const domeC = outward(vitP).multiplyScalar(5); domeC.y = TOP - 0.6;
@@ -481,6 +555,7 @@ function placeCapsule(t) { const p = spur.getPointAt(t), tg = spur.getTangentAt(
 for (let i = 0; i < 160 && treeSpots.length < 60; i++) {
   const a = rnd() * Math.PI * 2, r = 4 + rnd() * (ISL - 6); const x = Math.cos(a) * r, z = Math.sin(a) * r;
   if (Math.hypot(x - VC.x, z - VC.z) < 12) continue;
+  if (Math.hypot(x - VC2.x, z - VC2.z) < 10.5) continue;
   if (Math.hypot(x - domeC.x, z - domeC.z) < DOME_R + 3) continue;
   if (window.__book && Math.hypot(x - window.__book.g.position.x, z - window.__book.g.position.z) < 8) continue;
   { let near = false; for (let k = 0; k <= 20; k++) { const q = spur.getPointAt(k / 20); if (Math.hypot(q.x - x, q.z - z) < 3) { near = true; break; } } if (near) continue; }
@@ -602,7 +677,7 @@ function chaseTrain() {
 }
 function chaseCar() {
   const p = openCar.position, tg = road.getTangentAt(((carT % 1) + 1) % 1);
-  const out = new THREE.Vector3(p.x - VC.x, 0, p.z - VC.z).normalize();
+  const out = new THREE.Vector3(p.x - VC2.x, 0, p.z - VC2.z).normalize();
   camGoalPos.copy(p).addScaledVector(tg, -6).addScaledVector(out, -3).add(new THREE.Vector3(0, 4.5, 0));
   camGoalLook.copy(p).addScaledVector(tg, 2).add(new THREE.Vector3(0, 0.8, 0));
 }
@@ -721,10 +796,10 @@ function flip(el, text) {
 // village strip
 function buildStrip() {
   const ul = $('stripList'); ul.innerHTML = '';
-  GAMES.forEach((g, i) => {
+  houses.forEach((h, i) => {
     const li = document.createElement('li');
     const b = document.createElement('button'); b.type = 'button'; b.className = 'gbtn';
-    b.innerHTML = `<span class="dot" aria-hidden="true" style="background-color:${g.c};${g.cover ? `background-image:url(${g.cover})` : ''}"></span><span class="nm">${g.n}</span>`;
+    b.innerHTML = `<span class="dot" aria-hidden="true" style="background-color:${h.gm.c}">${h.gm.e}</span><span class="nm">${h.gm.n}</span>`;
     b.addEventListener('click', () => driveTo(i));
     li.appendChild(b); ul.appendChild(li);
   });
@@ -758,7 +833,7 @@ function arrive(k) {
   state = k;
   if (k === 'station') { atStation(); return; }
   if (k === 'village') { enterVillage(); return; }
-  if (k === 'library') { openLibrary(); return; }
+  if (k === 'library') { enterSchool(); return; }
   if (k === 'vitrin') { enterVitrin(); return; }
   if (k === 'atelier') { openAtelier(); return; }
   openSoon(k);
@@ -806,7 +881,7 @@ async function driveTo(i) {
     carT = h.t;
   }
   camMode = 'free'; houseView(h);
-  busy = false; openGame(h.gm);
+  busy = false; (h.open || (() => openGame(h.gm)))();
 }
 
 function openGame(g) {
@@ -841,8 +916,9 @@ function openSoon(k) {
 
 // ---------- panel (library, showcase, atelier) ----------
 const esc = (t) => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-function openPanel({ title, hint = '', tabs = null, active = 0, render, note = '' }) {
+function openPanel({ title, hint = '', tabs = null, active = 0, render, note = '', back = null }) {
   hideAll(); show('panel');
+  { const pb = $('panelBack'); if (pb) { show('panelBack', !!back); if (back) { pb.textContent = back.label; pb.onclick = back.fn; } } }
   $('panelTitle').textContent = title; $('panelHint').textContent = hint; $('panelNote').textContent = note; show('panelNote', !!note);
   const tb = $('tabs'); tb.innerHTML = ''; show('tabs', !!tabs);
   const draw = (i) => {
@@ -863,15 +939,19 @@ $('panelClose').addEventListener('click', goHome);
 // library
 function openBook() { const b = window.__book; if (!b) return; run(1.3, (p) => { b.pops.scale.y = 0.02 + 0.98 * ease(p); }); }
 function closeBook() { const b = window.__book; if (b) b.pops.scale.y = 0.02; }
-function openLibrary() {
-  camMode = 'free';
-  const b = window.__book.g.position, p = track.getPointAt(stopBy('library').t), n = outward(p);
-  camGoalPos.copy(b).addScaledVector(n, 9).add(new THREE.Vector3(0, 11, 0));
-  camGoalLook.copy(b).addScaledVector(n, -1).add(new THREE.Vector3(0, -4.5, 0));
-  openBook(); paperSound();
-  const secs = ['kids', 'adult', 'sci'], anims = ['fly', 'pop', 'drawer'];
-  openPanel({ title: '📖 ' + S.library, hint: S.libHint, tabs: [S.secKids, S.secAdult, S.secSci], note: S.sample,
-    render: (i, el) => {
+function schoolOverview() {
+  camGoalPos.copy(SV(12, 5, 12)); camGoalLook.copy(SV(-1.5, -1, -1));
+}
+function enterSchool() {
+  camMode = 'free'; schoolOverview();
+  openCar.visible = true; carT = 0.25; placeCar(carT);
+  setTimeout(() => { announce(S.schoolHint, 4200); }, 400);
+  show('strip'); $('stripTitle').textContent = S.stripSchool; buildStrip();
+  setTimeout(() => $('stripTitle').setAttribute('tabindex', '-1') || $('stripTitle').focus({ preventScroll: true }), 100);
+}
+function backToVillageBtn() { return { label: S.backVillage, fn: () => { hideAll(); closeBook(); schoolOverview(); show('strip'); $('stripList').querySelector('button')?.focus(); } }; }
+function renderBooks(secs, anims) {
+  return (i, el) => {
       const list = BOOKS.filter(x => x.sec === secs[i]);
       el.innerHTML = `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
         <div class="it"><h3>${esc(x.n)}</h3><p>${esc(x[LANG])}</p>
@@ -881,8 +961,26 @@ function openLibrary() {
         ${x.sec !== 'sci' ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + (list.length ? '' : `<li><div class="it"><p>${esc(S.emptySection)}</p></div></li>`) + '</ul>';
       el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => go('vitrin')));
       el.querySelectorAll('[data-listen]').forEach(b => b.addEventListener('click', () => announce(S.listenSoon, 4200)));
-      if (i === 0) birdFlap(1.6);
-    } });
+      if (secs[i] === 'kids') birdFlap(1.6);
+    };
+}
+function openCollege() {
+  openPanel({ title: '🎓 ' + S.college, hint: S.collegeHint, tabs: [S.tabAcademy, S.secAdult, S.secSci], note: S.sample,
+    render: (i, el) => { if (i === 0) { el.innerHTML = `<p class="prose">${esc(S.academy)}</p>`; return; } renderBooks(['', 'adult', 'sci'], ['', 'pop', 'drawer'])(i, el); },
+    back: backToVillageBtn() });
+}
+function openKids() {
+  openBook(); paperSound();
+  openPanel({ title: '📖 ' + S.kidsCorner, hint: S.libHint, render: renderBooks(['kids'], ['fly']), back: backToVillageBtn() });
+}
+function openApps() {
+  openPanel({ title: '💡 ' + S.eduApps, hint: S.appsHint, back: backToVillageBtn(), render: (i, el) => {
+    el.innerHTML = '<ul class="items">' + EDU_APPS.map(x => `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3><p>${esc(x[LANG])}</p>
+      ${x.link ? `<div class="acts"><a class="btn pri sm" href="${esc(x.link)}" target="_blank" rel="noopener">${S.open}</a></div>` : `<span class="tag paid">${S.soonShort}</span>`}</div></li>`).join('') + '</ul>';
+  } });
+}
+function openGarden() {
+  openPanel({ title: '🌸 ' + S.garden, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<p class="prose">${esc(S.gardenText)}</p><span class="tag paid">${S.soonShort}</span>`; } });
 }
 let flapUntil = 0; function birdFlap(sec) { flapUntil = clock.elapsedTime + sec; }
 
@@ -923,10 +1021,9 @@ function openAtelier() {
   const p = track.getPointAt(stopBy('atelier').t), n = outward(p), tg = track.getTangentAt(stopBy('atelier').t);
   camGoalPos.copy(p).addScaledVector(n, -7).addScaledVector(tg, -5).add(new THREE.Vector3(0, 8, 0));
   camGoalLook.copy(p).addScaledVector(n, 7.5).add(new THREE.Vector3(0, 1, 0));
-  openPanel({ title: '🗼 ' + S.atelier, tabs: [S.tabStory, S.tabAcademy, S.tabMail], render: (i, el) => {
+  openPanel({ title: '🗼 ' + S.atelier, tabs: [S.tabStory, S.tabMail], render: (i, el) => {
     if (i === 0) el.innerHTML = `<p class="prose">${esc(S.story)}</p>`;
-    if (i === 1) el.innerHTML = `<p class="prose">${esc(S.academy)}</p>`;
-    if (i === 2) {
+    if (i === 1) {
       el.innerHTML = `<p class="prose">${esc(S.mailIntro)}</p><form id="mailForm" class="form" novalidate>
         <label for="fName">${S.fName}</label><input id="fName" name="name" autocomplete="name">
         <label for="fMail">${S.fMail}</label><input id="fMail" name="email" type="email" autocomplete="email">
@@ -1040,6 +1137,7 @@ function tick() {
     const co = park.coaster; co.t = (co.t + dt * 0.07) % 1;
     co.cars.forEach((c, i) => { const t = (co.t - i * 0.025 + 1) % 1; c.position.copy(co.curve.getPointAt(t)).add(new THREE.Vector3(0, 0.25, 0)); c.lookAt(tmpV.copy(c.position).add(co.curve.getTangentAt(t))); });
   }
+  if (!reduce) school.chimes.forEach((c, i) => { c.rotation.z = Math.sin(time * 1.6 + i) * 0.15; });
   // dome treasures spin, paper birds flap
   dome.userData.treasures.forEach((tr, i) => { tr.rotation.y += dt * 0.8; tr.position.y = 2.3 + Math.sin(time * 1.5 + i) * 0.12; });
   if (window.__book) window.__book.g.userData.birds.forEach((b, i) => { const f = time < flapUntil ? 10 : 2.5; b.children[0].rotation.x = Math.sin(time * f + i) * 0.6; b.children[1].rotation.x = -Math.sin(time * f + i) * 0.6; b.position.y = 2.2 + (i % 2) * 0.5 + Math.sin(time * 2 + i) * 0.15; });

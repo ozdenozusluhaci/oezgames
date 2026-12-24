@@ -22,8 +22,11 @@ export const TEXTS = {
     board: 'Kalkışlar', platform: 'Peron', tour: 'Ada Turu',
     next: 'Sıradaki durak: {s}', arrived: '{s} durağına hoş geldiniz.',
     welcome: '{brand} istasyonuna hoş geldiniz. Kalkış tablosundan gitmek istediğiniz yeri seçin.',
-    village: 'Lunapark', library: 'Kütüphane', stage: 'Sahne', atelier: 'Atölye', station: 'İstasyon',
+    village: 'Lunapark', library: 'Eğitim & Kültür', stage: 'Sahne', atelier: 'Atölye', station: 'İstasyon',
     carHint: 'Bilet gişesine geldiniz. Soldaki pano çocuklar ve aileler için, sağdaki gençler ve yetişkinler için.',
+    schoolHint: 'Eğitim ve Kültür Köyü. Köy arabasına geçtiniz: bir bina seçin, araba sizi kapısına götürsün.', stripSchool: 'Eğitim ve Kültür Köyü · bir yer seçin',
+    college: 'Akademi & Kütüphane', collegeHint: 'Kolej binasındasınız: seminerlerim, kitaplarım ve bilimsel yayınlarım burada.', kidsCorner: 'Çocuk Köşesi', eduApps: 'Eğitim Uygulamaları', appsHint: 'Eğitim için hazırladığım uygulamalar.', garden: 'Duyu Bahçesi', open: '▶ Aç',
+    gardenText: 'Dokunarak, dinleyerek ve koklayarak gezilen bir bahçe: engelli çocuklar, gençler ve yaşlılar için hazırladığım çalışmalar burada olacak. Herkes girebilir, herkes gezebilir.',
     ticket: 'Bilet Gişesi', boardL: 'Çocuk & Aile', boardR: 'Gençler & Yetişkinler', backPark: '⟵ Panoya dön',
     cats: { art: 'Sanat & Boyama', sim: 'Simülasyon & Bakım', adv: 'Macera & Gizem', puzzle: 'Bulmaca & Beceri' }, ageTag: '{a} yaş ve üzeri', gamesCount: '{n} oyun',
     stripTitle: 'Lunapark',
@@ -59,8 +62,11 @@ export const TEXTS = {
     board: 'Departures', platform: 'Platform', tour: 'Island Tour',
     next: 'Next stop: {s}', arrived: 'Welcome to {s}.',
     welcome: 'Welcome to {brand} station. Choose where to go on the departure board.',
-    village: 'Funfair', library: 'Library', stage: 'Stage', atelier: 'Atelier', station: 'Station',
+    village: 'Funfair', library: 'Learning & Culture', stage: 'Stage', atelier: 'Atelier', station: 'Station',
     carHint: 'You are at the ticket booth. The left board is for children and families, the right one for teens and adults.',
+    schoolHint: 'Learning & Culture Village. You are in the village car: pick a place and the car takes you to its door.', stripSchool: 'Learning & Culture Village · pick a place',
+    college: 'Academy & Library', collegeHint: 'You are at the college: my seminars, books and research papers live here.', kidsCorner: "Children's Corner", eduApps: 'Learning Apps', appsHint: 'Apps I made for learning.', garden: 'Sensory Garden', open: '▶ Open',
+    gardenText: 'A garden to explore by touch, sound and scent: my work for disabled children, young people and older adults will live here. Everyone is welcome.',
     ticket: 'Ticket Booth', boardL: 'Children & Family', boardR: 'Teens & Adults', backPark: '⟵ Back to the board',
     cats: { art: 'Art & Painting', sim: 'Simulation & Care', adv: 'Adventure & Mystery', puzzle: 'Puzzle & Skill' }, ageTag: 'Ages {a}', gamesCount: '{n} games',
     stripTitle: 'Funfair',
@@ -157,4 +163,12 @@ export const SHOWCASE = [
   { n: 'Birdy NamNam', e: '🦜', c: '#5fc46a', kind: 'game', link: 'https://play.google.com/store/search?q=Birdy%20NamNam&c=apps', tr: 'Google Play\'de', en: 'On Google Play' },
   { n: 'Uniform Color', e: '🎨', c: '#6c84b8', kind: 'game', link: 'https://play.google.com/store/search?q=Uniform%20Color%20Army&c=apps', tr: 'Google Play\'de', en: 'On Google Play' },
   { n: 'Shelter Knight', e: '🐶', c: '#e98a4a', kind: 'game', tr: 'App Store ve Google Play · yakında', en: 'App Store and Google Play · coming soon' }
+];
+
+// ---- 4. EĞİTİM UYGULAMALARI (Eğitim ve Kültür Köyü) ----
+// link: varsa açılacak adres; yoksa "Yakında" görünür
+export const EDU_APPS = [
+  { n: 'Little Skipper', e: '⛵', c: '#7fd3ef', tr: 'Çocuklara Optimist ile yelkeni, rüzgârı ve kıyıyı öğreten oyun.', en: 'A game that teaches children Optimist sailing, wind and coastlines.' },
+  { n: 'Özel Eğitim Uygulaması', e: '🧩', c: '#ffd25e', tr: 'Otizmli ve çoklu engelli çocuklar için renkler, sayılar, giysiler ve meslekler.', en: 'Colours, numbers, clothes and jobs for autistic and multi-disabled children.' },
+  { n: 'Senior Öz', e: '🌳', c: '#8fd16f', tr: 'Yaşlılar için çok dilli, kolay kullanılan bir uygulama.', en: 'An easy, multilingual app for older adults.' }
 ];
