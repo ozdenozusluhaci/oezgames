@@ -1,6 +1,13 @@
 // Ek diller (Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe). Eksik metinler İngilizceye döner.
 export const MORE_TEXTS = {
  "de": {
+  "audio": "Hörbibliothek",
+  "audioHint": "Setz die Kopfhörer auf: Hier sind meine Hörbücher und Ratgeber.",
+  "listenBtn": "🎧 Anhören",
+  "readBtn": "📖 Lesen",
+  "secFree": "Kostenlos lesen",
+  "freeHint": "Diese Bücher kannst du hier kostenlos lesen.",
+  "linkSoon": "Link folgt bald.",
   "buy": "🛒 Kaufen",
   "chooseStore": "Amazon-Shop welches Landes?",
   "skip": "Überspringen ⏭",
@@ -106,6 +113,13 @@ export const MORE_TEXTS = {
   "stageText": "Hier werden meine Stand-up-Shows zu sehen sein."
  },
  "es": {
+  "audio": "Audioteca",
+  "audioHint": "Ponte los auriculares: aquí están mis audiolibros y guías.",
+  "listenBtn": "🎧 Escuchar",
+  "readBtn": "📖 Leer",
+  "secFree": "Leer gratis",
+  "freeHint": "Aquí puedes leer estos libros gratis.",
+  "linkSoon": "Enlace próximamente.",
   "buy": "🛒 Comprar",
   "chooseStore": "¿Tienda de Amazon de qué país?",
   "skip": "Saltar ⏭",
@@ -211,6 +225,13 @@ export const MORE_TEXTS = {
   "stageText": "Aquí estarán mis espectáculos de stand-up."
  },
  "fr": {
+  "audio": "Audiothèque",
+  "audioHint": "Mettez le casque : mes livres audio et mes guides sont ici.",
+  "listenBtn": "🎧 Écouter",
+  "readBtn": "📖 Lire",
+  "secFree": "Lire gratuitement",
+  "freeHint": "Vous pouvez lire ces livres ici gratuitement.",
+  "linkSoon": "Lien bientôt disponible.",
   "buy": "🛒 Acheter",
   "chooseStore": "Boutique Amazon de quel pays ?",
   "skip": "Passer ⏭",
@@ -316,6 +337,13 @@ export const MORE_TEXTS = {
   "stageText": "Mes spectacles de stand-up seront ici."
  },
  "it": {
+  "audio": "Audioteca",
+  "audioHint": "Indossa le cuffie: qui ci sono i miei audiolibri e le mie guide.",
+  "listenBtn": "🎧 Ascolta",
+  "readBtn": "📖 Leggi",
+  "secFree": "Leggi gratis",
+  "freeHint": "Qui puoi leggere questi libri gratis.",
+  "linkSoon": "Link in arrivo.",
   "buy": "🛒 Acquista",
   "chooseStore": "Negozio Amazon di quale paese?",
   "skip": "Salta ⏭",
@@ -421,6 +449,13 @@ export const MORE_TEXTS = {
   "stageText": "Qui ci saranno i miei spettacoli di stand-up."
  },
  "nl": {
+  "audio": "Luisterbibliotheek",
+  "audioHint": "Zet de koptelefoon op: hier staan mijn luisterboeken en gidsen.",
+  "listenBtn": "🎧 Luisteren",
+  "readBtn": "📖 Lezen",
+  "secFree": "Gratis lezen",
+  "freeHint": "Deze boeken kun je hier gratis lezen.",
+  "linkSoon": "Link volgt binnenkort.",
   "buy": "🛒 Kopen",
   "chooseStore": "Amazon-winkel van welk land?",
   "skip": "Overslaan ⏭",

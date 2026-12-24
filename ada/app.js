@@ -8,7 +8,7 @@ const navL = (navigator.languages || [navigator.language || 'en']).map(x => Stri
 const LANG = OK.includes(savedLang) ? savedLang : (navL || 'en');
 document.documentElement.lang = LANG;
 import { MORE_TEXTS, GAME_TEXTS } from './lang.js';
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, FREE_READS } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const deep = (b, o) => { const r = { ...b }; for (const k in (o || {})) r[k] = (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) ? deep(b[k] || {}, o[k]) : o[k]; return r; };
 const S = fillBrand(deep(TEXTS.en, TEXTS[LANG] || MORE_TEXTS[LANG]));
@@ -446,6 +446,30 @@ const school = {};
   hills.forEach(h => { if (Math.hypot(h.position.x - p.x, h.position.z - p.z) < h.userData.r + 6) h.visible = false; });
   window.__book = { g, pops };
 }
+{ // audio library: a digital listening desk with a monitor and headphones
+  const g = new THREE.Group(); g.position.copy(SV(4.8, 4.2));
+  const wood = mat('#a86b3c');
+  const desk = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.12, 1.1), wood); desk.position.y = 0.95; g.add(desk);
+  for (const x of [-1.05, 1.05]) for (const z of [-0.45, 0.45]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.95, 0.1), wood); l.position.set(x, 0.47, z); g.add(l); }
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 300; const cx = cv.getContext('2d');
+  cx.fillStyle = '#16324f'; cx.fillRect(0, 0, 512, 300); cx.fillStyle = '#7fd3ef'; for (let i = 0; i < 22; i++) { const h = 20 + Math.abs(Math.sin(i * 1.7)) * 90; cx.fillRect(40 + i * 20, 210 - h, 12, h); }
+  cx.fillStyle = '#fff8ee'; cx.font = 'bold 46px system-ui, sans-serif'; cx.textAlign = 'center'; cx.fillText('🎧 Audio Books', 256, 268);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const mon = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.95, 0.08), mat('#2b2b33')); mon.position.set(0, 1.75, -0.25); g.add(mon);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 0.82), new THREE.MeshBasicMaterial({ map: tex })); scr.position.set(0, 1.75, -0.205); g.add(scr);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 8), mat('#2b2b33')); st.position.set(0, 1.15, -0.28); g.add(st);
+  // headphones
+  const hp = new THREE.Group(); hp.position.set(0.75, 1.13, 0.2); hp.rotation.x = -Math.PI / 2;
+  const band = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.03, 8, 20, Math.PI), mat('#e0608f')); hp.add(band);
+  for (const x of [-0.22, 0.22]) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.08, 14), mat('#2b2b33')); cup.rotation.z = Math.PI / 2; cup.position.set(x, -0.02, 0); hp.add(cup); }
+  g.add(hp);
+  const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.1, 14), mat('#e0608f')); stool.position.set(0, 0.6, 0.9); g.add(stool);
+  const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.6, 8), wood); sl.position.set(0, 0.3, 0.9); g.add(sl);
+  // little awning
+  const aw = new THREE.Mesh(new THREE.BoxGeometry(2.8, 0.1, 1.6), mat('#4a8fd6')); aw.position.y = 2.7; g.add(aw);
+  for (const x of [-1.3, 1.3]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.7, 6), wood); p.position.set(x, 1.35, -0.6); g.add(p); }
+  faceCentre(g); add(g); school.audio = g;
+}
 // village destinations for the open car
 const houses = [];
 function addDest(obj, key, n, e, c, open) {
@@ -460,6 +484,7 @@ addDest(school.college, 'college', S.college, '🎓', '#a32638', () => openColle
 addDest(window.__book.g, 'kids', S.kidsCorner, '📖', '#8a5a9e', () => openKids());
 addDest(school.apps, 'apps', S.eduApps, '💡', '#8a5a9e', () => openApps());
 addDest(school.garden, 'garden', S.garden, '🌸', '#7cc562', () => openGarden());
+addDest(school.audio, 'audio', S.audio, '🎧', '#4a8fd6', () => openAudio());
 // ---------- crystal dome (honeycomb / Goldberg sphere) ----------
 const vitP = track.getPointAt(stopBy('vitrin').t);
 const domeC = outward(vitP).multiplyScalar(5); domeC.y = TOP - 0.6;
@@ -1149,8 +1174,8 @@ function renderBooks(secs, anims) {
 }
 const FIREPLACE = () => `<div class="hearth" role="img" aria-label="${esc(S.fireplace)}"><div class="mantel"></div><div class="firebox"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="log"></span></div><span class="hcap" aria-hidden="true">${esc(S.fireplace)}</span></div>`;
 function openCollege() {
-  openPanel({ title: '🎓 ' + S.college, hint: S.collegeHint, tabs: [S.tabAcademy, S.secAdult, S.secSci], note: S.sample,
-    render: (i, el) => { if (i === 0) { el.innerHTML = `<p class="prose">${esc(S.academy)}</p>`; return; } renderBooks(['', 'adult', 'sci'], ['', 'pop', 'drawer'])(i, el); el.insertAdjacentHTML('afterbegin', FIREPLACE()); },
+  openPanel({ title: '🎓 ' + S.college, hint: S.collegeHint, tabs: [S.tabAcademy, S.secAdult, S.secFree, S.secSci], note: S.sample,
+    render: (i, el) => { if (i === 0) { el.innerHTML = `<p class="prose">${esc(S.academy)}</p>`; return; } if (i === 2) { el.innerHTML = `<p class="prose">${esc(S.freeHint)}</p>` + mediaList(FREE_READS, 'read'); el.insertAdjacentHTML('afterbegin', FIREPLACE()); return; } if (i === 3) i = 2; renderBooks(['', 'adult', 'sci'], ['', 'pop', 'drawer'])(i, el); el.insertAdjacentHTML('afterbegin', FIREPLACE()); },
     back: backToVillageBtn() });
 }
 function openKids() {
@@ -1162,6 +1187,18 @@ function openApps() {
     el.innerHTML = '<ul class="items">' + EDU_APPS.map(x => `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
       ${x.link ? `<div class="acts"><a class="btn pri sm" href="${esc(x.link)}" target="_blank" rel="noopener">${S.open}</a></div>` : `<span class="tag paid">${S.soonShort}</span>`}</div></li>`).join('') + '</ul>';
   } });
+}
+function mediaList(list, kind) {
+  if (!list.length) return `<p class="prose">${esc(S.emptySection)}</p>`;
+  return '<ul class="items">' + list.map(x => { const a = [];
+    if (x.listen) a.push(`<a class="btn pri sm" href="${esc(x.listen)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + S.listenBtn)}">${S.listenBtn}</a>`);
+    if (x.pdf) a.push(`<a class="btn ${x.listen ? 'sec' : 'pri'} sm" href="${esc(x.pdf)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + (kind === 'read' ? S.readBtn : 'PDF'))}">${kind === 'read' ? S.readBtn : '📄 PDF'}</a>`);
+    if (!a.length) a.push(`<span class="tag paid">${esc(S.linkSoon)}</span>`);
+    return `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}${x.src ? ' · ' + esc(x.src) : ''}</p><div class="acts">${a.join('')}</div></div></li>`; }).join('') + '</ul>';
+}
+function openAudio() {
+  chime();
+  openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = mediaList(AUDIOBOOKS, 'listen'); } });
 }
 function openGarden() {
   openPanel({ title: '🌸 ' + S.garden, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<p class="prose">${esc(S.gardenText)}</p><span class="tag paid">${S.soonShort}</span>`; } });

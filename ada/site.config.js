@@ -29,7 +29,7 @@ export const TEXTS = {
     gardenText: 'Dokunarak, dinleyerek ve koklayarak gezilen bir bahçe: engelli çocuklar, gençler ve yaşlılar için hazırladığım çalışmalar burada olacak. Herkes girebilir, herkes gezebilir.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'Kütüphanenin şöminesi çıtır çıtır yanıyor',
     stageHint: 'Sahneye hoş geldiniz: geçmiş gösterilerim ve videolarım.', tabShows: 'Geçmiş Gösteriler', tabVideos: 'Videolar', ytTitle: 'YouTube kanalımdaki videolar',
-    buy: '🛒 Satın al', chooseStore: 'Hangi ülkenin Amazon mağazası?', ticket: 'Bilet Gişesi', boardL: 'Çocuk & Aile', boardR: 'Gençler & Yetişkinler', backPark: '⟵ Panoya dön',
+    audio: 'Sesli Kütüphane', audioHint: 'Kulaklığı tak: sesli kitaplarım ve rehberlerim burada.', listenBtn: '🎧 Dinle', readBtn: '📖 Oku', secFree: 'Ücretsiz Oku', freeHint: 'Bu kitapları burada ücretsiz okuyabilirsin.', linkSoon: 'Bağlantı yakında eklenecek.', buy: '🛒 Satın al', chooseStore: 'Hangi ülkenin Amazon mağazası?', ticket: 'Bilet Gişesi', boardL: 'Çocuk & Aile', boardR: 'Gençler & Yetişkinler', backPark: '⟵ Panoya dön',
     cats: { art: 'Sanat & Boyama', sim: 'Simülasyon & Bakım', adv: 'Macera & Gizem', puzzle: 'Bulmaca & Beceri' }, ageTag: '{a} yaş ve üzeri', gamesCount: '{n} oyun',
     stripTitle: 'Oyunlar',
     play: '▶ Oyna', backVillage: '⟵ Köye dön', backStation: '🏠 İstasyona dön',
@@ -74,7 +74,7 @@ export const TEXTS = {
     gardenText: 'A garden to explore by touch, sound and scent: my work for disabled children, young people and older adults will live here. Everyone is welcome.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'The library fire is crackling',
     stageHint: 'Welcome to the stage: my past shows and my videos.', tabShows: 'Past Shows', tabVideos: 'Videos', ytTitle: 'Videos from my YouTube channel',
-    buy: '🛒 Buy', chooseStore: 'Which country’s Amazon store?', ticket: 'Ticket Booth', boardL: 'Children & Family', boardR: 'Teens & Adults', backPark: '⟵ Back to the board',
+    audio: 'Audio Library', audioHint: 'Put on the headphones: my audiobooks and guides are here.', listenBtn: '🎧 Listen', readBtn: '📖 Read', secFree: 'Read for Free', freeHint: 'You can read these books here for free.', linkSoon: 'Link coming soon.', buy: '🛒 Buy', chooseStore: 'Which country’s Amazon store?', ticket: 'Ticket Booth', boardL: 'Children & Family', boardR: 'Teens & Adults', backPark: '⟵ Back to the board',
     cats: { art: 'Art & Painting', sim: 'Simulation & Care', adv: 'Adventure & Mystery', puzzle: 'Puzzle & Skill' }, ageTag: 'Ages {a}', gamesCount: '{n} games',
     stripTitle: 'Games',
     play: '▶ Play', backVillage: '⟵ Back to village', backStation: '🏠 Back to station',
@@ -148,6 +148,13 @@ export const GAMES_ADDRESS = '/games/';
 export const AMAZON_AUTHOR = 'https://www.amazon.com/Ozden-Oz-Uslu/e/B0H3249H7G';
 // Amazon mağazaları (ülke kodu, alan adı). Yeni ülke eklemek için bir satır yeter.
 export const AMAZON_STORES = [['US','amazon.com'],['GB','amazon.co.uk'],['DE','amazon.de'],['FR','amazon.fr'],['ES','amazon.es'],['IT','amazon.it'],['NL','amazon.nl'],['CA','amazon.ca'],['AU','amazon.com.au'],['JP','amazon.co.jp']];
+// SESLİ KÜTÜPHANE (dijital dinleme köşesi): listen = sesli kitap bağlantısı, pdf = PDF bağlantısı.
+export const AUDIOBOOKS = [
+  { n: 'Engelli Kişilerle İletişim Rehberi', e: '🤝', c: '#4a8fd6', listen: '', pdf: '', src: 'GETEM',
+    tr: 'Engelli kişilerle doğru iletişim için rehberim. Sesli ve PDF olarak GETEM’de.', en: 'My guide to communicating well with disabled people (in Turkish). Audio and PDF at GETEM.' }
+];
+// ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
+export const FREE_READS = [];
 export const BOOKS = [
   // ÇOCUK KİTAPLARI (sec: 'kids')
   { sec: 'kids', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
