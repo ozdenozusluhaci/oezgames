@@ -22,7 +22,7 @@ export const TEXTS = {
     board: 'Kalkışlar', platform: 'Peron', tour: 'Ada Turu',
     next: 'Sıradaki durak: {s}', arrived: '{s} durağına hoş geldiniz.',
     welcome: '{brand} istasyonuna hoş geldiniz. Kalkış tablosundan gitmek istediğiniz yeri seçin.',
-    village: 'Lunapark', library: 'Eğitim & Kültür', stage: 'Sahne', atelier: 'Atölye', station: 'İstasyon',
+    village: 'Lunapark', library: 'Eğitim & Kültür', stage: 'Sahne', atelier: "Özden's Studio", station: 'İstasyon',
     carHint: 'Bilet gişesine geldiniz. Soldaki pano çocuklar ve aileler için, sağdaki gençler ve yetişkinler için.',
     schoolHint: 'Eğitim ve Kültür Köyü. Köy arabasına geçtiniz: bir bina seçin, araba sizi kapısına götürsün.', stripSchool: 'Eğitim ve Kültür Köyü · bir yer seçin',
     college: 'Akademi & Kütüphane', collegeHint: 'Kolej binasındasınız: seminerlerim, kitaplarım ve bilimsel yayınlarım burada.', kidsCorner: 'Çocuk Köşesi', eduApps: 'Eğitim Uygulamaları', appsHint: 'Eğitim için hazırladığım uygulamalar.', garden: 'Duyu Bahçesi', open: '▶ Aç',
@@ -48,7 +48,10 @@ export const TEXTS = {
     sample: 'Ücretsiz PDF\'ler ve bilimsel yayınlar yakında eklenecek.',
     emptySection: 'Bu bölüm yakında dolacak.',
     store: 'Mağazada', soonShort: 'Yakında', close: 'Kapat', back: '⟵ Geri',
-    tabStory: 'Hikâyem', tabAcademy: 'Akademi', tabMail: 'Mektup Kutusu',
+    tabStory: 'Hikâyem', tabAcademy: 'Akademi', tabMail: 'Mektup Kutusu', tabMaking: 'Nasıl Üretiyorum', tabLinks: 'Bağlantılar', tabContact: 'İletişim',
+    studioHint: 'Atölyeme hoş geldiniz. Her köşe bir bölüm: şövale hikâyem, tezgâh nasıl ürettiğim, daktilo Mektup Kutusu, mantar pano bağlantılar, telefon iletişim.',
+    making: 'Oyunlarımı ve uygulamalarımı yapay zekâyla birlikte tasarlıyorum. Her oyunu baştan herkes için düşünüyorum: ekran okuyucuyla oynanabilmesi, sade dili ve sakin tasarımı benim için bir süs değil, temel kural. Psikolojide öğrendiklerimi oyun tasarımına taşıyorum.',
+    contactText: 'İş birliği, eğitim talebi, röportaj ya da sadece bir merhaba için bana yazabilirsiniz.',
     story: 'Psikoloğum; 2001\'den beri Yeditepe Üniversitesi\'ndeyim ve 2002\'den beri ders veriyorum. 2005\'ten bu yana kitap yazıyorum, stand-up gösterileri yapıyorum ve yapay zekâyla oyunlar tasarlıyorum. Bu adadaki her şey, herkesin aynı keyifle gezebilmesi için yapıldı.',
     academy: 'Seminerler ve eğitimler: Engeller ve Ayrımcılıkla Mücadele, iletişim, liderlik, verimlilik ve lider akademisyen / lider öğretmen eğitimleri. Kurumunuz için eğitim talebini Mektup Kutusu\'ndan iletebilirsiniz.',
     mailIntro: 'Bir mesaj, öneri ya da eğitim talebi bırakın; doğrudan bana ulaşır.',
@@ -62,7 +65,7 @@ export const TEXTS = {
     board: 'Departures', platform: 'Platform', tour: 'Island Tour',
     next: 'Next stop: {s}', arrived: 'Welcome to {s}.',
     welcome: 'Welcome to {brand} station. Choose where to go on the departure board.',
-    village: 'Funfair', library: 'Learning & Culture', stage: 'Stage', atelier: 'Atelier', station: 'Station',
+    village: 'Funfair', library: 'Learning & Culture', stage: 'Stage', atelier: "Özden's Studio", station: 'Station',
     carHint: 'You are at the ticket booth. The left board is for children and families, the right one for teens and adults.',
     schoolHint: 'Learning & Culture Village. You are in the village car: pick a place and the car takes you to its door.', stripSchool: 'Learning & Culture Village · pick a place',
     college: 'Academy & Library', collegeHint: 'You are at the college: my seminars, books and research papers live here.', kidsCorner: "Children's Corner", eduApps: 'Learning Apps', appsHint: 'Apps I made for learning.', garden: 'Sensory Garden', open: '▶ Open',
@@ -88,7 +91,10 @@ export const TEXTS = {
     sample: 'Free PDFs and research papers are coming soon.',
     emptySection: 'This section is coming soon.',
     store: 'In the store', soonShort: 'Soon', close: 'Close', back: '⟵ Back',
-    tabStory: 'My story', tabAcademy: 'Academy', tabMail: 'Mailbox',
+    tabStory: 'My story', tabAcademy: 'Academy', tabMail: 'Mailbox', tabMaking: 'How I make things', tabLinks: 'Links', tabContact: 'Contact',
+    studioHint: 'Welcome to my studio. Each corner is a section: the easel is my story, the workbench how I make things, the typewriter the Mailbox, the corkboard my links and the telephone how to reach me.',
+    making: 'I design my games and apps together with AI. I plan every game for everyone from the start: being playable with a screen reader, plain language and a calm design are not extras for me but the ground rules. I bring what I learned in psychology into game design.',
+    contactText: 'Write to me about a collaboration, a training request, an interview or just to say hello.',
     story: 'I am a psychologist at Yeditepe University since 2001 and have taught there since 2002. I have written books since 2005, perform stand-up, and design games with AI. Everything on this island is made so that everyone can explore it with the same joy.',
     academy: 'Seminars and trainings: combating barriers and discrimination, communication, leadership, productivity, and leader-academic / leader-teacher programmes. Request a training for your organisation through the Mailbox.',
     mailIntro: 'Leave a message, an idea or a training request; it comes straight to me.',
@@ -171,4 +177,12 @@ export const EDU_APPS = [
   { n: 'Little Skipper', e: '⛵', c: '#7fd3ef', tr: 'Çocuklara Optimist ile yelkeni, rüzgârı ve kıyıyı öğreten oyun.', en: 'A game that teaches children Optimist sailing, wind and coastlines.' },
   { n: 'Özel Eğitim Uygulaması', e: '🧩', c: '#ffd25e', tr: 'Otizmli ve çoklu engelli çocuklar için renkler, sayılar, giysiler ve meslekler.', en: 'Colours, numbers, clothes and jobs for autistic and multi-disabled children.' },
   { n: 'Senior Öz', e: '🌳', c: '#8fd16f', tr: 'Yaşlılar için çok dilli, kolay kullanılan bir uygulama.', en: 'An easy, multilingual app for older adults.' }
+];
+
+// ---- 5. BAĞLANTILAR (Özden's Studio · mantar pano) ----
+// url boşsa "Yakında" görünür
+export const SOCIAL = [
+  { n: 'YouTube', e: '▶️', c: '#ff5a5a', url: '' },
+  { n: 'Instagram', e: '📷', c: '#c49bff', url: '' },
+  { n: 'LinkedIn', e: '💼', c: '#6fa8dc', url: '' }
 ];

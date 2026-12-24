@@ -3,7 +3,7 @@ import * as THREE from './three.module.min.js';
 // ---------- language ----------
 const LANG = (navigator.language || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
 document.documentElement.lang = LANG;
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const S = fillBrand(TEXTS[LANG] || TEXTS.en);
 const fmt = (s, o) => s.replace(/\{(\w+)\}/g, (_, k) => o[k]);
@@ -551,11 +551,117 @@ function placeCapsule(t) { const p = spur.getPointAt(t), tg = spur.getTangentAt(
   const cap = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1, 10), mat('#2b2018')); cap.position.y = 9.4; g.add(cap);
   g.position.copy(lp); add(g);
 }
+// ---------- Özden's Studio: a cosy craft workshop (dollhouse: front wall and roof open when we go in) ----------
+const studio = {};
+{
+  const ap = track.getPointAt(stopBy('atelier').t), an = outward(ap);
+  const g = new THREE.Group(); g.position.copy(ap).addScaledVector(an, -8.5).setY(TOP); g.lookAt(ap.x, TOP, ap.z);
+  const wood = mat('#c98f5a'), wood2 = mat('#a86b3c'), plaster = mat('#fff1dc'), warm = new THREE.MeshStandardMaterial({ color: '#fff2b8', emissive: '#ffcf6a', emissiveIntensity: 0.55 });
+  const W = 8, D = 5.6, H = 3.2;
+  const floor = new THREE.Mesh(new THREE.BoxGeometry(W, 0.15, D), wood); floor.position.y = 0.08; g.add(floor);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(W, H, 0.2), plaster); back.position.set(0, H / 2, -D / 2); g.add(back);
+  for (const sg of [-1, 1]) { const sw = new THREE.Mesh(new THREE.BoxGeometry(0.2, H, D), plaster); sw.position.set(sg * W / 2, H / 2, 0); g.add(sw); }
+  // front wall with door and windows (hidden when we step inside)
+  const front = new THREE.Group(); g.add(front);
+  const fw = (x, w, y, h) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.2), plaster); m.position.set(x, y, D / 2); front.add(m); };
+  fw(-3.4, 1.2, H / 2, H); fw(3.4, 1.2, H / 2, H); fw(-1.55, 1.1, H / 2, H); fw(1.55, 1.1, H / 2, H);
+  fw(-2.4, 0.9, 0.45, 0.9); fw(2.4, 0.9, 0.45, 0.9); fw(-2.4, 0.9, H - 0.3, 0.6); fw(2.4, 0.9, H - 0.3, 0.6); fw(0, 2.0, H - 0.35, 0.7);
+  for (const x of [-2.4, 2.4]) { const wnd = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.4), warm); wnd.position.set(x, 1.6, D / 2 + 0.11); front.add(wnd); }
+  const door = new THREE.Mesh(new THREE.BoxGeometry(1.0, 2.2, 0.12), mat('#d8402f')); door.position.set(0, 1.1, D / 2 + 0.05); front.add(door);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.06, 8, 6), mat('#ffd25e')); knob.position.set(0.35, 1.1, D / 2 + 0.14); front.add(knob);
+  // roof + chimney
+  const roof = new THREE.Group(); g.add(roof);
+  for (const sg of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.18, D / 2 + 0.9), mat('#8a4b2a')); r.position.set(0, H + 0.75, sg * (D / 4 + 0.15)); r.rotation.x = sg * 0.55; roof.add(r); }
+  const chim = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.4, 0.6), mat('#b5654a')); chim.position.set(2.6, H + 1.3, -0.9); roof.add(chim);
+  const lab = labelSprite("🛠 Özden's Studio", { bg: '#8a4b2a', fg: '#fff8ee', size: 58, scale: 1.0 });
+  // interior corners
+  const corner = (x, z) => new THREE.Vector3(x, 0, z);
+  studio.corners = { story: corner(-2.6, -1.7), making: corner(2.5, -1.9), mail: corner(-2.7, 1.0), links: corner(0, -2.4), contact: corner(2.8, 1.0) };
+  { // easel with a painted canvas (My story)
+    const e = new THREE.Group(); e.position.set(-2.6, 0.15, -1.7); e.rotation.y = 0.5;
+    for (const x of [-0.35, 0.35]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.9, 0.06), wood2); l.position.set(x, 0.95, 0); l.rotation.z = -x * 0.25; e.add(l); }
+    const c = document.createElement('canvas'); c.width = 256; c.height = 200; const x = c.getContext('2d');
+    const gr = x.createLinearGradient(0, 0, 0, 200); gr.addColorStop(0, '#ffd9a8'); gr.addColorStop(1, '#7fd3ef'); x.fillStyle = gr; x.fillRect(0, 0, 256, 200);
+    x.fillStyle = '#5bb34e'; x.beginPath(); x.ellipse(128, 200, 150, 60, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#d8402f'; x.fillRect(150, 110, 40, 30); x.fillStyle = '#ffd25e'; x.beginPath(); x.arc(70, 60, 26, 0, 7); x.fill();
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const cv = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.8, 0.05), [wood2, wood2, wood2, wood2, new THREE.MeshStandardMaterial({ map: tx }), wood2]); cv.position.set(0, 1.45, 0.06); e.add(cv);
+    g.add(e);
+  }
+  { // workbench with tools and a half-built wooden toy train (How I make things)
+    const b = new THREE.Group(); b.position.set(2.5, 0.15, -1.9);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.12, 0.9), wood2); top.position.y = 0.9; b.add(top);
+    for (const x of [-1, 1]) for (const z of [-0.38, 0.38]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.9, 0.1), wood2); l.position.set(x, 0.45, z); b.add(l); }
+    const loco = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.25), mat('#e0b07a')); loco.position.set(-0.5, 1.12, 0); b.add(loco);
+    const boiler = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.35, 10), mat('#e0b07a')); boiler.rotation.z = Math.PI / 2; boiler.position.set(-0.35, 1.3, 0); b.add(boiler);
+    const saw = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.02, 0.15), mat('#c9ced6', { metalness: 0.6, roughness: 0.3 })); saw.position.set(0.5, 0.98, 0.1); b.add(saw);
+    const hammer = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.05, 0.05), wood); hammer.position.set(0.5, 0.98, -0.2); b.add(hammer);
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.08, 0.3), wood2); shelf.position.set(0, 2.1, -0.32); b.add(shelf);
+    const radio = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.34, 0.24), mat('#8a5a2a')); radio.position.set(-0.6, 2.32, -0.32); b.add(radio);
+    const grill = new THREE.Mesh(new THREE.CircleGeometry(0.11, 12), mat('#f0dcc0')); grill.position.set(-0.68, 2.33, -0.19); b.add(grill);
+    g.add(b);
+  }
+  { // writing desk with typewriter and letters (Mailbox)
+    const d = new THREE.Group(); d.position.set(-2.7, 0.15, 1.0); d.rotation.y = Math.PI / 2;
+    const top = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.1, 0.9), wood); top.position.y = 0.8; d.add(top);
+    for (const x of [-0.8, 0.8]) for (const z of [-0.38, 0.38]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.8, 0.08), wood2); l.position.set(x, 0.4, z); d.add(l); }
+    const tw = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.2, 0.45), mat('#2b2523')); tw.position.set(0, 0.95, 0); d.add(tw);
+    const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.4), mat('#fffdf6', { side: THREE.DoubleSide })); paper.position.set(0, 1.2, -0.15); paper.rotation.x = -0.3; d.add(paper);
+    for (let i = 0; i < 3; i++) { const env = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.02, 0.2), mat(['#fff8ee', '#ffd0e1', '#cfe8ff'][i])); env.position.set(0.6, 0.87 + i * 0.02, 0.15); env.rotation.y = i * 0.3; d.add(env); }
+    g.add(d);
+  }
+  { // corkboard with pinned cards (Links)
+    const c = document.createElement('canvas'); c.width = 384; c.height = 256; const x = c.getContext('2d');
+    x.fillStyle = '#c69c6d'; x.fillRect(0, 0, 384, 256);
+    [['YouTube', '#ff5a5a', 20, 30], ['Instagram', '#c49bff', 200, 24], ['LinkedIn', '#6fa8dc', 40, 140], ['Press', '#ffd25e', 210, 140]].forEach(([t, col, px, py], i) => {
+      x.save(); x.translate(px + 75, py + 45); x.rotate((i % 2 ? 1 : -1) * 0.06); x.fillStyle = '#fffdf6'; x.fillRect(-75, -45, 150, 90); x.fillStyle = col; x.fillRect(-75, -45, 150, 18);
+      x.fillStyle = '#2b2018'; x.font = '700 26px system-ui'; x.textAlign = 'center'; x.fillText(t, 0, 20); x.fillStyle = '#d8402f'; x.beginPath(); x.arc(0, -52, 7, 0, 7); x.fill(); x.restore(); });
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const b = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.33, 0.06), [wood2, wood2, wood2, wood2, new THREE.MeshStandardMaterial({ map: tx }), wood2]); b.position.set(-0.2, 1.9, -D / 2 + 0.14); g.add(b);
+  }
+  { // little table with a rotary phone (Contact)
+    const t = new THREE.Group(); t.position.set(2.8, 0.15, 1.0);
+    const top = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.06, 16), wood); top.position.y = 0.75; t.add(top);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.1, 0.75, 8), wood2); leg.position.y = 0.37; t.add(leg);
+    const ph = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.32), mat('#d8402f')); ph.position.y = 0.88; t.add(ph);
+    const dial = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.03, 14), mat('#fff8ee')); dial.position.set(0, 0.98, 0.04); t.add(dial);
+    const hs = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.36, 4, 8), mat('#d8402f')); hs.rotation.z = Math.PI / 2; hs.position.set(0, 1.04, -0.09); t.add(hs);
+    g.add(t);
+  }
+  { // nods to Özden's work: sewing machine, flow paintings, a stand-up poster
+    const sm = new THREE.Group(); sm.position.set(-3.4, 0.15, -0.5);
+    const st = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.75, 0.6), wood2); st.position.y = 0.38; sm.add(st);
+    const mch = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.3, 0.2), mat('#2b2523')); mch.position.set(0, 0.9, 0); sm.add(mch);
+    const fab = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.04, 0.4), mat('#ff9fc4')); fab.position.set(0.05, 0.77, 0.15); sm.add(fab); g.add(sm);
+    [['#7fd3ef', '#ff9fc4'], ['#ffd25e', '#c49bff'], ['#8fd16f', '#ff9a6b']].forEach(([a, b], i) => {
+      const c = document.createElement('canvas'); c.width = 128; c.height = 128; const x = c.getContext('2d'); x.fillStyle = a; x.fillRect(0, 0, 128, 128);
+      for (let k = 0; k < 7; k++) { x.strokeStyle = k % 2 ? b : '#fff8ee'; x.lineWidth = 10; x.beginPath(); x.arc(64 + Math.sin(k + i) * 20, 64, 15 + k * 9, 0.3 * k, 0.3 * k + 4.5); x.stroke(); }
+      const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+      const pnt = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7), new THREE.MeshStandardMaterial({ map: tx })); pnt.position.set(W / 2 - 0.12, 1.6 + (i === 1 ? 0.5 : 0), -1.2 + i * 0.9); pnt.rotation.y = -Math.PI / 2; g.add(pnt); });
+    const c = document.createElement('canvas'); c.width = 160; c.height = 220; const x = c.getContext('2d'); x.fillStyle = '#2e3a63'; x.fillRect(0, 0, 160, 220); x.fillStyle = '#ffd25e'; x.font = '800 22px system-ui'; x.textAlign = 'center';
+    x.fillText('Mükemmel', 80, 70); x.fillText('Babandır!', 80, 98); x.font = '600 14px system-ui'; x.fillStyle = '#fff'; x.fillText('Stand-up', 80, 140); x.fillText('Özden Öz Uslu', 80, 165);
+    const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
+    const po = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.96), new THREE.MeshStandardMaterial({ map: tx })); po.position.set(-W / 2 + 0.12, 1.9, 1.3); po.rotation.y = Math.PI / 2; g.add(po);
+  }
+  const light = new THREE.PointLight('#ffd9a0', 6, 9, 1.6); light.position.set(0, 2.7, 0); g.add(light);
+  const lampS = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), warm); lampS.position.copy(light.position); g.add(lampS);
+  { // yard: red mailbox, logs, outdoor easel, flower pots
+    const mb = new THREE.Group(); mb.position.set(1.6, 0, D / 2 + 1.0);
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.1, 1.0, 0.1), wood2); post.position.y = 0.5; mb.add(post);
+    const box = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.35, 0.55), mat('#d8402f')); box.position.y = 1.15; mb.add(box);
+    const flag = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.25, 0.1), mat('#ffd25e')); flag.position.set(0.22, 1.3, 0.1); mb.add(flag); g.add(mb);
+    for (let i = 0; i < 5; i++) { const lg = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.1, 10), wood2); lg.rotation.z = Math.PI / 2; lg.position.set(-3.0 + (i % 3) * 0.05, 0.2 + Math.floor(i / 3) * 0.33, D / 2 + 1.2 + (i % 3) * 0.36 - (i >= 3 ? 0.18 : 0)); g.add(lg); }
+    for (const [x, c] of [[-1.3, '#ff9fc4'], [-0.9, '#ffd25e'], [0.9, '#c49bff']]) { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.13, 0.3, 10), mat('#c8643c')); pot.position.set(x, 0.15, D / 2 + 0.45); g.add(pot); const fl = new THREE.Mesh(new THREE.IcosahedronGeometry(0.2, 0), mat(c)); fl.position.set(x, 0.45, D / 2 + 0.45); g.add(fl); }
+  }
+  add(g); lab.position.copy(g.localToWorld(new THREE.Vector3(0, H + 2.6, 0))); scene.add(lab);
+  studio.g = g; studio.front = front; studio.roof = roof; studio.D = D;
+  hills.forEach(h => { if (Math.hypot(h.position.x - g.position.x, h.position.z - g.position.z) < h.userData.r + 6) h.visible = false; });
+}
 // trees
 for (let i = 0; i < 160 && treeSpots.length < 60; i++) {
   const a = rnd() * Math.PI * 2, r = 4 + rnd() * (ISL - 6); const x = Math.cos(a) * r, z = Math.sin(a) * r;
   if (Math.hypot(x - VC.x, z - VC.z) < 12) continue;
   if (Math.hypot(x - VC2.x, z - VC2.z) < 10.5) continue;
+  if (Math.hypot(x - studio.g.position.x, z - studio.g.position.z) < 7) continue;
   if (Math.hypot(x - domeC.x, z - domeC.z) < DOME_R + 3) continue;
   if (window.__book && Math.hypot(x - window.__book.g.position.x, z - window.__book.g.position.z) < 8) continue;
   { let near = false; for (let k = 0; k <= 20; k++) { const q = spur.getPointAt(k / 20); if (Math.hypot(q.x - x, q.z - z) < 3) { near = true; break; } } if (near) continue; }
@@ -822,7 +928,7 @@ async function rideTo(k, { express = true } = {}) {
 }
 
 async function go(k) {
-  if (busy) return; busy = true; hideAll();
+  if (busy) return; busy = true; hideAll(); studioIn(false);
   if (k === 'tour') { await tour(); busy = false; return; }
   await rideTo(k);
   busy = false;
@@ -1016,14 +1122,26 @@ function showItem(it) {
 }
 
 // atelier
+function studioIn(open) { studio.front.visible = !open; studio.roof.visible = !open; noZoom = open; }
+function studioLook(key) {
+  const c = studio.corners[key] || new THREE.Vector3(0, 0, -1);
+  camGoalPos.copy(studio.g.localToWorld(new THREE.Vector3(c.x * 0.35, 2.7, studio.D / 2 + 1.2)));
+  camGoalLook.copy(studio.g.localToWorld(new THREE.Vector3(c.x, 1.1, c.z)));
+}
 function openAtelier() {
   camMode = 'free';
-  const p = track.getPointAt(stopBy('atelier').t), n = outward(p), tg = track.getTangentAt(stopBy('atelier').t);
-  camGoalPos.copy(p).addScaledVector(n, -7).addScaledVector(tg, -5).add(new THREE.Vector3(0, 8, 0));
-  camGoalLook.copy(p).addScaledVector(n, 7.5).add(new THREE.Vector3(0, 1, 0));
-  openPanel({ title: '🗼 ' + S.atelier, tabs: [S.tabStory, S.tabMail], render: (i, el) => {
+  // walk up to the red door first, then the front opens and we are inside
+  camGoalPos.copy(studio.g.localToWorld(new THREE.Vector3(0, 2.2, studio.D / 2 + 6)));
+  camGoalLook.copy(studio.g.localToWorld(new THREE.Vector3(0, 1.4, 0)));
+  setTimeout(() => { if (state === 'atelier') { studioIn(true); studioLook('story'); } }, reduce ? 0 : 1100);
+  const keys = ['story', 'making', 'mail', 'links', 'contact'];
+  openPanel({ title: "🛠 " + S.atelier, hint: S.studioHint, tabs: [S.tabStory, S.tabMaking, S.tabMail, S.tabLinks, S.tabContact], render: (i, el) => {
+    if (studio.front.visible === false) studioLook(keys[i]);
     if (i === 0) el.innerHTML = `<p class="prose">${esc(S.story)}</p>`;
-    if (i === 1) {
+    if (i === 1) el.innerHTML = `<p class="prose">${esc(S.making)}</p>`;
+    if (i === 3) el.innerHTML = '<ul class="items">' + SOCIAL.map(x => `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3>${x.url ? `<div class="acts"><a class="btn pri sm" href="${esc(x.url)}" target="_blank" rel="noopener">${S.open}</a></div>` : `<span class="tag paid">${S.soonShort}</span>`}</div></li>`).join('') + '</ul>';
+    if (i === 4) el.innerHTML = `<p class="prose">${esc(S.contactText)}</p><p class="prose"><a class="btn pri" href="mailto:${BRAND.email}">✉ ${BRAND.email}</a></p>`;
+    if (i === 2) {
       el.innerHTML = `<p class="prose">${esc(S.mailIntro)}</p><form id="mailForm" class="form" novalidate>
         <label for="fName">${S.fName}</label><input id="fName" name="name" autocomplete="name">
         <label for="fMail">${S.fMail}</label><input id="fMail" name="email" type="email" autocomplete="email">
@@ -1069,7 +1187,7 @@ $('tourOn').addEventListener('click', () => tourResolve && tourResolve('on'));
 async function goHome() {
   if (busy && !tourActive) return;
   tourActive = false; if (tourResolve) tourResolve('stop');
-  hideAll(); openCar.visible = false; capsule.visible = false; closeBook(); noZoom = false;
+  hideAll(); openCar.visible = false; capsule.visible = false; closeBook(); studioIn(false); noZoom = false;
   busy = true;
   if (trainT > 1e-4) await rideTo('station');
   busy = false; atStation();
