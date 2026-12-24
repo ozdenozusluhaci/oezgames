@@ -269,3 +269,5 @@ section > .head h2::after,.about h2::after,.island h2::after{content:"";display:
 footer{border-top:3px solid var(--gold)}
 .about > *{min-width:0}
 .about p,.about li,.method{overflow-wrap:break-word;hyphens:auto}
+
+.btn .ico{flex:0 0 auto;margin:-6px 0}
