@@ -1,3 +1,4 @@
+import '/icons/set/icons.js';
 import * as THREE from './three.module.min.js';
 
 // ---------- language ----------
@@ -34,7 +35,7 @@ const show = (id, on = true) => $(id).classList.toggle('hidden', !on);
 // ---------- three setup ----------
 const canvas = $('scene');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(pointer: coarse)').matches ? 1.6 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1354,7 +1355,7 @@ if (reduce) {
   show('introTitle', false); finishIntro();
 } else {
   // first visit: full 5 s glide through the clouds; return visits: a shorter 3 s descent from the cloud layer
-  const T0 = visited ? 0.38 : 0, DUR = visited ? 3.0 : 5.2;
+  const T0 = visited ? 0.45 : 0, DUR = visited ? 2.2 : 4.0;
   camPos.copy(introPath.getPointAt(T0)); camLook.copy(introLook0);
   run(DUR, (p) => {
     p = T0 + (1 - T0) * p;
@@ -1421,28 +1422,36 @@ requestAnimationFrame(tick);
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 window.__oez = { go, goHome, driveTo, state: () => state };
 
-/* VoiceOver süsleri okumasın: metindeki emoji ve süs okları aria-hidden olur (ör. 🏝️ "ıssız ada" diye okunmasın). */
+{ const bt = document.getElementById('boot'); if (bt) requestAnimationFrame(() => requestAnimationFrame(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 700); })); }
+
+/* Süs simgeleri: emoji yerine kendi çizimlerimiz (OEZ_ICONS); ekran okuyucu süsleri okumaz (ör. 🏝️ "ıssız ada" diye okunmasın). */
 (function () {
   var RE = /((?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|[⟵⟶◆★])(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}]|[\u{1F1E6}-\u{1F1FF}])*)/u;
   var REg = new RegExp(RE.source, 'gu');
   function fix(root) {
     var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), list = [], n;
     while ((n = w.nextNode())) {
-      var p = n.parentNode; if (!p || p.closest && (p.closest('[aria-hidden="true"]') || p.closest('script,style,svg,textarea,input,option,select,title'))) continue;
+      var p = n.parentNode; if (!p || !p.closest || p.closest('script,style,svg,textarea,input,option,select,title,[data-ei]')) continue;
       if (RE.test(n.nodeValue)) list.push(n);
     }
+    var IC = window.OEZ_ICONS || {};
     list.forEach(function (t) {
-      var frag = document.createDocumentFragment();
-      t.nodeValue.split(REg).forEach(function (part, i) {
+      var hidden = !!t.parentNode.closest('[aria-hidden="true"]');
+      var parts = t.nodeValue.split(REg), changed = false, frag = document.createDocumentFragment();
+      parts.forEach(function (part, i) {
         if (!part) return;
-        if (i % 2) { var s = document.createElement('span'); s.setAttribute('aria-hidden', 'true'); s.textContent = part; frag.appendChild(s); }
-        else frag.appendChild(document.createTextNode(part));
+        if (i % 2) {
+          var svg = IC[part.replace(/\uFE0F/g, '')];
+          if (hidden && !svg) { frag.appendChild(document.createTextNode(part)); return; }
+          var s = document.createElement('span'); s.setAttribute('data-ei', ''); if (!hidden) s.setAttribute('aria-hidden', 'true');
+          if (svg) { s.className = 'ei'; s.innerHTML = svg; } else s.textContent = part;
+          frag.appendChild(s); changed = true;
+        } else frag.appendChild(document.createTextNode(part));
       });
-      t.parentNode.replaceChild(frag, t);
+      if (changed) t.parentNode.replaceChild(frag, t);
     });
   }
-  var busy = false;
-  function run(nodes) { if (busy) return; busy = true; try { nodes.forEach(function (x) { if (x.nodeType === 1) fix(x); else if (x.nodeType === 3 && x.parentNode) fix(x.parentNode); }); } finally { busy = false; } }
+  function run(nodes) { nodes.forEach(function (x) { if (x.nodeType === 1) fix(x); else if (x.nodeType === 3 && x.parentNode) fix(x.parentNode); }); }
   function start() { run([document.body]); new MutationObserver(function (ms) { var a = []; ms.forEach(function (m) { if (m.type === 'characterData') a.push(m.target); else m.addedNodes.forEach(function (x) { a.push(x); }); }); run(a); }).observe(document.body, { childList: true, subtree: true, characterData: true }); }
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
