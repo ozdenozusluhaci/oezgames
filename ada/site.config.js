@@ -22,11 +22,12 @@ export const TEXTS = {
     board: 'Kalkışlar', platform: 'Peron', tour: 'Ada Turu',
     next: 'Sıradaki durak: {s}', arrived: '{s} durağına hoş geldiniz.',
     welcome: '{brand} istasyonuna hoş geldiniz. Kalkış tablosundan gitmek istediğiniz yeri seçin.',
-    village: 'Lunapark', library: 'Eğitim & Kültür', stage: 'Sahne', atelier: "Özden's Studio", station: 'İstasyon',
+    village: 'Lunapark', library: 'Eğitim & Kültür', stage: 'Sahne', atelier: 'Studio', station: 'İstasyon',
     carHint: 'Bilet gişesine geldiniz. Soldaki pano çocuklar ve aileler için, sağdaki gençler ve yetişkinler için.',
     schoolHint: 'Eğitim ve Kültür Köyü. Köy arabasına geçtiniz: bir bina seçin, araba sizi kapısına götürsün.', stripSchool: 'Eğitim ve Kültür Köyü · bir yer seçin',
     college: 'Akademi & Kütüphane', collegeHint: 'Kolej binasındasınız: seminerlerim, kitaplarım ve bilimsel yayınlarım burada.', kidsCorner: 'Çocuk Köşesi', eduApps: 'Eğitim Uygulamaları', appsHint: 'Eğitim için hazırladığım uygulamalar.', garden: 'Duyu Bahçesi', open: '▶ Aç',
     gardenText: 'Dokunarak, dinleyerek ve koklayarak gezilen bir bahçe: engelli çocuklar, gençler ve yaşlılar için hazırladığım çalışmalar burada olacak. Herkes girebilir, herkes gezebilir.',
+    hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'Kütüphanenin şöminesi çıtır çıtır yanıyor',
     ticket: 'Bilet Gişesi', boardL: 'Çocuk & Aile', boardR: 'Gençler & Yetişkinler', backPark: '⟵ Panoya dön',
     cats: { art: 'Sanat & Boyama', sim: 'Simülasyon & Bakım', adv: 'Macera & Gizem', puzzle: 'Bulmaca & Beceri' }, ageTag: '{a} yaş ve üzeri', gamesCount: '{n} oyun',
     stripTitle: 'Lunapark',
@@ -65,11 +66,12 @@ export const TEXTS = {
     board: 'Departures', platform: 'Platform', tour: 'Island Tour',
     next: 'Next stop: {s}', arrived: 'Welcome to {s}.',
     welcome: 'Welcome to {brand} station. Choose where to go on the departure board.',
-    village: 'Funfair', library: 'Learning & Culture', stage: 'Stage', atelier: "Özden's Studio", station: 'Station',
+    village: 'Funfair', library: 'Learning & Culture', stage: 'Stage', atelier: 'Studio', station: 'Station',
     carHint: 'You are at the ticket booth. The left board is for children and families, the right one for teens and adults.',
     schoolHint: 'Learning & Culture Village. You are in the village car: pick a place and the car takes you to its door.', stripSchool: 'Learning & Culture Village · pick a place',
     college: 'Academy & Library', collegeHint: 'You are at the college: my seminars, books and research papers live here.', kidsCorner: "Children's Corner", eduApps: 'Learning Apps', appsHint: 'Apps I made for learning.', garden: 'Sensory Garden', open: '▶ Open',
     gardenText: 'A garden to explore by touch, sound and scent: my work for disabled children, young people and older adults will live here. Everyone is welcome.',
+    hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'The library fire is crackling',
     ticket: 'Ticket Booth', boardL: 'Children & Family', boardR: 'Teens & Adults', backPark: '⟵ Back to the board',
     cats: { art: 'Art & Painting', sim: 'Simulation & Care', adv: 'Adventure & Mystery', puzzle: 'Puzzle & Skill' }, ageTag: 'Ages {a}', gamesCount: '{n} games',
     stripTitle: 'Funfair',
@@ -179,7 +181,7 @@ export const EDU_APPS = [
   { n: 'Senior Öz', e: '🌳', c: '#8fd16f', tr: 'Yaşlılar için çok dilli, kolay kullanılan bir uygulama.', en: 'An easy, multilingual app for older adults.' }
 ];
 
-// ---- 5. BAĞLANTILAR (Özden's Studio · mantar pano) ----
+// ---- 5. BAĞLANTILAR (Studio · mantar pano) ----
 // url boşsa "Yakında" görünür
 export const SOCIAL = [
   { n: 'YouTube', e: '▶️', c: '#ff5a5a', url: '' },
@@ -187,7 +189,7 @@ export const SOCIAL = [
   { n: 'LinkedIn', e: '💼', c: '#6fa8dc', url: '' }
 ];
 
-// ---- 6. DUYURULAR (Özden's Studio · mantar pano) — en yeni en üstte; panoda ilk 4'ü görünür ----
+// ---- 6. DUYURULAR (Studio · mantar pano) — en yeni en üstte; panoda ilk 4'ü görünür ----
 export const NEWS = [
   { date: 'Aralık 2026', tr: 'ozdenozuslu.com açıldı: adaya hoş geldiniz!', en: 'ozdenozuslu.com is open: welcome to the island!' },
   { date: 'Aralık 2026', tr: 'Lunapark açıldı: 14 oyun iki panoda.', en: 'The funfair is open: 14 games on two boards.' },

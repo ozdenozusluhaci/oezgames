@@ -551,7 +551,7 @@ function placeCapsule(t) { const p = spur.getPointAt(t), tg = spur.getTangentAt(
   const cap = new THREE.Mesh(new THREE.ConeGeometry(0.95, 1, 10), mat('#2b2018')); cap.position.y = 9.4; g.add(cap);
   g.position.copy(lp); add(g);
 }
-// ---------- Özden's Studio: a cosy craft workshop (dollhouse: front wall and roof open when we go in) ----------
+// ---------- Studio (Özden Studio workshop): a cosy craft workshop (dollhouse: front wall and roof open when we go in) ----------
 const studio = {};
 {
   const ap = track.getPointAt(stopBy('atelier').t), an = outward(ap);
@@ -564,7 +564,7 @@ const studio = {};
   // front: two pillars, a wooden fascia sign and a roller shutter that rolls up when we go in
   const front = new THREE.Group(); g.add(front);
   for (const sg of [-1, 1]) { const pil = new THREE.Mesh(new THREE.BoxGeometry(0.6, H, 0.3), plaster); pil.position.set(sg * (W / 2 - 0.3), H / 2, D / 2); g.add(pil); }
-  { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#8a4b2a'; x.fillRect(0, 0, 512, 64); x.fillStyle = '#fff8ee'; x.font = '800 40px system-ui'; x.textAlign = 'center'; x.fillText("Özden's Studio", 256, 46);
+  { const c = document.createElement('canvas'); c.width = 512; c.height = 64; const x = c.getContext('2d'); x.fillStyle = '#8a4b2a'; x.fillRect(0, 0, 512, 64); x.fillStyle = '#fff8ee'; x.font = '800 40px system-ui'; x.textAlign = 'center'; x.fillText('Özden Studio', 256, 46);
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
     const fas = new THREE.Mesh(new THREE.BoxGeometry(W - 1.2, 0.5, 0.12), [wood2, wood2, wood2, wood2, new THREE.MeshStandardMaterial({ map: tx }), wood2]); fas.position.set(0, H - 0.25, D / 2 + 0.12); g.add(fas); }
   const rollBox = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, W - 1.2, 12), mat('#d9d2c4')); rollBox.rotation.z = Math.PI / 2; rollBox.position.set(0, H - 0.7, D / 2 + 0.05); g.add(rollBox);
@@ -584,7 +584,7 @@ const studio = {};
   const roof = new THREE.Group(); g.add(roof);
   for (const sg of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(W + 0.6, 0.18, D / 2 + 0.9), mat('#8a4b2a')); r.position.set(0, H + 0.75, sg * (D / 4 + 0.15)); r.rotation.x = sg * 0.55; roof.add(r); }
   const chim = new THREE.Mesh(new THREE.BoxGeometry(0.6, 1.4, 0.6), mat('#b5654a')); chim.position.set(2.6, H + 1.3, -0.9); roof.add(chim);
-  const lab = labelSprite("🛠 Özden's Studio", { bg: '#8a4b2a', fg: '#fff8ee', size: 58, scale: 1.0 });
+  const lab = labelSprite('🛠 ' + S.atelier, { bg: '#8a4b2a', fg: '#fff8ee', size: 58, scale: 1.0 });
   // interior corners
   const corner = (x, z) => new THREE.Vector3(x, 0, z);
   studio.corners = { story: corner(-2.6, -1.7), making: corner(2.5, -1.9), mail: corner(-2.7, 1.0), news: corner(-0.2, -2.4), contact: corner(2.8, 1.0) };
@@ -659,6 +659,21 @@ const studio = {};
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace;
     const po = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.96), new THREE.MeshStandardMaterial({ map: tx })); po.position.set(-W / 2 + 0.12, 1.9, 1.3); po.rotation.y = Math.PI / 2; g.add(po);
   }
+  { // purely decorative: dress form with a dress, fabric bolts, thread spools, a rug and a plant
+    const df = new THREE.Group(); df.position.set(-3.3, 0.15, -1.9);
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.9, 6), wood2); st.position.y = 0.45; df.add(st);
+    const ft = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.04, 10), wood2); ft.position.y = 0.02; df.add(ft);
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.15, 0.55, 12), mat('#f0e2cc', { flatShading: false })); torso.position.y = 1.2; df.add(torso);
+    const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.8, 16, 1, true), new THREE.MeshStandardMaterial({ color: '#d8402f', side: THREE.DoubleSide })); skirt.position.y = 0.72; df.add(skirt);
+    const bodice = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.18, 0.4, 12), mat('#d8402f')); bodice.position.y = 1.18; df.add(bodice);
+    g.add(df);
+    const shelf = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.06, 1.8), wood2); shelf.position.set(-W / 2 + 0.3, 2.3, -0.2); g.add(shelf);
+    ['#7fd3ef', '#ffd25e', '#c49bff', '#8fd16f', '#ff9a6b'].forEach((c, i) => { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.38, 10), mat(c)); bolt.rotation.z = Math.PI / 2; bolt.position.set(-W / 2 + 0.3, 2.45, -0.9 + i * 0.33); g.add(bolt); });
+    ['#d8402f', '#5f8fd6', '#48c9b0', '#ffd25e'].forEach((c, i) => { const sp = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.12, 8), mat(c)); sp.position.set(-3.25 + i * 0.12, 1.07, -0.35); g.add(sp); });
+    const rug = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 1.3, 0.02, 24), new THREE.MeshStandardMaterial({ map: stripeTex('#c8643c', '#f2c46d', 18) })); rug.scale.z = 0.7; rug.position.set(0, 0.17, 0.2); g.add(rug);
+    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.16, 0.36, 10), mat('#c8643c')); pot.position.set(3.4, 0.33, -2.3); g.add(pot);
+    for (let k = 0; k < 6; k++) { const lf = new THREE.Mesh(new THREE.ConeGeometry(0.1, 0.7, 4), mat('#4fae4a')); lf.position.set(3.4, 0.8, -2.3); lf.rotation.set(Math.cos(k) * 0.5, k, Math.sin(k) * 0.5); g.add(lf); }
+  }
   const light = new THREE.PointLight('#ffd9a0', 6, 9, 1.6); light.position.set(0, 2.7, 0); g.add(light);
   const lampS = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), warm); lampS.position.copy(light.position); g.add(lampS);
   { // yard: red mailbox, logs, outdoor easel, flower pots
@@ -673,12 +688,34 @@ const studio = {};
   studio.g = g; studio.front = front; studio.roof = roof; studio.D = D; studio.target = 0;
   hills.forEach(h => { if (Math.hypot(h.position.x - g.position.x, h.position.z - g.position.z) < h.userData.r + 6) h.visible = false; });
 }
+// ---------- castle hotel on a rocky hill (decoration, Neuschwanstein mood) ----------
+const castle = {};
+{
+  const a = 4.8, r = 15; const cp = new THREE.Vector3(Math.cos(a) * r, TOP, Math.sin(a) * r);
+  const g = new THREE.Group(); g.position.copy(cp);
+  const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(3.6, 1), mat('#8f9a86')); rock.scale.set(1.1, 0.75, 1.0); rock.position.y = 0.6; g.add(rock);
+  const grass = new THREE.Mesh(new THREE.CylinderGeometry(2.4, 3.2, 0.5, 14), mat('#7cc562')); grass.position.y = 2.95; g.add(grass);
+  const white = mat('#f7f3ea'), roofB = mat('#5f7a9c'), base = 3.2;
+  const keep = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.4, 1.5), white); keep.position.set(0, base + 1.2, 0); g.add(keep);
+  const kroof = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.3, 4), roofB); kroof.position.set(0, base + 3.05, 0); kroof.rotation.y = Math.PI / 4; kroof.scale.z = 0.6; g.add(kroof);
+  [[-1.4, 0.7, 0.32, 4.2], [1.4, 0.7, 0.3, 3.6], [-1.3, -0.7, 0.26, 3.2], [1.2, -0.6, 0.36, 4.8], [0.2, 0.9, 0.22, 3.0]].forEach(([x, z, rad, h]) => {
+    const t = new THREE.Mesh(new THREE.CylinderGeometry(rad, rad * 1.05, h, 12), white); t.position.set(x, base + h / 2, z); g.add(t);
+    const c = new THREE.Mesh(new THREE.ConeGeometry(rad * 1.35, rad * 4, 12), roofB); c.position.set(x, base + h + rad * 2, z); g.add(c);
+    const f = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.18, 0.3), mat('#d8402f')); f.position.set(x, base + h + rad * 4 + 0.15, z + 0.15); g.add(f);
+  });
+  for (let i = 0; i < 4; i++) { const w = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.4), new THREE.MeshStandardMaterial({ color: '#fff2b8', emissive: '#ffcf6a', emissiveIntensity: 0.5 })); w.position.set(-0.9 + i * 0.6, base + 1.5, 0.76); g.add(w); }
+  g.lookAt(0, TOP, 0); add(g);
+  hills.forEach(h => { if (Math.hypot(h.position.x - cp.x, h.position.z - cp.z) < h.userData.r + 4) h.visible = false; });
+  const lab = labelSprite(S.hotel, { bg: '#5f7a9c', fg: '#fff8ee', size: 56, scale: 1.0 }); lab.position.copy(cp).setY(TOP + 9.2); scene.add(lab);
+  castle.g = g; castle.p = cp;
+}
 // trees
 for (let i = 0; i < 160 && treeSpots.length < 60; i++) {
   const a = rnd() * Math.PI * 2, r = 4 + rnd() * (ISL - 6); const x = Math.cos(a) * r, z = Math.sin(a) * r;
   if (Math.hypot(x - VC.x, z - VC.z) < 12) continue;
   if (Math.hypot(x - VC2.x, z - VC2.z) < 10.5) continue;
   if (Math.hypot(x - studio.g.position.x, z - studio.g.position.z) < 7) continue;
+  if (Math.hypot(x - castle.p.x, z - castle.p.z) < 6) continue;
   if (Math.hypot(x - domeC.x, z - domeC.z) < DOME_R + 3) continue;
   if (window.__book && Math.hypot(x - window.__book.g.position.x, z - window.__book.g.position.z) < 8) continue;
   { let near = false; for (let k = 0; k <= 20; k++) { const q = spur.getPointAt(k / 20); if (Math.hypot(q.x - x, q.z - z) < 3) { near = true; break; } } if (near) continue; }
@@ -1087,9 +1124,10 @@ function renderBooks(secs, anims) {
       if (secs[i] === 'kids') birdFlap(1.6);
     };
 }
+const FIREPLACE = () => `<div class="hearth" role="img" aria-label="${esc(S.fireplace)}"><div class="mantel"></div><div class="firebox"><span class="fl f1"></span><span class="fl f2"></span><span class="fl f3"></span><span class="log"></span></div><span class="hcap" aria-hidden="true">${esc(S.fireplace)}</span></div>`;
 function openCollege() {
   openPanel({ title: '🎓 ' + S.college, hint: S.collegeHint, tabs: [S.tabAcademy, S.secAdult, S.secSci], note: S.sample,
-    render: (i, el) => { if (i === 0) { el.innerHTML = `<p class="prose">${esc(S.academy)}</p>`; return; } renderBooks(['', 'adult', 'sci'], ['', 'pop', 'drawer'])(i, el); },
+    render: (i, el) => { if (i === 0) { el.innerHTML = `<p class="prose">${esc(S.academy)}</p>`; return; } renderBooks(['', 'adult', 'sci'], ['', 'pop', 'drawer'])(i, el); el.insertAdjacentHTML('afterbegin', FIREPLACE()); },
     back: backToVillageBtn() });
 }
 function openKids() {
@@ -1158,10 +1196,10 @@ function openAtelier() {
   // walk up to the red door first, then the front opens and we are inside
   camGoalPos.copy(studio.g.localToWorld(new THREE.Vector3(2.0, 3.0, studio.D / 2 + 9)));
   camGoalLook.copy(studio.g.localToWorld(new THREE.Vector3(0, 1.4, 0)));
-  setTimeout(() => { if (state === 'atelier') { studioIn(true); studioLook('story'); } }, reduce ? 0 : 1100);
-  const keys = ['story', 'making', 'mail', 'news', 'contact'];
+  setTimeout(() => { if (state !== 'atelier') return; studioIn(true); setTimeout(() => { if (state === 'atelier') studioLook(keysNow()); }, reduce ? 0 : 1300); }, reduce ? 0 : 900);
+  const keys = ['story', 'making', 'mail', 'news', 'contact']; let cur = 0; const keysNow = () => keys[cur];
   openPanel({ title: "🛠 " + S.atelier, hint: S.studioHint, tabs: [S.tabStory, S.tabMaking, S.tabMail, S.tabNews, S.tabContact], render: (i, el) => {
-    if (studio.target === 1) studioLook(keys[i]);
+    cur = i; if (studio.target === 1 && studio.open > 0.95) studioLook(keys[i]);
     if (i === 0) el.innerHTML = `<p class="prose">${esc(S.story)}</p>`;
     if (i === 1) el.innerHTML = `<p class="prose">${esc(S.making)}</p>`;
     if (i === 3) el.innerHTML = '<ul class="items">' + NEWS.map(x => `<li><span class="tile" style="background:#fff59d" aria-hidden="true">📌</span><div class="it"><h3>${esc(x.date)}</h3><p>${esc(x[LANG])}</p></div></li>`).join('') + '</ul>';
