@@ -234,6 +234,7 @@ const road = new THREE.CatmullRomCurve3(roadPts, true);
   f.position.copy(VC); add(f);
 }
 const houses = [];
+const HS = GAMES.length > 10 ? 0.82 : 1; // smaller houses when the village is crowded
 GAMES.forEach((gm, i) => {
   const t = (i + 0.5) / GAMES.length; const rp = road.getPointAt(t);
   const dir = new THREE.Vector3(rp.x - VC.x, 0, rp.z - VC.z).normalize();
@@ -244,8 +245,8 @@ GAMES.forEach((gm, i) => {
   const door = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.3, 0.1), mat('#fff8ee')); door.position.set(0, 0.65, 1.22); g.add(door);
   const win = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.1), new THREE.MeshStandardMaterial({ color: '#fff2b8', emissive: '#ffcf6a', emissiveIntensity: 0.35 }));
   win.position.set(0.85, 1.5, 1.22); g.add(win); const win2 = win.clone(); win2.position.x = -0.85; g.add(win2);
-  g.position.copy(hp); g.lookAt(rp.x, TOP, rp.z); add(g);
-  const lab = labelSprite(gm.e + ' ' + gm.n, { size: 54, scale: 0.85 }); lab.position.copy(hp).add(new THREE.Vector3(0, 4.6, 0)); scene.add(lab);
+  g.scale.setScalar(HS); g.position.copy(hp); g.lookAt(rp.x, TOP, rp.z); add(g);
+  const lab = labelSprite(gm.e + ' ' + gm.n, { size: 54, scale: 0.85 * HS }); lab.position.copy(hp).add(new THREE.Vector3(0, 4.6 * HS + (i % 2) * 0.9, 0)); scene.add(lab);
   houses.push({ gm, t, rp, hp, g });
 });
 // little bushes in village

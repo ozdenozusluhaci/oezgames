@@ -108,7 +108,19 @@ export const GAMES = [
   { f: 'misket-mahallesi', n: 'Marble Lane', c: '#8fb8e8', roof: '#4f7fbf', e: '🔵',
     tr: 'Mahallede misket oyunu: nişan al, vur, kazan.', en: 'Marbles in the neighbourhood: aim, flick, win.' },
   { f: 'american-uniforms', n: 'American Battle Uniforms', c: '#6c84b8', roof: '#3f5a8a', e: '🎨',
-    tr: 'Sayılarla boyama: tarih boyunca Amerikan üniformaları.', en: 'Paint by numbers: American uniforms through history.' }
+    tr: 'Sayılarla boyama: tarih boyunca Amerikan üniformaları.', en: 'Paint by numbers: American uniforms through history.' },
+  { f: 'british-uniforms', n: 'British Battle Uniforms', c: '#c0392b', roof: '#7d241b', e: '💂',
+    tr: 'Sayılarla boyama: İngiliz ordusu üniformaları.', en: 'Paint by numbers: British Army uniforms.' },
+  { f: 'night-express', n: 'Night Express', c: '#5b6b8c', roof: '#323d57', e: '🚆',
+    tr: 'Durmayan bir trende dedektiflik.', en: 'Detective work on a train that never stops.' },
+  { f: 'jury-room', n: 'Jury Room', c: '#b08a5a', roof: '#6e5232', e: '⚖️',
+    tr: 'Jüriyi delillerle ikna et.', en: 'Win over the jury with evidence.' },
+  { f: 'flow-atelier', n: 'Flow Atelier', c: '#7fb3d5', roof: '#3f7aa1', e: '🎨',
+    tr: 'Boyayı akıt, kendi tablonu yap.', en: 'Pour paint and make your own painting.' },
+  { f: 'sevimli-balikci', n: 'Tiny Fisher', c: '#6fbfb0', roof: '#2f8577', e: '🎣',
+    tr: 'Huzurlu bir balık tutma oyunu.', en: 'A cozy fishing game (in Turkish).' },
+  { f: 'prenses-giydir', n: 'Princess Dress-Up', c: '#f2a7c3', roof: '#c25b85', e: '👑',
+    tr: 'Prensesi giydir, kendi tarzını yarat.', en: 'Dress up the princess in your own style.' }
 ];
 export const GAMES_ADDRESS = '/games/';
 export const AMAZON_AUTHOR = 'https://www.amazon.com/s?k=%C3%96zden+%C3%96z+Uslu';
