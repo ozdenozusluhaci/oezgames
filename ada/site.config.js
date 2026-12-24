@@ -48,8 +48,8 @@ export const TEXTS = {
     sample: 'Ücretsiz PDF\'ler ve bilimsel yayınlar yakında eklenecek.',
     emptySection: 'Bu bölüm yakında dolacak.',
     store: 'Mağazada', soonShort: 'Yakında', close: 'Kapat', back: '⟵ Geri',
-    tabStory: 'Hikâyem', tabAcademy: 'Akademi', tabMail: 'Mektup Kutusu', tabMaking: 'Nasıl Üretiyorum', tabLinks: 'Bağlantılar', tabContact: 'İletişim',
-    studioHint: 'Atölyeme hoş geldiniz. Her köşe bir bölüm: şövale hikâyem, tezgâh nasıl ürettiğim, daktilo Mektup Kutusu, mantar pano bağlantılar, telefon iletişim.',
+    tabStory: 'Hikâyem', tabAcademy: 'Akademi', tabMail: 'Mektup Kutusu', tabMaking: 'Nasıl Üretiyorum', tabLinks: 'Bağlantılar', tabNews: 'Duyurular', tabContact: 'İletişim',
+    studioHint: 'Atölyeme hoş geldiniz. Her köşe bir bölüm: şövale hikâyem, tezgâh nasıl ürettiğim, daktilo Mektup Kutusu, mantar pano duyurular, telefon iletişim ve bağlantılar.',
     making: 'Oyunlarımı ve uygulamalarımı yapay zekâyla birlikte tasarlıyorum. Her oyunu baştan herkes için düşünüyorum: ekran okuyucuyla oynanabilmesi, sade dili ve sakin tasarımı benim için bir süs değil, temel kural. Psikolojide öğrendiklerimi oyun tasarımına taşıyorum.',
     contactText: 'İş birliği, eğitim talebi, röportaj ya da sadece bir merhaba için bana yazabilirsiniz.',
     story: 'Psikoloğum; 2001\'den beri Yeditepe Üniversitesi\'ndeyim ve 2002\'den beri ders veriyorum. 2005\'ten bu yana kitap yazıyorum, stand-up gösterileri yapıyorum ve yapay zekâyla oyunlar tasarlıyorum. Bu adadaki her şey, herkesin aynı keyifle gezebilmesi için yapıldı.',
@@ -91,8 +91,8 @@ export const TEXTS = {
     sample: 'Free PDFs and research papers are coming soon.',
     emptySection: 'This section is coming soon.',
     store: 'In the store', soonShort: 'Soon', close: 'Close', back: '⟵ Back',
-    tabStory: 'My story', tabAcademy: 'Academy', tabMail: 'Mailbox', tabMaking: 'How I make things', tabLinks: 'Links', tabContact: 'Contact',
-    studioHint: 'Welcome to my studio. Each corner is a section: the easel is my story, the workbench how I make things, the typewriter the Mailbox, the corkboard my links and the telephone how to reach me.',
+    tabStory: 'My story', tabAcademy: 'Academy', tabMail: 'Mailbox', tabMaking: 'How I make things', tabLinks: 'Links', tabNews: 'News', tabContact: 'Contact',
+    studioHint: 'Welcome to my studio. Each corner is a section: the easel is my story, the workbench how I make things, the typewriter the Mailbox, the corkboard my news and the telephone how to reach me.',
     making: 'I design my games and apps together with AI. I plan every game for everyone from the start: being playable with a screen reader, plain language and a calm design are not extras for me but the ground rules. I bring what I learned in psychology into game design.',
     contactText: 'Write to me about a collaboration, a training request, an interview or just to say hello.',
     story: 'I am a psychologist at Yeditepe University since 2001 and have taught there since 2002. I have written books since 2005, perform stand-up, and design games with AI. Everything on this island is made so that everyone can explore it with the same joy.',
@@ -185,4 +185,12 @@ export const SOCIAL = [
   { n: 'YouTube', e: '▶️', c: '#ff5a5a', url: '' },
   { n: 'Instagram', e: '📷', c: '#c49bff', url: '' },
   { n: 'LinkedIn', e: '💼', c: '#6fa8dc', url: '' }
+];
+
+// ---- 6. DUYURULAR (Özden's Studio · mantar pano) — en yeni en üstte; panoda ilk 4'ü görünür ----
+export const NEWS = [
+  { date: 'Aralık 2026', tr: 'ozdenozuslu.com açıldı: adaya hoş geldiniz!', en: 'ozdenozuslu.com is open: welcome to the island!' },
+  { date: 'Aralık 2026', tr: 'Lunapark açıldı: 14 oyun iki panoda.', en: 'The funfair is open: 14 games on two boards.' },
+  { date: 'Aralık 2026', tr: 'Shelter Knight yeni çizimleriyle güncellendi.', en: 'Shelter Knight got brand-new drawings.' },
+  { date: 'Aralık 2026', tr: 'Eğitim ve Kültür Köyü kuruldu.', en: 'The Learning & Culture Village is built.' }
 ];
