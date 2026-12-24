@@ -204,54 +204,147 @@ function tree(x, z, s = 1, kind = 0) {
 }
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
-// ---------- village ----------
+// ---------- funfair (lunapark) ----------
 const vStop = stopBy('village');
 const vP = track.getPointAt(vStop.t);
 const VC = outward(vP).multiplyScalar(11.5); VC.y = TOP;
 const roadPts = [];
-for (let i = 0; i < 16; i++) {
-  const a = (i / 16) * Math.PI * 2; const r = 0.9 * (6.6 + 1.1 * Math.sin(a * 3) + 0.5 * Math.cos(a * 5));
-  roadPts.push(new THREE.Vector3(VC.x + Math.cos(a) * r, TOP + 0.06, VC.z + Math.sin(a) * r));
+for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2; roadPts.push(new THREE.Vector3(VC.x + Math.cos(a) * 6, TOP + 0.06, VC.z + Math.sin(a) * 6)); }
+const road = new THREE.CatmullRomCurve3(roadPts, true); // kept for the (unused) open car
+const PARK_R = 8.2;
+const pF = new THREE.Vector3(vP.x - VC.x, 0, vP.z - VC.z).normalize(); // towards the gate / railway
+const pS = new THREE.Vector3().crossVectors(UP, pF).normalize();
+const PP = (a, b, y = 0) => VC.clone().addScaledVector(pF, a).addScaledVector(pS, b).setY(TOP + y);
+const faceOut = (o) => { o.lookAt(o.position.clone().add(pF)); return o; };
+hills.forEach(h => { if (Math.hypot(h.position.x - VC.x, h.position.z - VC.z) < h.userData.r + PARK_R) h.visible = false; });
+function stripeTex(c1, c2, n = 12, w = 256, h = 64) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d');
+  for (let i = 0; i < n; i++) { x.fillStyle = i % 2 ? c2 : c1; x.fillRect(i * w / n, 0, w / n + 1, h); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
-const road = new THREE.CatmullRomCurve3(roadPts, true);
-{ // road ribbon
-  const n = 220, pos = [], idx = [];
-  for (let i = 0; i <= n; i++) {
-    const t = (i % n) / n, p = road.getPointAt(t), tg = road.getTangentAt(t), sd = new THREE.Vector3().crossVectors(tg, UP).normalize();
-    const a = p.clone().addScaledVector(sd, 1.05), b = p.clone().addScaledVector(sd, -1.05);
-    pos.push(a.x, a.y, a.z, b.x, b.y, b.z);
-    if (i < n) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+const park = {};
+{ // ground + fence
+  const g = new THREE.Mesh(new THREE.CylinderGeometry(PARK_R, PARK_R, 0.1, 48), mat('#f3e1bc', { flatShading: false })); g.position.copy(VC).setY(TOP + 0.03); add(g);
+  const gateA = Math.atan2(pF.z, pF.x), N = 44;
+  const postM = mat('#fff8ee'), railM = mat('#d8402f');
+  const ang = (i) => (i / N) * Math.PI * 2;
+  const gap = (a) => { let d = Math.abs(((a - gateA + Math.PI * 3) % (Math.PI * 2)) - Math.PI); return d < 0.26; };
+  for (let i = 0; i < N; i++) {
+    const a0 = ang(i), a1 = ang(i + 1); if (gap(a0) || gap(a1)) continue;
+    const p0 = new THREE.Vector3(VC.x + Math.cos(a0) * PARK_R, TOP, VC.z + Math.sin(a0) * PARK_R);
+    const p1 = new THREE.Vector3(VC.x + Math.cos(a1) * PARK_R, TOP, VC.z + Math.sin(a1) * PARK_R);
+    const post = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.3, 6), postM); post.position.copy(p0).setY(TOP + 0.65); add(post);
+    const len = p0.distanceTo(p1);
+    for (const y of [0.55, 1.05]) { const r = new THREE.Mesh(new THREE.BoxGeometry(len, 0.09, 0.07), i % 2 ? railM : mat('#ffd25e')); r.position.copy(p0).lerp(p1, 0.5).setY(TOP + y); r.lookAt(p1.x, TOP + y, p1.z); r.rotateY(Math.PI / 2); add(r); }
   }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#f1dcb0', roughness: 0.95, side: THREE.DoubleSide })); m.receiveShadow = true; scene.add(m);
 }
-// village plaza fountain
-{
-  const f = new THREE.Group();
-  const b1 = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.8, 0.6, 16), mat('#e6d3b8')); b1.position.y = 0.3; f.add(b1);
-  const w = new THREE.Mesh(new THREE.CylinderGeometry(1.35, 1.35, 0.1, 16), new THREE.MeshStandardMaterial({ color: '#7fd3ef', roughness: 0.2 })); w.position.y = 0.6; f.add(w);
-  const c = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 1.4, 8), mat('#e6d3b8')); c.position.y = 1; f.add(c);
-  f.position.copy(VC); add(f);
+{ // entrance arch
+  const gp = PP(PARK_R, 0);
+  for (const sg of [-1, 1]) { const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 3.6, 10), mat(sg < 0 ? '#ff9fc4' : '#7fd3ef')); pil.position.copy(gp).addScaledVector(pS, sg * 2.1).setY(TOP + 1.8); add(pil);
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 8), mat('#ffd25e', { flatShading: false, emissive: '#ffb02e', emissiveIntensity: 0.4 })); ball.position.copy(pil.position).setY(TOP + 3.8); add(ball); }
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.5, 0.3), mat('#d8402f')); beam.position.copy(gp).setY(TOP + 3.5); faceOut(beam); add(beam);
+  const lab = labelSprite('🎡 ' + S.village.toLocaleUpperCase(LANG === 'tr' ? 'tr-TR' : 'en-US'), { bg: '#d8402f', fg: '#fff', size: 64, scale: 0.95 }); lab.position.copy(gp).setY(TOP + 4.6); scene.add(lab);
 }
-const houses = [];
-const HS = GAMES.length > 10 ? 0.82 : 1; // smaller houses when the village is crowded
-GAMES.forEach((gm, i) => {
-  const t = (i + 0.5) / GAMES.length; const rp = road.getPointAt(t);
-  const dir = new THREE.Vector3(rp.x - VC.x, 0, rp.z - VC.z).normalize();
-  const hp = rp.clone().addScaledVector(dir, 3.0); hp.y = TOP;
-  const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.2, 2.4), mat(gm.c)); body.position.y = 1.1; g.add(body);
-  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.2, 1.6, 4), mat(gm.roof)); roof.position.y = 3.0; roof.rotation.y = Math.PI / 4; g.add(roof);
-  const door = new THREE.Mesh(new THREE.BoxGeometry(0.8, 1.3, 0.1), mat('#fff8ee')); door.position.set(0, 0.65, 1.22); g.add(door);
-  const win = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.5, 0.1), new THREE.MeshStandardMaterial({ color: '#fff2b8', emissive: '#ffcf6a', emissiveIntensity: 0.35 }));
-  win.position.set(0.85, 1.5, 1.22); g.add(win); const win2 = win.clone(); win2.position.x = -0.85; g.add(win2);
-  g.scale.setScalar(HS); g.position.copy(hp); g.lookAt(rp.x, TOP, rp.z); add(g);
-  const lab = labelSprite(gm.e + ' ' + gm.n, { size: 54, scale: 0.85 * HS }); lab.position.copy(hp).add(new THREE.Vector3(0, 4.6 * HS + (i % 2) * 0.9, 0)); scene.add(lab);
-  houses.push({ gm, t, rp, hp, g });
+{ // ticket booth
+  const g = new THREE.Group(); g.position.copy(PP(6.5, 0));
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.0, 1.5), mat('#fff1dc')); body.position.y = 1.0; g.add(body);
+  const win = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.7, 0.05), new THREE.MeshStandardMaterial({ color: '#fff2b8', emissive: '#ffcf6a', emissiveIntensity: 0.4 })); win.position.set(0, 1.35, 0.76); g.add(win);
+  const awn = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.12, 0.9), new THREE.MeshStandardMaterial({ map: stripeTex('#d8402f', '#fff8ee', 10) })); awn.position.set(0, 2.15, 0.85); awn.rotation.x = 0.35; g.add(awn);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(1.5, 0.9, 4), mat('#d8402f')); roof.position.y = 2.5; roof.rotation.y = Math.PI / 4; g.add(roof);
+  const seller = new THREE.Group(); const sb = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.35, 4, 8), mat('#5b6b8c')); sb.position.y = 1.05; seller.add(sb);
+  const sh = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), mat('#f2c9a5', { flatShading: false })); sh.position.y = 1.55; seller.add(sh);
+  const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.16, 10), mat('#d8402f')); hat.position.y = 1.75; seller.add(hat);
+  seller.position.set(0, 0, 0.35); g.add(seller);
+  faceOut(g); add(g); park.booth = g;
+  const lab = labelSprite('🎟 ' + S.ticket, { size: 50, scale: 0.75 }); lab.position.copy(g.position).setY(TOP + 3.5); scene.add(lab);
+}
+function boardTex(title, names, color) {
+  const c = document.createElement('canvas'); c.width = 512; c.height = 384; const x = c.getContext('2d');
+  x.fillStyle = color; x.fillRect(0, 0, 512, 384); x.fillStyle = '#fff8ee'; x.fillRect(14, 74, 484, 296);
+  x.fillStyle = '#fff'; x.font = '800 40px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(title, 256, 52);
+  x.fillStyle = '#2b2018'; x.font = '600 24px system-ui, sans-serif'; x.textAlign = 'left';
+  names.slice(0, 16).forEach((n, i) => { x.fillText('• ' + n, 30 + (i % 2) * 240, 110 + Math.floor(i / 2) * 32, 225); });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+park.boards = [];
+[['L', -1, '#ff7aa8'], ['R', 1, '#4a6fa5']].forEach(([k, sg, col]) => {
+  const g = new THREE.Group(); g.position.copy(PP(6.7, sg * 2.75));
+  const names = GAMES.filter(x => x.board === k).map(x => x.n);
+  const pan = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.9, 0.1), [mat(col), mat(col), mat(col), mat(col), new THREE.MeshBasicMaterial({ map: boardTex(k === 'L' ? S.boardL : S.boardR, names, col) }), mat(col)]);
+  pan.position.y = 2.0; g.add(pan);
+  for (const x of [-1.05, 1.05]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 6), mat('#7a4b2a')); leg.position.set(x, 0.55, 0); g.add(leg); }
+  faceOut(g); g.rotateY(-sg * 0.25); add(g); park.boards.push(g);
 });
-// little bushes in village
-for (let i = 0; i < 10; i++) { const a = rnd() * 6.28, r = 2.5 + rnd() * 2; const x = VC.x + Math.cos(a) * r, z = VC.z + Math.sin(a) * r; const b = new THREE.Mesh(new THREE.IcosahedronGeometry(0.45 + rnd() * 0.3, 0), mat(rnd() > .5 ? '#5bb34e' : '#ff9fc0')); b.position.set(x, TOP + 0.3, z); add(b); }
-
+{ // ferris wheel  (Art & Painting)
+  const g = new THREE.Group(); g.position.copy(PP(-2.6, -4.0)); faceOut(g);
+  const wheel = new THREE.Group(); wheel.position.y = 4.4; g.add(wheel);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.1, 6, 40), mat('#ffffff')); wheel.add(rim);
+  const rim2 = new THREE.Mesh(new THREE.TorusGeometry(2.0, 0.06, 6, 30), mat('#ffd25e')); wheel.add(rim2);
+  const cabCols = ['#ff9fc4', '#7fd3ef', '#ffd25e', '#8fd16f', '#c49bff', '#ff9a6b', '#6fbfb0', '#f2a7c3'];
+  park.cabins = [];
+  for (let i = 0; i < 8; i++) {
+    const a = i / 8 * Math.PI * 2;
+    const sp = new THREE.Mesh(new THREE.BoxGeometry(0.07, 3.1, 0.07), mat('#ffffff')); sp.position.set(Math.cos(a) * 1.55, Math.sin(a) * 1.55, 0); sp.rotation.z = a - Math.PI / 2; wheel.add(sp);
+    const cab = new THREE.Group(); cab.position.set(Math.cos(a) * 3.1, Math.sin(a) * 3.1, 0);
+    const cb = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.6, 0.6), mat(cabCols[i])); cb.position.y = -0.45; cab.add(cb);
+    const ct = new THREE.Mesh(new THREE.ConeGeometry(0.5, 0.3, 4), mat(cabCols[i])); ct.position.y = -0.03; ct.rotation.y = Math.PI / 4; cab.add(ct);
+    wheel.add(cab); park.cabins.push(cab);
+  }
+  for (const sg of [-1, 1]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.16, 4.8, 0.16), mat('#d8402f')); leg.position.set(sg * 1.2, 2.2, 0.35); leg.rotation.z = -sg * 0.27; g.add(leg); const leg2 = leg.clone(); leg2.position.z = -0.35; g.add(leg2); }
+  add(g); park.wheel = wheel;
+}
+{ // carousel  (Simulation & Care)
+  const g = new THREE.Group(); g.position.copy(PP(1.5, 4.1));
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 2.0, 0.3, 24), mat('#fff1dc')); base.position.y = 0.15; g.add(base);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 2.6, 10), mat('#ffd25e')); pole.position.y = 1.5; g.add(pole);
+  const roof = new THREE.Mesh(new THREE.ConeGeometry(2.3, 1.2, 24, 1, true), new THREE.MeshStandardMaterial({ map: stripeTex('#ff9fc4', '#fff8ee', 16), side: THREE.DoubleSide })); roof.position.y = 3.3; g.add(roof);
+  const spin = new THREE.Group(); g.add(spin); park.horses = [];
+  const hc = ['#fff8ee', '#ffd25e', '#7fd3ef', '#c49bff', '#8fd16f', '#ff9a6b'];
+  for (let i = 0; i < 6; i++) {
+    const a = i / 6 * Math.PI * 2, hz = new THREE.Group(); hz.position.set(Math.cos(a) * 1.4, 0, Math.sin(a) * 1.4); hz.rotation.y = -a;
+    const st = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.5, 5), mat('#ffd25e')); st.position.y = 1.55; hz.add(st);
+    const hb = new THREE.Group(); const body = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.3, 0.7), mat(hc[i])); hb.add(body);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.35, 0.22), mat(hc[i])); head.position.set(0, 0.25, 0.35); hb.add(head);
+    hb.position.y = 1.0; hz.add(hb); spin.add(hz); park.horses.push(hb);
+  }
+  add(g); park.carousel = spin;
+}
+{ // roller coaster "Night Express" (Adventure & Mystery)
+  const pts = [];
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; pts.push(PP(-3.6 + Math.sin(a) * 2.3, 2.6 + Math.cos(a) * 3.0, 1.3 + 1.6 * (0.5 + 0.5 * Math.sin(a * 2 + 0.6)) + (i === 3 ? 1.2 : 0))); }
+  const curve = new THREE.CatmullRomCurve3(pts, true);
+  const rail = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.11, 6, true), mat('#2e3a63', { flatShading: false })); add(rail);
+  const rail2 = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(q => q.clone().add(new THREE.Vector3(0, -0.22, 0))), true), 160, 0.06, 5, true), mat('#ffd25e')); add(rail2);
+  for (let i = 0; i < 14; i++) { const q = curve.getPointAt(i / 14); const h = q.y - TOP; const sup = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, h, 5), mat('#5b6b8c')); sup.position.set(q.x, TOP + h / 2, q.z); add(sup); }
+  park.coaster = { curve, t: 0, cars: [] };
+  const cc = ['#d8402f', '#2e3a63', '#2e3a63'];
+  for (let i = 0; i < 3; i++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.35, 0.65), mat(cc[i])); add(c); park.coaster.cars.push(c); }
+  const lab = labelSprite('🚆 Night Express', { bg: '#2e3a63', fg: '#ffd25e', size: 56, scale: 0.95 }); lab.position.copy(PP(-3.6, 2.6, 5.4)); scene.add(lab);
+}
+{ // puzzle tent (Puzzle & Skill)
+  const g = new THREE.Group(); g.position.copy(PP(3.9, -5.0));
+  const wall = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 1.3, 16, 1, true), new THREE.MeshStandardMaterial({ map: stripeTex('#7fd3ef', '#fff8ee', 16), side: THREE.DoubleSide })); wall.position.y = 0.65; g.add(wall);
+  const top = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.6, 16), new THREE.MeshStandardMaterial({ map: stripeTex('#d8402f', '#fff8ee', 16) })); top.position.y = 2.1; g.add(top);
+  const flag = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.4, 3), mat('#ffd25e')); flag.position.set(0.15, 3.1, 0); flag.rotation.z = -Math.PI / 2; g.add(flag);
+  add(g);
+}
+{ // BAO's ice cream stand, visible from the train and the fence
+  const g = new THREE.Group(); g.position.copy(PP(4.6, 5.3));
+  const kiosk = new THREE.Mesh(new THREE.BoxGeometry(1.7, 1.5, 1.2), mat('#ffd0e1')); kiosk.position.y = 0.75; g.add(kiosk);
+  const counter = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.12, 0.4), mat('#fff8ee')); counter.position.set(0, 1.0, 0.7); g.add(counter);
+  const awn = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.1, 0.8), new THREE.MeshStandardMaterial({ map: stripeTex('#6fd3c0', '#fff8ee', 10) })); awn.position.set(0, 1.85, 0.6); awn.rotation.x = 0.35; g.add(awn);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.1, 12), mat('#e0a65f')); cone.position.y = 2.15; cone.rotation.x = Math.PI; g.add(cone);
+  const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.46, 14, 10), mat('#ff9fc4', { flatShading: false })); s1.position.y = 2.85; g.add(s1);
+  const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.38, 14, 10), mat('#bff0dc', { flatShading: false })); s2.position.y = 3.4; g.add(s2);
+  const cherry = new THREE.Mesh(new THREE.SphereGeometry(0.12, 8, 6), mat('#d8402f', { flatShading: false })); cherry.position.y = 3.82; g.add(cherry);
+  const v = new THREE.Group(); const vb = new THREE.Mesh(new THREE.CapsuleGeometry(0.2, 0.32, 4, 8), mat('#fff8ee')); vb.position.y = 0.95; v.add(vb);
+  const vh = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), mat('#f2c9a5', { flatShading: false })); vh.position.y = 1.42; v.add(vh);
+  const vhat = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 0.28, 10), mat('#fff8ee')); vhat.position.y = 1.66; v.add(vhat);
+  v.position.set(0.45, 0, 0.25); g.add(v);
+  g.lookAt(g.position.clone().add(pF).add(pS.clone().multiplyScalar(0.6))); add(g); park.bao = { s1, s2, cherry };
+  const lab = labelSprite("🍦 BAO's Ice Cream", { bg: '#ff7aa8', fg: '#fff', size: 56, scale: 0.95 }); lab.position.copy(g.position).setY(TOP + 4.6); scene.add(lab);
+}
+const houses = []; // the village houses were replaced by the funfair boards
 // placeholder landmarks for other stops
 function nearStop(k, inward) { const p = track.getPointAt(stopBy(k).t); const n = outward(p); return p.clone().addScaledVector(n, -inward).setY(TOP); }
 { // library: giant pop-up book
@@ -519,9 +612,9 @@ function chaseCapsule() {
   camGoalLook.copy(p).addScaledVector(tg, 3).add(new THREE.Vector3(0, 1.2, 0));
 }
 function villageView() {
-  const d = outward(VC);
-  camGoalPos.copy(VC).addScaledVector(d, 17).add(new THREE.Vector3(0, 17, 0));
-  camGoalLook.copy(VC).addScaledVector(d, 2).add(new THREE.Vector3(0, -4, 0));
+  // standing outside the gate, slightly to the side, looking at the ticket booth and the two boards
+  camGoalPos.copy(PP(PARK_R + 10.5, 4.2, 8.5));
+  camGoalLook.copy(PP(2.5, 0.5, 1.2));
 }
 function houseView(h) {
   const toRoad = new THREE.Vector3(h.rp.x - h.hp.x, 0, h.rp.z - h.hp.z).normalize();
@@ -679,14 +772,29 @@ function atStation() {
   setTimeout(() => $('boardTitle').focus({ preventScroll: true }), 80);
 }
 
+let parkTab = 0;
 async function enterVillage() {
-  camMode = 'free'; villageView();
-  openCar.visible = true; carT = 0.0; placeCar(carT);
-  setTimeout(() => { announce(S.carHint, 4200); }, 400);
-  show('strip'); buildStrip();
-  setTimeout(() => $('stripTitle').setAttribute('tabindex', '-1') || $('stripTitle').focus({ preventScroll: true }), 100);
+  camMode = 'free'; openCar.visible = false; villageView();
+  setTimeout(() => { announce(S.carHint, 4200); }, 300);
+  openPark(parkTab);
 }
-
+function openPark(tab = 0) {
+  parkTab = tab;
+  const order = ['art', 'sim', 'adv', 'puzzle'];
+  openPanel({ title: '🎡 ' + S.village, hint: S.carHint, tabs: [S.boardL, S.boardR], active: tab,
+    render: (i, el) => {
+      parkTab = i; const side = i === 0 ? 'L' : 'R';
+      const list = GAMES.filter(g => (g.board || 'L') === side);
+      el.innerHTML = order.filter(c => list.some(g => g.cat === c)).map(c => {
+        const gs = list.filter(g => g.cat === c);
+        return `<h3 class="cathead">${esc(S.cats[c])} <small>· ${fmt(S.gamesCount, { n: gs.length })}</small></h3><ul class="gl">` +
+          gs.map(g => `<li><button type="button" class="gb" data-f="${g.f}" aria-label="${esc(g.n + (g.age ? ', ' + fmt(S.ageTag, { a: g.age }) : '') + (g.a11y ? ', ' + S.badge.replace(/^◉\s*/, '') : ''))}">
+            <span class="th" aria-hidden="true" style="background-color:${g.c};${g.cover ? `background-image:url(${g.cover})` : ''}">${g.cover ? '' : g.e}</span>
+            <span class="nm" aria-hidden="true">${esc(g.n)}${g.age ? ` <em class="age">${g.age}</em>` : ''}${g.a11y ? ' <em class="a11">◉</em>' : ''}</span></button></li>`).join('') + '</ul>';
+      }).join('');
+      el.querySelectorAll('.gb').forEach(b => b.addEventListener('click', () => openGame(GAMES.find(g => g.f === b.dataset.f))));
+    } });
+}
 async function driveTo(i) {
   if (busy) return; busy = true; show('card', false);
   const h = houses[i];
@@ -708,8 +816,8 @@ function openGame(g) {
   $('cardBadge').textContent = S.badge; show('cardBadge', !!g.a11y);
   const acts = $('cardActs'); acts.innerHTML = '';
   const a = document.createElement('a'); a.className = 'btn pri'; a.href = GAMES_ADDRESS + g.f + '/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = S.play; acts.appendChild(a);
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sec'; b.textContent = S.backVillage;
-  b.addEventListener('click', () => { show('card', false); villageView(); $('stripList').querySelector('button')?.focus(); });
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sec'; b.textContent = S.backPark;
+  b.addEventListener('click', () => { show('card', false); villageView(); openPark(parkTab); });
   acts.appendChild(b);
   show('card'); announce(fmt(S.arrivingAt, { g: g.n }), 2400);
   setTimeout(() => $('cardTitle').focus({ preventScroll: true }), 80);
@@ -925,6 +1033,13 @@ function tick() {
   // wheels
   if (moving) [loco, ...cars].forEach(o => o.userData.wheels.forEach(w => { w.rotation.x += dt * 12; }));
   if (camMode === 'car' && openCar.visible) openCar.userData.wheels.forEach(w => { w.rotation.x += dt * 14; });
+  // funfair rides (still when reduced motion is on)
+  if (!reduce) {
+    park.wheel.rotation.z += dt * 0.22; park.cabins.forEach(c => { c.rotation.z = -park.wheel.rotation.z; });
+    park.carousel.rotation.y += dt * 0.5; park.horses.forEach((h, i) => { h.position.y = 1.0 + Math.sin(time * 2.2 + i * 1.3) * 0.18; });
+    const co = park.coaster; co.t = (co.t + dt * 0.07) % 1;
+    co.cars.forEach((c, i) => { const t = (co.t - i * 0.025 + 1) % 1; c.position.copy(co.curve.getPointAt(t)).add(new THREE.Vector3(0, 0.25, 0)); c.lookAt(tmpV.copy(c.position).add(co.curve.getTangentAt(t))); });
+  }
   // dome treasures spin, paper birds flap
   dome.userData.treasures.forEach((tr, i) => { tr.rotation.y += dt * 0.8; tr.position.y = 2.3 + Math.sin(time * 1.5 + i) * 0.12; });
   if (window.__book) window.__book.g.userData.birds.forEach((b, i) => { const f = time < flapUntil ? 10 : 2.5; b.children[0].rotation.x = Math.sin(time * f + i) * 0.6; b.children[1].rotation.x = -Math.sin(time * f + i) * 0.6; b.position.y = 2.2 + (i % 2) * 0.5 + Math.sin(time * 2 + i) * 0.15; });
