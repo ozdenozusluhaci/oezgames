@@ -39,7 +39,7 @@ renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, matchMedia('(point
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.1;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
@@ -57,7 +57,8 @@ const skyMat = new THREE.ShaderMaterial({
 scene.add(new THREE.Mesh(new THREE.SphereGeometry(900, 32, 16), skyMat));
 
 scene.add(new THREE.HemisphereLight(0xfff0f5, 0x7fa86a, 1.15));
-const sun = new THREE.DirectionalLight(0xffe2c0, 2.1);
+const sun = new THREE.DirectionalLight(0xffdcb0, 2.3);
+{ const fill = new THREE.DirectionalLight(0xbfd8ff, 0.45); fill.position.set(50, 25, -40); scene.add(fill); }
 sun.position.set(-40, 60, 30);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
@@ -65,20 +66,29 @@ Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, n
 sun.shadow.bias = -0.0006;
 scene.add(sun);
 
-const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, flatShading: true, ...o });
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.82, flatShading: false, ...o });
+// soft painted ground textures (procedural, no downloads)
+function groundTex(base, dots, n, rep) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const x = cv.getContext('2d');
+  x.fillStyle = base; x.fillRect(0, 0, 256, 256);
+  for (let i = 0; i < n; i++) { x.fillStyle = dots[i % dots.length]; x.globalAlpha = 0.15 + Math.random() * 0.25; const r = 1 + Math.random() * 3.5; x.beginPath(); x.ellipse(Math.random() * 256, Math.random() * 256, r, r * (0.5 + Math.random()), Math.random() * 3, 0, 7); x.fill(); }
+  x.globalAlpha = 1; const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep, rep); t.anisotropy = 4; return t;
+}
+const grassTex = groundTex('#ffffff', ['#7fb865', '#a9df8a', '#6fa95a', '#c2ec9f'], 900, 6);
+const sandTex = groundTex('#ffffff', ['#e0bf86', '#fff1cf', '#cfa66a'], 900, 8);
 const add = (obj, parent = scene) => { obj.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); parent.add(obj); return obj; };
 
 // ---------- sea ----------
 const seaGeo = new THREE.PlaneGeometry(700, 700, 90, 90); seaGeo.rotateX(-Math.PI / 2);
 const seaBase = seaGeo.attributes.position.array.slice();
-const sea = new THREE.Mesh(seaGeo, new THREE.MeshStandardMaterial({ color: '#5fcfe8', roughness: 0.35, metalness: 0.05, flatShading: true }));
+const sea = new THREE.Mesh(seaGeo, new THREE.MeshStandardMaterial({ color: '#4cc3e0', roughness: 0.2, metalness: 0.08, flatShading: true }));
 sea.receiveShadow = true; scene.add(sea);
 
 { const sh = new THREE.Mesh(new THREE.CircleGeometry(56, 64), new THREE.MeshStandardMaterial({ color: '#a8ecf2', transparent: true, opacity: 0.55, roughness: 0.3 })); sh.rotation.x = -Math.PI / 2; sh.position.y = 0.15; scene.add(sh); }
 // ---------- island ----------
 const ISL = 34;
 function blobRadius(a) { return 1 + 0.07 * Math.sin(a * 3 + 1) + 0.05 * Math.sin(a * 5 + 2) + 0.03 * Math.sin(a * 9); }
-function islandLayer(r, h, y, color, seg = 64) {
+function islandLayer(r, h, y, color, seg = 64, map = null) {
   const g = new THREE.CylinderGeometry(r, r * 1.04, h, seg, 1);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
@@ -86,11 +96,11 @@ function islandLayer(r, h, y, color, seg = 64) {
     p.setX(i, x * k); p.setZ(i, z * k);
   }
   g.computeVertexNormals();
-  const m = new THREE.Mesh(g, mat(color)); m.position.y = y; m.receiveShadow = true; m.castShadow = true; scene.add(m); return m;
+  const m = new THREE.Mesh(g, mat(color, map ? { map } : {})); m.position.y = y; m.receiveShadow = true; m.castShadow = true; scene.add(m); return m;
 }
-islandLayer(ISL + 6, 2.2, -0.2, '#f3d9a4');   // sand
+islandLayer(ISL + 6, 2.2, -0.2, '#f3d9a4', 96, sandTex);   // sand
 islandLayer(ISL + 1.5, 1.6, 0.9, '#e8c98f');  // dune edge
-islandLayer(ISL, 2.4, 1.5, '#8fd16f');        // grass
+islandLayer(ISL, 2.4, 1.5, '#8fd16f', 96, grassTex);        // grass
 const TOP = 2.7;
 // small hills
 const hills = [[-8, -6, 7, '#7cc562'], [6, 9, 6, '#86cb6a'], [-14, 12, 5, '#7cc562'], [12, -12, 5.5, '#90d473']].map(([x, z, r, c]) => {
@@ -138,15 +148,26 @@ ballast.scale.y = 0.25; ballast.position.y = TOP * 0.75; ballast.receiveShadow =
 
 // ---------- labels ----------
 function labelSprite(text, { bg = '#fff8ee', fg = '#2b2018', size = 64, scale = 1 } = {}) {
+  // a leading emoji is swapped for our own drawn icon (window.OEZ_ICONS)
+  const IC = window.OEZ_ICONS || {}; let icon = null;
+  const mm = text.match(/^(\p{Extended_Pictographic}\uFE0F?)\s*/u);
+  if (mm && IC[mm[1].replace(/\uFE0F/g, '')]) { icon = IC[mm[1].replace(/\uFE0F/g, '')]; text = text.slice(mm[0].length); }
   const c = document.createElement('canvas'); const ctx = c.getContext('2d');
   ctx.font = `800 ${size}px system-ui, sans-serif`;
-  const w = Math.ceil(ctx.measureText(text).width) + size * 1.2, h = Math.ceil(size * 1.7);
+  const iw = icon ? size * 1.25 : 0;
+  const w = Math.ceil(ctx.measureText(text).width) + size * 1.2 + iw, h = Math.ceil(size * 1.7);
   c.width = w; c.height = h;
-  ctx.font = `800 ${size}px system-ui, sans-serif`;
-  ctx.fillStyle = bg; const r = h / 2;
-  ctx.beginPath(); ctx.moveTo(r, 0); ctx.arcTo(w, 0, w, h, r); ctx.arcTo(w, h, 0, h, r); ctx.arcTo(0, h, 0, 0, r); ctx.arcTo(0, 0, w, 0, r); ctx.fill();
-  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, w / 2, h / 2 + size * 0.04);
+  const paint = (img) => {
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = `800 ${size}px system-ui, sans-serif`;
+    ctx.fillStyle = bg; const r = h / 2;
+    ctx.beginPath(); ctx.moveTo(r, 0); ctx.arcTo(w, 0, w, h, r); ctx.arcTo(w, h, 0, h, r); ctx.arcTo(0, h, 0, 0, r); ctx.arcTo(0, 0, w, 0, r); ctx.fill();
+    if (img) ctx.drawImage(img, size * 0.55, (h - size * 1.1) / 2, size * 1.1, size * 1.1);
+    ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, (w + iw) / 2, h / 2 + size * 0.04);
+  };
+  paint(null);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  if (icon) { const img = new Image(); img.onload = () => { paint(img); tex.needsUpdate = true; }; img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(icon.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" ')); }
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, fog: false }));
   sp.scale.set(w / h * 0.95 * scale, 0.95 * scale, 1); sp.renderOrder = 10; return sp;
 }
@@ -209,7 +230,8 @@ function tree(x, z, s = 1, kind = 0) {
   const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.22 * s, 0.32 * s, 1.6 * s, 6), mat('#8b5a3c')); trunk.position.y = 0.8 * s; g.add(trunk);
   const cols = kind === 1 ? ['#ffb7cf', '#ff9fc0', '#ffc8da'] : kind === 2 ? ['#f2a65a', '#e98a4a', '#f6c06b'] : ['#6cc35a', '#5bb34e', '#7fd068'];
   const blobs = [[0, 2.2, 0, 1.15], [0.6, 1.9, 0.3, 0.8], [-0.55, 2.0, -0.2, 0.85], [0.1, 2.9, 0.1, 0.75]];
-  blobs.forEach(([bx, by, bz, br], i) => { const b = new THREE.Mesh(new THREE.IcosahedronGeometry(br * s, 1), mat(cols[i % 3])); b.position.set(bx * s, by * s, bz * s); g.add(b); });
+  blobs.push([-0.2, 2.5, 0.6, 0.7]);
+  blobs.forEach(([bx, by, bz, br], i) => { const c = new THREE.Color(cols[i % 3]).offsetHSL((Math.random() - 0.5) * 0.03, 0, (Math.random() - 0.5) * 0.06); const b = new THREE.Mesh(new THREE.IcosahedronGeometry(br * s, 3), mat(c, { roughness: 0.9 })); b.position.set(bx * s, by * s, bz * s); g.add(b); });
   g.position.set(x, TOP - 0.05, z); g.rotation.y = Math.random() * 6; add(g); treeSpots.push([x, z]);
 }
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -767,12 +789,43 @@ for (let i = 0; i < 160 && treeSpots.length < 60; i++) {
   { let near = false; for (let k = 0; k <= 20; k++) { const q = spur.getPointAt(k / 20); if (Math.hypot(q.x - x, q.z - z) < 3) { near = true; break; } } if (near) continue; }
   if (okSpot(x, z)) tree(x, z, 0.8 + rnd() * 0.6, rnd() < 0.25 ? 1 : rnd() < 0.15 ? 2 : 0);
 }
-// palms near the beach
-for (let i = 0; i < 9; i++) {
-  const a = (i / 9) * Math.PI * 2 + 0.3, r = (ISL + 3.5) * blobRadius(a);
-  const g = new THREE.Group(); const tk = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.25, 3.4, 6), mat('#a0784e')); tk.position.y = 1.7; tk.rotation.z = 0.18; g.add(tk);
-  for (let j = 0; j < 5; j++) { const l = new THREE.Mesh(new THREE.ConeGeometry(0.35, 2.4, 4), mat('#4fae4a')); l.position.set(0.3, 3.4, 0); l.rotation.set(0, j * 1.25, 1.9); l.translateY(1); g.add(l); }
-  g.position.set(Math.cos(a) * r, 1.0, Math.sin(a) * r); add(g);
+// palms near the beach: curved ringed trunks, drooping leaves, coconuts
+function palm(px, pz, k = 1) {
+  const g = new THREE.Group(); const lean = 0.25 + Math.random() * 0.2; let y = 0, x = 0;
+  for (let i = 0; i < 7; i++) { const seg = new THREE.Mesh(new THREE.CylinderGeometry(0.17 - i * 0.012, 0.21 - i * 0.012, 0.56, 8), mat(i % 2 ? '#b08455' : '#9a6f44')); x = Math.pow(i / 7, 1.6) * lean * 3; seg.position.set(x, y + 0.28, 0); seg.rotation.z = -lean * (i / 7); g.add(seg); y += 0.52; }
+  const top = new THREE.Vector3(x, y, 0);
+  for (let j = 0; j < 8; j++) {
+    const leaf = new THREE.Group(); const blade = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 6), mat(j % 2 ? '#4fae4a' : '#66c35a', { side: THREE.DoubleSide }));
+    blade.scale.set(1.35, 0.07, 0.34); blade.position.x = 1.25; leaf.add(blade);
+    leaf.position.copy(top); leaf.rotation.y = j * (Math.PI * 2 / 8) + Math.random() * 0.3; leaf.rotation.z = -0.35 - Math.random() * 0.35; g.add(leaf);
+  }
+  for (let c = 0; c < 3; c++) { const nut = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), mat('#7a5230')); nut.position.copy(top).add(new THREE.Vector3(Math.cos(c * 2.1) * 0.22, -0.18, Math.sin(c * 2.1) * 0.22)); g.add(nut); }
+  g.scale.setScalar(k); g.position.set(px, 1.0, pz); g.rotation.y = Math.random() * 6.28; add(g); return g;
+}
+for (let i = 0; i < 14; i++) {
+  const a = (i / 14) * Math.PI * 2 + 0.3 + (rnd() - 0.5) * 0.2, r = (ISL + 3.2 + rnd() * 1.4) * blobRadius(a);
+  palm(Math.cos(a) * r, Math.sin(a) * r, 0.9 + rnd() * 0.35);
+}
+{ // meadow: little flowers and grass tufts (instanced, cheap)
+  const fl = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.13, 1), new THREE.MeshStandardMaterial({ roughness: 0.7 }), 420);
+  const tu = new THREE.InstancedMesh(new THREE.ConeGeometry(0.09, 0.45, 4), mat('#5fae4a'), 700);
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), cols = ['#ffffff', '#ffd1e0', '#ffe27a', '#c9b6ff', '#ff9fb4'].map(c => new THREE.Color(c));
+  const nearTrack = (x, z) => { for (let i = 0; i < 48; i++) { const p = track.getPointAt(i / 48); if (Math.hypot(p.x - x, p.z - z) < 2.2) return true; } return false; };
+  let fi = 0, ti = 0;
+  for (let n = 0; n < 4000 && (fi < 420 || ti < 700); n++) {
+    const a = rnd() * 6.28, r = Math.sqrt(rnd()) * (ISL - 2.5) * blobRadius(a), x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (nearTrack(x, z)) continue;
+    if (fi < 420 && rnd() < 0.4) { m4.compose(new THREE.Vector3(x, TOP + 0.12, z), q.identity(), new THREE.Vector3(1, 0.7, 1)); fl.setMatrixAt(fi, m4); fl.setColorAt(fi, cols[fi % cols.length]); fi++; }
+    else if (ti < 700) { e.set((rnd() - 0.5) * 0.4, 0, (rnd() - 0.5) * 0.4); q.setFromEuler(e); m4.compose(new THREE.Vector3(x, TOP + 0.18, z), q, new THREE.Vector3(1, 0.8 + rnd() * 0.6, 1)); tu.setMatrixAt(ti, m4); ti++; }
+  }
+  fl.count = fi; tu.count = ti; fl.receiveShadow = tu.receiveShadow = true; scene.add(fl); scene.add(tu);
+}
+// gulls gliding over the island
+const gulls = [];
+for (let i = 0; i < 6; i++) {
+  const g = new THREE.Group(); const wm = new THREE.MeshStandardMaterial({ color: '#ffffff', side: THREE.DoubleSide, roughness: 0.6 });
+  const w1 = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.22), wm); w1.position.x = 0.42; const w2 = w1.clone(); w2.position.x = -0.42;
+  g.add(w1, w2); g.userData = { w1, w2, r: 18 + rnd() * 22, h: 14 + rnd() * 10, sp: 0.08 + rnd() * 0.06, ph: rnd() * 6.28 }; scene.add(g); gulls.push(g);
 }
 
 // ---------- clouds ----------
@@ -1379,6 +1432,8 @@ function tick() {
   const pa = seaGeo.attributes.position.array;
   for (let i = 0; i < pa.length; i += 3) { const x = seaBase[i], z = seaBase[i + 2]; pa[i + 1] = Math.sin(x * 0.08 + time * 0.9) * 0.35 + Math.cos(z * 0.07 + time * 0.7) * 0.3 - 0.2; }
   seaGeo.attributes.position.needsUpdate = true;
+  // gulls glide and flap
+  { const tt = performance.now() / 1000; gulls.forEach(g => { const u = g.userData, a = u.ph + tt * u.sp; g.position.set(Math.cos(a) * u.r, u.h + Math.sin(tt + u.ph) * 0.8, Math.sin(a) * u.r); g.rotation.y = -a; const f = Math.sin(tt * 6 + u.ph) * 0.45; u.w1.rotation.z = f; u.w2.rotation.z = -f; }); }
   // clouds drift
   clouds.forEach((c, i) => { c.position.x += Math.sin(i) * dt * 0.4; c.rotation.y += dt * 0.01; const d = c.position.distanceTo(camPos); c.userData.mat.opacity = Math.max(0, Math.min(0.95, (d - 8) / 30)); c.visible = c.userData.mat.opacity > 0.02; });
   // smoke
