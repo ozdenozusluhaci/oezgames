@@ -1192,9 +1192,10 @@ function mediaList(list, kind) {
   if (!list.length) return `<p class="prose">${esc(S.emptySection)}</p>`;
   return '<ul class="items">' + list.map(x => { const a = [];
     if (x.listen) a.push(`<a class="btn pri sm" href="${esc(x.listen)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + S.listenBtn)}">${S.listenBtn}</a>`);
-    if (x.pdf) a.push(`<a class="btn ${x.listen ? 'sec' : 'pri'} sm" href="${esc(x.pdf)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + (kind === 'read' ? S.readBtn : 'PDF'))}">${kind === 'read' ? S.readBtn : '📄 PDF'}</a>`);
+    if (x.read) a.push(`<a class="btn pri sm" href="${esc(x.read)}" aria-label="${esc(x.n + ' · ' + S.readBtn)}">${S.readBtn}</a>`);
+    if (x.pdf) a.push(`<a class="btn ${x.listen || x.read ? 'sec' : 'pri'} sm" href="${esc(x.pdf)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · PDF')}">📄 PDF</a>`);
     if (!a.length) a.push(`<span class="tag paid">${esc(S.linkSoon)}</span>`);
-    return `<li><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span><div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}${x.src ? ' · ' + esc(x.src) : ''}</p><div class="acts">${a.join('')}</div></div></li>`; }).join('') + '</ul>';
+    return `<li>${x.cover ? `<img class="tile" src="${esc(x.cover)}" alt="" style="object-fit:cover">` : `<span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>`}<div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}${x.src ? ' · ' + esc(x.src) : ''}</p><div class="acts">${a.join('')}</div></div></li>`; }).join('') + '</ul>';
 }
 function openAudio() {
   chime();

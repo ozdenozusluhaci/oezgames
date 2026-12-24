@@ -154,7 +154,11 @@ export const AUDIOBOOKS = [
     tr: 'Engelli kişilerle doğru iletişim için rehberim. Sesli ve PDF olarak GETEM’de.', en: 'My guide to communicating well with disabled people (in Turkish). Audio and PDF at GETEM.' }
 ];
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
-export const FREE_READS = [];
+export const FREE_READS = [
+  { n: 'Aptallığın Lüzumu Yok', e: '🧩', c: '#d8402f', cover: 'covers/aptalligin-luzumu-yok.jpg',
+    read: '/kitaplik/aptalligin-luzumu-yok/', pdf: '/kitaplik/aptalligin-luzumu-yok/aptalligin-luzumu-yok.pdf',
+    tr: 'Kısa okuma sürümü, 22 bölüm. "Yaşamak bir sanattır. Tasarım gerektirir." (Türkçe)', en: 'Short reading edition, 22 chapters (in Turkish). "Living is an art. It takes design."' }
+];
 export const BOOKS = [
   // ÇOCUK KİTAPLARI (sec: 'kids')
   { sec: 'kids', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
