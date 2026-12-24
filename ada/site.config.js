@@ -172,7 +172,10 @@ export const BOOKS = [
   // BİLİMSEL YAYINLAR (sec: 'sci') — makaleleriniz buraya eklenecek
 ];
 export const SHOWCASE = [
-  { n: 'Wake Think Act', e: '🌅', c: '#f2a65a', kind: 'book', link: AMAZON_AUTHOR, tr: 'Üç kitaplık psikoloji serisi · Amazon', en: 'Three-book psychology series · Amazon' },
+  // Satılık kitaplar: asin varsa vitrin kartında "Satın al" ülke menüsü çıkar.
+  { n: 'WAKE', e: '🌅', c: '#f2a65a', kind: 'book', asin: 'B0H7TCW8WP', tr: 'Wake Think Act · 1. kitap · Amazon', en: 'Wake Think Act · book 1 · Amazon' },
+  { n: 'THINK', e: '💭', c: '#7a9cc6', kind: 'book', asin: 'B0H7XF32XS', tr: 'Wake Think Act · 2. kitap · Amazon', en: 'Wake Think Act · book 2 · Amazon' },
+  { n: 'ACT', e: '🚀', c: '#5fae7a', kind: 'book', asin: 'B0H8TL1P98', tr: 'Wake Think Act · 3. kitap · Amazon', en: 'Wake Think Act · book 3 · Amazon' },
   { n: 'The Team Lab', e: '🧩', c: '#6c84b8', kind: 'book', tr: 'İş yeri psikolojisi · yakında', en: 'Workplace psychology · coming soon' },
   { n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', kind: 'book', tr: 'Resimli çocuk kitabı', en: 'Picture book for children' },
   { n: 'Little Learners PDF', e: '🖍', c: '#ffd25e', kind: 'pdf', tr: 'Etkinlik sayfaları paketi · PDF', en: 'Activity pages bundle · PDF' },

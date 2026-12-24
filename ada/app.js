@@ -1139,10 +1139,10 @@ function renderBooks(secs, anims) {
       el.innerHTML = `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
         <div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
         <span class="tag ${x.price === 'free' ? 'free' : 'paid'}">${x.price === 'free' ? S.free : x.price === 'soon' ? S.soonShort : S.paid}</span>
-        <div class="acts">${x.asin ? buyMenu(x) : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download>${S.pdf}</a>` : ''}
+        <div class="acts">${x.asin ? `<button type="button" class="btn pri sm" data-buy="${esc(x.asin)}" aria-label="${esc(x.n + ' · ' + S.buyVitrin)}">${S.buyVitrin}</button>` : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download>${S.pdf}</a>` : ''}
         ${(x.links || []).map(l => `<a class="btn ${x.pdf ? 'sec' : 'pri'} sm" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + l.label)}">${esc(l.label)}</a>`).join('')}
         ${x.sec !== 'sci' ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + (list.length ? '' : `<li><div class="it"><p>${esc(S.emptySection)}</p></div></li>`) + '</ul>';
-      el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => go('vitrin')));
+      el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => { pendingItem = SHOWCASE.find(it => it.asin === b.dataset.buy) || null; hideAll(); closeBook(); go('vitrin'); }));
       el.querySelectorAll('[data-listen]').forEach(b => b.addEventListener('click', () => announce(S.listenSoon, 4200)));
       if (secs[i] === 'kids') birdFlap(1.6);
     };
@@ -1169,6 +1169,7 @@ function openGarden() {
 let flapUntil = 0; function birdFlap(sec) { flapUntil = clock.elapsedTime + sec; }
 
 // showcase
+let pendingItem = null;
 async function enterVitrin() {
   busy = true; capsule.visible = true; capT = 0; placeCapsule(0);
   announce(S.capsule, 3200); chime();
@@ -1185,13 +1186,15 @@ async function enterVitrin() {
     el.innerHTML = '<div class="hexes">' + rows.map(r => '<div class="hexrow">' + r.map(it => { const idx = SHOWCASE.indexOf(it); return `<button type="button" class="hex" data-i="${idx}" style="--c:${it.c}" aria-label="${esc(it.n + ', ' + L(it))}"><span aria-hidden="true" class="he">${it.e}</span><span aria-hidden="true" class="hn">${esc(it.n)}</span></button>`; }).join('') + '</div>').join('') + '</div>';
     el.querySelectorAll('.hex').forEach(b => b.addEventListener('click', () => showItem(SHOWCASE[+b.dataset.i])));
   } });
+  if (pendingItem) { const it = pendingItem; pendingItem = null; setTimeout(() => showItem(it), 300); }
 }
 function showItem(it) {
   chime();
   $('cardCover').style.background = it.c; $('cardCover').textContent = it.e;
   $('cardTitle').textContent = it.n; $('cardText').textContent = L(it); show('cardBadge', false);
   const acts = $('cardActs'); acts.innerHTML = '';
-  if (it.link) { const a = document.createElement('a'); a.className = 'btn pri'; a.href = it.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it.kind === 'game' ? S.store : S.amazon; acts.appendChild(a); }
+  if (it.asin) acts.insertAdjacentHTML('beforeend', buyMenu(it));
+  else if (it.link) { const a = document.createElement('a'); a.className = 'btn pri'; a.href = it.link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = it.kind === 'game' ? S.store : S.amazon; acts.appendChild(a); }
   else { const sp = document.createElement('span'); sp.className = 'btn sec'; sp.textContent = S.soonShort; acts.appendChild(sp); }
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sec'; b.textContent = S.back;
   b.addEventListener('click', () => { show('card', false); show('panel'); $('panelBody').querySelector('.hex')?.focus(); });
