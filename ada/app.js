@@ -1486,6 +1486,8 @@ window.__oez = { go, goHome, driveTo, state: () => state };
 
 { const bt = document.getElementById('boot'); if (bt) requestAnimationFrame(() => requestAnimationFrame(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 700); })); }
 
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
+
 /* Süs simgeleri: emoji yerine kendi çizimlerimiz (OEZ_ICONS); ekran okuyucu süsleri okumaz (ör. 🏝️ "ıssız ada" diye okunmasın). */
 (function () {
   var RE = /((?:\p{Extended_Pictographic}|[\u{1F1E6}-\u{1F1FF}]|[⟵⟶◆★])(?:\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}]|[\u{1F1E6}-\u{1F1FF}])*)/u;
