@@ -121,6 +121,8 @@ export const GAMES = [
     tr: 'Dondurma toplarını doğru külahlara diz; tatlı bir bulmaca.', en: 'Sort the scoops into the right cones — a sweet puzzle.' },
   { f: 'little-skipper', board: 'L', cat: 'sim', age: '6+', n: 'Little Skipper', c: '#7fd3ef', roof: '#2f7fa8', a11y: true, e: '⛵',
     tr: 'Optimist teknesiyle yelken açmayı, rüzgârı okumayı ve kıyıları tanımayı öğren; rozetleri topla.', en: 'Learn to sail an Optimist, read the wind and get to know coastlines; collect badges.' },
+  { f: 'magic-fingers', board: 'L', cat: 'sim', age: '2+', n: 'Curio and Magic Fingers', c: '#e9d7a8', roof: '#1f3a6b', cover: 'covers/magic-fingers.jpg', e: '🌸',
+    tr: 'Beyaz kedi Curio ile çiçek bahçesinde parmakla iz sür, dokun, nefes al ve keşfet. 21 sayfa.', en: 'Trace, tap, breathe and discover in the flower garden with Curio the white kitten. 21 pages.' },
   { f: 'nail-spa-salon', board: 'L', cat: 'sim', age: '6+', n: 'Glory Nail & Spa Salon', c: '#f2a7c3', roof: '#c9567f', cover: 'covers/nail-spa-salon.jpg', e: '💅',
     tr: 'Üç boyutlu salonunda müşterilerine manikür, pedikür ve jakuzi keyfi sun.', en: 'Treat your customers to manicures, pedicures and a jacuzzi in your 3D salon.' },
   { f: 'chiki', board: 'L', cat: 'sim',  n: 'Chiki – My Talking Parrot', c: '#5fc46a', roof: '#2f8f45', cover: 'covers/chiki.jpg', a11y: true, e: '🦜',
