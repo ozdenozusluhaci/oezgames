@@ -273,3 +273,5 @@ footer{border-top:3px solid var(--gold)}
 .btn .ico{flex:0 0 auto;margin:-6px 0}
 
 .ei{display:inline-block;line-height:0;vertical-align:-0.2em}.ei .oi{width:1.25em;height:1.25em}
+
+.lamp{transform-origin:50% 0}.lamp.swing{animation:lampSwing 1.2s ease-out}@keyframes lampSwing{20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(2.5deg)}100%{transform:rotate(0)}}@media (prefers-reduced-motion: reduce){.lamp.swing{animation:none}}

@@ -84,7 +84,8 @@
     b.addEventListener('click', function () {
       root.dataset.theme = root.dataset.theme === 'night' ? 'day' : 'night';
       try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
-      paintTheme();
+      paintTheme(); click('tap');
+      var lamp = b.closest('.lamp'); if (lamp) { lamp.classList.remove('swing'); void lamp.offsetWidth; lamp.classList.add('swing'); }
     });
   });
 
