@@ -31,7 +31,9 @@
   .ei{display:inline-block;line-height:0;vertical-align:-0.2em}.ei .oi{width:1.25em;height:1.25em}
   .dot .ei .oi,.tile .ei .oi{width:70%;height:70%}.dot .ei,.tile .ei{width:100%;height:100%;display:grid;place-items:center}
   .chip { background:rgba(255,248,238,.92); border:0; border-radius:999px; padding:10px 16px; font-weight:700; color:var(--ink); box-shadow:0 4px 14px rgba(60,30,20,.18); display:inline-flex; gap:8px; align-items:center; font-size:15px; }
-  #brand { font-weight:800; letter-spacing:.3px; }
+  .exit { text-decoration:none; font-weight:800; }
+  #exitIntro { position:fixed; left:12px; top:max(12px, env(safe-area-inset-top)); z-index:20; }
+  #exitIntro.gone { display:none; }
   .hidden { display:none !important; }
 
   /* announcement */
@@ -146,10 +148,11 @@
 
 <div id="introTitle" class="ui" aria-hidden="true"><h1>Özden Studio</h1><p>Özden Öz Uslu</p></div>
 <button id="skip" class="ui chip" type="button"></button>
+<a id="exitIntro" class="ui chip exit" href="/?stay=1"></a>
 
 <header id="topbar" class="ui hidden">
   <button id="home" class="chip" type="button"></button>
-  <span id="brand" class="chip" aria-hidden="true">Özden Studio</span>
+  <a id="exit" class="chip exit" href="/?stay=1"><span aria-hidden="true">⟵</span> <span id="exitTxt">Siteye dön</span></a>
   <select id="langBtn" class="chip langsel"></select><button id="sound" class="chip" type="button" aria-pressed="false"></button>
 </header>
 
