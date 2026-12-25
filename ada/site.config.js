@@ -59,7 +59,7 @@ export const TEXTS = {
     mailIntro: 'Bir mesaj, öneri ya da eğitim talebi bırakın; doğrudan bana ulaşır.',
     sentOk: 'Teşekkürler! Mesajınız bana ulaştı.', mailEmpty: 'Lütfen önce mesajınızı yazın.',
     fName: 'Adınız', fMail: 'E-posta adresiniz', fMsg: 'Mesajınız', send: '✉ Gönder',
-    sentDemo: 'Teşekkürler! Bu deneme sürümünde mesajlar henüz gönderilmiyor; gerçek sitede doğrudan e-postama gelecek. Şimdilik: ozdenozuslu@gmail.com',
+    sentDemo: 'Teşekkürler! Bu deneme sürümünde mesajlar henüz gönderilmiyor; gerçek sitede doğrudan e-postama gelecek. Şimdilik: info@ozdenozuslu.com',
     stageText: 'Stand-up gösterilerim burada olacak: "Mükemmel Babandır" ve "Aşkın Kanunu". Perde açılınca kısa videolar ve bilet bağlantıları çıkacak.'
   },
   en: {
@@ -104,7 +104,7 @@ export const TEXTS = {
     mailIntro: 'Leave a message, an idea or a training request; it comes straight to me.',
     sentOk: 'Thank you! Your message has reached me.', mailEmpty: 'Please write your message first.',
     fName: 'Your name', fMail: 'Your email', fMsg: 'Your message', send: '✉ Send',
-    sentDemo: 'Thank you! In this trial version messages are not sent yet; on the real site they will reach my inbox. For now: ozdenozuslu@gmail.com',
+    sentDemo: 'Thank you! In this trial version messages are not sent yet; on the real site they will reach my inbox. For now: info@ozdenozuslu.com',
     stageText: 'My stand-up shows will be here: "Mükemmel Babandır" and "Aşkın Kanunu". When the curtain opens you will find short clips and ticket links.'
   }
 };

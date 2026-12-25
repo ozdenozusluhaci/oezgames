@@ -109,7 +109,7 @@ export const MORE_TEXTS = {
   "fMail": "Deine E-Mail",
   "fMsg": "Deine Nachricht",
   "send": "✉ Senden",
-  "sentDemo": "Danke! In dieser Testversion werden Nachrichten noch nicht verschickt. Vorerst: ozdenozuslu@gmail.com",
+  "sentDemo": "Danke! In dieser Testversion werden Nachrichten noch nicht verschickt. Vorerst: info@ozdenozuslu.com",
   "stageText": "Hier werden meine Stand-up-Shows zu sehen sein."
  },
  "es": {
@@ -221,7 +221,7 @@ export const MORE_TEXTS = {
   "fMail": "Tu correo",
   "fMsg": "Tu mensaje",
   "send": "✉ Enviar",
-  "sentDemo": "¡Gracias! En esta versión de prueba los mensajes aún no se envían. Por ahora: ozdenozuslu@gmail.com",
+  "sentDemo": "¡Gracias! En esta versión de prueba los mensajes aún no se envían. Por ahora: info@ozdenozuslu.com",
   "stageText": "Aquí estarán mis espectáculos de stand-up."
  },
  "fr": {
@@ -333,7 +333,7 @@ export const MORE_TEXTS = {
   "fMail": "Votre e-mail",
   "fMsg": "Votre message",
   "send": "✉ Envoyer",
-  "sentDemo": "Merci ! Dans cette version d’essai, les messages ne sont pas encore envoyés. Pour l’instant : ozdenozuslu@gmail.com",
+  "sentDemo": "Merci ! Dans cette version d’essai, les messages ne sont pas encore envoyés. Pour l’instant : info@ozdenozuslu.com",
   "stageText": "Mes spectacles de stand-up seront ici."
  },
  "it": {
@@ -445,7 +445,7 @@ export const MORE_TEXTS = {
   "fMail": "La tua e-mail",
   "fMsg": "Il tuo messaggio",
   "send": "✉ Invia",
-  "sentDemo": "Grazie! In questa versione di prova i messaggi non vengono ancora inviati. Per ora: ozdenozuslu@gmail.com",
+  "sentDemo": "Grazie! In questa versione di prova i messaggi non vengono ancora inviati. Per ora: info@ozdenozuslu.com",
   "stageText": "Qui ci saranno i miei spettacoli di stand-up."
  },
  "nl": {
@@ -557,7 +557,7 @@ export const MORE_TEXTS = {
   "fMail": "Je e-mail",
   "fMsg": "Je bericht",
   "send": "✉ Versturen",
-  "sentDemo": "Dank je! In deze testversie worden berichten nog niet verstuurd. Voorlopig: ozdenozuslu@gmail.com",
+  "sentDemo": "Dank je! In deze testversie worden berichten nog niet verstuurd. Voorlopig: info@ozdenozuslu.com",
   "stageText": "Hier komen mijn stand-upshows."
  }
 };

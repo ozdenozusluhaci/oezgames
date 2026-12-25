@@ -4,7 +4,7 @@
   'use strict';
   var ERAS = window.ERAS, UI = window.I18N.UI, LANGS = window.I18N.LANGS, SOURCES = window.I18N.SOURCES, FIG = window.FIG, AUDIO = window.AUDIO, CARD = window.CARD;
   var VERSION = '1.0.0';
-  var CONTACT_EMAIL = 'ozdenozuslu@gmail.com';
+  var CONTACT_EMAIL = 'info@ozdenozuslu.com';
   var TOOLS = ['brush', 'crayon', 'spray', 'roller', 'marker', 'glitter', 'bucket'];
 
   // ---------- dil paketlerini birleştir ----------

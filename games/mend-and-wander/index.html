@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#f5eee3">
 <meta name="author" content="Özden Öz Uslu">
-<meta name="description" content="Mend & Wander — ASMR home repair game across 20 world cities. © Özden Öz Uslu · ozdenozuslu@gmail.com">
+<meta name="description" content="Mend & Wander — ASMR home repair game across 20 world cities. © Özden Öz Uslu · info@ozdenozuslu.com">
 <title>Mend &amp; Wander</title>
 <meta name="claude:search" content="Mend & Wander is a cozy ASMR home-repair game set in 20 studio apartments around the world. Players scrape, sand, paint, re-tile, seal and polish damaged spots step by step with different tools, then compare before and after, pick colours and collect passport stamps and postcards. Similar to restoration and satisfying cleaning games, playable in Turkish or English.">
 <style>:root{--bg:#f5eee3;--card:#fffaf2;--ink:#3a2e29;--mute:#7b6a60;--acc:#c4623a;--acc2:#2f6f73;--line:#e4d6c4;--gold:#d9a441;--ok:#3f8f5a}
@@ -1437,7 +1437,7 @@ function exportBA() {
     R.data.spots.forEach((_, i) => drawSpotState(x, i, k)); x.restore();
     x.fillStyle = 'rgba(30,22,18,.75)'; x.fillRect(ox + 10, 76, 110, 34); x.fillStyle = '#fff'; x.font = '600 18px sans-serif'; x.fillText(t(k), ox + 22, 93);
   });
-  x.fillStyle = '#7b6a60'; x.font = '15px sans-serif'; x.fillText('© Özden Öz Uslu · ozdenozuslu@gmail.com', 15, H - 22);
+  x.fillStyle = '#7b6a60'; x.font = '15px sans-serif'; x.fillText('© Özden Öz Uslu · info@ozdenozuslu.com', 15, H - 22);
   c.toBlob(async blob => {
     const name = `MendWander_${R.r.geo.file}.png`;
     try { const dl = window.claude && window.claude.use ? await window.claude.use('downloads') : null; if (dl) { await dl.save({filename: name, data: blob}); say(t('saved')); return; } } catch (e) { if (e && e.code === 'declined') return; }
@@ -1535,7 +1535,7 @@ function renderSettings() {
 function renderAbout() {
   $('#aboutBox').innerHTML = `
   <div class="box"><h3 style="font-size:24px">Mend &amp; Wander</h3><p style="color:var(--mute);margin:4px 0 10px">${t('subtitle')}</p><p>${t('welcome')}</p></div>
-  <div class="box"><b>${t('credits')}</b><p style="margin:4px 0">Özden Öz Uslu</p><b>${t('contact')}</b><p style="margin:4px 0"><a href="mailto:ozdenozuslu@gmail.com">ozdenozuslu@gmail.com</a></p><b>${t('version')}</b><p style="margin:4px 0">1.0.0</p></div>
+  <div class="box"><b>${t('credits')}</b><p style="margin:4px 0">Özden Öz Uslu</p><b>${t('contact')}</b><p style="margin:4px 0"><a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a></p><b>${t('version')}</b><p style="margin:4px 0">1.0.0</p></div>
   <div class="box"><p style="margin:0">${t('privacy')}</p></div>
   <p style="text-align:center;color:var(--mute);font-size:13px">© 2026 Özden Öz Uslu. ${t('rights')}</p>`;
 }

@@ -1,4 +1,4 @@
-/* BAO’s Ice Cream Sort · © 2026 Özden Öz Uslu · ozdenozuslu@gmail.com */
+/* BAO’s Ice Cream Sort · © 2026 Özden Öz Uslu · info@ozdenozuslu.com */
 /* BAO puzzle engine. No network, no dependencies. */
 (function(root){'use strict';
 const CAP=4,copy=x=>JSON.parse(JSON.stringify(x));

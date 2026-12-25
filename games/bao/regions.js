@@ -1,4 +1,4 @@
-/* BAO’s Ice Cream Sort · © 2026 Özden Öz Uslu · ozdenozuslu@gmail.com */
+/* BAO’s Ice Cream Sort · © 2026 Özden Öz Uslu · info@ozdenozuslu.com */
 window.BaoRegions=(()=>{
 const data=[{id:'tropical',theme:'coconut',sky:'#e4f0e8',counter:'#e1cfb6',ink:'#557865'},{id:'italy',theme:'italian',sky:'#e8eef2',counter:'#e3d9cf',ink:'#677d98'},{id:'aegean',theme:'melon',sky:'#e2eff1',counter:'#eee0c6',ink:'#578b9a'},{id:'france',theme:'french',sky:'#f2e7ed',counter:'#e5d6df',ink:'#9a718b'},{id:'fair',theme:'cone',sky:'#f3eadb',counter:'#e6cec0',ink:'#a7725b'}];
 const copy={

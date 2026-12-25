@@ -10,14 +10,14 @@
 window.SITE = {
   name: 'Özden Studio',
   owner: 'Özden Öz Uslu',
-  email: 'ozdenozuslu@gmail.com',          // iletişim e-postan
+  email: 'info@ozdenozuslu.com',          // iletişim e-postan
 
   // Boş bırakılan sosyal medya simgeleri sitede görünmez.
   social: {
-    youtube:   '',
-    instagram: '',
+    youtube:   'https://www.youtube.com/channel/UC6wkxqsQmjzJuPtkUa09w2g',
+    instagram: 'https://www.instagram.com/ozdenozuslu/',
     facebook:  '',
-    linkedin:  ''
+    linkedin:  'https://www.linkedin.com/in/%C3%B6zden-%C3%B6z-uslu-bba0898a/'
   },
 
   // ---- 30 saniyede ben ----
