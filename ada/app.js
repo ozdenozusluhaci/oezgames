@@ -1325,8 +1325,9 @@ function openAtelier() {
   camGoalPos.copy(studio.g.localToWorld(new THREE.Vector3(2.0, 3.0, studio.D / 2 + 9)));
   camGoalLook.copy(studio.g.localToWorld(new THREE.Vector3(0, 1.4, 0)));
   setTimeout(() => { if (state !== 'atelier') return; studioIn(true); setTimeout(() => { if (state === 'atelier') studioLook(keysNow()); }, reduce ? 0 : 1300); }, reduce ? 0 : 900);
-  const keys = ['story', 'making', 'mail', 'news', 'contact']; let cur = 0; const keysNow = () => keys[cur];
-  openPanel({ title: "🛠 " + S.atelier, hint: S.studioHint, tabs: [S.tabStory, S.tabMaking, S.tabMail, S.tabNews, S.tabContact], render: (i, el) => {
+  const keys = ['story', 'making', 'mail', 'news', 'contact', 'mail']; let cur = 0; const keysNow = () => keys[cur];
+  openPanel({ title: "🛠 " + S.atelier, hint: S.studioHint, tabs: [S.tabStory, S.tabMaking, S.tabMail, S.tabNews, S.tabContact, 'Öz Club'], render: (i, el) => {
+    if (i === 5) { if (window.OEZClub) window.OEZClub.card(el); else el.innerHTML = '<p class="prose">Öz Club</p>'; }
     cur = i; if (studio.target === 1 && studio.open > 0.95) studioLook(keys[i]);
     if (i === 0) el.innerHTML = `<p class="prose">${esc(S.story)}</p>`;
     if (i === 1) el.innerHTML = `<p class="prose">${esc(S.making)}</p>`;

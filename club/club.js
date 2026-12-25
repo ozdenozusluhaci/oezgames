@@ -1,4 +1,4 @@
-/* Unutmabeni Kulübü — Özden Studio by Özden Öz Uslu
+/* Öz Club — Özden Studio by Özden Öz Uslu
    Kullanım:
    <script src="/club/club.js" defer></script>                       → data-club bağlantılarını kilitler
    <script src="/club/club.js" defer data-book="2"></script>          → kitapta ilk 2 bölüm açık, devamı üyelere
@@ -11,68 +11,68 @@
   var me = document.currentScript;
 
   var T = {
-    tr: { club: 'Unutmabeni Kulübü', title: 'Unutmabeni Kulübü’ne katılın',
+    tr: { club: 'Öz Club', about: 'Öz Club, Özden Studio’nun ücretsiz okur ve oyuncu topluluğu.', perks: 'Ücretsiz kitapların tamamı|Boyama ve aktivite sayfaları|Tüm oyunlar|Yeni çalışmalardan ilk siz haberdar olursunuz (isterseniz)', member: 'Öz Club üyesisiniz', active: 'Bu cihazda üyeliğiniz açık:', joinBtn: 'Kulübe katıl', clubX: 'Öz Club', title: 'Öz Club’a katılın',
       lead: 'Ücretsiz kitaplar, boyama sayfaları ve oyunların tamamı kulüp üyelerine açık. Üyelik ücretsiz; yalnızca e-posta adresiniz yeterli.',
       email: 'E-posta adresiniz', news: 'Yeni kitap, oyun ve etkinliklerden e-postayla haberdar olmak istiyorum. (İsteğe bağlı)',
       join: 'Katıl ve devam et', later: 'Şimdi değil', back: 'Siteye dön',
       priv: 'Adresiniz yalnızca kulüp için saklanır, kimseyle paylaşılmaz. Ayrıntılar:', privLink: 'Gizlilik ve KVKK',
       bad: 'Lütfen geçerli bir e-posta adresi yazın.', ok: 'Hoş geldiniz! Kulüp üyesisiniz.',
-      bookLock: 'Devamı kulüp üyelerine açık', bookLead: 'Kitabın tamamını ücretsiz okumak için Unutmabeni Kulübü’ne katılın. Yalnızca e-posta adresiniz yeterli.',
-      bookBtn: 'Kulübe katıl, okumaya devam et', gameLead: 'İlk oyununuzu oynadınız. Diğer oyunlar Unutmabeni Kulübü üyelerine ücretsiz açık.',
+      bookLock: 'Devamı kulüp üyelerine açık', bookLead: 'Kitabın tamamını ücretsiz okumak için Öz Club’a katılın. Yalnızca e-posta adresiniz yeterli.',
+      bookBtn: 'Kulübe katıl, okumaya devam et', gameLead: 'İlk oyununuzu oynadınız. Diğer oyunlar Öz Club üyelerine ücretsiz açık.',
       close: 'Kapat' },
-    en: { club: 'Forget-Me-Not Club', title: 'Join the Forget-Me-Not Club',
+    en: { club: 'Öz Club', about: 'Öz Club is Özden Studio’s free community of readers and players.', perks: 'All free books in full|Colouring and activity pages|Every game|Hear about new work first (if you wish)', member: 'You are an Öz Club member', active: 'Membership is active on this device:', joinBtn: 'Join the club', clubX: 'Öz Club', title: 'Join the Öz Club',
       lead: 'Free books, colouring pages and all games are open to club members. Membership is free; your email address is all we need.',
       email: 'Your email address', news: 'I would like to hear about new books, games and events by email. (Optional)',
       join: 'Join and continue', later: 'Not now', back: 'Back to the site',
       priv: 'Your address is kept only for the club and never shared. Details:', privLink: 'Privacy',
       bad: 'Please enter a valid email address.', ok: 'Welcome! You are now a club member.',
-      bookLock: 'The rest is for club members', bookLead: 'Join the Forget-Me-Not Club to read the whole book for free. Your email address is all we need.',
-      bookBtn: 'Join the club and keep reading', gameLead: 'You have played your first game. The other games are free for Forget-Me-Not Club members.',
+      bookLock: 'The rest is for club members', bookLead: 'Join the Öz Club to read the whole book for free. Your email address is all we need.',
+      bookBtn: 'Join the club and keep reading', gameLead: 'You have played your first game. The other games are free for Öz Club members.',
       close: 'Close' },
-    de: { club: 'Vergissmeinnicht-Club', title: 'Treten Sie dem Vergissmeinnicht-Club bei',
+    de: { club: 'Öz Club', about: 'Der Öz Club ist die kostenlose Gemeinschaft von Özden Studio für Lesende und Spielende.', perks: 'Alle kostenlosen Bücher vollständig|Mal- und Aktivitätsseiten|Alle Spiele|Als Erste von neuen Arbeiten erfahren (wenn Sie möchten)', member: 'Sie sind Mitglied im Öz Club', active: 'Mitgliedschaft auf diesem Gerät aktiv:', joinBtn: 'Dem Club beitreten', clubX: 'Öz Club', title: 'Treten Sie dem Öz Club bei',
       lead: 'Kostenlose Bücher, Malvorlagen und alle Spiele stehen Clubmitgliedern offen. Die Mitgliedschaft ist kostenlos; Ihre E-Mail-Adresse genügt.',
       email: 'Ihre E-Mail-Adresse', news: 'Ich möchte per E-Mail über neue Bücher, Spiele und Veranstaltungen informiert werden. (Freiwillig)',
       join: 'Beitreten und weiter', later: 'Nicht jetzt', back: 'Zurück zur Website',
       priv: 'Ihre Adresse wird nur für den Club gespeichert und nicht weitergegeben. Details:', privLink: 'Datenschutz',
       bad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', ok: 'Willkommen! Sie sind jetzt Clubmitglied.',
-      bookLock: 'Der Rest ist für Clubmitglieder', bookLead: 'Treten Sie dem Vergissmeinnicht-Club bei, um das ganze Buch kostenlos zu lesen. Ihre E-Mail-Adresse genügt.',
-      bookBtn: 'Beitreten und weiterlesen', gameLead: 'Sie haben Ihr erstes Spiel gespielt. Die weiteren Spiele sind für Mitglieder des Vergissmeinnicht-Clubs kostenlos.',
+      bookLock: 'Der Rest ist für Clubmitglieder', bookLead: 'Treten Sie dem Öz Club bei, um das ganze Buch kostenlos zu lesen. Ihre E-Mail-Adresse genügt.',
+      bookBtn: 'Beitreten und weiterlesen', gameLead: 'Sie haben Ihr erstes Spiel gespielt. Die weiteren Spiele sind für Mitglieder des Öz Club kostenlos.',
       close: 'Schließen' },
-    es: { club: 'Club Nomeolvides', title: 'Únase al Club Nomeolvides',
+    es: { club: 'Öz Club', about: 'El Öz Club es la comunidad gratuita de lectores y jugadores de Özden Studio.', perks: 'Todos los libros gratuitos completos|Páginas para colorear y de actividades|Todos los juegos|Entérese primero de las novedades (si lo desea)', member: 'Es miembro del Öz Club', active: 'Membresía activa en este dispositivo:', joinBtn: 'Unirme al club', clubX: 'Öz Club', title: 'Únase al Öz Club',
       lead: 'Los libros gratuitos, las páginas para colorear y todos los juegos están abiertos a los miembros. La membresía es gratuita; solo necesitamos su correo.',
       email: 'Su correo electrónico', news: 'Quiero recibir por correo noticias de nuevos libros, juegos y eventos. (Opcional)',
       join: 'Unirme y continuar', later: 'Ahora no', back: 'Volver al sitio',
       priv: 'Su dirección se guarda solo para el club y nunca se comparte. Detalles:', privLink: 'Privacidad',
       bad: 'Escriba un correo electrónico válido.', ok: '¡Bienvenido! Ya es miembro del club.',
-      bookLock: 'El resto es para miembros del club', bookLead: 'Únase al Club Nomeolvides para leer el libro completo gratis. Solo necesitamos su correo.',
-      bookBtn: 'Unirme y seguir leyendo', gameLead: 'Ya ha jugado su primer juego. Los demás juegos son gratuitos para los miembros del Club Nomeolvides.',
+      bookLock: 'El resto es para miembros del club', bookLead: 'Únase al Öz Club para leer el libro completo gratis. Solo necesitamos su correo.',
+      bookBtn: 'Unirme y seguir leyendo', gameLead: 'Ya ha jugado su primer juego. Los demás juegos son gratuitos para los miembros del Öz Club.',
       close: 'Cerrar' },
-    fr: { club: 'Club Myosotis', title: 'Rejoignez le Club Myosotis',
+    fr: { club: 'Öz Club', about: 'L’Öz Club est la communauté gratuite de lecteurs et de joueurs d’Özden Studio.', perks: 'Tous les livres gratuits en entier|Coloriages et activités|Tous les jeux|Être informé(e) en premier (si vous le souhaitez)', member: 'Vous êtes membre de l’Öz Club', active: 'Adhésion active sur cet appareil :', joinBtn: 'Rejoindre le club', clubX: 'Öz Club', title: 'Rejoignez l’Öz Club',
       lead: 'Les livres gratuits, les coloriages et tous les jeux sont ouverts aux membres. L’adhésion est gratuite ; votre adresse e-mail suffit.',
       email: 'Votre adresse e-mail', news: 'Je souhaite être informé(e) par e-mail des nouveaux livres, jeux et événements. (Facultatif)',
       join: 'Rejoindre et continuer', later: 'Pas maintenant', back: 'Retour au site',
       priv: 'Votre adresse est conservée uniquement pour le club et jamais partagée. Détails :', privLink: 'Confidentialité',
       bad: 'Veuillez saisir une adresse e-mail valide.', ok: 'Bienvenue ! Vous êtes membre du club.',
-      bookLock: 'La suite est réservée aux membres', bookLead: 'Rejoignez le Club Myosotis pour lire tout le livre gratuitement. Votre adresse e-mail suffit.',
-      bookBtn: 'Rejoindre et continuer la lecture', gameLead: 'Vous avez joué à votre premier jeu. Les autres jeux sont gratuits pour les membres du Club Myosotis.',
+      bookLock: 'La suite est réservée aux membres', bookLead: 'Rejoignez l’Öz Club pour lire tout le livre gratuitement. Votre adresse e-mail suffit.',
+      bookBtn: 'Rejoindre et continuer la lecture', gameLead: 'Vous avez joué à votre premier jeu. Les autres jeux sont gratuits pour les membres de l’Öz Club.',
       close: 'Fermer' },
-    it: { club: 'Club Nontiscordardimé', title: 'Unisciti al Club Nontiscordardimé',
+    it: { club: 'Öz Club', about: 'L’Öz Club è la comunità gratuita di lettori e giocatori di Özden Studio.', perks: 'Tutti i libri gratuiti completi|Disegni da colorare e attività|Tutti i giochi|Notizie in anteprima sui nuovi lavori (se vuoi)', member: 'Sei membro dell’Öz Club', active: 'Iscrizione attiva su questo dispositivo:', joinBtn: 'Iscriviti al club', clubX: 'Öz Club', title: 'Unisciti all’Öz Club',
       lead: 'Libri gratuiti, disegni da colorare e tutti i giochi sono aperti ai membri. L’iscrizione è gratuita; basta il tuo indirizzo e-mail.',
       email: 'Il tuo indirizzo e-mail', news: 'Desidero ricevere per e-mail notizie su nuovi libri, giochi ed eventi. (Facoltativo)',
       join: 'Iscriviti e continua', later: 'Non ora', back: 'Torna al sito',
       priv: 'Il tuo indirizzo è conservato solo per il club e mai condiviso. Dettagli:', privLink: 'Privacy',
       bad: 'Inserisci un indirizzo e-mail valido.', ok: 'Benvenuto! Ora sei membro del club.',
-      bookLock: 'Il resto è per i membri del club', bookLead: 'Unisciti al Club Nontiscordardimé per leggere tutto il libro gratis. Basta il tuo indirizzo e-mail.',
-      bookBtn: 'Iscriviti e continua a leggere', gameLead: 'Hai giocato il tuo primo gioco. Gli altri giochi sono gratuiti per i membri del Club Nontiscordardimé.',
+      bookLock: 'Il resto è per i membri del club', bookLead: 'Unisciti all’Öz Club per leggere tutto il libro gratis. Basta il tuo indirizzo e-mail.',
+      bookBtn: 'Iscriviti e continua a leggere', gameLead: 'Hai giocato il tuo primo gioco. Gli altri giochi sono gratuiti per i membri dell’Öz Club.',
       close: 'Chiudi' },
-    nl: { club: 'Vergeet-mij-niet Club', title: 'Word lid van de Vergeet-mij-niet Club',
+    nl: { club: 'Öz Club', about: 'De Öz Club is de gratis gemeenschap van lezers en spelers van Özden Studio.', perks: 'Alle gratis boeken volledig|Kleur- en activiteitenpagina’s|Alle spellen|Als eerste horen over nieuw werk (als je wilt)', member: 'Je bent lid van de Öz Club', active: 'Lidmaatschap actief op dit apparaat:', joinBtn: 'Word lid', clubX: 'Öz Club', title: 'Word lid van de Öz Club',
       lead: 'Gratis boeken, kleurplaten en alle spellen zijn open voor clubleden. Lidmaatschap is gratis; alleen je e-mailadres is nodig.',
       email: 'Je e-mailadres', news: 'Ik wil per e-mail horen over nieuwe boeken, spellen en evenementen. (Optioneel)',
       join: 'Word lid en ga verder', later: 'Niet nu', back: 'Terug naar de site',
       priv: 'Je adres wordt alleen voor de club bewaard en nooit gedeeld. Details:', privLink: 'Privacy',
       bad: 'Vul een geldig e-mailadres in.', ok: 'Welkom! Je bent nu clublid.',
-      bookLock: 'De rest is voor clubleden', bookLead: 'Word lid van de Vergeet-mij-niet Club om het hele boek gratis te lezen. Alleen je e-mailadres is nodig.',
-      bookBtn: 'Word lid en lees verder', gameLead: 'Je hebt je eerste spel gespeeld. De andere spellen zijn gratis voor leden van de Vergeet-mij-niet Club.',
+      bookLock: 'De rest is voor clubleden', bookLead: 'Word lid van de Öz Club om het hele boek gratis te lezen. Alleen je e-mailadres is nodig.',
+      bookBtn: 'Word lid en lees verder', gameLead: 'Je hebt je eerste spel gespeeld. De andere spellen zijn gratis voor leden van de Öz Club.',
       close: 'Sluiten' }
   };
 
@@ -110,7 +110,17 @@
       '.oezc-back{position:fixed;inset:0;z-index:2147483000;background:rgba(14,26,44,.62);display:flex;align-items:center;justify-content:center;padding:1rem;overflow:auto}' +
       '.oezc{color-scheme:light;position:relative;background:#FBF7EE;color:#14233B;max-width:27rem;width:100%;border-radius:18px;padding:1.6rem 1.4rem 1.3rem;box-shadow:0 20px 60px rgba(0,0,0,.35);border:1px solid #C9A24A;font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}' +
       '.oezc::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,162,74,.55);border-radius:13px;pointer-events:none}' +
-      '.oezc .fl{display:block;margin:0 auto .4rem;width:54px;height:54px}' +
+      '.oezc .fl,.oezc-lock .fl,.oezc-card .fl{display:block;margin:0 auto;width:110px;height:58px}' +
+      '.oezc-mark{margin:.1rem 0 .2rem!important;text-align:center;font:600 1.05rem/1 Georgia,serif;letter-spacing:.14em;color:#14233B}.oezc-mark span{color:#A8842F}' +
+      '.oezc-mark::after{content:"";display:block;width:46px;height:1px;background:#C9A24A;margin:.45rem auto 0}' +
+      '.oezc-sprig{position:absolute;width:84px;height:56px;pointer-events:none}.oezc-sprig.tl{top:-9px;left:-9px}.oezc-sprig.br{bottom:-9px;right:-9px;transform:rotate(180deg)}' +
+      '.oezc-lock,.oezc-card{position:relative}' +
+      '.oezc-card{margin:.4rem 0;padding:1.3rem 1.1rem 1rem;border:1px solid #C9A24A;border-radius:16px;background:#FBF7EE;color:#14233B;text-align:center}' +
+      '.oezc-card h3{font:600 1.2rem/1.3 Georgia,serif;margin:.3rem 0 .4rem;color:#14233B}.oezc-card p{margin:.3rem 0}' +
+      '.oezc-perks{list-style:none;padding:0;margin:.7rem auto;max-width:22rem;text-align:left}.oezc-perks li{padding:.25rem 0 .25rem 1.5rem;position:relative}.oezc-perks li::before{content:"";position:absolute;left:.2rem;top:.65rem;width:.6rem;height:.6rem;border-radius:50%;background:#1F3A6B;box-shadow:0 0 0 2px #F6EBC4 inset}' +
+      '.oezc-perks li:nth-child(even)::before{background:#C9A24A}' +
+      '.oezc-join{font:inherit;font-weight:600;border-radius:999px;padding:.75rem 1.4rem;background:#14233B;color:#FBF7EE;border:0;cursor:pointer;margin:.3rem 0 .2rem}' +
+      '.oezc-join:focus-visible,.oezc-card a:focus-visible{outline:3px solid #C9A24A;outline-offset:3px}.oezc-small{font-size:.82rem;color:#3c4a60}.oezc-card a{color:#14233B}' +
       '.oezc h2{font:600 1.35rem/1.25 Georgia,"Times New Roman",serif;margin:.1rem 0 .55rem;text-align:center;color:#14233B}' +
       '.oezc p{margin:.3rem 0 .8rem}.oezc label{display:block;font-weight:600;margin:.6rem 0 .3rem}' +
       '.oezc input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:.7rem .8rem;border:2px solid #14233B;border-radius:10px;background:#fff;color:#14233B}' +
@@ -118,7 +128,8 @@
       '.oezc .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}.oezc button,.oezc a.bt{font:inherit;font-weight:600;border-radius:999px;padding:.7rem 1.2rem;cursor:pointer;text-decoration:none;text-align:center}' +
       '.oezc .pri{flex:1 1 12rem;background:#14233B;color:#FBF7EE;border:2px solid #14233B}.oezc .sec{background:transparent;color:#14233B;border:2px solid #14233B}' +
       '.oezc .small{font-size:.85rem;color:#3c4a60;margin:.9rem 0 0}.oezc .small a{color:#14233B}.oezc .err{color:#A3261B;font-weight:600;min-height:1.2em;margin:.35rem 0 0}' +
-      '.oezc h2:focus{outline:none}.oezc-lock .fl{display:block;width:54px;height:54px;margin:0 auto .3rem}.oezc input[type=checkbox]{background:#fff}' +
+      '.oezc h2:focus{outline:none}.oezc input[type=checkbox]{background:#fff}' +
+      '.oezc a,.oezc-card a{background:none!important;padding:0!important;box-shadow:none!important;font-weight:600;text-decoration:underline}' +
       '.oezc :focus-visible{outline:3px solid #C9A24A;outline-offset:3px}' +
       '.oezc-lock{margin:1.5rem 0;padding:1.4rem 1.2rem;border:1px solid #C9A24A;border-radius:14px;background:#FBF7EE;color:#14233B;text-align:center;font-family:system-ui,sans-serif}' +
       '.oezc-lock h2{margin:.2rem 0 .5rem;font-family:Georgia,serif}.oezc-lock button{font:inherit;font-weight:600;border-radius:999px;padding:.75rem 1.3rem;background:#14233B;color:#FBF7EE;border:0;cursor:pointer;margin-top:.4rem}' +
@@ -127,10 +138,27 @@
     document.head.appendChild(st);
   }
 
-  // Küçük unutmabeni çiçeği (dekoratif, ekran okuyucudan gizli)
-  var FLOWER = '<svg class="fl" viewBox="0 0 60 60" aria-hidden="true" focusable="false"><g transform="translate(30 30)">' +
-    [0, 72, 144, 216, 288].map(function (a) { return '<ellipse rx="9" ry="11" cy="-11" transform="rotate(' + a + ')" fill="#1F3A6B"/>'; }).join('') +
-    '<circle r="6" fill="#F4E7B8"/><circle r="3" fill="#C8463A"/></g></svg>';
+  // Unutmabeni süsleri (dekoratif, ekran okuyucudan gizli): lacivert taç yapraklar, kimi kırmızı kimi altın göz
+  function fmn(x, y, r, eye, rot) {
+    var p = '';
+    for (var i = 0; i < 5; i++) p += '<ellipse rx="' + (r * .52) + '" ry="' + (r * .62) + '" cy="' + (-r * .6) + '" transform="rotate(' + (i * 72 + (rot || 0)) + ')" fill="#1F3A6B"/>';
+    return '<g transform="translate(' + x + ' ' + y + ')">' + p + '<circle r="' + (r * .34) + '" fill="#F6EBC4"/><circle r="' + (r * .17) + '" fill="' + (eye === 'g' ? '#C9A24A' : '#C8463A') + '"/></g>';
+  }
+  function leaf(x, y, a) { return '<path d="M0 0 C4 -6 12 -6 16 0 C12 6 4 6 0 0Z" fill="#C9A24A" opacity=".9" transform="translate(' + x + ' ' + y + ') rotate(' + a + ')"/>'; }
+  var STEM = 'stroke="#C9A24A" stroke-width="1.6" fill="none" stroke-linecap="round"';
+  // Başlık: küçük bir demet + altın çizgili "Öz Club"
+  var FLOWER = '<svg class="fl" viewBox="0 0 120 64" aria-hidden="true" focusable="false">' +
+    '<path d="M60 63 C56 52 44 44 31 34 M60 63 C61 48 61 32 60 20 M60 63 C64 52 76 44 89 34" ' + STEM + '/>' +
+    leaf(47, 47, -150) + leaf(63, 44, -25) +
+    fmn(30, 32, 12, 'r', 10) + fmn(60, 17, 13, 'g', 0) + fmn(90, 32, 12, 'r', 25) +
+    '<circle cx="15" cy="44" r="2.8" fill="#E7A9B8"/><circle cx="105" cy="44" r="2.8" fill="#E7A9B8"/><circle cx="44" cy="12" r="2.2" fill="#E7A9B8"/></svg>' +
+    '<p class="oezc-mark" aria-hidden="true">Öz <span>Club</span></p>';
+  // Köşe dalları: çiçekler köşede, sap çerçeve boyunca uzanır
+  var CORNER = function (cls) {
+    return '<svg class="oezc-sprig ' + cls + '" viewBox="0 0 90 60" aria-hidden="true" focusable="false">' +
+      '<path d="M14 14 C34 12 54 13 86 14 M14 14 C13 26 13 36 14 56" ' + STEM + '/>' + leaf(44, 13, -18) + leaf(14, 38, 70) +
+      fmn(14, 14, 9, 'g', 15) + fmn(31, 9, 6, 'r', 0) + fmn(9, 31, 6, 'r', 30) + '</svg>';
+  };
 
   var open = null;
   function show(opts) {
@@ -141,7 +169,7 @@
     var back = document.createElement('div'); back.className = 'oezc-back';
     var id = 'oezc' + Math.random().toString(36).slice(2, 7);
     back.innerHTML =
-      '<div class="oezc" role="dialog" aria-modal="true" aria-labelledby="' + id + 't" aria-describedby="' + id + 'd">' + FLOWER +
+      '<div class="oezc" role="dialog" aria-modal="true" aria-labelledby="' + id + 't" aria-describedby="' + id + 'd">' + CORNER('tl') + CORNER('br') + FLOWER +
       '<h2 id="' + id + 't" tabindex="-1">' + t.title + '</h2>' +
       '<p id="' + id + 'd">' + (opts.lead || t.lead) + '</p>' +
       '<form novalidate><label for="' + id + 'e">' + t.email + '</label>' +
@@ -229,7 +257,7 @@
     locked.forEach(function (s) { s.hidden = true; });
     css();
     var box = document.createElement('div'); box.className = 'oezc-lock';
-    box.innerHTML = FLOWER + '<h2>' + t.bookLock + '</h2><p>' + t.bookLead + '</p><button type="button">' + t.bookBtn + '</button>';
+    box.innerHTML = CORNER('tl') + CORNER('br') + FLOWER + '<h2>' + t.bookLock + '</h2><p>' + t.bookLead + '</p><button type="button">' + t.bookBtn + '</button>';
     locked[0].parentNode.insertBefore(box, locked[0]);
     function unlock() {
       locked.forEach(function (s) { s.hidden = false; }); box.remove();
@@ -262,7 +290,26 @@
     if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   }
 
-  window.OEZClub = { isMember: isMember, require: require, show: show, lang: L, texts: t };
+  // Atölye vb. için satır içi kulüp kartı
+  function card(el) {
+    css();
+    var s = state();
+    function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var perks = '<ul class="oezc-perks">' + t.perks.split('|').map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>';
+    var body;
+    if (s && s.email) {
+      var m = s.email.replace(/^(.)(.*)(@.*)$/, function (_, a, b, c) { return a + b.replace(/./g, '•').slice(0, 6) + c; });
+      body = '<h3>' + t.member + ' ✓</h3><p>' + t.active + ' <strong>' + esc(m) + '</strong></p>' + perks;
+    } else {
+      body = '<h3>' + t.title + '</h3><p>' + t.about + '</p>' + perks + '<button type="button" class="oezc-join">' + t.joinBtn + '</button>';
+    }
+    el.innerHTML = '<div class="oezc-card">' + CORNER('tl') + CORNER('br') + FLOWER + body +
+      '<p class="oezc-small">' + t.priv + ' <a href="/gizlilik/' + (L === 'tr' ? '#kulup' : '#club') + '" target="_blank" rel="noopener">' + t.privLink + '</a></p></div>';
+    var b = el.querySelector('.oezc-join');
+    if (b) b.addEventListener('click', function () { require('atelier', function () { card(el); var h = el.querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); } }); });
+  }
+
+  window.OEZClub = { card: card, isMember: isMember, require: require, show: show, lang: L, texts: t };
 
   function boot() {
     sync(state());

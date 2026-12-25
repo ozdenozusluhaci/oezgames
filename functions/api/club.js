@@ -1,4 +1,4 @@
-// Unutmabeni Kulübü — üye kaydı (Cloudflare Pages Function + D1)
+// Öz Club — üye kaydı (Cloudflare Pages Function + D1)
 const EMAIL = /^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/;
 const LANGS = ['tr', 'en', 'de', 'es', 'fr', 'it', 'nl'];
 
