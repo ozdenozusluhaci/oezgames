@@ -156,7 +156,7 @@ export const AUDIOBOOKS = [
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
 export const FREE_READS = [
   { n: 'Adım Adım Bağımsızlığa', e: '🤝', c: '#3A5A9A', cover: 'covers/adim-adim-bagimsizliga.jpg',
-    read: '/kitaplik/adim-adim-bagimsizliga/', pdf: '/kitaplik/adim-adim-bagimsizliga/adim-adim-bagimsizliga.pdf',
+    read: '/kitaplik/adim-adim-bagimsizliga/',
     tr: 'Görme engelli çocukların aileleri için günlük yaşam rehberi. Yedi gelişim alanı, gözlem cetvelleri ve küçük adımlarla bağımsızlık. "Her çocuk özeldir. Hiçbir zaman geç değildir." (Türkçe)',
     en: 'A daily-life guide for families of blind children: seven areas of development, observation charts and small steps towards independence (in Turkish).' },
   { n: 'Aptallığın Lüzumu Yok', e: '🧩', c: '#d8402f', cover: 'covers/aptalligin-luzumu-yok.jpg',
