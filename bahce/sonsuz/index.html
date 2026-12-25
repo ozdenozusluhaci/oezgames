@@ -11,6 +11,7 @@
 .laps{display:flex;gap:8px}
 .laps span{width:30px;height:30px;border-radius:50%;border:3px solid var(--ink);display:inline-block;background:transparent}
 .laps span.on{background:#F2C14E}
+.laps.many span{width:20px;height:20px;border-width:2px}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
 .row button{min-height:52px;padding:8px 18px}
 .row button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -22,6 +23,7 @@
 <h1 id="t"></h1><p class="lead" id="lead"></p>
 <div class="field" id="field" role="img" aria-labelledby="fieldL"><canvas id="cv" width="1520" height="880"></canvas><span class="sr" id="fieldL"></span></div>
 <div class="hud"><span id="lapsL"></span><div class="laps" id="laps" aria-hidden="true"></div></div>
+<div class="row" role="group" id="modes"><button id="mA" type="button" aria-pressed="true"></button><button id="mB" type="button" aria-pressed="false"></button></div>
 <div class="row">
  <button id="demo" type="button"></button>
  <button id="wide" type="button" aria-pressed="true"></button>
@@ -33,31 +35,31 @@
 <script>
 (function(){
 var T={
-tr:{back:'Adaya dön',t:'Salyangozun Yolu',lead:'Çimlerde sekiz biçiminde, yani sonsuzluk işareti biçiminde bir patika var. Salyangozun üstüne parmağını koy ve onu patika boyunca gezdir. Üç tur tamamlarsan çiçekler açar!',
+tr:{modeA:'1. Sen yürüt',modeB:'2. Takip et · 10 tur',fStart:'Parmağını salyangozun üstüne koy. Salyangoz kendiliğinden yürüyecek, bazen yavaş bazen hızlı; sen parmağınla onu takip et.',fWait:'Salyangoz seni bekliyor. Parmağını yeniden üstüne koy.',fLap:'{n}. tur',fWin:'On tur tamamlandı. Omuzlarını gevşet, derin bir nefes al. Bravo!',back:'Adaya dön',t:'Salyangozun Yolu',lead:'Çimlerde sekiz biçiminde, yani sonsuzluk işareti biçiminde bir patika var. Salyangozun üstüne parmağını koy ve onu patika boyunca gezdir. Üç tur tamamlarsan çiçekler açar!',
  field:'Çimenlik bir alanda yatay bir sekiz, yani sonsuzluk işareti biçiminde toprak bir patika ve başlangıçta, ortada bekleyen bir salyangoz.',demo:'Salyangoz yolu göstersin',wide:'Geniş patika',narrow:'İnce patika',again:'Baştan başla',laps:'Turlar:',lapsSr:'{n} tur tamamlandı, {r} tur kaldı.',
  start:'Salyangoz ortada seni bekliyor. Önce sağ üste doğru yürüt.',off:'Salyangoz patikadan çıktı, onu patikaya geri getir.',lap:'Bir tur tamam! Harika gidiyorsun.',win:'Üç tur tamam! Salyangoz çiçeklere ulaştı. Bravo!',demoOn:'İzle: salyangoz sekizi bir kez dolaşıyor. Ses sağ kulakta sağ halkayı, sol kulakta sol halkayı gösterir.',
  tip:'Ekran okuyucu açıksa: iki kez dokunup parmağını kaldırmadan sürükle. Patikadayken yumuşak bir ses duyarsın; ses sağdan gelirse sağ halkadasın, soldan gelirse sol halkada.'},
-en:{back:'Back to the island',t:'Snail Trail',lead:'There is a path on the grass shaped like a sideways eight, the infinity sign. Put your finger on the snail and guide it along the path. Finish three laps and the flowers bloom!',
+en:{modeA:'1. You lead',modeB:'2. Follow · 10 laps',fStart:'Put your finger on the snail. It will walk by itself, sometimes slowly, sometimes fast; follow it with your finger.',fWait:'The snail is waiting for you. Put your finger back on it.',fLap:'Lap {n}',fWin:'Ten laps done. Let your shoulders relax and take a deep breath. Bravo!',back:'Back to the island',t:'Snail Trail',lead:'There is a path on the grass shaped like a sideways eight, the infinity sign. Put your finger on the snail and guide it along the path. Finish three laps and the flowers bloom!',
  field:'A grassy field with a dirt path shaped like a sideways eight, the infinity sign, and a snail waiting at the start in the middle.',demo:'Let the snail show the way',wide:'Wide path',narrow:'Narrow path',again:'Start again',laps:'Laps:',lapsSr:'{n} laps done, {r} to go.',
  start:'The snail is waiting in the middle. First walk it up to the right.',off:'The snail left the path; bring it back.',lap:'One lap done! You are doing great.',win:'Three laps! The snail reached the flowers. Bravo!',demoOn:'Watch: the snail goes round the eight once. Sound in the right ear is the right loop, left ear the left loop.',
  tip:'With a screen reader on: double-tap and keep your finger down while you drag. On the path you hear a soft tone; from the right means the right loop, from the left the left loop.'},
-de:{back:'Zurück zur Insel',t:'Schneckenweg',lead:'Auf der Wiese liegt ein Weg in Form einer liegenden Acht, dem Unendlichkeitszeichen. Leg den Finger auf die Schnecke und führe sie den Weg entlang. Nach drei Runden blühen die Blumen!',
+de:{modeA:'1. Du führst',modeB:'2. Folgen · 10 Runden',fStart:'Leg den Finger auf die Schnecke. Sie läuft von allein, mal langsam, mal schnell; folge ihr mit dem Finger.',fWait:'Die Schnecke wartet auf dich. Leg den Finger wieder auf sie.',fLap:'Runde {n}',fWin:'Zehn Runden geschafft. Lass die Schultern locker und atme tief durch. Bravo!',back:'Zurück zur Insel',t:'Schneckenweg',lead:'Auf der Wiese liegt ein Weg in Form einer liegenden Acht, dem Unendlichkeitszeichen. Leg den Finger auf die Schnecke und führe sie den Weg entlang. Nach drei Runden blühen die Blumen!',
  field:'Eine Wiese mit einem Erdweg in Form einer liegenden Acht, dem Unendlichkeitszeichen, und einer Schnecke, die in der Mitte am Start wartet.',demo:'Die Schnecke zeigt den Weg',wide:'Breiter Weg',narrow:'Schmaler Weg',again:'Neu beginnen',laps:'Runden:',lapsSr:'{n} Runden geschafft, noch {r}.',
  start:'Die Schnecke wartet in der Mitte. Führe sie zuerst nach rechts oben.',off:'Die Schnecke ist vom Weg abgekommen, bring sie zurück.',lap:'Eine Runde geschafft! Prima.',win:'Drei Runden! Die Schnecke ist bei den Blumen. Bravo!',demoOn:'Schau zu: Die Schnecke läuft einmal die Acht. Ton rechts bedeutet rechte Schleife, links die linke.',
  tip:'Mit Screenreader: zweimal tippen und den Finger beim Ziehen liegen lassen. Auf dem Weg hörst du einen sanften Ton; von rechts heißt rechte Schleife, von links linke.'},
-es:{back:'Volver a la isla',t:'El camino del caracol',lead:'En la hierba hay un camino con forma de ocho tumbado, el signo del infinito. Pon el dedo sobre el caracol y guíalo por el camino. ¡Con tres vueltas florecen las flores!',
+es:{modeA:'1. Tú guías',modeB:'2. Sigue · 10 vueltas',fStart:'Pon el dedo sobre el caracol. Caminará solo, a veces despacio, a veces rápido; síguelo con el dedo.',fWait:'El caracol te espera. Vuelve a poner el dedo encima.',fLap:'Vuelta {n}',fWin:'Diez vueltas. Relaja los hombros y respira hondo. ¡Bravo!',back:'Volver a la isla',t:'El camino del caracol',lead:'En la hierba hay un camino con forma de ocho tumbado, el signo del infinito. Pon el dedo sobre el caracol y guíalo por el camino. ¡Con tres vueltas florecen las flores!',
  field:'Un prado con un camino de tierra en forma de ocho tumbado, el signo del infinito, y un caracol esperando en el centro.',demo:'Que el caracol enseñe el camino',wide:'Camino ancho',narrow:'Camino estrecho',again:'Empezar de nuevo',laps:'Vueltas:',lapsSr:'{n} vueltas hechas, faltan {r}.',
  start:'El caracol te espera en el centro. Primero llévalo hacia arriba a la derecha.',off:'El caracol se salió del camino; tráelo de vuelta.',lap:'¡Una vuelta! Lo haces muy bien.',win:'¡Tres vueltas! El caracol llegó a las flores. ¡Bravo!',demoOn:'Mira: el caracol recorre el ocho una vez. El sonido a la derecha es el lazo derecho; a la izquierda, el izquierdo.',
  tip:'Con lector de pantalla: toca dos veces y mantén el dedo mientras arrastras. En el camino oyes un tono suave; por la derecha es el lazo derecho, por la izquierda el izquierdo.'},
-fr:{back:'Retour à l’île',t:'Le chemin de l’escargot',lead:'Sur l’herbe, un chemin dessine un huit couché, le signe de l’infini. Pose ton doigt sur l’escargot et guide-le le long du chemin. Trois tours et les fleurs s’ouvrent !',
+fr:{modeA:'1. Tu guides',modeB:'2. Suis · 10 tours',fStart:'Pose ton doigt sur l’escargot. Il avancera tout seul, parfois lentement, parfois vite ; suis-le avec ton doigt.',fWait:'L’escargot t’attend. Repose ton doigt sur lui.',fLap:'Tour {n}',fWin:'Dix tours ! Relâche tes épaules et respire profondément. Bravo !',back:'Retour à l’île',t:'Le chemin de l’escargot',lead:'Sur l’herbe, un chemin dessine un huit couché, le signe de l’infini. Pose ton doigt sur l’escargot et guide-le le long du chemin. Trois tours et les fleurs s’ouvrent !',
  field:'Une prairie avec un chemin de terre en forme de huit couché, le signe de l’infini, et un escargot qui attend au milieu.',demo:'L’escargot montre le chemin',wide:'Chemin large',narrow:'Chemin étroit',again:'Recommencer',laps:'Tours :',lapsSr:'{n} tours faits, encore {r}.',
  start:'L’escargot t’attend au milieu. Emmène-le d’abord vers le haut à droite.',off:'L’escargot est sorti du chemin ; ramène-le.',lap:'Un tour ! Bravo, continue.',win:'Trois tours ! L’escargot a atteint les fleurs. Bravo !',demoOn:'Regarde : l’escargot fait le huit une fois. Le son à droite, c’est la boucle droite ; à gauche, la gauche.',
  tip:'Avec un lecteur d’écran : touche deux fois et garde le doigt posé en glissant. Sur le chemin, tu entends un son doux ; à droite c’est la boucle droite, à gauche la gauche.'},
-it:{back:'Torna all’isola',t:'Il sentiero della lumaca',lead:'Sull’erba c’è un sentiero a forma di otto sdraiato, il simbolo dell’infinito. Metti il dito sulla lumaca e guidala lungo il sentiero. Con tre giri sbocciano i fiori!',
+it:{modeA:'1. Guidi tu',modeB:'2. Segui · 10 giri',fStart:'Metti il dito sulla lumaca. Camminerà da sola, a volte piano, a volte veloce; seguila con il dito.',fWait:'La lumaca ti aspetta. Rimetti il dito su di lei.',fLap:'Giro {n}',fWin:'Dieci giri. Rilassa le spalle e fai un respiro profondo. Bravo!',back:'Torna all’isola',t:'Il sentiero della lumaca',lead:'Sull’erba c’è un sentiero a forma di otto sdraiato, il simbolo dell’infinito. Metti il dito sulla lumaca e guidala lungo il sentiero. Con tre giri sbocciano i fiori!',
  field:'Un prato con un sentiero di terra a forma di otto sdraiato, il simbolo dell’infinito, e una lumaca che aspetta al centro.',demo:'La lumaca mostra la strada',wide:'Sentiero largo',narrow:'Sentiero stretto',again:'Ricomincia',laps:'Giri:',lapsSr:'{n} giri fatti, ne mancano {r}.',
  start:'La lumaca ti aspetta al centro. Prima portala in alto a destra.',off:'La lumaca è uscita dal sentiero; riportala indietro.',lap:'Un giro! Stai andando benissimo.',win:'Tre giri! La lumaca è arrivata ai fiori. Bravo!',demoOn:'Guarda: la lumaca percorre l’otto una volta. Il suono a destra è l’anello destro, a sinistra quello sinistro.',
  tip:'Con lo screen reader: tocca due volte e tieni il dito mentre trascini. Sul sentiero senti un suono dolce; da destra è l’anello destro, da sinistra il sinistro.'},
-nl:{back:'Terug naar het eiland',t:'Het slakkenpad',lead:'Op het gras ligt een pad in de vorm van een liggende acht, het oneindigteken. Zet je vinger op de slak en leid hem over het pad. Na drie rondjes gaan de bloemen open!',
+nl:{modeA:'1. Jij leidt',modeB:'2. Volgen · 10 rondjes',fStart:'Zet je vinger op de slak. Hij loopt vanzelf, soms langzaam, soms snel; volg hem met je vinger.',fWait:'De slak wacht op je. Zet je vinger weer op hem.',fLap:'Rondje {n}',fWin:'Tien rondjes. Laat je schouders zakken en adem diep in. Bravo!',back:'Terug naar het eiland',t:'Het slakkenpad',lead:'Op het gras ligt een pad in de vorm van een liggende acht, het oneindigteken. Zet je vinger op de slak en leid hem over het pad. Na drie rondjes gaan de bloemen open!',
  field:'Een grasveld met een zandpad in de vorm van een liggende acht, het oneindigteken, en een slak die in het midden wacht.',demo:'Laat de slak de weg zien',wide:'Breed pad',narrow:'Smal pad',again:'Opnieuw beginnen',laps:'Rondjes:',lapsSr:'{n} rondjes klaar, nog {r}.',
  start:'De slak wacht in het midden. Leid hem eerst naar rechtsboven.',off:'De slak is van het pad af; breng hem terug.',lap:'Eén rondje! Goed bezig.',win:'Drie rondjes! De slak is bij de bloemen. Bravo!',demoOn:'Kijk: de slak loopt één keer de acht. Geluid rechts is de rechterlus, links de linkerlus.',
  tip:'Met een schermlezer: tik twee keer en houd je vinger op het scherm terwijl je sleept. Op het pad hoor je een zachte toon; van rechts is de rechterlus, van links de linkerlus.'}};
@@ -67,7 +69,7 @@ var S=T[L];document.documentElement.lang=L;var $=function(i){return document.get
 $('lang').innerHTML=Object.keys(NAMES).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+NAMES[k]+'</option>'}).join('');
 $('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(e){}location.search='?lang='+this.value};
 $('t').textContent=S.t;$('lead').textContent=S.lead;$('back').textContent='⟵ '+S.back;$('back').href='/ada/?lang='+L;$('fieldL').textContent=S.field;$('demo').textContent=S.demo;$('again').textContent=S.again;$('lapsL').textContent=S.laps;$('tip').textContent=S.tip;document.title=S.t+' · Özden Studio';
-var GOAL=3;$('laps').innerHTML=new Array(GOAL+1).join('<span></span>');
+var GOAL=3,mode='A';function dots(){$('laps').innerHTML=new Array(GOAL+1).join('<span></span>');$('laps').classList.toggle('many',GOAL>5)}dots();
 var cv=$('cv'),cx=cv.getContext('2d'),W=cv.width,H=cv.height;
 var RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 // ---- path: lemniscate of Bernoulli, starts in the centre heading up-right ----
@@ -96,15 +98,15 @@ function daisy(c,x,y,r,col){c.fillStyle=col;for(var a=0;a<8;a++){c.beginPath();c
 // slime trail layer
 var tr=document.createElement('canvas');tr.width=W;tr.height=H;var tc=tr.getContext('2d');
 // ---- state ----
-var idx=0,laps=0,wide=true,drag=false,off=false,won=false,demo=false,bloom=[],lastMove=0,saidOff=0;
+var follow=false,fx=-1,fy=-1,frac=0,tPrev=0,waitSaid=0,idx=0,laps=0,wide=true,drag=false,off=false,won=false,demo=false,bloom=[],lastMove=0,saidOff=0;
 function tol(){return wide?78:46}
 function nearest(x,y){var best=-1,bd=1e9;for(var k=-10;k<=60;k++){var j=(idx+k+N)%N,dx=P[j][0]-x,dy=P[j][1]-y,dd=dx*dx+dy*dy;if(dd<bd){bd=dd;best=k}}return {k:best,d:Math.sqrt(bd)}}
 function slime(a,b){tc.lineCap='round';tc.strokeStyle='rgba(235,250,255,.55)';tc.lineWidth=14;tc.beginPath();tc.moveTo(P[a][0],P[a][1]);for(var j=a;j!==b;j=(j+1)%N){tc.lineTo(P[(j+1)%N][0],P[(j+1)%N][1])}tc.stroke();
  tc.strokeStyle='rgba(255,255,255,.6)';tc.lineWidth=4;tc.stroke()}
 function advance(k){if(k<=0)return;var a=idx;var ni=idx+k;if(ni>=N){ni-=N;slime(a,ni);idx=ni;lapDone()}else{slime(a,ni);idx=ni}}
 function lapDone(){laps++;[].forEach.call($('laps').children,function(s,i){s.classList.toggle('on',i<laps)});chime(laps>=GOAL);
- if(laps>=GOAL){won=true;drag=false;$('msg').textContent=S.win;for(var i=0;i<26;i++)bloom.push({x:rnd(40,W-40),y:rnd(40,H-40),r:0,R:rnd(12,22),c:['#ff8fab','#ffd25e','#c49bff','#7fd3ef','#fff'][i%5],d:i*60})}
- else $('msg').textContent=S.lap+' '+S.lapsSr.replace('{n}',laps).replace('{r}',GOAL-laps)}
+ if(laps>=GOAL){won=true;drag=false;follow=false;hum(false);$('msg').textContent=mode==='B'?S.fWin:S.win;for(var i=0;i<26;i++)bloom.push({x:rnd(40,W-40),y:rnd(40,H-40),r:0,R:rnd(12,22),c:['#ff8fab','#ffd25e','#c49bff','#7fd3ef','#fff'][i%5],d:i*60})}
+ else $('msg').textContent=mode==='B'?S.fLap.replace('{n}',laps):S.lap+' '+S.lapsSr.replace('{n}',laps).replace('{r}',GOAL-laps)}
 // ---- sound ----
 var ac=null,osc=null,gain=null,pan=null;
 function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
@@ -115,15 +117,17 @@ function bump(){var a=ctx();if(!a)return;var o=a.createOscillator(),q=a.createGa
 // ---- input ----
 function pt(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]}
 var field=$('field');
-field.addEventListener('pointerdown',function(e){if(won||demo)return;var p=pt(e),s=P[idx];if(Math.hypot(p[0]-s[0],p[1]-s[1])<tol()*1.6){drag=true;off=false;field.setPointerCapture(e.pointerId);ctx()}});
-field.addEventListener('pointermove',function(e){if(!drag)return;e.preventDefault();var p=pt(e),n=nearest(p[0],p[1]);lastMove=performance.now();
+field.addEventListener('pointerdown',function(e){if(won||demo)return;var p=pt(e),s=P[idx];if(mode==='B'){fx=p[0];fy=p[1];if(Math.hypot(p[0]-s[0],p[1]-s[1])<tol()*1.6){follow=true;field.setPointerCapture(e.pointerId);ctx();$('msg').textContent=''}return}if(Math.hypot(p[0]-s[0],p[1]-s[1])<tol()*1.6){drag=true;off=false;field.setPointerCapture(e.pointerId);ctx()}});
+field.addEventListener('pointermove',function(e){if(mode==='B'){if(follow){e.preventDefault();var q=pt(e);fx=q[0];fy=q[1]}return}if(!drag)return;e.preventDefault();var p=pt(e),n=nearest(p[0],p[1]);lastMove=performance.now();
  if(n.d<tol()){if(off){off=false;$('msg').textContent=''}advance(n.k);hum(true,P[idx][0],P[idx][1])}
  else{hum(false);if(!off){off=true;bump();if(performance.now()-saidOff>2500){saidOff=performance.now();$('msg').textContent=S.off}}}});
-function up(){drag=false;hum(false)}
+function up(){drag=false;if(follow){follow=false;$('msg').textContent=S.fWait}hum(false)}
 field.addEventListener('pointerup',up);field.addEventListener('pointercancel',up);
 $('wide').onclick=function(){wide=!wide;this.setAttribute('aria-pressed',wide);this.textContent=wide?S.wide:S.narrow};$('wide').textContent=S.wide;
 $('again').onclick=reset;
-function reset(){idx=0;laps=0;won=false;demo=false;bloom=[];tc.clearRect(0,0,W,H);[].forEach.call($('laps').children,function(s){s.classList.remove('on')});$('msg').textContent=S.start}
+function reset(){idx=0;frac=0;laps=0;won=false;demo=false;follow=false;bloom=[];tc.clearRect(0,0,W,H);GOAL=mode==='B'?10:3;dots();$('msg').textContent=mode==='B'?S.fStart:S.start;$('demo').hidden=mode==='B'}
+function setMode(m){mode=m;$('mA').setAttribute('aria-pressed',m==='A');$('mB').setAttribute('aria-pressed',m==='B');reset()}
+$('mA').textContent=S.modeA;$('mB').textContent=S.modeB;$('mA').onclick=function(){setMode('A')};$('mB').onclick=function(){setMode('B')};
 $('demo').onclick=function(){if(demo)return;reset();demo=true;ctx();$('msg').textContent=S.demoOn;var t0=performance.now(),dur=9000;
  (function step(){if(!demo)return;var f=Math.min(1,(performance.now()-t0)/dur),j=Math.floor(f*(N-1));idx=j;hum(true,P[j][0],P[j][1]);if(f<1)requestAnimationFrame(step);else{hum(false);demo=false;idx=0;$('msg').textContent=S.start}})()};
 // ---- snail ----
@@ -143,13 +147,19 @@ function snail(x,y,ang,wig){cx.save();cx.translate(x,y);cx.rotate(ang);
  cx.strokeStyle='#a35a35';cx.lineWidth=3;cx.beginPath();for(var a=0;a<12.5;a+=.15){var r=2+a*2.1;var px=-8+Math.cos(a)*r,py=-16+Math.sin(a)*r;a?cx.lineTo(px,py):cx.moveTo(px,py)}cx.stroke();
  cx.restore()}
 // ---- loop ----
-function frame(ts){cx.drawImage(bg,0,0);cx.drawImage(tr,0,0);
+function frame(ts){var dt=tPrev?Math.min(.05,(ts-tPrev)/1000):0;tPrev=ts;
+ if(mode==='B'&&follow&&!won){var sp=P[idx];if(Math.hypot(fx-sp[0],fy-sp[1])<tol()*1.5){
+   // speed drifts gently between slow and fast: two slow waves mixed
+   var v=125+75*Math.sin(ts/2300)+30*Math.sin(ts/870+1);frac+=v*dt;var k=Math.floor(frac);if(k>0){frac-=k;advance(k)}hum(true,P[idx][0],P[idx][1])}
+  else{hum(false);if(ts-waitSaid>3000){waitSaid=ts;$('msg').textContent=S.fWait}}}
+ cx.drawImage(bg,0,0);cx.drawImage(tr,0,0);
  // next-step hint: soft glowing dots ahead of the snail
  if(!won){for(var k=1;k<=5;k++){var q=P[(idx+k*22)%N];cx.fillStyle='rgba(255,255,255,'+(0.95-k*0.13)+')';cx.strokeStyle='rgba(120,90,50,.35)';cx.lineWidth=2;cx.beginPath();cx.arc(q[0],q[1],12-k,0,7);cx.fill();cx.stroke()}}
  // blooms
  bloom.forEach(function(b){if(ts&&!b.t0)b.t0=ts+b.d;var f=b.t0?Math.max(0,Math.min(1,(ts-b.t0)/600)):0;if(RM)f=1;if(f>0)daisy(cx,b.x,b.y,b.R*f,b.c)});
- var p=P[idx],q=P[(idx+6)%N],ang=Math.atan2(q[1]-p[1],q[0]-p[0]);var wig=(drag||demo)&&!RM?Math.sin(ts/90)*3:0;
+ var p=P[idx],q=P[(idx+6)%N],ang=Math.atan2(q[1]-p[1],q[0]-p[0]);var wig=(drag||demo||follow)&&!RM?Math.sin(ts/90)*3:0;
  if(off&&drag){cx.fillStyle='rgba(200,85,61,.18)';cx.beginPath();cx.arc(p[0],p[1],tol(),0,7);cx.fill()}
+ if(mode==='B'&&!follow&&!won){cx.strokeStyle='rgba(255,255,255,'+(0.5+0.3*Math.sin(ts/400))+')';cx.lineWidth=5;cx.beginPath();cx.arc(p[0],p[1],tol()*0.9,0,7);cx.stroke()}
  snail(p[0],p[1],ang,wig);
  requestAnimationFrame(frame)}
 reset();requestAnimationFrame(frame);
