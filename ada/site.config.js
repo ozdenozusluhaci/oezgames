@@ -119,6 +119,8 @@ export const GAMES = [
     tr: 'Barınaktan bir köpek sahiplen: besle, yıka, eğit, parkta oyna.', en: 'Adopt a shelter dog: feed, bathe, train and play in the park.' },
   { f: 'bao', board: 'L', cat: 'puzzle',  n: 'BAO’s Ice Cream Sort', c: '#ff9fc4', roof: '#e0608f', cover: 'covers/bao.jpg', a11y: true, e: '🍦',
     tr: 'Dondurma toplarını doğru külahlara diz; tatlı bir bulmaca.', en: 'Sort the scoops into the right cones — a sweet puzzle.' },
+  { f: 'little-skipper', board: 'L', cat: 'sim', age: '6+', n: 'Little Skipper', c: '#7fd3ef', roof: '#2f7fa8', a11y: true, e: '⛵',
+    tr: 'Optimist teknesiyle yelken açmayı, rüzgârı okumayı ve kıyıları tanımayı öğren; rozetleri topla.', en: 'Learn to sail an Optimist, read the wind and get to know coastlines; collect badges.' },
   { f: 'chiki', board: 'L', cat: 'sim',  n: 'Chiki – My Talking Parrot', c: '#5fc46a', roof: '#2f8f45', cover: 'covers/chiki.jpg', a11y: true, e: '🦜',
     tr: 'Papağanını besle, onunla oyna ve ona konuşmayı öğret.', en: 'Feed your parrot, play with it and teach it to talk.' },
   { f: 'wipe-and-wander', board: 'L', cat: 'sim',  n: 'Wipe & Wander', c: '#4a6fa5', roof: '#2e4a75', cover: 'covers/wipe-and-wander.jpg', a11y: true, e: '🧽',
@@ -201,7 +203,6 @@ export const SHOWCASE = [
 // ---- 4. EĞİTİM UYGULAMALARI (Eğitim ve Kültür Köyü) ----
 // link: varsa açılacak adres; yoksa "Yakında" görünür
 export const EDU_APPS = [
-  { n: 'Little Skipper', e: '⛵', c: '#7fd3ef', tr: 'Çocuklara Optimist ile yelkeni, rüzgârı ve kıyıyı öğreten oyun.', en: 'A game that teaches children Optimist sailing, wind and coastlines.' },
   { n: 'Özel Eğitim Uygulaması', e: '🧩', c: '#ffd25e', tr: 'Otizmli ve çoklu engelli çocuklar için renkler, sayılar, giysiler ve meslekler.', en: 'Colours, numbers, clothes and jobs for autistic and multi-disabled children.' },
   { n: 'Senior Öz', e: '🌳', c: '#8fd16f', tr: 'Yaşlılar için çok dilli, kolay kullanılan bir uygulama.', en: 'An easy, multilingual app for older adults.' }
 ];
