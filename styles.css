@@ -275,3 +275,15 @@ footer{border-top:3px solid var(--gold)}
 .ei{display:inline-block;line-height:0;vertical-align:-0.2em}.ei .oi{width:1.25em;height:1.25em}
 
 .lamp{transform-origin:50% 0}.lamp.swing{animation:lampSwing 1.2s ease-out}@keyframes lampSwing{20%{transform:rotate(7deg)}45%{transform:rotate(-5deg)}70%{transform:rotate(2.5deg)}100%{transform:rotate(0)}}@media (prefers-reduced-motion: reduce){.lamp.swing{animation:none}}
+
+/* Unutmabeni demeti */
+.hero,#yayinlar{position:relative}
+.fmn{position:absolute;pointer-events:none;height:auto;overflow:visible;z-index:1}
+.fmn-hero{left:clamp(6px,1.5vw,24px);bottom:-10px;width:clamp(120px,15vw,210px)}
+.hero{padding-bottom:clamp(165px,19vw,275px)}.hero > *:not(.fmn){position:relative;z-index:2}
+.fmn-end{left:clamp(6px,1.5vw,24px);bottom:0;width:clamp(90px,10vw,140px);transform:scaleX(-1);left:auto;right:clamp(6px,1.5vw,24px)}
+#yayinlar{padding-bottom:clamp(130px,14vw,180px)}
+.fmn-stem{transform-box:view-box;transform-origin:37px 262px;animation:fmnSway 7s ease-in-out infinite alternate}
+@keyframes fmnSway{0%{transform:rotate(-2.2deg)}100%{transform:rotate(2.4deg)}}
+@media (prefers-reduced-motion: reduce){.fmn-stem{animation:none}}
+[data-theme="night"] .fmn{filter:brightness(1.55) saturate(1.1) drop-shadow(0 0 6px rgba(170,200,255,.55))}
