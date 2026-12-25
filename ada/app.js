@@ -538,7 +538,7 @@ addDest(window.__book.g, 'kids', S.kidsCorner, '📖', '#8a5a9e', () => openKids
 addDest(school.apps, 'apps', S.eduApps, '💡', '#8a5a9e', () => openApps());
 addDest(school.garden, 'garden', S.garden, '🌸', '#7cc562', () => openGarden());
 addDest(school.audio, 'audio', S.audio, '🎧', '#4a8fd6', () => openAudio());
-addDest(school.board, 'board', S.board, '🖍', '#2f4b3f', () => openBoard());
+addDest(school.board, 'chalk', S.chalk, '🖍', '#2f4b3f', () => openBoard());
 // ---------- crystal dome (honeycomb / Goldberg sphere) ----------
 const vitP = track.getPointAt(stopBy('vitrin').t);
 const domeC = outward(vitP).multiplyScalar(5); domeC.y = TOP - 0.6;
@@ -1290,8 +1290,8 @@ function openAudio() {
   openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = mediaList(AUDIOBOOKS, 'listen'); } });
 }
 function openBoard() {
-  openPanel({ title: '🖍 ' + S.board, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<ul class="items">
-      <li><span class="tile" style="background:#2f4b3f;color:#fff" aria-hidden="true">🖍</span><div class="it"><h3>${esc(S.board)}</h3><p>${esc(S.boardD)}</p><div class="acts"><a class="btn pri sm" href="/ogren/tahta/?lang=${LANG}">${S.open}</a></div></div></li>
+  openPanel({ title: '🖍 ' + S.chalk, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<ul class="items">
+      <li><span class="tile" style="background:#2f4b3f;color:#fff" aria-hidden="true">🖍</span><div class="it"><h3>${esc(S.chalk)}</h3><p>${esc(S.chalkD)}</p><div class="acts"><a class="btn pri sm" href="/ogren/tahta/?lang=${LANG}">${S.open}</a></div></div></li>
     </ul>`; } });
 }
 function openGarden() {
@@ -1299,6 +1299,7 @@ function openGarden() {
       <li><span class="tile" style="background:#9AD0E6" aria-hidden="true">💭</span><div class="it"><h3>${esc(S.breathT)}</h3><p>${esc(S.breathD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/nefes/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><span class="tile" style="background:#F6E27A" aria-hidden="true">🎧</span><div class="it"><h3>${esc(S.soundT)}</h3><p>${esc(S.soundD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/ses/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><span class="tile" style="background:#F6B26B" aria-hidden="true">🎵</span><div class="it"><h3>${esc(S.musicT)}</h3><p>${esc(S.musicD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/muzik/?lang=${LANG}">${S.open}</a></div></div></li>
+      <li><span class="tile" style="background:#E9B65C" aria-hidden="true">⏳</span><div class="it"><h3>${esc(S.sandT)}</h3><p>${esc(S.sandD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/kum/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><img class="tile" src="covers/sembol-bahcesi.jpg" alt="" style="object-fit:cover"><div class="it"><h3>${esc(S.colorT)}</h3><p>${esc(S.colorD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/boyama/sembol-bahcesi-boyama.pdf" download data-club="boyama" aria-label="${esc(S.colorT + ' · PDF')}">${S.pdf}</a></div></div></li>
     </ul><p class="prose"><span class="tag paid">${esc(S.gardenMore)}</span></p>`; } });
 }

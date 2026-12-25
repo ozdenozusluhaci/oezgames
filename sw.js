@@ -1,5 +1,5 @@
 /* Ana sitenin çevrimdışı önbelleği. Oyun klasörleri (games/) kendi PWA'larına bırakılır. */
-const CACHE = 'ozden-v21';
+const CACHE = 'ozden-v22';
 const CORE = ['./', 'index.html', 'blog.html', 'styles.css', 'app.js', 'badge-safe.js', 'content.js', 'i18n.js', 'en/', 'de/', 'es/', 'fr/', 'it/', 'nl/', 'manifest.webmanifest', 'icons/icon.svg', 'icons/set/icons.js', 'icons/icon-192.png', '404.html'];
 
 self.addEventListener('install', (e) => {

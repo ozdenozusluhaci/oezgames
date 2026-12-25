@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kum Saati · Sand Timer | Özden Studio</title>
+<meta name="description" content="Sakin köşe kum saati: geçişler, bekleme ve sakinleşme anları için yavaş akan, renk değiştiren kum. Calm-down sand timer for children.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="../common.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#14213D"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
+<style>
+.stage{width:min(100%,420px);display:flex;flex-direction:column;align-items:center;gap:14px}
+.glass{width:min(64vw,250px);height:auto;cursor:pointer;touch-action:manipulation;filter:drop-shadow(0 10px 18px rgba(20,33,61,.18))}
+.glass .turn{transform-origin:100px 170px;transition:transform 1.1s cubic-bezier(.6,.05,.3,1)}
+.glass.flip .turn{transform:rotate(180deg)}
+.glass.flip.reset .turn{transition:none;transform:none}
+.time{font-size:clamp(40px,12vw,64px);font-variant-numeric:tabular-nums;letter-spacing:.04em;margin:0}
+.dur{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.dur button{min-height:52px;padding:8px 16px;border-radius:999px;font-size:18px}
+.dur button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.msg{min-height:1.6em;text-align:center;margin:0;font-weight:600;max-width:30em}
+.done .glass{animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 22px rgba(242,193,78,.75))}}
+@media(prefers-reduced-motion:reduce){.glass .turn{transition:none}.done .glass{animation:none}}
+</style></head>
+<body>
+<header><a class="back" id="back" href="/ada/">⟵</a><select id="lang" aria-label="Language / Dil"></select></header>
+<h1 id="t"></h1><p class="lead" id="lead"></p>
+<div class="stage" id="stage">
+ <svg class="glass" id="glass" viewBox="0 0 200 340" role="img" aria-labelledby="gT">
+  <title id="gT"></title>
+  <defs>
+   <clipPath id="inner"><path d="M44 30 H156 C156 98 110 138 104 170 C110 202 156 242 156 310 H44 C44 242 90 202 96 170 C90 138 44 98 44 30 Z"/></clipPath>
+   <linearGradient id="shine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".25" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+   <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C08350"/><stop offset="1" stop-color="#8A5530"/></linearGradient>
+  </defs>
+  <g class="turn">
+   <rect x="22" y="14" width="156" height="16" rx="6" fill="url(#wood)"/>
+   <rect x="22" y="310" width="156" height="16" rx="6" fill="url(#wood)"/>
+   <rect x="30" y="28" width="7" height="284" rx="3" fill="url(#wood)"/>
+   <rect x="163" y="28" width="7" height="284" rx="3" fill="url(#wood)"/>
+   <g clip-path="url(#inner)">
+    <rect x="0" y="0" width="200" height="340" fill="#FFFDF8" opacity=".55"/>
+    <rect id="top" x="0" y="30" width="200" height="140" fill="#E9B65C"/>
+    <path id="bot" d="M0 310 H200 V310 H0 Z" fill="#E9B65C"/>
+    <line id="stream" x1="100" y1="168" x2="100" y2="310" stroke="#E9B65C" stroke-width="2.6" stroke-dasharray="3 5" stroke-linecap="round"/>
+   </g>
+   <path d="M44 30 H156 C156 98 110 138 104 170 C110 202 156 242 156 310 H44 C44 242 90 202 96 170 C90 138 44 98 44 30 Z" fill="url(#shine)" stroke="#9FB8CF" stroke-width="3"/>
+  </g>
+ </svg>
+ <p class="time" id="time" aria-hidden="true">1:00</p>
+ <div class="dur" id="dur" role="group"></div>
+ <div class="row"><button class="pri" id="go" type="button"></button><button id="flip" type="button"></button></div>
+ <p class="msg" id="msg" aria-live="polite"></p>
+</div>
+<footer>© 2026 Özden Öz Uslu · Özden Studio</footer>
+<script>
+(function(){
+var T={
+tr:{back:'Adaya dön',t:'Kum Saati',lead:'Sakin köşe kum saati. Bekleme, sıra bekleme ya da sakinleşme anlarında kumun yavaşça akışını izleyin. Kum saatine dokunarak da başlatıp durdurabilirsiniz.',img:'Kum saati',dur:'Süre',min:'{n} dk',minL:'{n} dakika',start:'Başlat',pause:'Duraklat',resume:'Devam et',flip:'Çevir, baştan başla',left:'{n} dakika kaldı',leftLess:'Bir dakikadan az kaldı',started:'Kum akmaya başladı. {n} dakika.',paused:'Durdu.',done:'Kum bitti. Hazır olduğunda devam edebilirsin.'},
+en:{back:'Back to the island',t:'Sand Timer',lead:'A calm-corner sand timer. Watch the sand flow slowly while waiting, taking turns or calming down. You can also tap the timer to start or pause it.',img:'Sand timer',dur:'Time',min:'{n} min',minL:'{n} minutes',start:'Start',pause:'Pause',resume:'Resume',flip:'Turn it over, start again',left:'{n} minutes left',leftLess:'Less than a minute left',started:'The sand is flowing. {n} minutes.',paused:'Paused.',done:'The sand has run out. Carry on when you are ready.'},
+de:{back:'Zurück zur Insel',t:'Sanduhr',lead:'Eine Sanduhr für die ruhige Ecke. Schau dem Sand beim langsamen Fließen zu, beim Warten, Abwechseln oder Beruhigen. Tippe auf die Sanduhr, um sie zu starten oder anzuhalten.',img:'Sanduhr',dur:'Dauer',min:'{n} Min.',minL:'{n} Minuten',start:'Start',pause:'Pause',resume:'Weiter',flip:'Umdrehen, neu beginnen',left:'Noch {n} Minuten',leftLess:'Weniger als eine Minute',started:'Der Sand rieselt. {n} Minuten.',paused:'Angehalten.',done:'Der Sand ist durchgelaufen. Mach weiter, wenn du bereit bist.'},
+es:{back:'Volver a la isla',t:'Reloj de arena',lead:'Un reloj de arena para el rincón de la calma. Mira cómo cae la arena despacio al esperar, hacer turnos o calmarte. También puedes tocar el reloj para empezar o pausar.',img:'Reloj de arena',dur:'Tiempo',min:'{n} min',minL:'{n} minutos',start:'Empezar',pause:'Pausa',resume:'Seguir',flip:'Darle la vuelta, empezar de nuevo',left:'Quedan {n} minutos',leftLess:'Queda menos de un minuto',started:'La arena cae. {n} minutos.',paused:'En pausa.',done:'Se acabó la arena. Sigue cuando estés listo.'},
+fr:{back:'Retour à l’île',t:'Sablier',lead:'Un sablier pour le coin calme. Regarde le sable couler doucement pour attendre, chacun son tour ou se calmer. Tu peux aussi toucher le sablier pour le lancer ou le mettre en pause.',img:'Sablier',dur:'Durée',min:'{n} min',minL:'{n} minutes',start:'Démarrer',pause:'Pause',resume:'Reprendre',flip:'Le retourner, recommencer',left:'Encore {n} minutes',leftLess:'Moins d’une minute',started:'Le sable coule. {n} minutes.',paused:'En pause.',done:'Le sable est écoulé. Continue quand tu es prêt.'},
+it:{back:'Torna all’isola',t:'Clessidra',lead:'Una clessidra per l’angolo della calma. Guarda la sabbia scendere piano mentre aspetti, fai a turno o ti calmi. Puoi anche toccare la clessidra per avviarla o metterla in pausa.',img:'Clessidra',dur:'Durata',min:'{n} min',minL:'{n} minuti',start:'Avvia',pause:'Pausa',resume:'Riprendi',flip:'Girala, ricomincia',left:'Mancano {n} minuti',leftLess:'Manca meno di un minuto',started:'La sabbia scende. {n} minuti.',paused:'In pausa.',done:'La sabbia è finita. Continua quando sei pronto.'},
+nl:{back:'Terug naar het eiland',t:'Zandloper',lead:'Een zandloper voor de rusthoek. Kijk hoe het zand langzaam loopt tijdens wachten, om de beurt gaan of tot rust komen. Tik op de zandloper om te starten of te pauzeren.',img:'Zandloper',dur:'Tijd',min:'{n} min',minL:'{n} minuten',start:'Start',pause:'Pauze',resume:'Verder',flip:'Omdraaien, opnieuw beginnen',left:'Nog {n} minuten',leftLess:'Minder dan een minuut',started:'Het zand loopt. {n} minuten.',paused:'Gepauzeerd.',done:'Het zand is op. Ga verder als je klaar bent.'}};
+var NAMES={tr:'Türkçe',en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',nl:'Nederlands'};
+var qs=new URLSearchParams(location.search),L=qs.get('lang')||(function(){try{return localStorage.getItem('oez.lang')}catch(e){}})()||(navigator.language||'en').slice(0,2);if(!T[L])L='en';
+var S=T[L];document.documentElement.lang=L;var $=function(i){return document.getElementById(i)};
+$('lang').innerHTML=Object.keys(NAMES).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+NAMES[k]+'</option>'}).join('');
+$('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(e){}location.search='?lang='+this.value};
+$('t').textContent=S.t;$('lead').textContent=S.lead;$('back').textContent='⟵ '+S.back;$('back').href='/ada/?lang='+L;$('gT').textContent=S.img;$('dur').setAttribute('aria-label',S.dur);$('flip').textContent=S.flip;document.title=S.t+' · Özden Studio';
+// sand colours drift slowly: honey → coral → lavender → sea → leaf → honey
+var COLS=[[233,182,92],[240,140,120],[180,150,220],[110,175,210],[130,195,140]];
+function col(p){var x=(p*COLS.length)%COLS.length,i=Math.floor(x),f=x-i,a=COLS[i],b=COLS[(i+1)%COLS.length];return 'rgb('+[0,1,2].map(function(k){return Math.round(a[k]+(b[k]-a[k])*f)}).join(',')+')'}
+var MINS=[1,2,3,5],total=60,elapsed=0,running=false,base=0,t0=0,raf=0,lastSaid=-1,done=false;
+try{var sv=+localStorage.getItem('oez.kum.min');if(MINS.indexOf(sv)>=0)total=sv*60}catch(e){}
+MINS.forEach(function(m){var b=document.createElement('button');b.type='button';b.textContent=S.min.replace('{n}',m);b.setAttribute('aria-label',S.minL.replace('{n}',m));b.setAttribute('aria-pressed',total===m*60);
+ b.onclick=function(){total=m*60;try{localStorage.setItem('oez.kum.min',m)}catch(e){}[].forEach.call($('dur').children,function(x){x.setAttribute('aria-pressed',x===b)});reset(false)};$('dur').appendChild(b)});
+var ac=null;function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
+function chime(){var a=ctx();if(!a)return;var t=a.currentTime;[523.25,659.25,783.99,1046.5].forEach(function(f,j){var o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=f;var s=t+j*.35;g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.16,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+2.2);o.connect(g).connect(a.destination);o.start(s);o.stop(s+2.3)})}
+function fmt(s){s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+function draw(){var p=Math.min(1,elapsed/total),c=col(p*.8);
+ // top sand: drains from the top surface (sqrt keeps the fall even to the eye)
+ var topY=30+140*Math.sqrt(p);$('top').setAttribute('y',topY);$('top').setAttribute('height',Math.max(0,170-topY));
+ // bottom: a growing mound
+ var h=130*Math.sqrt(p),base=310-h*0.75,peak=310-h;
+ $('bot').setAttribute('d',p<=0?'M0 310 H200 V310 H0 Z':'M0 310 V'+base+' Q60 '+base+' 100 '+peak+' Q140 '+base+' 200 '+base+' V310 Z');
+ var st=$('stream');st.style.display=(running&&p<1)?'':'none';st.setAttribute('y2',peak+2);st.setAttribute('stroke-dashoffset',-(elapsed*40)%8);
+ ['top','bot'].forEach(function(id){$(id).setAttribute('fill',c)});st.setAttribute('stroke',c);
+ $('time').textContent=fmt(total-elapsed)}
+function tick(ts){if(!running)return;elapsed=Math.min(total,base+(performance.now()-t0)/1000);draw();
+ var leftMin=Math.ceil((total-elapsed)/60);if(leftMin!==lastSaid&&elapsed<total&&elapsed>1){lastSaid=leftMin;$('msg').textContent=leftMin>1?S.left.replace('{n}',leftMin):S.leftLess}
+ if(elapsed>=total){finish();return}raf=requestAnimationFrame(tick)}
+function start(){if(done)reset(false);ctx();running=true;base=elapsed;t0=performance.now();lastSaid=Math.ceil((total-elapsed)/60);$('go').textContent=S.pause;$('stage').classList.remove('done');
+ if(elapsed===0)$('msg').textContent=S.started.replace('{n}',total/60);raf=requestAnimationFrame(tick)}
+function pause(){running=false;cancelAnimationFrame(raf);$('go').textContent=S.resume;$('msg').textContent=S.paused;draw()}
+function finish(){running=false;done=true;draw();$('go').textContent=S.start;$('stage').classList.add('done');$('msg').textContent=S.done;chime()}
+function reset(spin){running=false;cancelAnimationFrame(raf);done=false;$('stage').classList.remove('done');
+ var g=$('glass');if(spin&&elapsed>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches){g.classList.remove('reset');g.classList.add('flip');setTimeout(function(){g.classList.add('reset');elapsed=0;draw();setTimeout(function(){g.classList.remove('flip','reset')},40);start()},1150)}
+ else{elapsed=0;draw();$('go').textContent=S.start;$('msg').textContent='';if(spin)start()}}
+$('go').onclick=function(){running?pause():start()};
+$('flip').onclick=function(){reset(true)};
+$('glass').onclick=function(){running?pause():start()};
+$('go').textContent=S.start;draw();
+})();
+</script>
+</body></html>
