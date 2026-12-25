@@ -1,6 +1,8 @@
 // Ek diller (Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe). Eksik metinler İngilizceye döner.
 export const MORE_TEXTS = {
  "de": {
+  "colorT": "Symbolgarten · Malen",
+  "colorD": "12 druckbare A4-Malseiten mit dicken Linien: Haus, Baum, Dinosaurier, Pferd, Brücke, Schildkröte und mehr. Mit kurzer Notiz für Erwachsene.",
   "musicT": "Spieluhr",
   "musicD": "Hör die Melodie und spiel die Töne in derselben Reihenfolge.",
   "breathT": "Atemblase",
@@ -120,6 +122,8 @@ export const MORE_TEXTS = {
   "stageText": "Hier werden meine Stand-up-Shows zu sehen sein."
  },
  "es": {
+  "colorT": "Jardín de símbolos · Colorear",
+  "colorD": "12 láminas A4 imprimibles de línea gruesa: casa, árbol, dinosaurio, caballo, puente, tortuga y más. Incluye una nota para adultos.",
   "musicT": "Caja de música",
   "musicD": "Escucha la melodía y toca las notas en el mismo orden.",
   "breathT": "Burbuja de respiración",
@@ -239,6 +243,8 @@ export const MORE_TEXTS = {
   "stageText": "Aquí estarán mis espectáculos de stand-up."
  },
  "fr": {
+  "colorT": "Jardin des symboles · Coloriage",
+  "colorD": "12 coloriages A4 à gros traits à imprimer : maison, arbre, dinosaure, cheval, pont, tortue et plus. Avec une note pour les adultes.",
   "musicT": "Boîte à musique",
   "musicD": "Écoute l’air et joue les notes dans le même ordre.",
   "breathT": "Bulle de respiration",
@@ -358,6 +364,8 @@ export const MORE_TEXTS = {
   "stageText": "Mes spectacles de stand-up seront ici."
  },
  "it": {
+  "colorT": "Giardino dei simboli · Da colorare",
+  "colorD": "12 pagine A4 da stampare a tratto spesso: casa, albero, dinosauro, cavallo, ponte, tartaruga e altro. Con una nota per gli adulti.",
   "musicT": "Carillon",
   "musicD": "Ascolta la melodia e suona le note nello stesso ordine.",
   "breathT": "Bolla del respiro",
@@ -477,6 +485,8 @@ export const MORE_TEXTS = {
   "stageText": "Qui ci saranno i miei spettacoli di stand-up."
  },
  "nl": {
+  "colorT": "Symbolentuin · Kleurplaten",
+  "colorD": "12 printbare A4-kleurplaten met dikke lijnen: huis, boom, dinosaurus, paard, brug, schildpad en meer. Met een korte notitie voor volwassenen.",
   "musicT": "Speeldoos",
   "musicD": "Luister naar de melodie en speel de noten in dezelfde volgorde.",
   "breathT": "Ademballon",
