@@ -156,9 +156,9 @@ export const AUDIOBOOKS = [
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
 export const FREE_READS = [
   { n: 'Adım Adım Bağımsızlığa', e: '🤝', c: '#3A5A9A', cover: 'covers/adim-adim-bagimsizliga.jpg',
-    read: '/kitaplik/adim-adim-bagimsizliga/adim-adim-bagimsizliga.pdf',
-    tr: 'Özel gereksinimli çocuklar için aile rehberi: görme engelli çocuklarda gelişim ve bağımsız yaşam becerileri. Çalışma sürümü; yeni bölümler eklendikçe güncellenecek. (Türkçe)',
-    en: 'A guide for families of children with special needs: development and independent living skills for blind children (in Turkish). Working edition; updated as new chapters are added.' },
+    read: '/kitaplik/adim-adim-bagimsizliga/', pdf: '/kitaplik/adim-adim-bagimsizliga/adim-adim-bagimsizliga.pdf',
+    tr: 'Görme engelli çocukların aileleri için günlük yaşam rehberi. Yedi gelişim alanı, gözlem cetvelleri ve küçük adımlarla bağımsızlık. "Her çocuk özeldir. Hiçbir zaman geç değildir." (Türkçe)',
+    en: 'A daily-life guide for families of blind children: seven areas of development, observation charts and small steps towards independence (in Turkish).' },
   { n: 'Aptallığın Lüzumu Yok', e: '🧩', c: '#d8402f', cover: 'covers/aptalligin-luzumu-yok.jpg',
     read: '/kitaplik/aptalligin-luzumu-yok/', pdf: '/kitaplik/aptalligin-luzumu-yok/aptalligin-luzumu-yok.pdf',
     tr: 'Kısa okuma sürümü, 22 bölüm. "Yaşamak bir sanattır. Tasarım gerektirir." (Türkçe)', en: 'Short reading edition, 22 chapters (in Turkish). "Living is an art. It takes design."' }
