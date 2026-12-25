@@ -562,6 +562,7 @@ export const MORE_TEXTS = {
  }
 };
 export const GAME_TEXTS = {
+ "nail-spa-salon": {"de": "Verwöhne deine Kundschaft in deinem 3D-Salon mit Maniküre, Pediküre und Whirlpool.", "es": "Mima a tus clientes con manicura, pedicura y jacuzzi en tu salón 3D.", "fr": "Offre à tes clients manucure, pédicure et jacuzzi dans ton salon 3D.", "it": "Coccola i tuoi clienti con manicure, pedicure e idromassaggio nel tuo salone 3D.", "nl": "Verwen je klanten met manicure, pedicure en een jacuzzi in je 3D-salon."},
  "little-skipper": {"de": "Lerne mit dem Optimisten segeln, den Wind lesen und Küsten kennen; sammle Abzeichen.", "es": "Aprende a navegar en un Optimist, a leer el viento y a conocer las costas; colecciona insignias.", "fr": "Apprends à naviguer en Optimist, à lire le vent et à connaître les côtes ; collectionne les badges.", "it": "Impara a navigare con un Optimist, a leggere il vento e a conoscere le coste; colleziona distintivi.", "nl": "Leer zeilen in een Optimist, de wind lezen en kusten kennen; verzamel badges."},
  "shelter-knight": {
   "de": "Adoptiere einen Hund aus dem Tierheim: füttern, baden, trainieren und im Park spielen.",

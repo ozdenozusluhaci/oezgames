@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no" />
+    <meta name="theme-color" content="#fde9ef" />
+    <meta name="color-scheme" content="light" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="OEZ Nail & Spa" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
+    />
+    <meta name="description" content="Pamper guests from all around the world in your own 3D nail and spa salon. No ads, no internet, no accounts." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="preload" href="fonts/Nunito-var.woff" as="font" type="font/woff" crossorigin />
+    <link rel="stylesheet" href="styles.css" />
+    <title>OEZ Nail &amp; Spa Salon</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- WELCOME -->
+      <section id="welcome" class="screen welcome" hidden>
+        <div class="welcome-bg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <main class="welcome-card">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 96 96"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9dbb"/><stop offset="1" stop-color="#e0527d"/></linearGradient></defs><rect width="96" height="96" rx="30" fill="url(#lg)"/><path d="M34 70V44a6 6 0 0112 0v-6a6 6 0 0112 0v4a6 6 0 0112 0v18c0 10-8 18-18 18h-4c-8 0-14-3-18-8l-8-10a5 5 0 017-7l5 5z" fill="#fff"/><g fill="#ffd166"><path d="M72 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/><circle cx="22" cy="26" r="3"/></g><g fill="#e0527d"><rect x="37" y="42" width="6" height="7" rx="3"/><rect x="49" y="36" width="6" height="7" rx="3"/><rect x="61" y="40" width="6" height="7" rx="3"/></g></svg>
+          </div>
+          <h1 data-i="welcomeTitle">Your dream salon</h1>
+          <p class="lead" data-i="welcomeCopy"></p>
+          <label class="field-label" for="salonNameInput" data-i="salonName">Salon name</label>
+          <div class="nameplate">
+            <input id="salonNameInput" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done" />
+            <span id="suffixPreview" data-i="salonSuffix">NAIL &amp; SPA SALON</span>
+          </div>
+          <p class="hint" data-i="salonNameHint"></p>
+          <label class="field-label" for="welcomeLang" data-i="language">Language</label>
+          <select id="welcomeLang" class="select"></select>
+          <button id="openSalon" class="btn primary big" type="button"><span data-i="openSalon">Open my salon</span></button>
+          <p class="safe-line"><span class="dot"></span><span data-i="safeLine"></span></p>
+          <button class="link-btn" data-open="privacyDlg" type="button" data-i="privacyButton">Privacy &amp; child safety</button>
+        </main>
+      </section>
+
+      <!-- RECEPTION -->
+      <section id="reception" class="screen reception" hidden>
+        <header class="topbar">
+          <button id="brandBtn" class="brand" type="button"><span class="brand-mark">✦</span><span id="brandName">OEZ</span></button>
+          <div class="hud">
+            <div class="chip coins" aria-live="polite"><span class="ico-slot" data-ico="coin"></span><b id="coins">0</b></div>
+            <div class="chip level" id="levelChip"><span class="ico-slot" data-ico="star"></span><b id="levelNum">1</b><span class="xpbar"><i id="xpFill"></i></span></div>
+            <div class="chip hygiene" id="hygieneChip"><span id="hygMood">✨</span><b id="hygVal">100</b>%</div>
+          </div>
+        </header>
+        <main class="reception-main">
+          <div class="scene" id="receptionScene"></div>
+          <article class="guest-card" id="guestCard">
+            <div class="guest-avatar" id="guestAvatar"></div>
+            <div class="guest-info">
+              <p class="eyebrow" data-i="waiting">Waiting guest</p>
+              <h2 id="guestName">—</h2>
+              <p class="city"><span class="ico-slot" data-ico="city"></span><span id="guestCity"></span></p>
+              <div class="wish-row"><span class="eyebrow small" data-i="wish">Wish</span><span id="guestWish" class="wish"></span></div>
+              <div class="svc-row" id="guestSvc"></div>
+            </div>
+            <button id="receiveBtn" class="btn primary" type="button"><span data-i="receive">Welcome guest</span></button>
+          </article>
+          <p id="hygMsg" class="hyg-msg" role="status"></p>
+        </main>
+        <nav class="dock" aria-label="Menu">
+          <button class="dock-btn" data-open="cleanDlg" type="button"><span class="ico-slot" data-ico="broom"></span><span data-i="clean">Cleaning</span></button>
+          <button class="dock-btn" data-open="shopDlg" type="button"><span class="ico-slot" data-ico="shop"></span><span data-i="shop">Shop</span></button>
+          <button class="dock-btn" data-open="galleryDlg" type="button"><span class="ico-slot" data-ico="gallery"></span><span data-i="gallery">Gallery</span></button>
+          <button class="dock-btn" data-open="ledgerDlg" type="button"><span class="ico-slot" data-ico="book"></span><span data-i="ledger">Guest book</span></button>
+          <button class="dock-btn" data-open="settingsDlg" type="button"><span class="ico-slot" data-ico="gear"></span><span data-i="settings">Settings</span></button>
+        </nav>
+      </section>
+
+      <!-- STUDIO -->
+      <section id="studio" class="screen studio" hidden>
+        <header class="topbar studio-top">
+          <button id="backBtn" class="round-btn" type="button" data-i-aria="back"><span class="ico-slot" data-ico="back"></span></button>
+          <div class="studio-guest">
+            <div id="studioAvatar" class="mini-avatar"></div>
+            <div><b id="studioName"></b><span id="studioPart"></span></div>
+          </div>
+          <div class="hud">
+            <div class="chip mood"><span class="ico-slot" data-ico="heart"></span><b id="satVal">70</b></div>
+            <div class="chip coins"><span class="ico-slot" data-ico="coin"></span><b id="coins2">0</b></div>
+          </div>
+        </header>
+        <main class="studio-main">
+          <section class="stage" id="stage">
+            <canvas id="c3d" aria-hidden="true"></canvas>
+            <div id="fallback2d" class="fallback" hidden></div>
+            <div class="bubble" id="speech" hidden><span id="speechText"></span></div>
+            <div class="loading" id="loading3d"><span class="spinner"></span><span data-i="settling">Getting comfortable…</span></div>
+            <div class="fx-text" id="fxText" aria-live="polite"></div>
+            <div class="view-ctl">
+              <button id="rotL" class="round-btn small" type="button" data-i-aria="rotateL"><span class="ico-slot" data-ico="left"></span></button>
+              <button id="rotC" class="round-btn small" type="button" data-i-aria="center"><span class="ico-slot" data-ico="center"></span></button>
+              <button id="rotR" class="round-btn small" type="button" data-i-aria="rotateR"><span class="ico-slot" data-ico="right"></span></button>
+            </div>
+          </section>
+          <aside class="console" id="console">
+            <div class="console-grip" aria-hidden="true"></div>
+            <div class="step-head">
+              <span class="step-count" id="stepCount"></span>
+              <div class="progress"><i id="stepProg"></i></div>
+              <button id="sayBtn" class="round-btn small ghost" type="button" data-i-aria="voice"><span class="ico-slot" data-ico="sound"></span></button>
+            </div>
+            <h2 id="stepTitle"></h2>
+            <p id="stepText" class="step-text"></p>
+            <div id="controls" class="controls"></div>
+          </aside>
+        </main>
+      </section>
+    </div>
+
+    <!-- DIALOGS -->
+    <dialog id="serviceDlg" class="sheet">
+      <div class="sheet-card">
+        <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+        <div class="dlg-guest"><div id="svcAvatar" class="mid-avatar"></div><div><h2 id="svcName"></h2><p id="svcVisits" class="muted"></p></div></div>
+        <p class="eyebrow" data-i="chooseService">Choose today's care</p>
+        <div class="svc-grid" id="svcGrid"></div>
+        <p class="total-line"><span data-i="total">Total</span> <b id="svcTotal"></b></p>
+        <button id="startBtn" class="btn primary big" type="button"><span data-i="start">Start</span></button>
+      </div>
+    </dialog>
+
+    <dialog id="resultDlg" class="sheet result">
+      <div class="sheet-card">
+        <div class="result-top">
+          <div id="resAvatar" class="mid-avatar"></div>
+          <div><h2 id="resTitle"></h2><div class="stars" id="resStars"></div><p id="resWish" class="muted"></p></div>
+        </div>
+        <img id="resPhoto" class="res-photo" alt="" hidden />
+        <div class="receipt">
+          <p><span data-i="fee">Service</span><b id="resFee"></b></p>
+          <p><span data-i="extras">Extras</span><b id="resExtras"></b></p>
+          <p><span data-i="tip">Tip</span><b id="resTip"></b></p>
+          <p class="sum"><span data-i="total">Total</span><b id="resTotal"></b></p>
+        </div>
+        <div class="row">
+          <button id="savePhotoBtn" class="btn soft" type="button"><span class="ico-slot" data-ico="camera"></span><span data-i="savePhoto">Save photo</span></button>
+          <button id="collectBtn" class="btn primary" type="button"><span class="ico-slot" data-ico="coin"></span><span data-i="collect">Collect</span></button>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="cleanDlg" class="sheet">
+      <div class="sheet-card">
+        <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+        <h2 data-i="clean">Cleaning</h2>
+        <div class="meter big"><i id="cleanBar"></i><span id="cleanVal"></span></div>
+        <div class="clean-grid" id="cleanGrid"></div>
+      </div>
+    </dialog>
+
+    <dialog id="shopDlg" class="sheet">
+      <div class="sheet-card">
+        <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+        <h2 data-i="shop">Decor shop</h2>
+        <p class="muted"><span data-i="comfort">Comfort</span>: <b id="comfortVal"></b></p>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </dialog>
+
+    <dialog id="galleryDlg" class="sheet">
+      <div class="sheet-card">
+        <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+        <h2 data-i="gallery">Gallery</h2>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </dialog>
+
+    <dialog id="viewerDlg" class="viewer">
+      <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+      <img id="viewerImg" alt="" />
+      <p id="viewerCap"></p>
+    </dialog>
+
+    <dialog id="ledgerDlg" class="sheet">
+      <div class="sheet-card">
+        <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+        <h2 data-i="ledger">Guest book</h2>
+        <div class="stats-row" id="statsRow"></div>
+        <ul class="ledger-list" id="ledgerList"></ul>
+      </div>
+    </dialog>
+
+    <dialog id="settingsDlg" class="sheet">
+      <div class="sheet-card">
+        <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+        <h2 data-i="settings">Settings</h2>
+        <label class="field-label" for="setLang" data-i="language">Language</label>
+        <select id="setLang" class="select"></select>
+        <label class="toggle"><input type="checkbox" id="setSound" /><span data-i="sound">Sound effects</span></label>
+        <label class="toggle"><input type="checkbox" id="setMusic" /><span data-i="music">Music</span></label>
+        <label class="field-label" for="setStyle" data-i="musicStyle">Music style</label>
+        <select id="setStyle" class="select">
+          <option value="yoga" data-i="yoga">Calm</option>
+          <option value="jazz" data-i="jazz">Jazz</option>
+          <option value="classical" data-i="classical">Classical</option>
+        </select>
+        <label class="toggle" id="voiceRow"><input type="checkbox" id="setVoice" /><span data-i="voice">Spoken help</span></label>
+        <label class="toggle"><input type="checkbox" id="setEasy" /><span data-i="easy">Easy mode</span></label>
+        <label class="toggle"><input type="checkbox" id="setMotion" /><span data-i="motion">Less motion</span></label>
+        <button class="btn soft wide" data-open="privacyDlg" type="button"><span class="ico-slot" data-ico="info"></span><span data-i="privacyButton">Privacy</span></button>
+        <button id="resetBtn" class="btn danger wide" type="button"><span data-i="reset">Start over</span></button>
+      </div>
+    </dialog>
+
+    <dialog id="privacyDlg" class="sheet">
+      <div class="sheet-card">
+        <button class="x" data-close type="button"><span class="ico-slot" data-ico="close"></span></button>
+        <h2 data-i="privacyTitle">Safe by design</h2>
+        <ul class="privacy-list">
+          <li data-i="p1"></li>
+          <li data-i="p2"></li>
+          <li data-i="p3"></li>
+          <li data-i="p4"></li>
+          <li data-i="p5"></li>
+        </ul>
+        <p class="muted small">OEZ Nail &amp; Spa Salon · v1.0</p>
+      </div>
+    </dialog>
+
+    <dialog id="confirmDlg" class="sheet small">
+      <div class="sheet-card">
+        <p id="confirmText" class="confirm-text"></p>
+        <div class="row">
+          <button id="confirmNo" class="btn soft" type="button" data-i="no">No</button>
+          <button id="confirmYes" class="btn primary" type="button" data-i="yes">Yes</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="coinFly" class="coin-fly" aria-hidden="true"></div>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
