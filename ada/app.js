@@ -755,9 +755,9 @@ const studio = {};
   studio.g = g; studio.front = front; studio.roof = roof; studio.D = D; studio.target = 0;
   hills.forEach(h => { if (Math.hypot(h.position.x - g.position.x, h.position.z - g.position.z) < h.userData.r + 6) h.visible = false; });
 }
-// ---------- castle hotel on a rocky hill (decoration, Neuschwanstein mood) ----------
-const castle = {};
-{
+// ---------- castle hotel (removed from the island; kept off) ----------
+const castle = { p: new THREE.Vector3(9999, 0, 9999) };
+if (false) {
   const a = 4.8, r = 15; const cp = new THREE.Vector3(Math.cos(a) * r, TOP, Math.sin(a) * r);
   const g = new THREE.Group(); g.position.copy(cp);
   const rock = new THREE.Mesh(new THREE.DodecahedronGeometry(3.6, 1), mat('#8f9a86')); rock.scale.set(1.1, 0.75, 1.0); rock.position.y = 0.6; g.add(rock);
