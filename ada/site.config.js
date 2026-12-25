@@ -160,7 +160,7 @@ export const FREE_READS = [
     tr: 'Görme engelli çocukların aileleri için günlük yaşam rehberi. Yedi gelişim alanı, gözlem cetvelleri ve küçük adımlarla bağımsızlık. "Her çocuk özeldir. Hiçbir zaman geç değildir." (Türkçe)',
     en: 'A daily-life guide for families of blind children: seven areas of development, observation charts and small steps towards independence (in Turkish).' },
   { n: 'Aptallığın Lüzumu Yok', e: '🧩', c: '#d8402f', cover: 'covers/aptalligin-luzumu-yok.jpg',
-    read: '/kitaplik/aptalligin-luzumu-yok/', pdf: '/kitaplik/aptalligin-luzumu-yok/aptalligin-luzumu-yok.pdf',
+    read: '/kitaplik/aptalligin-luzumu-yok/',
     tr: 'Kısa okuma sürümü, 22 bölüm. "Yaşamak bir sanattır. Tasarım gerektirir." (Türkçe)', en: 'Short reading edition, 22 chapters (in Turkish). "Living is an art. It takes design."' }
 ];
 export const BOOKS = [
