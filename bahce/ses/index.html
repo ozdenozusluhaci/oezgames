@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bu Ses Ne? · What's That Sound? | Özden Studio</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="../common.css">
+<style>
+.card{width:min(100%,560px);background:var(--card);border:3px solid var(--ink);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;align-items:stretch}
+.big{font-size:22px;min-height:72px}
+.opts{display:grid;gap:12px}
+.opts button{display:flex;align-items:center;gap:14px;text-align:left}
+.opts .ic{font-size:34px;line-height:1}
+.ok{background:#CFEFD6!important;color:#14213D!important}.no{background:#F7D2CC!important;color:#14213D!important}
+.score{text-align:center;font-size:18px}
+.msg{min-height:1.6em;text-align:center;font-size:20px}
+</style></head>
+<body>
+<header><a class="back" id="back" href="/ada/">⟵</a><select id="lang" aria-label="Language / Dil"></select></header>
+<h1 id="t"></h1><p class="lead" id="lead"></p>
+<div class="card">
+  <button class="pri big" id="play" type="button"></button>
+  <div class="opts" id="opts" role="group"></div>
+  <p class="msg" id="msg" aria-live="assertive"></p>
+  <p class="score" id="score" aria-live="polite"></p>
+  <button id="next" type="button" hidden></button>
+</div>
+<footer>© 2026 Özden Öz Uslu · Özden Studio</footer>
+<script>
+(function(){
+var T={
+tr:{back:'Adaya dön',t:'Bu Ses Ne?',lead:'Önce sesi dinle, sonra ne olduğunu seç. Kulaklıkla daha güzel duyulur.',play:'🔊 Sesi dinle',again:'🔊 Tekrar dinle',next:'Sıradaki ses',ok:'Bildin! Harika.',no:'Bu sefer olmadı, bu ses: ',score:'Puan: {s} / {n}',end:'Bitti! {s} sesten {n} tanesini bildin. Yeniden oynamak için Sıradaki ses’e bas.',choose:'Seçenekler',
+ n:{rain:'Yağmur',waves:'Deniz dalgaları',wind:'Rüzgâr',bird:'Kuş',bell:'Çan',heart:'Kalp atışı',clock:'Saat tik takı',drum:'Davul'}},
+en:{back:'Back to the island',t:'What’s That Sound?',lead:'Listen to the sound first, then choose what it is. It sounds best with headphones.',play:'🔊 Listen',again:'🔊 Listen again',next:'Next sound',ok:'You got it! Great.',no:'Not this time. It was: ',score:'Score: {s} / {n}',end:'Finished! You got {s} out of {n}. Press Next sound to play again.',choose:'Choices',
+ n:{rain:'Rain',waves:'Sea waves',wind:'Wind',bird:'Bird',bell:'Bell',heart:'Heartbeat',clock:'Ticking clock',drum:'Drum'}},
+de:{back:'Zurück zur Insel',t:'Was ist das für ein Geräusch?',lead:'Hör dir zuerst das Geräusch an und wähle dann, was es ist. Mit Kopfhörern klingt es am schönsten.',play:'🔊 Anhören',again:'🔊 Nochmal anhören',next:'Nächstes Geräusch',ok:'Richtig! Toll.',no:'Diesmal nicht. Es war: ',score:'Punkte: {s} / {n}',end:'Fertig! {s} von {n} richtig. Drücke Nächstes Geräusch, um neu zu spielen.',choose:'Auswahl',
+ n:{rain:'Regen',waves:'Meereswellen',wind:'Wind',bird:'Vogel',bell:'Glocke',heart:'Herzschlag',clock:'Tickende Uhr',drum:'Trommel'}},
+es:{back:'Volver a la isla',t:'¿Qué sonido es?',lead:'Primero escucha el sonido y luego elige qué es. Suena mejor con auriculares.',play:'🔊 Escuchar',again:'🔊 Escuchar otra vez',next:'Siguiente sonido',ok:'¡Acertaste! Genial.',no:'Esta vez no. Era: ',score:'Puntos: {s} / {n}',end:'¡Terminado! Acertaste {s} de {n}. Pulsa Siguiente sonido para jugar otra vez.',choose:'Opciones',
+ n:{rain:'Lluvia',waves:'Olas del mar',wind:'Viento',bird:'Pájaro',bell:'Campana',heart:'Latido',clock:'Reloj',drum:'Tambor'}},
+fr:{back:'Retour à l’île',t:'Quel est ce son ?',lead:'Écoute d’abord le son, puis choisis ce que c’est. C’est plus joli avec un casque.',play:'🔊 Écouter',again:'🔊 Réécouter',next:'Son suivant',ok:'Bravo, c’est ça !',no:'Pas cette fois. C’était : ',score:'Score : {s} / {n}',end:'Terminé ! {s} sur {n}. Appuie sur Son suivant pour rejouer.',choose:'Choix',
+ n:{rain:'Pluie',waves:'Vagues',wind:'Vent',bird:'Oiseau',bell:'Cloche',heart:'Battement de cœur',clock:'Horloge',drum:'Tambour'}},
+it:{back:'Torna all’isola',t:'Che suono è?',lead:'Prima ascolta il suono, poi scegli cos’è. Si sente meglio con le cuffie.',play:'🔊 Ascolta',again:'🔊 Ascolta di nuovo',next:'Prossimo suono',ok:'Esatto! Bravo.',no:'Non questa volta. Era: ',score:'Punti: {s} / {n}',end:'Finito! Ne hai indovinati {s} su {n}. Premi Prossimo suono per rigiocare.',choose:'Scelte',
+ n:{rain:'Pioggia',waves:'Onde del mare',wind:'Vento',bird:'Uccellino',bell:'Campana',heart:'Battito del cuore',clock:'Orologio',drum:'Tamburo'}},
+nl:{back:'Terug naar het eiland',t:'Welk geluid is dit?',lead:'Luister eerst naar het geluid en kies dan wat het is. Met een koptelefoon klinkt het het mooist.',play:'🔊 Luisteren',again:'🔊 Nog eens luisteren',next:'Volgend geluid',ok:'Goed zo! Geweldig.',no:'Deze keer niet. Het was: ',score:'Score: {s} / {n}',end:'Klaar! Je had er {s} van de {n} goed. Druk op Volgend geluid om opnieuw te spelen.',choose:'Keuzes',
+ n:{rain:'Regen',waves:'Golven',wind:'Wind',bird:'Vogel',bell:'Bel',heart:'Hartslag',clock:'Tikkende klok',drum:'Trommel'}}};
+var IC={rain:'🌧️',waves:'🌊',wind:'🌬️',bird:'🐦',bell:'🔔',heart:'❤️',clock:'⏰',drum:'🥁'};
+var NAMES={tr:'Türkçe',en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',nl:'Nederlands'};
+var qs=new URLSearchParams(location.search),L=qs.get('lang')||(function(){try{return localStorage.getItem('oez.lang')}catch(e){}})()||(navigator.language||'en').slice(0,2);if(!T[L])L='en';
+var S=T[L];document.documentElement.lang=L;
+var $=function(i){return document.getElementById(i)};
+$('lang').innerHTML=Object.keys(NAMES).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+NAMES[k]+'</option>'}).join('');
+$('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(e){}location.search='?lang='+this.value};
+$('t').textContent=S.t;$('lead').textContent=S.lead;$('back').href='/ada/?lang='+L;$('back').textContent='⟵ '+S.back;$('next').textContent=S.next;$('opts').setAttribute('aria-label',S.choose);
+var KEYS=Object.keys(IC),ac=null;
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function noise(a,sec,brown){var n=a.sampleRate*sec,buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0),last=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;if(brown){last=(last+0.02*w)/1.02;d[i]=last*3.5}else d[i]=w}var s=a.createBufferSource();s.buffer=buf;return s}
+function env(a,g,t,peak,attack,dur){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(peak,t+attack);g.gain.linearRampToValueAtTime(0,t+dur)}
+var SND={
+rain:function(a,t){var s=noise(a,3),f=a.createBiquadFilter(),g=a.createGain();f.type='highpass';f.frequency.value=1200;s.connect(f).connect(g).connect(a.destination);env(a,g,t,0.25,0.3,3);s.start(t);
+ for(var i=0;i<40;i++){var o=a.createOscillator(),og=a.createGain(),tt=t+Math.random()*2.8;o.frequency.value=2000+Math.random()*2500;og.gain.setValueAtTime(0.05,tt);og.gain.exponentialRampToValueAtTime(0.0001,tt+0.04);o.connect(og).connect(a.destination);o.start(tt);o.stop(tt+0.05)}},
+waves:function(a,t){var s=noise(a,3.5,true),f=a.createBiquadFilter(),g=a.createGain();f.type='lowpass';f.frequency.value=900;s.connect(f).connect(g).connect(a.destination);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.9,t+1.2);g.gain.linearRampToValueAtTime(0.15,t+2.2);g.gain.linearRampToValueAtTime(0.7,t+3);g.gain.linearRampToValueAtTime(0,t+3.5);s.start(t)},
+wind:function(a,t){var s=noise(a,3),f=a.createBiquadFilter(),g=a.createGain();f.type='bandpass';f.Q.value=6;f.frequency.setValueAtTime(300,t);f.frequency.linearRampToValueAtTime(900,t+1.4);f.frequency.linearRampToValueAtTime(400,t+3);s.connect(f).connect(g).connect(a.destination);env(a,g,t,0.7,1,3);s.start(t)},
+bird:function(a,t){for(var i=0;i<7;i++){var o=a.createOscillator(),g=a.createGain(),tt=t+i*0.32+(i%3)*0.05;o.type='sine';o.frequency.setValueAtTime(2600,tt);o.frequency.exponentialRampToValueAtTime(4200,tt+0.08);o.frequency.exponentialRampToValueAtTime(3000,tt+0.16);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(0.15,tt+0.02);g.gain.linearRampToValueAtTime(0,tt+0.17);o.connect(g).connect(a.destination);o.start(tt);o.stop(tt+0.2)}},
+bell:function(a,t){[0,1.3].forEach(function(off){[[660,0.3],[1320,0.12],[1980,0.06],[2640,0.03]].forEach(function(p){var o=a.createOscillator(),g=a.createGain(),tt=t+off;o.frequency.value=p[0];g.gain.setValueAtTime(p[1],tt);g.gain.exponentialRampToValueAtTime(0.0001,tt+1.8);o.connect(g).connect(a.destination);o.start(tt);o.stop(tt+1.9)})})},
+heart:function(a,t){for(var i=0;i<4;i++){[0,0.22].forEach(function(off,j){var o=a.createOscillator(),g=a.createGain(),tt=t+i*0.8+off;o.frequency.setValueAtTime(j?70:85,tt);o.frequency.exponentialRampToValueAtTime(40,tt+0.15);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(j?0.5:0.7,tt+0.02);g.gain.exponentialRampToValueAtTime(0.0001,tt+0.18);o.connect(g).connect(a.destination);o.start(tt);o.stop(tt+0.2)})}},
+clock:function(a,t){for(var i=0;i<6;i++){var s=noise(a,0.03),f=a.createBiquadFilter(),g=a.createGain(),tt=t+i*0.5;f.type='bandpass';f.frequency.value=i%2?2500:3200;f.Q.value=8;g.gain.value=0.9;s.connect(f).connect(g).connect(a.destination);s.start(tt)}},
+drum:function(a,t){[0,0.45,0.9,1.15,1.6,2.05,2.5].forEach(function(off,i){var o=a.createOscillator(),g=a.createGain(),tt=t+off;o.frequency.setValueAtTime(i%3===2?180:120,tt);o.frequency.exponentialRampToValueAtTime(50,tt+0.25);g.gain.setValueAtTime(0.8,tt);g.gain.exponentialRampToValueAtTime(0.0001,tt+0.3);o.connect(g).connect(a.destination);o.start(tt);o.stop(tt+0.32)})}};
+function shuffle(x){for(var i=x.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),k=x[i];x[i]=x[j];x[j]=k}return x}
+var order,round,score,cur,heard,answered,N=8;
+function newGame(){order=shuffle(KEYS.slice());round=0;score=0;show()}
+function show(){cur=order[round];heard=false;answered=false;$('play').innerHTML='<span aria-hidden="true">🔊</span> '+S.play.replace('🔊 ','');$('msg').textContent='';$('next').hidden=true;
+ var opts=shuffle([cur].concat(shuffle(KEYS.filter(function(k){return k!==cur})).slice(0,2)));
+ $('opts').innerHTML=opts.map(function(k){return '<button type="button" data-k="'+k+'"><span class="ic" aria-hidden="true">'+IC[k]+'</span><span>'+S.n[k]+'</span></button>'}).join('');
+ $('opts').querySelectorAll('button').forEach(function(btn){btn.onclick=function(){pick(btn)}});
+ $('score').textContent=S.score.replace('{s}',score).replace('{n}',N)}
+function pick(btn){if(answered)return;if(!heard){play();return}answered=true;var k=btn.getAttribute('data-k');
+ if(k===cur){score++;btn.classList.add('ok');$('msg').textContent=S.ok}else{btn.classList.add('no');$('opts').querySelector('[data-k="'+cur+'"]').classList.add('ok');$('msg').textContent=S.no+S.n[cur]}
+ $('score').textContent=S.score.replace('{s}',score).replace('{n}',N);round++;
+ if(round>=N){$('msg').textContent+=' '+S.end.replace('{s}',score).replace('{n}',N);round=0;order=shuffle(KEYS.slice());score=0}
+ $('next').hidden=false;$('next').focus()}
+function play(){var a=ctx();SND[cur](a,a.currentTime+0.05);heard=true;$('play').innerHTML='<span aria-hidden="true">🔊</span> '+S.again.replace('🔊 ','')}
+$('play').onclick=play;$('next').onclick=show;newGame();
+})();
+</script>
+</body></html>

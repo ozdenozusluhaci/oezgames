@@ -1,6 +1,11 @@
 // Ek diller (Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe). Eksik metinler İngilizceye döner.
 export const MORE_TEXTS = {
  "de": {
+  "breathT": "Atemblase",
+  "breathD": "Atme mit der Blase und komm zur Ruhe.",
+  "soundT": "Was ist das für ein Geräusch?",
+  "soundD": "Hör zu und rate, was es ist.",
+  "gardenMore": "Demnächst: kostenlose Aktivitäts- und Malseiten.",
   "audio": "Hörbibliothek",
   "audioHint": "Setz die Kopfhörer auf: Hier sind meine Hörbücher und Ratgeber.",
   "listenBtn": "🎧 Anhören",
@@ -113,6 +118,11 @@ export const MORE_TEXTS = {
   "stageText": "Hier werden meine Stand-up-Shows zu sehen sein."
  },
  "es": {
+  "breathT": "Burbuja de respiración",
+  "breathD": "Respira con la burbuja y cálmate.",
+  "soundT": "¿Qué sonido es?",
+  "soundD": "Escucha y adivina qué es.",
+  "gardenMore": "Próximamente: fichas de actividades y para colorear gratis.",
   "audio": "Audioteca",
   "audioHint": "Ponte los auriculares: aquí están mis audiolibros y guías.",
   "listenBtn": "🎧 Escuchar",
@@ -225,6 +235,11 @@ export const MORE_TEXTS = {
   "stageText": "Aquí estarán mis espectáculos de stand-up."
  },
  "fr": {
+  "breathT": "Bulle de respiration",
+  "breathD": "Respire avec la bulle et apaise-toi.",
+  "soundT": "Quel est ce son ?",
+  "soundD": "Écoute et devine ce que c’est.",
+  "gardenMore": "Bientôt : fiches d’activités et coloriages gratuits.",
   "audio": "Audiothèque",
   "audioHint": "Mettez le casque : mes livres audio et mes guides sont ici.",
   "listenBtn": "🎧 Écouter",
@@ -337,6 +352,11 @@ export const MORE_TEXTS = {
   "stageText": "Mes spectacles de stand-up seront ici."
  },
  "it": {
+  "breathT": "Bolla del respiro",
+  "breathD": "Respira con la bolla e calmati.",
+  "soundT": "Che suono è?",
+  "soundD": "Ascolta e indovina cos’è.",
+  "gardenMore": "Presto: schede di attività e disegni da colorare gratis.",
   "audio": "Audioteca",
   "audioHint": "Indossa le cuffie: qui ci sono i miei audiolibri e le mie guide.",
   "listenBtn": "🎧 Ascolta",
@@ -449,6 +469,11 @@ export const MORE_TEXTS = {
   "stageText": "Qui ci saranno i miei spettacoli di stand-up."
  },
  "nl": {
+  "breathT": "Ademballon",
+  "breathD": "Adem mee met de ballon en kom tot rust.",
+  "soundT": "Welk geluid is dit?",
+  "soundD": "Luister en raad wat het is.",
+  "gardenMore": "Binnenkort: gratis activiteiten- en kleurplaten.",
   "audio": "Luisterbibliotheek",
   "audioHint": "Zet de koptelefoon op: hier staan mijn luisterboeken en gidsen.",
   "listenBtn": "🎧 Luisteren",

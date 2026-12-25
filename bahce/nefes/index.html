@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nefes Balonu · Breathing Bubble | Özden Studio</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="../common.css">
+<style>
+.stage{position:relative;width:min(78vw,360px);aspect-ratio:1;display:grid;place-items:center;margin:8px 0 22px}
+.bubble{position:absolute;inset:0;margin:auto;width:42%;height:42%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffcc,#9AD0E6 40%,var(--sea) 100%);box-shadow:0 0 50px #9AD0E688;transition:width var(--d,4s) ease-in-out,height var(--d,4s) ease-in-out}
+.bubble.big{width:96%;height:96%}
+.word{position:relative;font-size:clamp(26px,7vw,40px);font-weight:800;color:#14213D;text-shadow:0 1px 0 #fff8}
+.count{position:relative;display:block;text-align:center;font-size:20px;color:#14213D}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+@media(prefers-reduced-motion:reduce){.bubble{transition:none}}
+</style></head>
+<body>
+<header><a class="back" id="back" href="/ada/">⟵</a><select id="lang" aria-label="Language / Dil"></select></header>
+<h1 id="t"></h1><p class="lead" id="lead"></p>
+<div class="stage" aria-hidden="true"><div class="bubble" id="b"></div><div><span class="word" id="w"></span><span class="count" id="c"></span></div></div>
+<div class="row">
+  <label class="sr" for="pace" id="paceL"></label><select id="pace"></select>
+  <button class="pri" id="go" type="button"></button>
+  <button id="snd" type="button" aria-pressed="true"></button>
+</div>
+<p id="live" class="sr" aria-live="assertive"></p>
+<footer>© 2026 Özden Öz Uslu · Özden Studio</footer>
+<script>
+(function(){
+var T={
+tr:{t:'Nefes Balonu',lead:'Balon büyürken burnundan nefes al, küçülürken ağzından yavaşça ver. Sesler ve titreşim sana eşlik eder; ekrana bakman gerekmez.',start:'Başla',stop:'Dur',in:'Nefes al',hold:'Tut',out:'Yavaşça ver',sOn:'Ses açık',sOff:'Ses kapalı',pace:'Ritim',p:['Sakin (4 al · 2 tut · 6 ver)','Kısa (3 al · 3 ver)','Kutu (4 al · 4 tut · 4 ver · 4 tut)'],done:'Durduruldu. Kendine iyi bak.',back:'Adaya dön'},
+en:{t:'Breathing Bubble',lead:'Breathe in through your nose as the bubble grows, and slowly out through your mouth as it shrinks. Sounds and vibration guide you; you do not need to look at the screen.',start:'Start',stop:'Stop',in:'Breathe in',hold:'Hold',out:'Breathe out slowly',sOn:'Sound on',sOff:'Sound off',pace:'Rhythm',p:['Calm (in 4 · hold 2 · out 6)','Short (in 3 · out 3)','Box (in 4 · hold 4 · out 4 · hold 4)'],done:'Stopped. Take care.',back:'Back to the island'},
+de:{t:'Atemblase',lead:'Atme durch die Nase ein, während die Blase wächst, und langsam durch den Mund aus, während sie schrumpft. Töne und Vibration begleiten dich; du musst nicht auf den Bildschirm sehen.',start:'Start',stop:'Stopp',in:'Einatmen',hold:'Halten',out:'Langsam ausatmen',sOn:'Ton an',sOff:'Ton aus',pace:'Rhythmus',p:['Ruhig (4 ein · 2 halten · 6 aus)','Kurz (3 ein · 3 aus)','Box (4 ein · 4 halten · 4 aus · 4 halten)'],done:'Angehalten. Pass auf dich auf.',back:'Zurück zur Insel'},
+es:{t:'Burbuja de respiración',lead:'Inspira por la nariz mientras la burbuja crece y espira despacio por la boca mientras se encoge. Los sonidos y la vibración te guían; no necesitas mirar la pantalla.',start:'Empezar',stop:'Parar',in:'Inspira',hold:'Mantén',out:'Espira despacio',sOn:'Sonido activado',sOff:'Sonido desactivado',pace:'Ritmo',p:['Calma (4 inspira · 2 mantén · 6 espira)','Corto (3 inspira · 3 espira)','Caja (4 · 4 · 4 · 4)'],done:'Detenido. Cuídate.',back:'Volver a la isla'},
+fr:{t:'Bulle de respiration',lead:'Inspire par le nez quand la bulle grandit, expire lentement par la bouche quand elle rétrécit. Les sons et la vibration te guident ; pas besoin de regarder l’écran.',start:'Commencer',stop:'Arrêter',in:'Inspire',hold:'Retiens',out:'Expire lentement',sOn:'Son activé',sOff:'Son coupé',pace:'Rythme',p:['Calme (4 inspire · 2 retiens · 6 expire)','Court (3 inspire · 3 expire)','Carré (4 · 4 · 4 · 4)'],done:'Arrêté. Prends soin de toi.',back:'Retour à l’île'},
+it:{t:'Bolla del respiro',lead:'Inspira dal naso mentre la bolla cresce ed espira lentamente dalla bocca mentre si rimpicciolisce. Suoni e vibrazione ti guidano; non serve guardare lo schermo.',start:'Inizia',stop:'Ferma',in:'Inspira',hold:'Trattieni',out:'Espira piano',sOn:'Audio attivo',sOff:'Audio disattivato',pace:'Ritmo',p:['Calmo (4 inspira · 2 trattieni · 6 espira)','Breve (3 inspira · 3 espira)','Quadrato (4 · 4 · 4 · 4)'],done:'Fermato. Abbi cura di te.',back:'Torna all’isola'},
+nl:{t:'Ademballon',lead:'Adem in door je neus terwijl de ballon groeit en langzaam uit door je mond terwijl hij krimpt. Geluiden en trillingen begeleiden je; je hoeft niet naar het scherm te kijken.',start:'Start',stop:'Stop',in:'Adem in',hold:'Vasthouden',out:'Langzaam uitademen',sOn:'Geluid aan',sOff:'Geluid uit',pace:'Ritme',p:['Rustig (4 in · 2 vast · 6 uit)','Kort (3 in · 3 uit)','Box (4 · 4 · 4 · 4)'],done:'Gestopt. Zorg goed voor jezelf.',back:'Terug naar het eiland'}};
+var NAMES={tr:'Türkçe',en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',nl:'Nederlands'};
+var qs=new URLSearchParams(location.search),L=qs.get('lang')||(function(){try{return localStorage.getItem('oez.lang')}catch(e){}})()||(navigator.language||'en').slice(0,2);if(!T[L])L='en';
+var S=T[L];document.documentElement.lang=L;
+var PACES=[[['in',4],['hold',2],['out',6]],[['in',3],['out',3]],[['in',4],['hold',4],['out',4],['hold',4]]];
+var $=function(i){return document.getElementById(i)},b=$('b'),w=$('w'),c=$('c'),live=$('live');
+$('lang').innerHTML=Object.keys(NAMES).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+NAMES[k]+'</option>'}).join('');
+$('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(e){}location.search='?lang='+this.value};
+$('t').textContent=S.t;$('lead').textContent=S.lead;$('paceL').textContent=S.pace;$('back').textContent='⟵ '+S.back;$('back').href='/ada/?lang='+L;
+$('pace').innerHTML=S.p.map(function(x,i){return '<option value="'+i+'">'+x+'</option>'}).join('');
+var on=false,snd=true,timer=null,ac=null;
+function label(){$('go').textContent=on?S.stop:S.start;$('snd').textContent=snd?S.sOn:S.sOff;$('snd').setAttribute('aria-pressed',String(snd))}
+label();
+function tone(kind,dur){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';
+ var f0={in:220,hold:330,out:330}[kind],f1={in:330,hold:330,out:196}[kind];o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='hold'?0.03:0.07,t+0.4);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}}
+function vib(kind){if(navigator.vibrate){navigator.vibrate(kind==='in'?[120]:kind==='out'?[60,80,60]:[30])}}
+function run(steps,i){if(!on)return;var s=steps[i%steps.length],k=s[0],d=s[1];
+ b.style.setProperty('--d',d+'s');if(k==='in')b.classList.add('big');if(k==='out')b.classList.remove('big');
+ w.textContent=S[k];live.textContent=S[k];tone(k,d);vib(k);
+ var n=d;c.textContent=n;var iv=setInterval(function(){n--;if(n>0&&on)c.textContent=n;else clearInterval(iv)},1000);
+ timer=setTimeout(function(){run(steps,i+1)},d*1000)}
+$('go').onclick=function(){on=!on;label();clearTimeout(timer);if(on){run(PACES[+$('pace').value],0)}else{b.classList.remove('big');w.textContent='';c.textContent='';live.textContent=S.done}};
+$('snd').onclick=function(){snd=!snd;label()};
+})();
+</script>
+</body></html>
