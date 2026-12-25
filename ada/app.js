@@ -1300,6 +1300,7 @@ function openGarden() {
       <li><span class="tile" style="background:#F6E27A" aria-hidden="true">🎧</span><div class="it"><h3>${esc(S.soundT)}</h3><p>${esc(S.soundD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/ses/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><span class="tile" style="background:#F6B26B" aria-hidden="true">🎵</span><div class="it"><h3>${esc(S.musicT)}</h3><p>${esc(S.musicD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/muzik/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><span class="tile" style="background:#E9B65C" aria-hidden="true">⏳</span><div class="it"><h3>${esc(S.sandT)}</h3><p>${esc(S.sandD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/kum/?lang=${LANG}">${S.open}</a></div></div></li>
+      <li><span class="tile" style="background:#9fd77a" aria-hidden="true">🐌</span><div class="it"><h3>${esc(S.snailT)}</h3><p>${esc(S.snailD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/sonsuz/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><img class="tile" src="covers/sembol-bahcesi.jpg" alt="" style="object-fit:cover"><div class="it"><h3>${esc(S.colorT)}</h3><p>${esc(S.colorD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/boyama/sembol-bahcesi-boyama.pdf" download data-club="boyama" aria-label="${esc(S.colorT + ' · PDF')}">${S.pdf}</a></div></div></li>
     </ul><p class="prose"><span class="tag paid">${esc(S.gardenMore)}</span></p>`; } });
 }
