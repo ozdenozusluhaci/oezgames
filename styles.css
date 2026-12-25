@@ -244,7 +244,7 @@ html.big .btn{font-size:19px}
 .textsize[aria-pressed="true"]{background:var(--gold2);color:#14213D}
 h2{position:relative}
 section > .head h2::after,.about h2::after,.island h2::after{content:"";display:block;width:64px;height:3px;margin-top:14px;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
-.top .links a.nav-island{color:var(--gold);font-weight:800}
+.top .links a.nav-island{color:var(--gold);font-weight:800;white-space:nowrap}
 .top .links a.nav-island::before{content:"◆ " / "";font-size:.7em;vertical-align:.15em}
 .kicker.gold{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-weight:800;font-size:14px}
 .btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#14213D;border:2px solid #14213D}
@@ -287,3 +287,10 @@ footer{border-top:3px solid var(--gold)}
 @keyframes fmnSway{0%{transform:rotate(-2.2deg)}100%{transform:rotate(2.4deg)}}
 @media (prefers-reduced-motion: reduce){.fmn-stem{animation:none}}
 [data-theme="night"] .fmn{filter:brightness(1.55) saturate(1.1) drop-shadow(0 0 6px rgba(170,200,255,.55))}
+
+/* Öz Club */
+.top .links a.nav-club{color:var(--gold);font-weight:800;white-space:nowrap}
+.top .links a.nav-club::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:#1F3A6B;box-shadow:0 0 0 2px #F6EBC4 inset,0 0 0 1px #C9A24A;margin-right:.35em;vertical-align:.05em}
+.ozclub-sec{padding:2.2rem 0 2.8rem;scroll-margin-top:5rem}
+.ozclub-sec #ozclubCard{max-width:34rem;margin:0 auto}
+.ozclub-sec .oezc-card{box-shadow:0 10px 30px rgba(20,35,59,.08)}

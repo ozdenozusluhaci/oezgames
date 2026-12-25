@@ -316,6 +316,7 @@
     if (!me) return;
     var b = me.getAttribute('data-book'); if (b) book(parseInt(b, 10) || 2);
     var g = me.getAttribute('data-game'); if (g) game(g);
+    var c = me.getAttribute('data-card'); if (c && document.getElementById(c)) card(document.getElementById(c));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
