@@ -190,7 +190,6 @@ export const SHOWCASE = [
   { n: 'The Team Lab', e: '🧩', c: '#6c84b8', kind: 'book', tr: 'İş yeri psikolojisi · yakında', en: 'Workplace psychology · coming soon' },
   { n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', kind: 'book', tr: 'Resimli çocuk kitabı', en: 'Picture book for children' },
   { n: 'Little Learners PDF', e: '🖍', c: '#ffd25e', kind: 'pdf', tr: 'Etkinlik sayfaları paketi · PDF', en: 'Activity pages bundle · PDF' },
-  { n: 'Birdy NamNam', e: '🦜', c: '#5fc46a', kind: 'game', link: 'https://play.google.com/store/search?q=Birdy%20NamNam&c=apps', tr: 'Google Play\'de', en: 'On Google Play' },
   { n: 'Uniform Color', e: '🎨', c: '#6c84b8', kind: 'game', link: 'https://play.google.com/store/search?q=Uniform%20Color%20Army&c=apps', tr: 'Google Play\'de', en: 'On Google Play' },
   { n: 'Shelter Knight', e: '🐶', c: '#e98a4a', kind: 'game', tr: 'App Store ve Google Play · yakında', en: 'App Store and Google Play · coming soon' }
 ];
