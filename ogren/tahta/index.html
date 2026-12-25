@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kara Tahta · Chalkboard | Özden Studio</title>
+<meta name="description" content="Tebeşirle matematik: 1'den 9'a sayılarla toplama, çıkarma, çarpma ve bölme. Chalkboard maths for children, screen reader friendly.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="/bahce/common.css"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#14213D"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
+<style>
+:root{--chalk:rgba(250,248,240,.94);--slate:#2c463a}
+.frame{width:min(100%,660px);padding:16px;border-radius:14px;background:linear-gradient(135deg,#a8703f,#7a4b24 45%,#96602f 60%,#6b3f1d);box-shadow:inset 0 0 0 2px rgba(255,230,190,.25),0 14px 30px rgba(0,0,0,.28)}
+.board{position:relative;border-radius:6px;padding:18px 18px 22px;min-height:330px;color:var(--chalk);
+ background:
+  radial-gradient(ellipse at 22% 30%,rgba(255,255,255,.07),transparent 42%),
+  radial-gradient(ellipse at 78% 70%,rgba(255,255,255,.05),transparent 45%),
+  radial-gradient(ellipse at 60% 18%,rgba(255,255,255,.045),transparent 35%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+  linear-gradient(160deg,#335243,#28423a 55%,#2f4b3f);
+ box-shadow:inset 0 0 40px rgba(0,0,0,.45);font-family:"Chalkduster","Chalkboard SE","Chalkboard","Bradley Hand","Segoe Print","Comic Sans MS",cursive}
+.chalk{filter:url(#chalk)}
+.ops{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:0 0 6px;padding:0;border:0}
+.ops legend{width:100%;text-align:center;font-size:15px;opacity:.8;margin-bottom:6px;font-family:system-ui,sans-serif;font-weight:600;color:var(--chalk)}
+.op{min-height:52px;min-width:64px;padding:6px 14px;border-radius:12px;background:transparent;color:var(--chalk);border:2px dashed rgba(250,248,240,.45);box-shadow:none;font:inherit;font-size:22px;display:flex;align-items:center;gap:8px}
+.op .s{font-size:30px;line-height:1}
+.op .w{font-size:15px;font-family:system-ui,sans-serif;font-weight:700}
+.op[aria-pressed="true"]{border-style:solid;border-color:var(--chalk);background:rgba(250,248,240,.1)}
+.op[aria-pressed="true"]::after{content:"✓";font-size:18px}
+.op:active{transform:none;box-shadow:none}
+.eq{display:flex;align-items:center;justify-content:center;gap:.25em;flex-wrap:nowrap;font-size:clamp(46px,13vw,88px);line-height:1.1;margin:22px 0 10px;min-height:1.3em;white-space:nowrap}
+.eq .q{display:inline-block}
+.eq.writing .q{animation:write 1s steps(14) both}
+@keyframes write{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.ans{font:inherit;color:var(--chalk);background:transparent;border:0;border-bottom:3px dashed rgba(250,248,240,.55);width:1.6em;text-align:center;padding:0;caret-color:var(--chalk);outline:none;border-radius:0}
+.ans:focus-visible{border-bottom-style:solid;border-bottom-color:#ffe38a}
+.ans::placeholder{color:rgba(250,248,240,.35)}
+.mark{width:.9em;height:.9em;flex:none}
+.mark path{fill:none;stroke:var(--chalk);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:200;animation:draw .5s ease-out forwards}
+.mark.no path{stroke:#ffb4a8}
+@keyframes draw{to{stroke-dashoffset:0}}
+.msg{min-height:1.7em;text-align:center;font-size:26px;margin:4px 0 8px}
+.tally{position:absolute;right:14px;top:12px;display:flex;gap:10px;align-items:flex-end;max-width:45%;flex-wrap:wrap;justify-content:flex-end}
+.tally svg{width:34px;height:30px}
+.tally line{stroke:var(--chalk);stroke-width:3;stroke-linecap:round}
+.tray{position:absolute;left:10px;right:10px;bottom:-14px;height:12px;background:linear-gradient(#8a5a30,#5e3a1a);border-radius:3px;box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.stick{position:absolute;bottom:9px;height:9px;border-radius:4px}
+.sponge{position:absolute;bottom:8px;right:18%;width:46px;height:16px;border-radius:4px;background:linear-gradient(#e8d7a6 0 45%,#4a3a2a 45%)}
+.pad{width:min(100%,660px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:26px}
+.pad button{min-height:62px;padding:0;font-size:30px;font-family:"Chalkduster","Chalkboard SE","Chalkboard","Bradley Hand","Segoe Print","Comic Sans MS",cursive;background:#2f4b3f;color:var(--chalk);border:3px solid #7a4b24;box-shadow:0 4px 0 #4e2f14;border-radius:14px}
+.pad button:active{box-shadow:0 1px 0 #4e2f14}
+.pad .wide{grid-column:span 2;font-family:system-ui,sans-serif;font-size:19px;font-weight:800}
+.pad .go{font-family:system-ui,sans-serif;font-size:19px;font-weight:800;background:#F2C14E;color:#14213D;border-color:#14213D;box-shadow:0 4px 0 #14213D}
+.pad .er{background:#e8d7a6;color:#3b2a18;font-family:system-ui,sans-serif;font-size:19px;font-weight:800}
+.row{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.eq.writing .q{animation:none}.mark path{animation:none;stroke-dashoffset:0}}
+@media(max-width:420px){.op .w{display:none}.ops{gap:6px}.op{min-width:54px;padding:4px 8px}.op[aria-pressed="true"]::after{font-size:14px}.tally{position:static;max-width:none;justify-content:center;margin-top:6px}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+ <filter id="chalk" x="-5%" y="-10%" width="110%" height="120%">
+  <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+  <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+  <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.2 1.75" result="m"/>
+  <feComposite in="d" in2="m" operator="in"/>
+ </filter></defs></svg>
+<header><a class="back" id="back" href="/ada/">⟵</a><select id="lang" aria-label="Language / Dil"></select></header>
+<h1 id="t"></h1><p class="lead" id="lead"></p>
+<div class="frame">
+ <div class="board">
+  <div class="tally chalk" id="tally" aria-hidden="true"></div>
+  <fieldset class="ops chalk" id="ops"><legend id="opsL"></legend></fieldset>
+  <p class="sr" id="say" aria-live="polite"></p>
+  <div class="eq chalk" id="eq">
+   <span class="q" id="q" aria-hidden="true"></span>
+   <label class="sr" for="ans" id="ansL"></label>
+   <input class="ans" id="ans" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="2" autocomplete="off" placeholder="?">
+   <span id="mk" aria-hidden="true"></span>
+  </div>
+  <p class="msg chalk" id="msg" aria-live="assertive"></p>
+  <div class="tray" aria-hidden="true"><span class="stick" style="left:12%;width:44px;background:#f7f4ea"></span><span class="stick" style="left:24%;width:30px;background:#ffe38a"></span><span class="stick" style="left:32%;width:22px;background:#ffb7c9"></span><span class="sponge"></span></div>
+ </div>
+</div>
+<div class="pad" id="pad"></div>
+<p class="sr" id="count" aria-live="polite"></p>
+<footer>© 2026 Özden Öz Uslu · Özden Studio</footer>
+<script>
+(function(){
+var T={
+tr:{back:'Adaya dön',t:'Kara Tahta',lead:'Tahtaya tebeşirle yazılan işlemi çöz. Hangi işlemleri istediğini seç; birden fazlasını da seçebilirsin.',ops:'İşlemler (birden fazla seçilebilir)',w:['toplama','çıkarma','çarpma','bölme'],sp:['artı','eksi','çarpı','bölü'],
+ q:'{a} {op} {b} kaç eder?',ans:'Cevabın',check:'Kontrol',erase:'Sil',next:'Yeni işlem',ok:['Aferin!','Harika!','Doğru!','Süper!','Bravo!'],no:'Bir daha dene.',show:'Doğrusu {r}. Yeni işleme geçelim.',empty:'Önce cevabını yaz.',count:'{n} doğru cevap',keep:'En az bir işlem seçili kalmalı.'},
+en:{back:'Back to the island',t:'Chalkboard',lead:'Solve the sum written in chalk on the board. Choose which operations you want; you can pick more than one.',ops:'Operations (pick one or more)',w:['adding','subtracting','multiplying','dividing'],sp:['plus','minus','times','divided by'],
+ q:'What is {a} {op} {b}?',ans:'Your answer',check:'Check',erase:'Erase',next:'New sum',ok:['Well done!','Great!','Correct!','Super!','Bravo!'],no:'Try again.',show:'The answer is {r}. Let’s try a new one.',empty:'Write your answer first.',count:'{n} correct answers',keep:'At least one operation must stay selected.'},
+de:{back:'Zurück zur Insel',t:'Tafel',lead:'Löse die Aufgabe, die mit Kreide an der Tafel steht. Wähle die Rechenarten; du kannst auch mehrere nehmen.',ops:'Rechenarten (eine oder mehrere)',w:['Plus','Minus','Mal','Geteilt'],sp:['plus','minus','mal','geteilt durch'],
+ q:'Wie viel ist {a} {op} {b}?',ans:'Deine Antwort',check:'Prüfen',erase:'Löschen',next:'Neue Aufgabe',ok:['Prima!','Super!','Richtig!','Klasse!','Bravo!'],no:'Versuch es noch einmal.',show:'Richtig ist {r}. Weiter mit einer neuen Aufgabe.',empty:'Schreib zuerst deine Antwort.',count:'{n} richtige Antworten',keep:'Mindestens eine Rechenart bleibt ausgewählt.'},
+es:{back:'Volver a la isla',t:'Pizarra',lead:'Resuelve la operación escrita con tiza en la pizarra. Elige las operaciones que quieras; puedes elegir varias.',ops:'Operaciones (una o varias)',w:['sumar','restar','multiplicar','dividir'],sp:['más','menos','por','entre'],
+ q:'¿Cuánto es {a} {op} {b}?',ans:'Tu respuesta',check:'Comprobar',erase:'Borrar',next:'Nueva operación',ok:['¡Muy bien!','¡Genial!','¡Correcto!','¡Súper!','¡Bravo!'],no:'Inténtalo otra vez.',show:'La respuesta es {r}. Vamos con otra.',empty:'Primero escribe tu respuesta.',count:'{n} respuestas correctas',keep:'Debe quedar al menos una operación elegida.'},
+fr:{back:'Retour à l’île',t:'Tableau noir',lead:'Résous le calcul écrit à la craie au tableau. Choisis les opérations que tu veux ; tu peux en prendre plusieurs.',ops:'Opérations (une ou plusieurs)',w:['addition','soustraction','multiplication','division'],sp:['plus','moins','fois','divisé par'],
+ q:'Combien font {a} {op} {b} ?',ans:'Ta réponse',check:'Vérifier',erase:'Effacer',next:'Nouveau calcul',ok:['Bravo !','Super !','Exact !','Génial !','Très bien !'],no:'Essaie encore.',show:'La réponse est {r}. Passons à un autre.',empty:'Écris d’abord ta réponse.',count:'{n} bonnes réponses',keep:'Au moins une opération doit rester choisie.'},
+it:{back:'Torna all’isola',t:'Lavagna',lead:'Risolvi il calcolo scritto col gesso alla lavagna. Scegli le operazioni che vuoi; puoi sceglierne più di una.',ops:'Operazioni (una o più)',w:['addizione','sottrazione','moltiplicazione','divisione'],sp:['più','meno','per','diviso'],
+ q:'Quanto fa {a} {op} {b}?',ans:'La tua risposta',check:'Controlla',erase:'Cancella',next:'Nuovo calcolo',ok:['Bravo!','Ottimo!','Giusto!','Super!','Perfetto!'],no:'Riprova.',show:'La risposta è {r}. Passiamo a un altro.',empty:'Prima scrivi la risposta.',count:'{n} risposte giuste',keep:'Almeno un’operazione deve restare scelta.'},
+nl:{back:'Terug naar het eiland',t:'Schoolbord',lead:'Los de som op die met krijt op het bord staat. Kies welke bewerkingen je wilt; je mag er meer kiezen.',ops:'Bewerkingen (één of meer)',w:['optellen','aftrekken','vermenigvuldigen','delen'],sp:['plus','min','keer','gedeeld door'],
+ q:'Hoeveel is {a} {op} {b}?',ans:'Jouw antwoord',check:'Controleer',erase:'Wissen',next:'Nieuwe som',ok:['Goed zo!','Super!','Juist!','Knap!','Bravo!'],no:'Probeer het nog eens.',show:'Het antwoord is {r}. We doen een nieuwe.',empty:'Schrijf eerst je antwoord.',count:'{n} goede antwoorden',keep:'Er moet minstens één bewerking gekozen blijven.'}};
+var NAMES={tr:'Türkçe',en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',nl:'Nederlands'};
+var qs=new URLSearchParams(location.search),L=qs.get('lang')||(function(){try{return localStorage.getItem('oez.lang')}catch(e){}})()||(navigator.language||'en').slice(0,2);if(!T[L])L='en';
+var S=T[L];document.documentElement.lang=L;var $=function(i){return document.getElementById(i)};
+$('lang').innerHTML=Object.keys(NAMES).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+NAMES[k]+'</option>'}).join('');
+$('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(e){}location.search='?lang='+this.value};
+$('t').textContent=S.t;$('lead').textContent=S.lead;$('back').textContent='⟵ '+S.back;$('back').href='/ada/?lang='+L;$('opsL').textContent=S.ops;$('ansL').textContent=S.ans;document.title=S.t+' · Özden Studio';
+var SYM=['+','−','×','÷'],on=[true,true,false,false];
+try{var sv=JSON.parse(localStorage.getItem('oez.tahta.ops')||'null');if(sv&&sv.length===4&&sv.indexOf(true)>=0)on=sv}catch(e){}
+// operation toggles
+SYM.forEach(function(s,i){var b=document.createElement('button');b.type='button';b.className='op';b.setAttribute('aria-pressed',on[i]);
+ b.innerHTML='<span class="s" aria-hidden="true">'+s+'</span><span class="w">'+S.w[i]+'</span>';b.setAttribute('aria-label',S.w[i]);
+ b.onclick=function(){if(on[i]&&on.filter(Boolean).length===1){$('msg').textContent=S.keep;return}on[i]=!on[i];b.setAttribute('aria-pressed',on[i]);try{localStorage.setItem('oez.tahta.ops',JSON.stringify(on))}catch(e){}newQ()};
+ $('ops').appendChild(b)});
+// keypad
+var pad=$('pad');
+function key(label,cls,fn,aria){var b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;if(aria)b.setAttribute('aria-label',aria);b.onclick=fn;pad.appendChild(b);return b}
+[1,2,3,4,5,6,7,8,9,0].forEach(function(d){key(String(d),'',function(){typeD(d)})});
+key(S.erase,'er',function(){$('ans').value='';chalkSound(.15)});
+key(S.next,'wide',function(){newQ()});
+key(S.check,'wide go',function(){check()});
+// sound: chalk scratch + soft ding
+var ac=null;function ctx(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
+function chalkSound(dur){var a=ctx();if(!a)return;var n=Math.floor(a.sampleRate*dur),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+ for(var i=0;i<n;i++){var env=Math.sin(Math.PI*i/n)*(.55+.45*Math.sin(i/a.sampleRate*2*Math.PI*9));d[i]=(Math.random()*2-1)*env*.35}
+ var s=a.createBufferSource();s.buffer=buf;var f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=3200;f.Q.value=1.4;var g=a.createGain();g.gain.value=.5;s.connect(f).connect(g).connect(a.destination);s.start()}
+function ding(ok){var a=ctx();if(!a)return;var t=a.currentTime;(ok?[659.25,880]:[311.1]).forEach(function(fr,j){var o=a.createOscillator(),g=a.createGain();o.type=ok?'sine':'triangle';o.frequency.value=fr;g.gain.setValueAtTime(0,t+j*.12);g.gain.linearRampToValueAtTime(ok?.22:.12,t+j*.12+.01);g.gain.exponentialRampToValueAtTime(.0001,t+j*.12+.6);o.connect(g).connect(a.destination);o.start(t+j*.12);o.stop(t+j*.12+.65)})}
+var A,B,OP,R,tries=0,score=0,lock=false;
+function rnd(n){return 1+Math.floor(Math.random()*n)}
+function newQ(){lock=false;tries=0;var list=[];on.forEach(function(v,i){if(v)list.push(i)});OP=list[Math.floor(Math.random()*list.length)];
+ if(OP===0){A=rnd(9);B=rnd(9);R=A+B}
+ else if(OP===1){A=rnd(9);B=rnd(A);R=A-B}
+ else if(OP===2){A=rnd(9);B=rnd(9);R=A*B}
+ else{B=rnd(9);R=rnd(9);A=B*R}
+ var q=$('q');q.textContent=A+' '+SYM[OP]+' '+B+' =';$('eq').classList.remove('writing');void q.offsetWidth;$('eq').classList.add('writing');chalkSound(.9);
+ $('ans').value='';$('mk').innerHTML='';$('msg').textContent='';
+ $('say').textContent=S.q.replace('{a}',A).replace('{op}',S.sp[OP]).replace('{b}',B)}
+function typeD(d){if(lock)return;var v=$('ans').value;if(v.length>=2)v='';$('ans').value=v+d;chalkSound(.12)}
+function mark(ok){$('mk').innerHTML=ok?'<svg class="mark" viewBox="0 0 60 60"><path d="M8 32 L24 48 L54 10"/></svg>':'<svg class="mark no" viewBox="0 0 60 60"><path d="M12 12 L48 48 M48 12 L12 48"/></svg>'}
+function tally(){var h='',full=Math.floor(score/5),rest=score%5;
+ function grp(k){var s='<svg viewBox="0 0 34 30">';for(var i=0;i<Math.min(k,4);i++)s+='<line x1="'+(5+i*7)+'" y1="4" x2="'+(4+i*7)+'" y2="27"/>';if(k===5)s+='<line x1="1" y1="22" x2="33" y2="8"/>';return s+'</svg>'}
+ for(var i=0;i<full;i++)h+=grp(5);if(rest)h+=grp(rest);$('tally').innerHTML=h;$('count').textContent=S.count.replace('{n}',score)}
+function check(){if(lock)return;var v=$('ans').value.trim();if(!v){$('msg').textContent=S.empty;$('ans').focus();return}
+ if(+v===R){lock=true;score++;tally();mark(true);ding(true);$('msg').textContent=S.ok[Math.floor(Math.random()*S.ok.length)];setTimeout(newQ,1500)}
+ else{tries++;mark(false);ding(false);if(tries>=2){lock=true;$('ans').value=R;$('msg').textContent=S.show.replace('{r}',R);setTimeout(newQ,2600)}else{$('msg').textContent=S.no;setTimeout(function(){$('ans').value='';$('mk').innerHTML=''},700)}}}
+$('ans').addEventListener('input',function(){this.value=this.value.replace(/\D/g,'').slice(0,2)});
+$('ans').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check()}});
+document.addEventListener('keydown',function(e){if(e.target===$('ans')||e.target.tagName==='SELECT')return;if(/^[0-9]$/.test(e.key)){typeD(+e.key)}else if(e.key==='Enter'&&e.target.tagName!=='BUTTON'){check()}else if(e.key==='Backspace'){$('ans').value=$('ans').value.slice(0,-1)}});
+tally();newQ();
+})();
+</script>
+</body></html>

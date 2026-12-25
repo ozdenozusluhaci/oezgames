@@ -22,10 +22,10 @@ export const TEXTS = {
     board: 'Kalkışlar', platform: 'Peron', tour: 'Ada Turu',
     next: 'Sıradaki durak: {s}', arrived: '{s} durağına hoş geldiniz.',
     welcome: '{brand} istasyonuna hoş geldiniz. Kalkış tablosundan gitmek istediğiniz yeri seçin.',
-    village: 'Oyunlar', library: 'Eğitim & Kültür', stage: 'Sahne', atelier: 'Studio', station: 'İstasyon',
+    village: 'Oyunlar', library: 'Öğrenme Köyü', stage: 'Sahne', atelier: 'Studio', station: 'İstasyon',
     carHint: 'Bilet gişesine geldiniz. Soldaki pano çocuklar ve aileler için, sağdaki gençler ve yetişkinler için.',
-    schoolHint: 'Eğitim ve Kültür Köyü. Köy arabasına geçtiniz: bir bina seçin, araba sizi kapısına götürsün.', stripSchool: 'Eğitim ve Kültür Köyü · bir yer seçin',
-    college: 'Akademi & Kütüphane', collegeHint: 'Kolej binasındasınız: seminerlerim, kitaplarım ve bilimsel yayınlarım burada.', kidsCorner: 'Çocuk Köşesi', eduApps: 'Eğitim Uygulamaları', appsHint: 'Eğitim için hazırladığım uygulamalar.', garden: 'Duyu Bahçesi', open: '▶ Aç',
+    schoolHint: 'Öğrenme Köyü. Köy arabasına geçtiniz: bir bina seçin, araba sizi kapısına götürsün.', stripSchool: 'Öğrenme Köyü · bir yer seçin',
+    college: 'Akademi & Kütüphane', collegeHint: 'Kolej binasındasınız: seminerlerim, kitaplarım ve bilimsel yayınlarım burada.', kidsCorner: 'Çocuk Köşesi', eduApps: 'Eğitim Uygulamaları', appsHint: 'Eğitim için hazırladığım uygulamalar.', garden: 'Duyu Bahçesi', board: 'Kara Tahta', boardD: 'Tebeşirle matematik: 1’den 9’a sayılarla toplama, çıkarma, çarpma ve bölme. İstediğin işlemleri seç; ekran okuyucuyla da oynanır.', open: '▶ Aç',
     gardenText: 'Dokunarak, dinleyerek ve koklayarak gezilen bir bahçe: engelli çocuklar, gençler ve yaşlılar için hazırladığım çalışmalar burada olacak. Herkes girebilir, herkes gezebilir.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'Kütüphanenin şöminesi çıtır çıtır yanıyor',
     stageHint: 'Sahneye hoş geldiniz: geçmiş gösterilerim ve videolarım.', tabShows: 'Geçmiş Gösteriler', tabVideos: 'Videolar', ytTitle: 'YouTube kanalımdaki videolar',
@@ -67,10 +67,10 @@ export const TEXTS = {
     board: 'Departures', platform: 'Platform', tour: 'Island Tour',
     next: 'Next stop: {s}', arrived: 'Welcome to {s}.',
     welcome: 'Welcome to {brand} station. Choose where to go on the departure board.',
-    village: 'Games', library: 'Learning & Culture', stage: 'Stage', atelier: 'Studio', station: 'Station',
+    village: 'Games', library: 'Learning Village', stage: 'Stage', atelier: 'Studio', station: 'Station',
     carHint: 'You are at the ticket booth. The left board is for children and families, the right one for teens and adults.',
-    schoolHint: 'Learning & Culture Village. You are in the village car: pick a place and the car takes you to its door.', stripSchool: 'Learning & Culture Village · pick a place',
-    college: 'Academy & Library', collegeHint: 'You are at the college: my seminars, books and research papers live here.', kidsCorner: "Children's Corner", eduApps: 'Learning Apps', appsHint: 'Apps I made for learning.', garden: 'Sensory Garden', open: '▶ Open',
+    schoolHint: 'Learning Village. You are in the village car: pick a place and the car takes you to its door.', stripSchool: 'Learning Village · pick a place',
+    college: 'Academy & Library', collegeHint: 'You are at the college: my seminars, books and research papers live here.', kidsCorner: "Children's Corner", eduApps: 'Learning Apps', appsHint: 'Apps I made for learning.', garden: 'Sensory Garden', board: 'Chalkboard', boardD: 'Chalk maths: adding, subtracting, multiplying and dividing with numbers from 1 to 9. Choose the operations you like; works with a screen reader.', open: '▶ Open',
     gardenText: 'A garden to explore by touch, sound and scent: my work for disabled children, young people and older adults will live here. Everyone is welcome.',
     hotel: '🏰 MDO Hotel ★★★★★', fireplace: 'The library fire is crackling',
     stageHint: 'Welcome to the stage: my past shows and my videos.', tabShows: 'Past Shows', tabVideos: 'Videos', ytTitle: 'Videos from my YouTube channel',
@@ -202,7 +202,7 @@ export const SHOWCASE = [
   { n: 'Shelter Knight', e: '🐶', c: '#e98a4a', kind: 'game', tr: 'App Store ve Google Play · yakında', en: 'App Store and Google Play · coming soon' }
 ];
 
-// ---- 4. EĞİTİM UYGULAMALARI (Eğitim ve Kültür Köyü) ----
+// ---- 4. EĞİTİM UYGULAMALARI (Öğrenme Köyü) ----
 // link: varsa açılacak adres; yoksa "Yakında" görünür
 export const EDU_APPS = [
   { n: 'Özel Eğitim Uygulaması', e: '🧩', c: '#ffd25e', tr: 'Otizmli ve çoklu engelli çocuklar için renkler, sayılar, giysiler ve meslekler.', en: 'Colours, numbers, clothes and jobs for autistic and multi-disabled children.' },
@@ -225,7 +225,7 @@ export const NEWS = [
   { date: 'Aralık 2026', tr: 'ozdenozuslu.com açıldı: adaya hoş geldiniz!', en: 'ozdenozuslu.com is open: welcome to the island!' },
   { date: 'Aralık 2026', tr: 'Oyunlar bölümü açıldı: 14 oyun iki panoda.', en: 'The Games park is open: 14 games on two boards.' },
   { date: 'Aralık 2026', tr: 'Shelter Knight yeni çizimleriyle güncellendi.', en: 'Shelter Knight got brand-new drawings.' },
-  { date: 'Aralık 2026', tr: 'Eğitim ve Kültür Köyü kuruldu.', en: 'The Learning & Culture Village is built.' }
+  { date: 'Aralık 2026', tr: 'Öğrenme Köyü kuruldu.', en: 'The Learning Village is built.' }
 ];
 
 // ---- 7. SAHNE: geçmiş gösteriler (afişler ada/posters klasöründe) ve YouTube ----

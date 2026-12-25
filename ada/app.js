@@ -495,6 +495,34 @@ const school = {};
   for (const x of [-1.3, 1.3]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.7, 6), wood); p.position.set(x, 1.35, -0.6); g.add(p); }
   faceCentre(g); add(g); school.audio = g;
 }
+{ // chalkboard garden: a little fenced lawn with a school blackboard on an easel
+  const g = new THREE.Group(); g.position.copy(SV(-3.4, 5.2));
+  const lawnB = new THREE.Mesh(new THREE.CylinderGeometry(1.9, 1.9, 0.1, 20), mat('#86c96a', { flatShading: false })); lawnB.position.y = 0.05; g.add(lawnB);
+  const wood = mat('#a86b3c'), white = mat('#fff8ee');
+  for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; if (i === 4 || i === 3) continue; // gap towards the road
+    const p = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.55, 0.06), white); p.position.set(Math.cos(a) * 1.85, 0.32, Math.sin(a) * 1.85); p.rotation.y = -a; g.add(p); }
+  const rail = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.03, 4, 40, Math.PI * 1.62), white); rail.rotation.x = Math.PI / 2; rail.rotation.z = Math.PI * 0.62; rail.position.y = 0.45; g.add(rail);
+  // easel legs
+  for (const x of [-0.95, 0.95]) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.3, 0.1), wood); l.position.set(x, 1.1, 0.12); l.rotation.x = -0.12; g.add(l); }
+  const back = new THREE.Mesh(new THREE.BoxGeometry(0.1, 2.2, 0.1), wood); back.position.set(0, 1.05, -0.5); back.rotation.x = 0.35; g.add(back);
+  // board with chalk writing
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 340; const cx = cv.getContext('2d');
+  const gr = cx.createLinearGradient(0, 0, 512, 340); gr.addColorStop(0, '#34533f'); gr.addColorStop(1, '#27403a'); cx.fillStyle = gr; cx.fillRect(0, 0, 512, 340);
+  for (let i = 0; i < 2400; i++) { cx.fillStyle = 'rgba(255,255,255,' + (Math.random() * 0.05) + ')'; cx.fillRect(Math.random() * 512, Math.random() * 340, 2, 2); }
+  cx.fillStyle = 'rgba(250,248,240,.92)'; cx.textAlign = 'center'; cx.font = 'bold 88px "Chalkduster","Chalkboard SE","Comic Sans MS",cursive';
+  cx.fillText('3 + 4 = 7', 256, 135); cx.font = 'bold 70px "Chalkduster","Chalkboard SE","Comic Sans MS",cursive'; cx.fillText('2 × 5 = ?', 256, 250);
+  cx.strokeStyle = 'rgba(250,248,240,.8)'; cx.lineWidth = 6; cx.lineCap = 'round'; cx.beginPath(); cx.moveTo(400, 100); cx.lineTo(420, 122); cx.lineTo(460, 70); cx.stroke();
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const frameB = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.45, 0.08), wood); frameB.position.set(0, 1.55, 0.05); frameB.rotation.x = -0.12; g.add(frameB);
+  const slate = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 1.26), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.95 })); slate.position.set(0, 1.555, 0.096); slate.rotation.x = -0.12; g.add(slate);
+  const trayB = new THREE.Mesh(new THREE.BoxGeometry(2.0, 0.06, 0.16), wood); trayB.position.set(0, 0.8, 0.18); g.add(trayB);
+  [['#f7f4ea', -0.5], ['#ffe38a', -0.3], ['#ffb7c9', -0.15]].forEach(([c, x]) => { const ch = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.16, 6), mat(c)); ch.rotation.z = Math.PI / 2; ch.position.set(x, 0.85, 0.2); g.add(ch); });
+  const spg = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.08, 0.12), mat('#e8d7a6')); spg.position.set(0.55, 0.86, 0.2); g.add(spg);
+  // two little stools for pupils
+  for (const x of [-0.6, 0.6]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.08, 12), mat(x < 0 ? '#ff9fc4' : '#7fd3ef')); st.position.set(x, 0.42, 1.1); g.add(st);
+    const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 6), wood); sl.position.set(x, 0.2, 1.1); g.add(sl); }
+  faceCentre(g); add(g); school.board = g; treeSpots.push([g.position.x, g.position.z]);
+}
 // village destinations for the open car
 const houses = [];
 function addDest(obj, key, n, e, c, open) {
@@ -510,6 +538,7 @@ addDest(window.__book.g, 'kids', S.kidsCorner, '📖', '#8a5a9e', () => openKids
 addDest(school.apps, 'apps', S.eduApps, '💡', '#8a5a9e', () => openApps());
 addDest(school.garden, 'garden', S.garden, '🌸', '#7cc562', () => openGarden());
 addDest(school.audio, 'audio', S.audio, '🎧', '#4a8fd6', () => openAudio());
+addDest(school.board, 'board', S.board, '🖍', '#2f4b3f', () => openBoard());
 // ---------- crystal dome (honeycomb / Goldberg sphere) ----------
 const vitP = track.getPointAt(stopBy('vitrin').t);
 const domeC = outward(vitP).multiplyScalar(5); domeC.y = TOP - 0.6;
@@ -1259,6 +1288,11 @@ function mediaList(list, kind) {
 function openAudio() {
   chime();
   openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = mediaList(AUDIOBOOKS, 'listen'); } });
+}
+function openBoard() {
+  openPanel({ title: '🖍 ' + S.board, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<ul class="items">
+      <li><span class="tile" style="background:#2f4b3f;color:#fff" aria-hidden="true">🖍</span><div class="it"><h3>${esc(S.board)}</h3><p>${esc(S.boardD)}</p><div class="acts"><a class="btn pri sm" href="/ogren/tahta/?lang=${LANG}">${S.open}</a></div></div></li>
+    </ul>`; } });
 }
 function openGarden() {
   openPanel({ title: '🌸 ' + S.garden, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<p class="prose">${esc(S.gardenText)}</p><ul class="items">
