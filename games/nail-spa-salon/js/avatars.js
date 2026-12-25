@@ -210,7 +210,7 @@ export function decorIcon(id) {
 
 // ---------------------------------------------------------------- reception
 // Illustrated salon. Landscape 800x500, portrait 500x640. Owned decor appears.
-export function receptionSVG(owned = [], salonName = "OEZ", hygiene = 100, portrait = false) {
+export function receptionSVG(owned = [], salonName = "GLORY", hygiene = 100, portrait = false) {
   const has = (id) => owned.includes(id);
   const put = (id, x, y, s = 1) => (has(id) ? `<g transform="translate(${x} ${y}) scale(${s})"><g class="decor-in">${DECOR_ART[id]}</g></g>` : "");
   const W = portrait ? 500 : 800,

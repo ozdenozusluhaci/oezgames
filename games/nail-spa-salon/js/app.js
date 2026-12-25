@@ -24,7 +24,7 @@ const BOMBS = ["#f7a8c8", "#b69ae0", "#8fd6e2", "#a7e0c3", "#ffd27f", "#ff9f80"]
 
 // ------------------------------------------------------------ state
 const DEFAULTS = {
-  v: 3, salon: "OEZ", lang: null, coins: 25, xp: 0, hygiene: 100, served: 0, income: 0, spent: 0,
+  v: 3, salon: "GLORY", lang: null, coins: 25, xp: 0, hygiene: 100, served: 0, income: 0, spent: 0,
   index: 0, owned: [], records: [], sound: true, music: false, musicStyle: "yoga", voice: true,
   easy: false, calm: false, started: false,
 };
@@ -137,7 +137,7 @@ function initWelcome() {
   $("#openSalon").addEventListener("click", () => {
     sfx.unlock();
     const name = inp.value.replace(/[^\p{L}\p{N}-]/gu, "").slice(0, 12);
-    S.salon = (name || "OEZ").toLocaleUpperCase(LOCALES[lang()]);
+    S.salon = (name || "GLORY").toLocaleUpperCase(LOCALES[lang()]);
     S.started = true;
     save();
     goReception(true);
