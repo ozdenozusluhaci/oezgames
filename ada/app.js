@@ -1329,7 +1329,7 @@ function openAtelier() {
   openPanel({ title: "🛠 " + S.atelier, hint: S.studioHint, tabs: [S.tabStory, S.tabMaking, S.tabMail, S.tabNews, S.tabContact, 'Öz Club'], render: (i, el) => {
     if (i === 5) { if (window.OEZClub) window.OEZClub.card(el); else el.innerHTML = '<p class="prose">Öz Club</p>'; }
     cur = i; if (studio.target === 1 && studio.open > 0.95) studioLook(keys[i]);
-    if (i === 0) el.innerHTML = `<p class="prose">${esc(S.story)}</p>`;
+    if (i === 0) el.innerHTML = `<figure class="me"><img src="/ada/ozden-oz-uslu.jpg" alt="${esc(BRAND.owner)}" width="240" height="240" loading="lazy"></figure><p class="prose">${esc(S.story)}</p>`;
     if (i === 1) el.innerHTML = `<p class="prose">${esc(S.making)}</p>`;
     if (i === 3) el.innerHTML = '<ul class="items">' + NEWS.map(x => `<li><span class="tile" style="background:#fff59d" aria-hidden="true">📌</span><div class="it"><h3>${esc(x.date)}</h3><p>${esc(L(x))}</p></div></li>`).join('') + '</ul>';
     if (i === 4) el.innerHTML = `<p class="prose">${esc(S.contactText)}</p><p class="prose"><a class="btn pri" href="mailto:${BRAND.email}">✉ ${BRAND.email}</a></p><p class="prose"><a href="/gizlilik/">🔒 Gizlilik · Privacy · KVKK</a></p>` +

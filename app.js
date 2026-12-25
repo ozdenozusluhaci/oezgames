@@ -164,7 +164,7 @@
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
     var photo = $('[data-photo]');
-    if (photo) photo.innerHTML = S.about && S.about.photo ? '<img src="' + esc(S.about.photo) + '" alt="' + esc(S.name) + '" loading="lazy">' : '<span>' + t('photo') + '</span>';
+    if (photo) photo.innerHTML = S.about && S.about.photo ? '<img src="' + esc(S.about.photo) + '" alt="Özden Öz Uslu" loading="lazy">' : '<span>' + t('photo') + '</span>';
     var bio = $('[data-bio]'); if (bio && S.about) bio.textContent = tx(S.about.bio);
     var stats = $('[data-stats]');
     if (stats && S.about) {
