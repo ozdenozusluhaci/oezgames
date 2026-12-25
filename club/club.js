@@ -299,7 +299,7 @@
     var body;
     if (s && s.email) {
       var m = s.email.replace(/^(.)(.*)(@.*)$/, function (_, a, b, c) { return a + b.replace(/./g, '•').slice(0, 6) + c; });
-      body = '<h3>' + t.member + ' ✓</h3><p>' + t.active + ' <strong>' + esc(m) + '</strong></p>' + perks;
+      body = '<h3>' + t.member + '<span aria-hidden="true"> ✓</span></h3><p>' + t.active + ' <strong>' + esc(m) + '</strong></p>' + perks;
     } else {
       body = '<h3>' + t.title + '</h3><p>' + t.about + '</p>' + perks + '<button type="button" class="oezc-join">' + t.joinBtn + '</button>';
     }
