@@ -43,7 +43,9 @@
   /* intro */
   #introTitle { left:0; right:0; top:28%; text-align:center; color:#fff; text-shadow:0 4px 30px rgba(120,60,90,.55); pointer-events:none; transition:opacity 1s; }
   #introTitle h1 { margin:0; font-size:clamp(44px, 11vw, 96px); font-weight:900; letter-spacing:-1px; }
-  #introTitle p { margin:6px 0 0; font-size:clamp(16px,4vw,22px); font-weight:600; opacity:.95; }
+  #introTitle p { margin:4px 0 0; font-family:"Snell Roundhand","Apple Chancery","Segoe Script","Brush Script MT","Lucida Handwriting",cursive; font-style:italic; font-size:clamp(26px,6.5vw,44px); font-weight:400; color:#FFF3D6; opacity:.98; transform:rotate(-3deg); }
+  #introTitle p .by { font-size:.6em; margin-right:.25em; opacity:.85; }
+  #introTitle p::after { content:""; display:block; width:min(46%,260px); height:2px; margin:6px auto 0; border-radius:2px; background:linear-gradient(90deg,transparent,#E2B94F,transparent); }
   #skip { right:16px; bottom:max(20px, env(safe-area-inset-bottom)); }
 
   /* departure board */
@@ -146,7 +148,7 @@
 <body>
 <canvas id="scene" aria-hidden="true"></canvas>
 
-<div id="introTitle" class="ui" aria-hidden="true"><h1>Özden Studio</h1><p>Özden Öz Uslu</p></div>
+<div id="introTitle" class="ui" aria-hidden="true"><h1>Özden Studio</h1><p><span class="by">by</span>Özden Öz Uslu</p></div>
 <button id="skip" class="ui chip" type="button"></button>
 <a id="exitIntro" class="ui chip exit" href="/?stay=1"></a>
 

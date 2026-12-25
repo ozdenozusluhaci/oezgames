@@ -6,9 +6,9 @@
   /* ---------------- Metinler (3 dil) ---------------- */
   var T = window.I18N;
 
-  var LANGS = ['tr', 'en', 'de', 'es', 'fr', 'it'];
+  var LANGS = ['tr', 'en', 'de', 'es', 'fr', 'it', 'nl'];
   var PAGE_LANG = root.getAttribute('data-page-lang');   // ana sayfa, /en/ ve /de/ için sabit dil
-  var LANG_URL = { tr: './', en: 'en/', de: 'de/', es: 'es/', fr: 'fr/', it: 'it/' };
+  var LANG_URL = { tr: './', en: 'en/', de: 'de/', es: 'es/', fr: 'fr/', it: 'it/', nl: 'nl/' };
   var qs = new URLSearchParams(location.search);
   var lang = 'tr';
   if (PAGE_LANG) {

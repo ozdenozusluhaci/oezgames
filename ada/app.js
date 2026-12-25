@@ -1017,11 +1017,11 @@ function setSound(on) {
 
 // ---------- UI text ----------
 $('skip').textContent = S.skip; $('home').textContent = S.home; setSound(true);
-{ const EX = { tr: ['Siteye dön', '/?stay=1'], en: ['Back to the website', '/en/'], de: ['Zurück zur Website', '/de/'], es: ['Volver a la web', '/es/'], fr: ['Retour au site', '/fr/'], it: ['Torna al sito', '/it/'], nl: ['Terug naar de website', '/en/'] }[LANG] || ['Back to the website', '/en/'];
+{ const EX = { tr: ['Siteye dön', '/?stay=1'], en: ['Back to the website', '/en/'], de: ['Zurück zur Website', '/de/'], es: ['Volver a la web', '/es/'], fr: ['Retour au site', '/fr/'], it: ['Torna al sito', '/it/'], nl: ['Terug naar de website', '/nl/'] }[LANG] || ['Back to the website', '/en/'];
   $('exitTxt').textContent = EX[0]; $('exit').href = EX[1]; $('exitIntro').textContent = '⟵ ' + EX[0]; $('exitIntro').href = EX[1];
   new MutationObserver(() => { $('exitIntro').classList.toggle('gone', !$('topbar').classList.contains('hidden')); }).observe($('topbar'), { attributes: true, attributeFilter: ['class'] }); }
 document.title = BRAND.name + ' · ' + BRAND.owner;
-{ const it = $('introTitle'); it.querySelector('h1').textContent = BRAND.name; it.querySelector('p').textContent = BRAND.owner; }
+{ const it = $('introTitle'); it.querySelector('h1').textContent = BRAND.name; it.querySelector('p').innerHTML = '<span class="by">by</span>' + BRAND.owner; }
 $('boardTitleTxt').textContent = S.board; $('stripTitle').textContent = S.stripTitle;
 $('tourOff').textContent = S.getOff; $('tourOn').textContent = S.keepGoing;
 
