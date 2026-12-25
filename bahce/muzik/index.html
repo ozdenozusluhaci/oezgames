@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Müzik Kutusu · Music Box | Özden Studio</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="stylesheet" href="../common.css">
+<style>
+.box{width:min(100%,560px);background:linear-gradient(#B8744A,#8E5434);border:4px solid #4A2A18;border-radius:26px;padding:18px;box-shadow:0 10px 0 #4A2A18;display:flex;flex-direction:column;gap:14px}
+.lid{display:flex;justify-content:center;gap:8px;align-items:center;color:#FFF3D6;font-weight:800}
+.lid .dot{width:18px;height:18px;border-radius:50%;background:#5a3a26;border:2px solid #FFF3D6;transition:background .15s}
+.lid .dot.on{background:#F2C14E}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:10px}
+.key{min-height:110px;border-radius:18px;border:3px solid #14213D;box-shadow:0 5px 0 #14213D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:22px;color:#14213D}
+.key .sym{font-size:30px}
+.key.lit{filter:brightness(1.25);transform:translateY(3px);box-shadow:0 2px 0 #14213D}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.msg{min-height:1.6em;text-align:center;color:#FFF3D6;font-size:20px;margin:0}
+.lvl{text-align:center;color:#FFF3D6;margin:0}
+@media(prefers-reduced-motion:reduce){.key.lit{transform:none}}
+</style></head>
+<body>
+<header><a class="back" id="back" href="/ada/">⟵</a><select id="lang" aria-label="Language / Dil"></select></header>
+<h1 id="t"></h1><p class="lead" id="lead"></p>
+<div class="box">
+  <p class="lvl" id="lvl" aria-live="polite"></p>
+  <div class="lid" aria-hidden="true" id="dots"></div>
+  <div class="row"><button class="pri" id="play" type="button"></button></div>
+  <div class="keys" id="keys" role="group"></div>
+  <p class="msg" id="msg" aria-live="assertive"></p>
+</div>
+<footer>© 2026 Özden Öz Uslu · Özden Studio</footer>
+<script>
+(function(){
+var T={
+tr:{back:'Adaya dön',t:'Müzik Kutusu',lead:'Müzik kutusu kısa bir melodi çalar. Dinle, sonra notalara aynı sırayla dokun. Önce iki nota, sonra üç, dört ve beş!',play:'Melodiyi dinle',again:'Tekrar dinle',lvl:'Seviye {l}: {n} nota',ok:'Bravo! Doğru sıra.',no:'Olmadı, melodiyi bir daha dinleyelim.',up:'Harika! Bir sonraki seviye: {n} nota.',win:'Tebrikler, müzik kutusu ustası oldun! Baştan başlamak için Melodiyi dinle.',keys:'Notalar',listen:'Önce melodiyi dinle.',
+ notes:['Do','Re','Mi','Fa','Sol'],cols:['kırmızı','turuncu','sarı','yeşil','mavi']},
+en:{back:'Back to the island',t:'Music Box',lead:'The music box plays a short tune. Listen, then tap the notes in the same order. First two notes, then three, four and five!',play:'Listen to the tune',again:'Listen again',lvl:'Level {l}: {n} notes',ok:'Bravo! Right order.',no:'Not quite, let’s listen again.',up:'Great! Next level: {n} notes.',win:'Well done, you are a music box master! Press Listen to start again.',keys:'Notes',listen:'Listen to the tune first.',
+ notes:['Do','Re','Mi','Fa','Sol'],cols:['red','orange','yellow','green','blue']},
+de:{back:'Zurück zur Insel',t:'Spieluhr',lead:'Die Spieluhr spielt eine kurze Melodie. Hör zu und tippe die Töne in derselben Reihenfolge. Erst zwei Töne, dann drei, vier und fünf!',play:'Melodie anhören',again:'Nochmal anhören',lvl:'Stufe {l}: {n} Töne',ok:'Bravo! Richtige Reihenfolge.',no:'Fast! Hören wir noch einmal.',up:'Super! Nächste Stufe: {n} Töne.',win:'Glückwunsch, du bist Spieluhr-Meister! Tippe auf Anhören, um neu zu beginnen.',keys:'Töne',listen:'Hör dir zuerst die Melodie an.',
+ notes:['Do','Re','Mi','Fa','Sol'],cols:['rot','orange','gelb','grün','blau']},
+es:{back:'Volver a la isla',t:'Caja de música',lead:'La caja de música toca una melodía corta. Escucha y toca las notas en el mismo orden. ¡Primero dos notas, luego tres, cuatro y cinco!',play:'Escuchar la melodía',again:'Escuchar otra vez',lvl:'Nivel {l}: {n} notas',ok:'¡Bravo! Orden correcto.',no:'Casi, escuchemos otra vez.',up:'¡Genial! Siguiente nivel: {n} notas.',win:'¡Enhorabuena, eres un maestro de la caja de música! Pulsa Escuchar para empezar de nuevo.',keys:'Notas',listen:'Primero escucha la melodía.',
+ notes:['Do','Re','Mi','Fa','Sol'],cols:['rojo','naranja','amarillo','verde','azul']},
+fr:{back:'Retour à l’île',t:'Boîte à musique',lead:'La boîte à musique joue un petit air. Écoute, puis touche les notes dans le même ordre. D’abord deux notes, puis trois, quatre et cinq !',play:'Écouter l’air',again:'Réécouter',lvl:'Niveau {l} : {n} notes',ok:'Bravo ! Bon ordre.',no:'Presque, réécoutons.',up:'Super ! Niveau suivant : {n} notes.',win:'Bravo, tu es un maître de la boîte à musique ! Appuie sur Écouter pour recommencer.',keys:'Notes',listen:'Écoute d’abord l’air.',
+ notes:['Do','Ré','Mi','Fa','Sol'],cols:['rouge','orange','jaune','vert','bleu']},
+it:{back:'Torna all’isola',t:'Carillon',lead:'Il carillon suona una breve melodia. Ascolta, poi tocca le note nello stesso ordine. Prima due note, poi tre, quattro e cinque!',play:'Ascolta la melodia',again:'Ascolta di nuovo',lvl:'Livello {l}: {n} note',ok:'Bravo! Ordine giusto.',no:'Quasi, riascoltiamo.',up:'Ottimo! Livello successivo: {n} note.',win:'Complimenti, sei un maestro del carillon! Premi Ascolta per ricominciare.',keys:'Note',listen:'Prima ascolta la melodia.',
+ notes:['Do','Re','Mi','Fa','Sol'],cols:['rosso','arancione','giallo','verde','blu']},
+nl:{back:'Terug naar het eiland',t:'Speeldoos',lead:'De speeldoos speelt een kort melodietje. Luister en tik de noten in dezelfde volgorde. Eerst twee noten, dan drie, vier en vijf!',play:'Luister naar de melodie',again:'Nog eens luisteren',lvl:'Niveau {l}: {n} noten',ok:'Bravo! Goede volgorde.',no:'Bijna, we luisteren nog eens.',up:'Super! Volgend niveau: {n} noten.',win:'Gefeliciteerd, je bent een speeldoosmeester! Druk op Luisteren om opnieuw te beginnen.',keys:'Noten',listen:'Luister eerst naar de melodie.',
+ notes:['Do','Re','Mi','Fa','Sol'],cols:['rood','oranje','geel','groen','blauw']}};
+var NAMES={tr:'Türkçe',en:'English',de:'Deutsch',es:'Español',fr:'Français',it:'Italiano',nl:'Nederlands'};
+var qs=new URLSearchParams(location.search),L=qs.get('lang')||(function(){try{return localStorage.getItem('oez.lang')}catch(e){}})()||(navigator.language||'en').slice(0,2);if(!T[L])L='en';
+var S=T[L];document.documentElement.lang=L;var $=function(i){return document.getElementById(i)};
+$('lang').innerHTML=Object.keys(NAMES).map(function(k){return '<option value="'+k+'"'+(k===L?' selected':'')+'>'+NAMES[k]+'</option>'}).join('');
+$('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(e){}location.search='?lang='+this.value};
+$('t').textContent=S.t;$('lead').textContent=S.lead;$('back').textContent='⟵ '+S.back;$('back').href='/ada/?lang='+L;$('keys').setAttribute('aria-label',S.keys);
+var FREQ=[523.25,587.33,659.25,698.46,783.99],COL=['#F28B82','#F6B26B','#FFE07A','#8FD19E','#9AD0E6'],SYM=['♥','★','●','◆','♪'];
+var ac=null;function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+function ding(i,t){var a=ctx();t=t||a.currentTime;[[1,0.35],[2,0.12],[3.01,0.05],[4.2,0.03]].forEach(function(h){var o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=FREQ[i]*h[0];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(h[1],t+0.005);g.gain.exponentialRampToValueAtTime(0.0001,t+(h[0]===1?1.2:0.5));o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.25)})}
+var level=1,wins=0,seq=[],pos=0,heard=false,busy=false;
+function nKeys(){return Math.min(level+1,5)}
+function lit(i,ms){var k=$('keys').querySelector('[data-i="'+i+'"]');if(!k)return;k.classList.add('lit');setTimeout(function(){k.classList.remove('lit')},ms||300)}
+function dots(){$('dots').innerHTML=seq.map(function(_,j){return '<span class="dot'+(j<pos?' on':'')+'"></span>'}).join('')}
+function build(){var n=nKeys();$('keys').innerHTML='';for(var i=0;i<n;i++){var b=document.createElement('button');b.type='button';b.className='key';b.dataset.i=i;b.style.background=COL[i];
+ b.innerHTML='<span class="sym" aria-hidden="true">'+SYM[i]+'</span><span>'+S.notes[i]+'</span>';b.setAttribute('aria-label',S.notes[i]+', '+S.cols[i]);b.onclick=tap;$('keys').appendChild(b)}
+ $('lvl').textContent=S.lvl.replace('{l}',level).replace('{n}',seq.length)}
+function newRound(){var n=nKeys(),len=level+1;seq=[];
+ // every note at least once while possible, then random; never the same note twice in a row
+ var pool=[];for(var i=0;i<n;i++)pool.push(i);pool.sort(function(){return Math.random()-.5});
+ for(var j=0;j<len;j++){var c=j<pool.length?pool[j]:Math.floor(Math.random()*n);if(j&&c===seq[j-1])c=(c+1)%n;seq.push(c)}
+ pos=0;heard=false;build();dots();$('play').textContent=S.play}
+function play(){if(busy)return;busy=true;pos=0;dots();var a=ctx(),t0=a.currentTime+0.15;
+ seq.forEach(function(n,j){ding(n,t0+j*0.6);setTimeout(function(){lit(n,350)},150+j*600)});
+ setTimeout(function(){busy=false;heard=true;$('play').textContent=S.again},150+seq.length*600)}
+function tap(e){var i=+e.currentTarget.dataset.i;ding(i);lit(i,200);if(busy)return;if(!heard){$('msg').textContent=S.listen;return}
+ if(i===seq[pos]){pos++;dots();if(pos===seq.length){wins++;
+   if(wins>=2){wins=0;if(level>=4){$('msg').textContent=S.win;level=1;setTimeout(newRound,600);return}level++;$('msg').textContent=S.up.replace('{n}',level+1)}else $('msg').textContent=S.ok;
+   setTimeout(newRound,900)}}
+ else{$('msg').textContent=S.no;pos=0;dots();heard=false;setTimeout(play,900)}}
+$('play').onclick=function(){$('msg').textContent='';play()};newRound();
+})();
+</script>
+</body></html>

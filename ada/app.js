@@ -1264,6 +1264,7 @@ function openGarden() {
   openPanel({ title: '🌸 ' + S.garden, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<p class="prose">${esc(S.gardenText)}</p><ul class="items">
       <li><span class="tile" style="background:#9AD0E6" aria-hidden="true">💭</span><div class="it"><h3>${esc(S.breathT)}</h3><p>${esc(S.breathD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/nefes/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><span class="tile" style="background:#F6E27A" aria-hidden="true">🎧</span><div class="it"><h3>${esc(S.soundT)}</h3><p>${esc(S.soundD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/ses/?lang=${LANG}">${S.open}</a></div></div></li>
+      <li><span class="tile" style="background:#F6B26B" aria-hidden="true">🎵</span><div class="it"><h3>${esc(S.musicT)}</h3><p>${esc(S.musicD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/muzik/?lang=${LANG}">${S.open}</a></div></div></li>
     </ul><p class="prose"><span class="tag paid">${esc(S.gardenMore)}</span></p>`; } });
 }
 let flapUntil = 0; function birdFlap(sec) { flapUntil = clock.elapsedTime + sec; }

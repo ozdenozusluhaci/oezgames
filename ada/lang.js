@@ -1,6 +1,8 @@
 // Ek diller (Almanca, İspanyolca, Fransızca, İtalyanca, Felemenkçe). Eksik metinler İngilizceye döner.
 export const MORE_TEXTS = {
  "de": {
+  "musicT": "Spieluhr",
+  "musicD": "Hör die Melodie und spiel die Töne in derselben Reihenfolge.",
   "breathT": "Atemblase",
   "breathD": "Atme mit der Blase und komm zur Ruhe.",
   "soundT": "Was ist das für ein Geräusch?",
@@ -118,6 +120,8 @@ export const MORE_TEXTS = {
   "stageText": "Hier werden meine Stand-up-Shows zu sehen sein."
  },
  "es": {
+  "musicT": "Caja de música",
+  "musicD": "Escucha la melodía y toca las notas en el mismo orden.",
   "breathT": "Burbuja de respiración",
   "breathD": "Respira con la burbuja y cálmate.",
   "soundT": "¿Qué sonido es?",
@@ -235,6 +239,8 @@ export const MORE_TEXTS = {
   "stageText": "Aquí estarán mis espectáculos de stand-up."
  },
  "fr": {
+  "musicT": "Boîte à musique",
+  "musicD": "Écoute l’air et joue les notes dans le même ordre.",
   "breathT": "Bulle de respiration",
   "breathD": "Respire avec la bulle et apaise-toi.",
   "soundT": "Quel est ce son ?",
@@ -352,6 +358,8 @@ export const MORE_TEXTS = {
   "stageText": "Mes spectacles de stand-up seront ici."
  },
  "it": {
+  "musicT": "Carillon",
+  "musicD": "Ascolta la melodia e suona le note nello stesso ordine.",
   "breathT": "Bolla del respiro",
   "breathD": "Respira con la bolla e calmati.",
   "soundT": "Che suono è?",
@@ -469,6 +477,8 @@ export const MORE_TEXTS = {
   "stageText": "Qui ci saranno i miei spettacoli di stand-up."
  },
  "nl": {
+  "musicT": "Speeldoos",
+  "musicD": "Luister naar de melodie en speel de noten in dezelfde volgorde.",
   "breathT": "Ademballon",
   "breathD": "Adem mee met de ballon en kom tot rust.",
   "soundT": "Welk geluid is dit?",
