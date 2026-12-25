@@ -159,6 +159,10 @@ export const AUDIOBOOKS = [
 ];
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
 export const FREE_READS = [
+  { n: 'Luma Resifi’nin Sırrı', e: '🐠', c: '#0f7c86', cover: 'covers/luma-resifinin-sirri.jpg',
+    read: '/kitaplik/luma-resifinin-sirri/',
+    tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap. Kaplumbağa Mira, mavi balık Bloo, ahtapot Otti ve denizatı Sefi’nin Luma Resifi’ndeki macerası. Çocuklar için, 19 bölüm. (Türkçe)',
+    en: 'Tideglow Book One: Mira the turtle, Bloo the blue fish, Otti the octopus and Sefi the seahorse on an adventure in Luma Reef. For children, 19 chapters (in Turkish).' },
   { n: 'Adım Adım Bağımsızlığa', e: '🤝', c: '#3A5A9A', cover: 'covers/adim-adim-bagimsizliga.jpg',
     read: '/kitaplik/adim-adim-bagimsizliga/',
     tr: 'Görme engelli çocukların aileleri için günlük yaşam rehberi. Yedi gelişim alanı, gözlem cetvelleri ve küçük adımlarla bağımsızlık. "Her çocuk özeldir. Hiçbir zaman geç değildir." (Türkçe)',
@@ -169,6 +173,9 @@ export const FREE_READS = [
 ];
 export const BOOKS = [
   // ÇOCUK KİTAPLARI (sec: 'kids')
+  { sec: 'kids', n: 'Luma Resifi’nin Sırrı', e: '🐠', c: '#0f7c86', price: 'free',
+    tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap: Mira, Bloo, Otti ve Sefi’nin deniz altı macerası. Ücretsiz okuyun. (Türkçe)', en: 'Tideglow Book One: Mira, Bloo, Otti and Sefi’s undersea adventure. Free to read (in Turkish).',
+    links: [{ label: 'Oku · Read', url: '/kitaplik/luma-resifinin-sirri/' }] },
   { sec: 'kids', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
     tr: 'Çiçek bahçesinde geçen, dokunarak okunan resimli bir çocuk kitabı.', en: 'A touch-and-read picture book set in a flower garden.',
     links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
