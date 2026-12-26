@@ -1303,6 +1303,7 @@ function openGarden() {
       <li><span class="tile" style="background:#9fd77a" aria-hidden="true">🐌</span><div class="it"><h3>${esc(S.snailT)}</h3><p>${esc(S.snailD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/sonsuz/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><img class="tile" src="/bahce/aktivite/dev-yapraklar/kart.png" alt="" style="object-fit:cover;background:#fffdf7"><div class="it"><h3>${esc(S.actT)}</h3><p>${esc(S.actD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/aktivite/?lang=${LANG}">${S.open}</a></div></div></li>
       <li><img class="tile" src="covers/sembol-bahcesi.jpg" alt="" style="object-fit:cover"><div class="it"><h3>${esc(S.colorT)}</h3><p>${esc(S.colorD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/boyama/sembol-bahcesi-boyama.pdf" download data-club="boyama" aria-label="${esc(S.colorT + ' · PDF')}">${S.pdf}</a></div></div></li>
+      <li><img class="tile" src="covers/hayvanlar-alemi.jpg" alt="" style="object-fit:cover"><div class="it"><h3>${esc(S.animalT)}</h3><p>${esc(S.animalD)}</p><div class="acts"><a class="btn pri sm" href="/bahce/boyama/hayvanlar-alemi-boyama.pdf" download data-club="boyama" aria-label="${esc(S.animalT + ' · PDF')}">${S.pdf}</a></div></div></li>
     </ul><p class="prose"><span class="tag paid">${esc(S.gardenMore)}</span></p>`; } });
 }
 let flapUntil = 0; function birdFlap(sec) { flapUntil = clock.elapsedTime + sec; }
