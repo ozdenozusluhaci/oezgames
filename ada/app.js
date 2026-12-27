@@ -11,7 +11,7 @@ if (OK.includes(urlLang)) { try { localStorage.setItem('oez.lang', urlLang); } c
 const LANG = OK.includes(urlLang) ? urlLang : OK.includes(savedLang) ? savedLang : (navL || 'en');
 document.documentElement.lang = LANG;
 import { MORE_TEXTS, GAME_TEXTS } from './lang.js';
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, FREE_READS } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, AUDIO_SHELVES, FREE_READS } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const deep = (b, o) => { const r = { ...b }; for (const k in (o || {})) r[k] = (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) ? deep(b[k] || {}, o[k]) : o[k]; return r; };
 const S = fillBrand(deep(TEXTS.en, TEXTS[LANG] || MORE_TEXTS[LANG]));
@@ -1279,7 +1279,7 @@ function openApps() {
 function mediaList(list, kind) {
   if (!list.length) return `<p class="prose">${esc(S.emptySection)}</p>`;
   return '<ul class="items">' + list.map(x => { const a = [];
-    if (x.listen) a.push(`<a class="btn pri sm" href="${esc(x.listen)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + S.listenBtn)}">${S.listenBtn}</a>`);
+    if (x.listen) a.push(`<a class="btn pri sm" href="${esc(x.listen)}"${x.same ? '' : ' target="_blank" rel="noopener"'} aria-label="${esc(x.n + ' · ' + S.listenBtn)}">${S.listenBtn}</a>`);
     if (x.read) a.push(`<a class="btn pri sm" href="${esc(x.read)}" aria-label="${esc(x.n + ' · ' + S.readBtn)}">${S.readBtn}</a>`);
     if (x.pdf) a.push(`<a class="btn ${x.listen || x.read ? 'sec' : 'pri'} sm" href="${esc(x.pdf)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · PDF')}">📄 PDF</a>`);
     if (!a.length) a.push(`<span class="tag paid">${esc(S.linkSoon)}</span>`);
@@ -1287,7 +1287,7 @@ function mediaList(list, kind) {
 }
 function openAudio() {
   chime();
-  openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = mediaList(AUDIOBOOKS, 'listen'); } });
+  openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), tabs: AUDIO_SHELVES[LANG] || AUDIO_SHELVES.en, render: (i, el) => { el.innerHTML = mediaList(AUDIOBOOKS.filter(x => (x.b === 'en') === (i === 0)), 'listen'); } });
 }
 function openBoard() {
   openPanel({ title: '🖍 ' + S.chalk, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<ul class="items">

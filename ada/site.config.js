@@ -155,8 +155,14 @@ export const AMAZON_AUTHOR = 'https://www.amazon.com/Ozden-Oz-Uslu/e/B0H3249H7G'
 // Amazon mağazaları (ülke kodu, alan adı). Yeni ülke eklemek için bir satır yeter.
 export const AMAZON_STORES = [['US','amazon.com'],['GB','amazon.co.uk'],['DE','amazon.de'],['FR','amazon.fr'],['ES','amazon.es'],['IT','amazon.it'],['NL','amazon.nl'],['CA','amazon.ca'],['AU','amazon.com.au'],['JP','amazon.co.jp']];
 // SESLİ KÜTÜPHANE (dijital dinleme köşesi): listen = sesli kitap bağlantısı, pdf = PDF bağlantısı.
+// b: 'en' = İngilizce kitaplar rafı, 'tr' = Türkçe kitaplar rafı. Yeni İngilizce sesli kitaplar 'en' ile eklenir.
+export const AUDIO_SHELVES = { tr: ['İngilizce kitaplar', 'Türkçe kitaplar'], en: ['Books in English', 'Books in Turkish'], de: ['Englische Bücher', 'Türkische Bücher'], es: ['Libros en inglés', 'Libros en turco'], fr: ['Livres en anglais', 'Livres en turc'], it: ['Libri in inglese', 'Libri in turco'], nl: ['Engelse boeken', 'Turkse boeken'] };
 export const AUDIOBOOKS = [
-  { n: 'Engelli Kişilerle İletişim Rehberi', e: '🤝', c: '#4a8fd6', listen: '', pdf: '', src: 'GETEM',
+  { n: 'The Secret of Luma Reef', b: 'en', e: '🎧', c: '#0f7c86', cover: 'covers/the-secret-of-luma-reef-audiobook.jpg',
+    listen: '/kitaplik/the-secret-of-luma-reef-audiobook/', same: true,
+    tr: 'The Tideglow Chronicles, Birinci Kitap. Luma Resifi’nin Sırrı’nın İngilizce sesli kitabı: 19 bölüm, yaklaşık 4 saat 40 dakika, yumuşak deniz müziği eşliğinde. Birinci bölüm herkese açık.',
+    en: 'The Tideglow Chronicles, Book One. An audiobook for children: 19 chapters, about 4 hours 40 minutes, with soft sea music. The first chapter is open to everyone.' },
+  { n: 'Engelli Kişilerle İletişim Rehberi', b: 'tr', e: '🤝', c: '#4a8fd6', listen: '', pdf: '', src: 'GETEM',
     tr: 'Engelli kişilerle doğru iletişim için rehberim. Sesli ve PDF olarak GETEM’de.', en: 'My guide to communicating well with disabled people (in Turkish). Audio and PDF at GETEM.' }
 ];
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
