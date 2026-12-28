@@ -294,3 +294,18 @@ footer{border-top:3px solid var(--gold)}
 .ozclub-sec{padding:2.2rem 0 2.8rem;scroll-margin-top:5rem}
 .ozclub-sec #ozclubCard{max-width:34rem;margin:0 auto}
 .ozclub-sec .oezc-card{box-shadow:0 10px 30px rgba(20,35,59,.08)}
+
+/* Ücretsiz Kütüphane (library.js) */
+.library .sub{margin:-6px 0 18px}
+.lib-shelf{font-size:1rem;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 10px;padding-bottom:6px;border-bottom:2px solid currentColor;opacity:.9}
+.lib-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.lib-item a{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:14px;background:rgba(255,255,255,.55);border:1px solid rgba(20,33,61,.12);color:inherit;text-decoration:none;height:100%}
+.lib-item a:hover,.lib-item a:focus-visible{border-color:currentColor}
+.lib-item img,.lib-ph{width:84px;height:84px;object-fit:cover;border-radius:10px;flex:none;background:#e9dfc8;display:flex;align-items:center;justify-content:center;font-size:34px}
+.lib-tx{display:flex;flex-direction:column;gap:2px;min-width:0}
+.lib-tx small{font-weight:700;opacity:.75}
+.lib-tx b{font-family:Georgia,serif;font-size:1.08rem;line-height:1.25}
+.lib-d{font-size:.88rem;opacity:.85;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.lib-go{font-weight:800;margin-top:4px}
+@media (prefers-color-scheme:dark){.lib-item a{background:rgba(255,255,255,.06)}}
+.book .cover{position:relative}.blang{position:absolute;top:10px;right:10px;font-size:.72rem;font-weight:800;letter-spacing:.04em;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.88);color:#14213D;text-transform:capitalize}

@@ -179,11 +179,13 @@
 
     var books = $('[data-books]');
     if (books) {
-      books.innerHTML = (S.books || []).map(function (b) {
+      var pageLang = (document.documentElement.lang || 'tr').slice(0, 2), langName = function (c) { try { return new Intl.DisplayNames([pageLang], { type: 'language' }).of(c); } catch (e) { return c.toUpperCase(); } };
+      var shelfBooks = (S.books || []).slice().sort(function (a, b) { return (a.lang === pageLang ? 0 : 1) - (b.lang === pageLang ? 0 : 1); });
+      books.innerHTML = shelfBooks.map(function (b) {
         var action = b.buyUrl
           ? '<button type="button" class="btn small press hold" data-url="' + esc(b.buyUrl) + '" aria-label="' + esc(b.title + ': ' + t('holdHint')) + '">' + t('buy') + '</button>'
           : (b.freePdf ? '<a class="btn small ghost press" href="' + esc(b.freePdf) + '" download>' + t('free') + '</a>' : '<span class="muted">' + esc(b.note ? tx(b.note) : t('soon')) + '</span>');
-        return '<article class="book"><div class="cover" style="background:' + esc(b.color) + ';color:' + esc(b.ink) + '"><h3>' + esc(b.title) + '</h3><small>' + esc(tx(b.tag)) + '</small></div>' +
+        return '<article class="book"><div class="cover" style="background:' + esc(b.color) + ';color:' + esc(b.ink) + '"><h3>' + esc(b.title) + '</h3><small>' + esc(tx(b.tag)) + '</small>' + (b.lang ? '<span class="blang">' + esc(langName(b.lang)) + '</span>' : '') + '</div>' +
           '<div class="row"><strong>' + esc(b.price || '') + '</strong>' + action + '</div></article>';
       }).join('');
       books.querySelectorAll('.hold').forEach(bindHold);

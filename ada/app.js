@@ -1278,15 +1278,25 @@ let regionNames = null; try { regionNames = new Intl.DisplayNames([LANG], { type
 const flag = (cc) => String.fromCodePoint(...[...cc].map(ch => 0x1F1A5 + ch.charCodeAt(0)));
 const buyMenu = (x) => `<details class="buy"><summary class="btn pri sm" aria-label="${esc(x.n + ' · ' + S.buy)}">${esc(S.buy)}</summary>
   <div class="stores" role="group" aria-label="${esc(S.chooseStore)}"><p>${esc(S.chooseStore)}</p>${AMAZON_STORES.map(([cc, d]) => `<a class="btn sec sm" href="https://www.${d}/dp/${encodeURIComponent(x.asin)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · Amazon ' + (regionNames ? regionNames.of(cc) : cc))}"><span aria-hidden="true">${flag(cc)}</span> ${esc(regionNames ? regionNames.of(cc) : cc)}</a>`).join('')}</div></details>`;
+// language shelves: the visitor's language first (Turkish visitors see Turkish books first, everyone else English first)
+const SHELF_L = AUDIO_SHELVES[LANG] || AUDIO_SHELVES.en; // [English, Turkish]
+const SHELF_ORDER = LANG === 'tr' ? [['tr', SHELF_L[1]], ['en', SHELF_L[0]]] : [['en', SHELF_L[0]], ['tr', SHELF_L[1]]];
+function byLang(list, def) {
+  const g = SHELF_ORDER.map(([k, label]) => ({ k, label, items: list.filter(x => (x.b || def) === k) })).filter(x => x.items.length);
+  const rest = list.filter(x => !SHELF_ORDER.some(([k]) => (x.b || def) === k));
+  if (rest.length) { if (g.length) g[g.length - 1].items.push(...rest); else g.push({ k: 'any', label: '', items: rest }); }
+  return g;
+}
+const shelfHead = (label) => label ? `<h3 class="shelfhead">${esc(label)}</h3>` : '';
 function renderBooks(secs, anims) {
   return (i, el) => {
-      const list = BOOKS.filter(x => x.sec === secs[i]);
-      el.innerHTML = `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
+      const all = BOOKS.filter(x => x.sec === secs[i]); const groups = byLang(all, 'tr');
+      el.innerHTML = groups.map(gr => { const list = gr.items; return shelfHead(gr.label, groups.length) + `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
         <div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
         <span class="tag ${x.price === 'free' ? 'free' : 'paid'}">${x.price === 'free' ? S.free : x.price === 'soon' ? S.soonShort : S.paid}</span>
         <div class="acts">${x.asin ? `<button type="button" class="btn pri sm" data-buy="${esc(x.asin)}" aria-label="${esc(x.n + ' · ' + S.buyVitrin)}">${S.buyVitrin}</button>` : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download>${S.pdf}</a>` : ''}
         ${(x.links || []).map(l => `<a class="btn ${x.pdf ? 'sec' : 'pri'} sm" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + l.label)}">${esc(l.label)}</a>`).join('')}
-        ${x.sec !== 'sci' ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + (list.length ? '' : `<li><div class="it"><p>${esc(S.emptySection)}</p></div></li>`) + '</ul>';
+        ${x.sec !== 'sci' ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + '</ul>'; }).join('') || `<ul class="items"><li><div class="it"><p>${esc(S.emptySection)}</p></div></li></ul>`;
       el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => { pendingItem = SHOWCASE.find(it => it.asin === b.dataset.buy) || null; hideAll(); closeBook(); go('vitrin'); }));
       el.querySelectorAll('[data-listen]').forEach(b => b.addEventListener('click', () => announce(S.listenSoon, 4200)));
       if (secs[i] === 'kids') birdFlap(1.6);
@@ -1308,7 +1318,12 @@ function openApps() {
       ${x.link ? `<div class="acts"><a class="btn pri sm" href="${esc(x.link)}" target="_blank" rel="noopener">${S.open}</a></div>` : `<span class="tag paid">${S.soonShort}</span>`}</div></li>`).join('') + '</ul>';
   } });
 }
-function mediaList(list, kind) {
+function mediaList(all, kind, def = 'tr') {
+  if (!all.length) return `<p class="prose">${esc(S.emptySection)}</p>`;
+  const groups = byLang(all, def);
+  return groups.map(gr => shelfHead(gr.label, groups.length) + mediaUl(gr.items)).join('');
+}
+function mediaUl(list) {
   if (!list.length) return `<p class="prose">${esc(S.emptySection)}</p>`;
   return '<ul class="items">' + list.map(x => { const a = [];
     if (x.listen) a.push(`<a class="btn pri sm" href="${esc(x.listen)}"${x.same ? '' : ' target="_blank" rel="noopener"'} aria-label="${esc(x.n + ' · ' + S.listenBtn)}">${S.listenBtn}</a>`);
@@ -1319,7 +1334,7 @@ function mediaList(list, kind) {
 }
 function openAudio() {
   chime();
-  openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), tabs: AUDIO_SHELVES[LANG] || AUDIO_SHELVES.en, render: (i, el) => { el.innerHTML = mediaList(AUDIOBOOKS.filter(x => (x.b === 'en') === (i === 0)), 'listen'); } });
+  openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), tabs: SHELF_ORDER.map(x => x[1]), render: (i, el) => { el.innerHTML = mediaUl(AUDIOBOOKS.filter(x => (x.b || 'tr') === SHELF_ORDER[i][0])); } });
 }
 function openCinema() {
   openPanel({ title: '🎬 ' + (S.cinT || 'Sinema'), back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<p class="prose">${esc(S.cinD || '')}</p><ul class="items">

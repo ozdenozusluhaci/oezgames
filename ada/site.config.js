@@ -213,26 +213,26 @@ export const FREE_READS = [
 ];
 export const BOOKS = [
   // ÇOCUK KİTAPLARI (sec: 'kids')
-  { sec: 'kids', n: 'Luma Resifi’nin Sırrı', e: '🐠', c: '#0f7c86', price: 'free',
+  { sec: 'kids', b: 'tr', n: 'Luma Resifi’nin Sırrı', e: '🐠', c: '#0f7c86', price: 'free',
     tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap: Mira, Bloo, Otti ve Sefi’nin deniz altı macerası. Ücretsiz okuyun. (Türkçe)', en: 'Tideglow Book One: Mira, Bloo, Otti and Sefi’s undersea adventure. Free to read (in Turkish).',
     links: [{ label: 'Oku · Read', url: '/kitaplik/luma-resifinin-sirri/' }] },
-  { sec: 'kids', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
+  { sec: 'kids', b: 'en', n: 'Curio and Magic Fingers', e: '🌸', c: '#ff9fc0', price: 'paid',
     tr: 'Çiçek bahçesinde geçen, dokunarak okunan resimli bir çocuk kitabı.', en: 'A touch-and-read picture book set in a flower garden.',
     links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
-  { sec: 'kids', n: 'Little Learners', e: '🖍', c: '#ffd25e', price: 'soon',
+  { sec: 'kids', b: 'en', n: 'Little Learners', e: '🖍', c: '#ffd25e', price: 'soon',
     tr: 'Yazdırılabilir boyama ve etkinlik sayfaları. Ücretsiz PDF hazırlanıyor.', en: 'Printable colouring and activity pages. Free PDF in preparation.' },
   // YETİŞKİN KİTAPLARI (sec: 'adult')
-  { sec: 'adult', n: 'Mükemmel Babandır!', e: '🎭', c: '#e4572e', price: 'paid',
+  { sec: 'adult', b: 'tr', n: 'Mükemmel Babandır!', e: '🎭', c: '#e4572e', price: 'paid',
     tr: 'İstek Yayınları’ndan çıkan kitabım.', en: 'My book published by İstek Yayınları (in Turkish).',
     links: [{ label: 'D&R', url: 'https://www.dr.com.tr/yazar/ozden-oz-uslu/s=10091950' }, { label: 'Kitapyurdu', url: 'https://www.kitapyurdu.com/index.php?route=product/search&filter_name=M%C3%BCkemmel%20Baband%C4%B1r' }] },
   // Amazon kitapları: asin yeterli; "Satın al" düğmesi ülke menüsünü kendisi kurar (AMAZON_STORES).
-  { sec: 'adult', n: 'WAKE · Wake Think Act 1', e: '🌅', c: '#f2a65a', price: 'paid', asin: 'B0H7TCW8WP',
+  { sec: 'adult', b: 'en', n: 'WAKE · Wake Think Act 1', e: '🌅', c: '#f2a65a', price: 'paid', asin: 'B0H7TCW8WP',
     tr: 'Wake Think Act serisinin ilk kitabı: uyanmak, kendini fark etmek.', en: 'Book one of the Wake Think Act series: waking up and noticing yourself.' },
-  { sec: 'adult', n: 'THINK · Wake Think Act 2', e: '💭', c: '#7a9cc6', price: 'paid', asin: 'B0H7XF32XS',
+  { sec: 'adult', b: 'en', n: 'THINK · Wake Think Act 2', e: '💭', c: '#7a9cc6', price: 'paid', asin: 'B0H7XF32XS',
     tr: 'Serinin ikinci kitabı: düşünmek, kendini ve insanları anlamak.', en: 'Book two: thinking, understanding yourself and other people.' },
-  { sec: 'adult', n: 'ACT · Wake Think Act 3', e: '🚀', c: '#5fae7a', price: 'paid', asin: 'B0H8TL1P98',
+  { sec: 'adult', b: 'en', n: 'ACT · Wake Think Act 3', e: '🚀', c: '#5fae7a', price: 'paid', asin: 'B0H8TL1P98',
     tr: 'Serinin üçüncü kitabı: harekete geçmek.', en: 'Book three: taking action.' },
-  { sec: 'adult', n: 'Amazon’daki tüm kitaplarım', e: '📚', c: '#232f3e', price: 'paid',
+  { sec: 'adult', b: 'any', n: 'Amazon’daki tüm kitaplarım', e: '📚', c: '#232f3e', price: 'paid',
     tr: 'Amazon’da yayımlanan bütün kitaplarımın listesi.', en: 'All my books published on Amazon.',
     links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
   // BİLİMSEL YAYINLAR (sec: 'sci') — makaleleriniz buraya eklenecek
