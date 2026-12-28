@@ -1,0 +1,71 @@
+/* Ana sayfa: adada olup ana sayfada görünmeyenler.
+   1) Diğer kitaplarım: adanın BOOKS listesinden ana sayfadaki rafta ve Ücretsiz Kütüphane'de olmayanlar.
+   2) Duyu Bahçesi: bahçedeki oyunlar ve boyama sayfaları, Kara Tahta.
+   Metinler adanın dil dosyalarından gelir (ada/site.config.js TEXTS, ada/lang.js MORE_TEXTS). */
+(function () {
+  var L = (document.documentElement.lang || 'tr').slice(0, 2);
+  function esc(x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  var U = {
+    tr: { more: 'Diğer kitaplarım', moreSub: 'Basılı ve e-kitap olarak satışta olan kitaplarım.', buy: 'Amazon’da', gardenSub: 'Dokunarak, dinleyerek ve nefes alarak oynanan sakin oyunlar ve yazdırılabilir sayfalar.' },
+    en: { more: 'More of my books', moreSub: 'My books available in print and as e-books.', buy: 'On Amazon', gardenSub: 'Calm games to play by touch, sound and breath, plus printable pages.' },
+    de: { more: 'Weitere Bücher', moreSub: 'Meine Bücher, gedruckt und als E-Book erhältlich.', buy: 'Bei Amazon', gardenSub: 'Ruhige Spiele zum Tasten, Hören und Atmen, dazu Seiten zum Ausdrucken.' },
+    es: { more: 'Más libros míos', moreSub: 'Mis libros disponibles en papel y como e-book.', buy: 'En Amazon', gardenSub: 'Juegos tranquilos para tocar, escuchar y respirar, y páginas para imprimir.' },
+    fr: { more: 'Mes autres livres', moreSub: 'Mes livres disponibles en version imprimée et numérique.', buy: 'Sur Amazon', gardenSub: 'Des jeux calmes à toucher, écouter et respirer, et des pages à imprimer.' },
+    it: { more: 'Altri miei libri', moreSub: 'I miei libri disponibili in versione stampata ed e-book.', buy: 'Su Amazon', gardenSub: 'Giochi tranquilli da toccare, ascoltare e respirare, e pagine da stampare.' },
+    nl: { more: 'Meer boeken van mij', moreSub: 'Mijn boeken, gedrukt en als e-book verkrijgbaar.', buy: 'Bij Amazon', gardenSub: 'Rustige spellen om te voelen, te luisteren en te ademen, en pagina’s om te printen.' }
+  }[L] || null;
+  if (!U) U = { more: 'More of my books', moreSub: 'My books available in print and as e-books.', buy: 'On Amazon', gardenSub: 'Calm games to play by touch, sound and breath, plus printable pages.' };
+
+  Promise.all([import('/ada/site.config.js'), import('/ada/lang.js')]).then(function (r) {
+    var m = r[0], more = r[1].MORE_TEXTS || {};
+    var base = m.TEXTS[L === 'tr' ? 'tr' : 'en'] || {};
+    var S = Object.assign({}, m.TEXTS.en || {}, base, more[L] || {});
+    function desc(x) { return x[L] || x.en || x.tr || ''; }
+    function item(o) {
+      var pic = o.cover ? '<img src="' + esc(o.cover) + '" alt="" loading="lazy">' : '<span class="lib-ph" aria-hidden="true" style="background:' + esc(o.c || '#f4ead6') + '">' + esc(o.e || '📖') + '</span>';
+      var attrs = o.attrs || '';
+      return '<li class="lib-item"><a href="' + esc(o.url) + '"' + attrs + '>' + pic +
+        '<span class="lib-tx"><b' + (o.lang ? ' lang="' + o.lang + '"' : '') + '>' + esc(o.t) + '</b><span class="lib-d">' + esc(o.d) + '</span><span class="lib-go">' + esc(o.go) + ' →</span></span></a></li>';
+    }
+
+    // 1) Diğer kitaplarım
+    var host = document.getElementById('diger-kitaplar-list');
+    if (host) {
+      var skip = /Luma Resifi|Little Learners|Psychological Architecture/;
+      var list = (m.BOOKS || []).filter(function (b) { return !skip.test(b.n) && (b.asin || (b.links && b.links.length)); });
+      document.getElementById('diger-kitaplar-title').textContent = U.more;
+      document.getElementById('diger-kitaplar-sub').textContent = U.moreSub;
+      host.innerHTML = '<ul class="lib-list">' + list.map(function (b) {
+        var url = b.asin ? 'https://www.amazon.com/dp/' + b.asin : b.links[0].url;
+        var go = b.asin ? U.buy : b.links.map(function (l) { return l.label; }).join(' · ');
+        var t = /tüm kitaplarım/.test(b.n) ? (L === 'tr' ? b.n : 'Amazon · ' + (b.en || b.n).replace(/\.$/, '')) : b.n;
+        return item({ url: url, t: t, d: desc(b), go: go, e: b.e, c: b.c, lang: b.b === 'tr' || b.b === 'en' ? b.b : '', attrs: ' rel="noopener"' });
+      }).join('') + '</ul>';
+    }
+
+    // 2) Duyu Bahçesi
+    var g = document.getElementById('bahce-list');
+    if (g) {
+      document.getElementById('bahce-title').textContent = S.garden || 'Duyu Bahçesi';
+      document.getElementById('bahce-sub').textContent = U.gardenSub;
+      var q = '?lang=' + L;
+      var games = [
+        { url: '/bahce/nefes/' + q, t: S.breathT, d: S.breathD, e: '💭', c: '#9AD0E6' },
+        { url: '/bahce/ses/' + q, t: S.soundT, d: S.soundD, e: '🎧', c: '#F6E27A' },
+        { url: '/bahce/muzik/' + q, t: S.musicT, d: S.musicD, e: '🎵', c: '#F6B26B' },
+        { url: '/bahce/kum/' + q, t: S.sandT, d: S.sandD, e: '⏳', c: '#E9B65C' },
+        { url: '/bahce/sonsuz/' + q, t: S.snailT, d: S.snailD, e: '🐌', c: '#9fd77a' },
+        { url: '/bahce/aktivite/' + q, t: S.actT, d: S.actD, cover: '/bahce/aktivite/dev-yapraklar/kart.png' },
+        { url: '/ogren/tahta/' + q, t: S.chalk, d: S.chalkD, e: '🖍', c: '#2f4b3f' }
+      ].filter(function (x) { return x.t; });
+      var pdfs = [
+        { url: '/bahce/boyama/sembol-bahcesi-boyama.pdf', t: S.colorT, d: S.colorD, cover: '/ada/covers/sembol-bahcesi.jpg' },
+        { url: '/bahce/boyama/hayvanlar-alemi-boyama.pdf', t: S.animalT, d: S.animalD, cover: '/ada/covers/hayvanlar-alemi.jpg' }
+      ].filter(function (x) { return x.t; });
+      var open = String(S.open || 'Aç').replace(/[▶⟶→]/g, '').trim(), pdf = String(S.pdf || 'PDF').replace(/⬇/g, '').trim();
+      g.innerHTML = '<ul class="lib-list">' +
+        games.map(function (x) { x.go = open; return item(x); }).join('') +
+        pdfs.map(function (x) { x.go = pdf; x.attrs = ' download data-club="boyama"'; return item(x); }).join('') + '</ul>';
+    }
+  }).catch(function () { /* ada ayarları yüklenemezse bölümler boş kalır */ });
+})();

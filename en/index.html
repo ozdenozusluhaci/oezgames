@@ -42,7 +42,8 @@
 <header class="top">
   <a class="brand" href="en/" data-site-name>Özden<span> Studio</span></a>
   <nav class="links" aria-label="Ana menü">
-    <a class="nav-island" href="ada/?lang=en" data-i18n="navIsland">Ada</a><a class="nav-club" href="sinema/?lang=en">🎬 Cinema</a><a class="nav-club" href="en/#ozclub">Öz Club</a>
+    <a class="nav-island" href="ada/?lang=en" data-i18n="navIsland">Ada</a><a class="nav-club" href="sinema/?lang=en">🎬 Cinema</a>
+    <a href="#bahce">🌸 Sensory Garden</a><a class="nav-club" href="en/#ozclub">Öz Club</a>
     <a href="en/#kitaplar" data-i18n="navBooks">Books</a>
     <a href="en/#oyunlar" data-i18n="navGames">Games</a>
     <a href="en/#sahne" data-i18n="navStage">Stage</a>
@@ -76,7 +77,8 @@
     </button>
   </div>
   <nav aria-label="Mobil menü">
-    <a class="nav-island" href="ada/?lang=en" data-i18n="navIsland">Ada</a><a class="nav-club" href="sinema/?lang=en">🎬 Cinema</a><a class="nav-club" href="en/#ozclub">Öz Club</a>
+    <a class="nav-island" href="ada/?lang=en" data-i18n="navIsland">Ada</a><a class="nav-club" href="sinema/?lang=en">🎬 Cinema</a>
+    <a href="#bahce">🌸 Sensory Garden</a><a class="nav-club" href="en/#ozclub">Öz Club</a>
     <a href="en/#kitaplar" data-i18n="navBooks">Books</a>
     <a href="en/#oyunlar" data-i18n="navGames">Games</a>
     <a href="en/#sahne" data-i18n="navStage">Stage</a>
@@ -211,12 +213,30 @@
     </div>
   </section>
 
+  <section id="diger-kitaplar" class="library">
+    <div class="wrap">
+      <div class="head"><h2 id="diger-kitaplar-title"></h2></div>
+      <p class="sub" id="diger-kitaplar-sub"></p>
+      <div id="diger-kitaplar-list"></div>
+    </div>
+  </section>
+
+
   <section class="games" id="oyunlar">
     <div class="wrap">
       <div class="head"><h2 data-i18n="arcade">The arcade</h2></div>
       <div class="game-grid" data-games></div>
     </div>
   </section>
+
+  <section id="bahce" class="library">
+    <div class="wrap">
+      <div class="head"><h2 id="bahce-title">Sensory Garden</h2></div>
+      <p class="sub" id="bahce-sub"></p>
+      <div id="bahce-list"></div>
+    </div>
+  </section>
+
 
   <section class="stage" id="sahne">
     <div class="wrap">
@@ -276,6 +296,7 @@
 <script src="icons/set/icons.js"></script>
 <script src="app.js"></script>
 <script src="/library.js" defer></script>
+<script src="/extras.js" defer></script>
 <script src="/club/club.js" defer data-card="ozclubCard"></script>
 </body>
 </html>
