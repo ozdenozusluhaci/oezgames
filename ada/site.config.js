@@ -162,6 +162,10 @@ export const AUDIOBOOKS = [
     listen: '/kitaplik/the-secret-of-luma-reef-audiobook/', same: true,
     tr: 'The Tideglow Chronicles, Birinci Kitap. Luma Resifi’nin Sırrı’nın İngilizce sesli kitabı: 19 bölüm, yaklaşık 4 saat 40 dakika, yumuşak deniz müziği eşliğinde. Birinci bölüm herkese açık.',
     en: 'The Tideglow Chronicles, Book One. An audiobook for children: 19 chapters, about 4 hours 40 minutes, with soft sea music. The first chapter is open to everyone.' },
+  { n: 'Luma Resifi’nin Sırrı', b: 'tr', e: '🎧', c: '#0f7c86', cover: 'covers/luma-resifinin-sirri-sesli-kitap.jpg',
+    listen: '/kitaplik/luma-resifinin-sirri-sesli-kitap/', same: true,
+    tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap. Türkçe sesli kitap: 19 bölüm, yaklaşık 5 saat, çizgi filmin deniz müziği eşliğinde. Birinci bölüm herkese açık.',
+    en: 'Tideglow Book One in Turkish. An audiobook for children: 19 chapters, about 5 hours, with the cartoon’s sea music. The first chapter is open to everyone.' },
   { n: 'Engelli Kişilerle İletişim Rehberi', b: 'tr', e: '🤝', c: '#4a8fd6', listen: '', pdf: '', src: 'GETEM',
     tr: 'Engelli kişilerle doğru iletişim için rehberim. Sesli ve PDF olarak GETEM’de.', en: 'My guide to communicating well with disabled people (in Turkish). Audio and PDF at GETEM.' }
 ];
