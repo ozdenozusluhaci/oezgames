@@ -269,10 +269,13 @@ export const SOCIAL = [
 
 // ---- 6. DUYURULAR (Studio · mantar pano) — en yeni en üstte; panoda ilk 4'ü görünür ----
 export const NEWS = [
-  { date: 'Aralık 2026', tr: 'ozdenozuslu.com açıldı: adaya hoş geldiniz!', en: 'ozdenozuslu.com is open: welcome to the island!' },
-  { date: 'Aralık 2026', tr: 'Oyunlar bölümü açıldı: 14 oyun iki panoda.', en: 'The Games park is open: 14 games on two boards.' },
-  { date: 'Aralık 2026', tr: 'Shelter Knight yeni çizimleriyle güncellendi.', en: 'Shelter Knight got brand-new drawings.' },
-  { date: 'Aralık 2026', tr: 'Öğrenme Köyü kuruldu.', en: 'The Learning Village is built.' }
+  { date: '28 Aralık 2026', tr: 'Öğrenme Köyü’nde sinema açıldı: çizgi filmlerimiz.', en: 'A cinema opened in the Learning Village: our cartoons.', de: 'Im Lerndorf hat ein Kino eröffnet: unsere Zeichentrickfilme.', es: 'Abrió un cine en la Aldea del Saber: nuestros dibujos.', fr: 'Un cinéma a ouvert au Village du Savoir : nos dessins animés.', it: 'Al Villaggio del Sapere ha aperto un cinema: i nostri cartoni.', nl: 'In het Leerdorp is een bioscoop geopend: onze tekenfilms.' },
+  { date: '28 Aralık 2026', tr: 'Yeni sesli kitaplar: Luma Resifi’nin Sırrı ve The Vanishing Painter.', en: 'New audiobooks: The Secret of Luma Reef and The Vanishing Painter.', de: 'Neue Hörbücher: Luma Reef und The Vanishing Painter.', es: 'Nuevos audiolibros: Luma Reef y The Vanishing Painter.', fr: 'Nouveaux livres audio : Luma Reef et The Vanishing Painter.', it: 'Nuovi audiolibri: Luma Reef e The Vanishing Painter.', nl: 'Nieuwe luisterboeken: Luma Reef en The Vanishing Painter.' },
+  { date: 'Aralık 2026', tr: 'Öz Club açıldı: e-postanla ücretsiz üye ol.', en: 'Öz Club is open: join free with your email.', de: 'Der Öz Club ist offen: kostenlos per E-Mail beitreten.', es: 'Öz Club abrió: únete gratis con tu correo.', fr: 'L’Öz Club est ouvert : inscription gratuite par e-mail.', it: 'L’Öz Club è aperto: iscriviti gratis con l’e-mail.', nl: 'Öz Club is open: word gratis lid met je e-mail.' },
+  { date: 'Aralık 2026', tr: 'Oyun parkında artık 19 oyun var.', en: 'The Games park now has 19 games.', de: 'Im Spielepark gibt es jetzt 19 Spiele.', es: 'El parque de juegos ya tiene 19 juegos.', fr: 'Le parc de jeux compte désormais 19 jeux.', it: 'Il parco giochi ora ha 19 giochi.', nl: 'Het spelpark heeft nu 19 spellen.' },
+  { date: 'Aralık 2026', tr: 'Öğrenme Köyü’ne Kara Tahta, Kum Saati, Salyangozun Yolu ve Aktivite Kartları eklendi.', en: 'The Learning Village got a Chalkboard, a Sand Timer, the Snail Trail and Activity Cards.' },
+  { date: 'Aralık 2026', tr: 'Kütüphaneye ücretsiz kitaplar eklendi: Luma Resifi’nin Sırrı ve Adım Adım Birlikte serisi.', en: 'Free books added to the library: The Secret of Luma Reef and the Step by Step Together series.' },
+  { date: 'Aralık 2026', tr: 'ozdenozuslu.com açıldı: adaya hoş geldiniz!', en: 'ozdenozuslu.com is open: welcome to the island!' }
 ];
 
 // ---- 7. SAHNE: geçmiş gösteriler (afişler ada/posters klasöründe) ve YouTube ----
