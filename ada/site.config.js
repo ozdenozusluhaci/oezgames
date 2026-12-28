@@ -56,10 +56,10 @@ export const TEXTS = {
     contactText: 'İş birliği, eğitim talebi, röportaj ya da sadece bir merhaba için bana yazabilirsiniz.',
     story: "Yaşamak bir sanattır. Tasarım gerektirir.\n\nPsikolog, sosyal antropolog, eğitimci ve yazar olarak otuz yılı aşkın süredir insanı, ilişkilerini ve içinde bulunduğu sistemleri anlamaya çalışıyorum. Üniversite eğitiminden iş yaşamına, bireysel gelişimden kurumsal dönüşüme uzanan çalışmalarımda psikoloji ile antropolojinin birikimini tasarımın yaratıcı gücüyle buluşturuyorum.\n\nUzmanlık alanlarım arasında iş yeri psikolojisi, çalışanların kariyer planlaması, liderlik gelişimi, kurum içi eğitim, ekip yönetimi, iletişim, erişilebilirlik ve kapsayıcılık bulunuyor. Yöneticilerin, çalışanların ve kurumların kendi potansiyellerini keşfedebilecekleri gelişim programları tasarlıyorum.\n\nKitaplarım, oyunlarım, eğitimlerim ve sahne çalışmalarım farklı alanlarda görünse de hepsinin ortak bir amacı var: İnsanların kendilerini ve birbirlerini daha iyi anlayabilecekleri yeni yollar açmak. Özden Studio, bu yolculuğun yaratıcı dünyası.",
     academy: 'Seminerler ve eğitimler: Engeller ve Ayrımcılıkla Mücadele, iletişim, liderlik, verimlilik ve lider akademisyen / lider öğretmen eğitimleri. Kurumunuz için eğitim talebini Mektup Kutusu\'ndan iletebilirsiniz.',
-    mailIntro: 'Bir mesaj, öneri ya da eğitim talebi bırakın; doğrudan bana ulaşır.',
+    mailIntro: 'Yorumunuzu, önerinizi ya da eğitim talebinizi yazın; doğrudan bana ulaşır. Yanıt istiyorsanız e-posta adresinizi de ekleyin.',
     sentOk: 'Teşekkürler! Mesajınız bana ulaştı.', mailEmpty: 'Lütfen önce mesajınızı yazın.',
     fName: 'Adınız', fMail: 'E-posta adresiniz', fMsg: 'Mesajınız', send: '✉ Gönder',
-    sentDemo: 'Teşekkürler! Bu deneme sürümünde mesajlar henüz gönderilmiyor; gerçek sitede doğrudan e-postama gelecek. Şimdilik: info@ozdenozuslu.com',
+    sentDemo: 'Mesaj şu an gönderilemedi. Lütfen info@ozdenozuslu.com adresine yazın.',
     stageText: 'Stand-up gösterilerim burada olacak: "Mükemmel Babandır" ve "Aşkın Kanunu". Perde açılınca kısa videolar ve bilet bağlantıları çıkacak.'
   },
   en: {
@@ -101,10 +101,10 @@ export const TEXTS = {
     contactText: 'Write to me about a collaboration, a training request, an interview or just to say hello.',
     story: "Living is an art. It takes design.\n\nAs a psychologist, social anthropologist, educator and author, I have spent more than thirty years trying to understand people, their relationships and the systems they live in. From university teaching to working life, from personal growth to organisational change, my work brings together psychology, anthropology and the creative power of design.\n\nMy fields include workplace psychology, career planning for employees, leadership development, in-house training, team management, communication, accessibility and inclusion. I design development programmes in which managers, employees and organisations can discover their own potential.\n\nMy books, games, trainings and stage work may look like different worlds, but they share one aim: opening new ways for people to understand themselves and each other. Özden Studio is the creative world of that journey.",
     academy: 'Seminars and trainings: combating barriers and discrimination, communication, leadership, productivity, and leader-academic / leader-teacher programmes. Request a training for your organisation through the Mailbox.',
-    mailIntro: 'Leave a message, an idea or a training request; it comes straight to me.',
+    mailIntro: 'Write your comment, idea or training request; it comes straight to me. Add your email if you would like a reply.',
     sentOk: 'Thank you! Your message has reached me.', mailEmpty: 'Please write your message first.',
     fName: 'Your name', fMail: 'Your email', fMsg: 'Your message', send: '✉ Send',
-    sentDemo: 'Thank you! In this trial version messages are not sent yet; on the real site they will reach my inbox. For now: info@ozdenozuslu.com',
+    sentDemo: 'The message could not be sent right now. Please write to info@ozdenozuslu.com.',
     stageText: 'My stand-up shows will be here: "Mükemmel Babandır" and "Aşkın Kanunu". When the curtain opens you will find short clips and ticket links.'
   }
 };

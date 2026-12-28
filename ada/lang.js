@@ -132,7 +132,7 @@ export const MORE_TEXTS = {
   "fMail": "Deine E-Mail",
   "fMsg": "Deine Nachricht",
   "send": "✉ Senden",
-  "sentDemo": "Danke! In dieser Testversion werden Nachrichten noch nicht verschickt. Vorerst: info@ozdenozuslu.com",
+  "sentDemo": "Die Nachricht konnte gerade nicht gesendet werden. Bitte schreiben Sie an info@ozdenozuslu.com.",
   "stageText": "Hier werden meine Stand-up-Shows zu sehen sein."
  },
  "es": {
@@ -267,7 +267,7 @@ export const MORE_TEXTS = {
   "fMail": "Tu correo",
   "fMsg": "Tu mensaje",
   "send": "✉ Enviar",
-  "sentDemo": "¡Gracias! En esta versión de prueba los mensajes aún no se envían. Por ahora: info@ozdenozuslu.com",
+  "sentDemo": "No se pudo enviar el mensaje. Escriba a info@ozdenozuslu.com.",
   "stageText": "Aquí estarán mis espectáculos de stand-up."
  },
  "fr": {
@@ -402,7 +402,7 @@ export const MORE_TEXTS = {
   "fMail": "Votre e-mail",
   "fMsg": "Votre message",
   "send": "✉ Envoyer",
-  "sentDemo": "Merci ! Dans cette version d’essai, les messages ne sont pas encore envoyés. Pour l’instant : info@ozdenozuslu.com",
+  "sentDemo": "Le message n’a pas pu être envoyé. Écrivez à info@ozdenozuslu.com.",
   "stageText": "Mes spectacles de stand-up seront ici."
  },
  "it": {
@@ -537,7 +537,7 @@ export const MORE_TEXTS = {
   "fMail": "La tua e-mail",
   "fMsg": "Il tuo messaggio",
   "send": "✉ Invia",
-  "sentDemo": "Grazie! In questa versione di prova i messaggi non vengono ancora inviati. Per ora: info@ozdenozuslu.com",
+  "sentDemo": "Non è stato possibile inviare il messaggio. Scrivi a info@ozdenozuslu.com.",
   "stageText": "Qui ci saranno i miei spettacoli di stand-up."
  },
  "nl": {
@@ -672,7 +672,7 @@ export const MORE_TEXTS = {
   "fMail": "Je e-mail",
   "fMsg": "Je bericht",
   "send": "✉ Versturen",
-  "sentDemo": "Dank je! In deze testversie worden berichten nog niet verstuurd. Voorlopig: info@ozdenozuslu.com",
+  "sentDemo": "Het bericht kon niet worden verzonden. Schrijf naar info@ozdenozuslu.com.",
   "stageText": "Hier komen mijn stand-upshows."
  }
 };

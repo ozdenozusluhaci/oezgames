@@ -1439,7 +1439,7 @@ function openAtelier() {
         if (!String(data.message || '').trim()) { msg = S.mailEmpty; }
         else {
           try {
-            const r = await fetch('/api/mektup', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, lang: LANG }) });
+            const r = await fetch('https://ozden-mektup.ozdenozuslu.workers.dev/', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...data, lang: LANG }) });
             if (r.ok) { msg = S.sentOk; f.reset(); }
           } catch (_) { /* deneme sürümünde sunucu yok: deneme mesajı gösterilir */ }
         }
