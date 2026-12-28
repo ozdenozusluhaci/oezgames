@@ -63,7 +63,7 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:20px}
   <p class="desc" id="rd"></p>
   <div class="langs" id="langs" role="group"></div>
   <div class="screen" id="screen"></div>
-  <div class="ctrl"><button id="fs" type="button"></button><button id="next" type="button"></button></div>
+  <div class="ctrl"><button id="fs" type="button"></button><button id="next" type="button"></button><a id="yt" target="_blank" rel="noopener" style="font-weight:700;align-self:center"></a></div>
   <h3 id="epsT"></h3>
   <ul class="eps" id="eps"></ul>
   <p class="note" id="note"></p>
@@ -88,13 +88,13 @@ var FILMS=[
 ];
 var LN={tr:'Türkçe',en:'English',it:'Italiano',de:'Deutsch',es:'Español',fr:'Français',nl:'Nederlands'};
 var UI={
- tr:{back:'Siteye dön',t:'Sinema',lead:'Çizgi filmlerimiz burada. Bir film seçin, dilini seçin ve izlemeye başlayın.',lang:'Dil',play:'▶ İzle',fs:'⛶ Tam ekran',next:'Sonraki bölüm ⟶',eps:'Bölümler',ep:'Bölüm',soon:'Yakında',note:'Videolar YouTube’dan oynatılır. Telefonda tam ekran için videonun içindeki tam ekran simgesine de dokunabilirsiniz.',now:'Şimdi oynatılıyor:'},
- en:{back:'Back to the website',t:'Cinema',lead:'Our animated films live here. Choose a film, choose a language and start watching.',lang:'Language',play:'▶ Watch',fs:'⛶ Full screen',next:'Next episode ⟶',eps:'Episodes',ep:'Episode',soon:'Coming soon',note:'Videos play from YouTube. On a phone you can also tap the full-screen icon inside the video.',now:'Now playing:'},
- de:{back:'Zurück zur Website',t:'Kino',lead:'Hier laufen unsere Zeichentrickfilme. Film wählen, Sprache wählen und los geht’s.',lang:'Sprache',play:'▶ Ansehen',fs:'⛶ Vollbild',next:'Nächste Folge ⟶',eps:'Folgen',ep:'Folge',soon:'Demnächst',note:'Die Videos werden über YouTube abgespielt.',now:'Läuft gerade:'},
- es:{back:'Volver a la web',t:'Cine',lead:'Aquí están nuestras películas animadas. Elige una película, el idioma y empieza a verla.',lang:'Idioma',play:'▶ Ver',fs:'⛶ Pantalla completa',next:'Siguiente episodio ⟶',eps:'Episodios',ep:'Episodio',soon:'Próximamente',note:'Los vídeos se reproducen desde YouTube.',now:'Reproduciendo:'},
- fr:{back:'Retour au site',t:'Cinéma',lead:'Nos films d’animation sont ici. Choisis un film, une langue, et c’est parti.',lang:'Langue',play:'▶ Regarder',fs:'⛶ Plein écran',next:'Épisode suivant ⟶',eps:'Épisodes',ep:'Épisode',soon:'Bientôt',note:'Les vidéos sont lues depuis YouTube.',now:'En cours :'},
- it:{back:'Torna al sito',t:'Cinema',lead:'Qui ci sono i nostri film d’animazione. Scegli un film, la lingua e inizia a guardare.',lang:'Lingua',play:'▶ Guarda',fs:'⛶ Schermo intero',next:'Episodio successivo ⟶',eps:'Episodi',ep:'Episodio',soon:'Prossimamente',note:'I video vengono riprodotti da YouTube.',now:'In riproduzione:'},
- nl:{back:'Terug naar de website',t:'Bioscoop',lead:'Hier draaien onze tekenfilms. Kies een film, kies een taal en kijk.',lang:'Taal',play:'▶ Kijken',fs:'⛶ Volledig scherm',next:'Volgende aflevering ⟶',eps:'Afleveringen',ep:'Aflevering',soon:'Binnenkort',note:'De video’s worden via YouTube afgespeeld.',now:'Nu te zien:'}};
+ tr:{yt:'YouTube’da aç ↗',back:'Siteye dön',t:'Sinema',lead:'Çizgi filmlerimiz burada. Bir film seçin, dilini seçin ve izlemeye başlayın.',lang:'Dil',play:'▶ İzle',fs:'⛶ Tam ekran',next:'Sonraki bölüm ⟶',eps:'Bölümler',ep:'Bölüm',soon:'Yakında',note:'Videolar YouTube’dan oynatılır. Telefonda tam ekran için videonun içindeki tam ekran simgesine de dokunabilirsiniz.',now:'Şimdi oynatılıyor:'},
+ en:{yt:'Open on YouTube ↗',back:'Back to the website',t:'Cinema',lead:'Our animated films live here. Choose a film, choose a language and start watching.',lang:'Language',play:'▶ Watch',fs:'⛶ Full screen',next:'Next episode ⟶',eps:'Episodes',ep:'Episode',soon:'Coming soon',note:'Videos play from YouTube. On a phone you can also tap the full-screen icon inside the video.',now:'Now playing:'},
+ de:{yt:'Auf YouTube öffnen ↗',back:'Zurück zur Website',t:'Kino',lead:'Hier laufen unsere Zeichentrickfilme. Film wählen, Sprache wählen und los geht’s.',lang:'Sprache',play:'▶ Ansehen',fs:'⛶ Vollbild',next:'Nächste Folge ⟶',eps:'Folgen',ep:'Folge',soon:'Demnächst',note:'Die Videos werden über YouTube abgespielt.',now:'Läuft gerade:'},
+ es:{yt:'Abrir en YouTube ↗',back:'Volver a la web',t:'Cine',lead:'Aquí están nuestras películas animadas. Elige una película, el idioma y empieza a verla.',lang:'Idioma',play:'▶ Ver',fs:'⛶ Pantalla completa',next:'Siguiente episodio ⟶',eps:'Episodios',ep:'Episodio',soon:'Próximamente',note:'Los vídeos se reproducen desde YouTube.',now:'Reproduciendo:'},
+ fr:{yt:'Ouvrir sur YouTube ↗',back:'Retour au site',t:'Cinéma',lead:'Nos films d’animation sont ici. Choisis un film, une langue, et c’est parti.',lang:'Langue',play:'▶ Regarder',fs:'⛶ Plein écran',next:'Épisode suivant ⟶',eps:'Épisodes',ep:'Épisode',soon:'Bientôt',note:'Les vidéos sont lues depuis YouTube.',now:'En cours :'},
+ it:{yt:'Apri su YouTube ↗',back:'Torna al sito',t:'Cinema',lead:'Qui ci sono i nostri film d’animazione. Scegli un film, la lingua e inizia a guardare.',lang:'Lingua',play:'▶ Guarda',fs:'⛶ Schermo intero',next:'Episodio successivo ⟶',eps:'Episodi',ep:'Episodio',soon:'Prossimamente',note:'I video vengono riprodotti da YouTube.',now:'In riproduzione:'},
+ nl:{yt:'Openen op YouTube ↗',back:'Terug naar de website',t:'Bioscoop',lead:'Hier draaien onze tekenfilms. Kies een film, kies een taal en kijk.',lang:'Taal',play:'▶ Kijken',fs:'⛶ Volledig scherm',next:'Volgende aflevering ⟶',eps:'Afleveringen',ep:'Aflevering',soon:'Binnenkort',note:'De video’s worden via YouTube afgespeeld.',now:'Nu te zien:'}};
 var qs=new URLSearchParams(location.search),PL=qs.get('lang')||(function(){try{return localStorage.getItem('oez.lang')}catch(e){}})()||(navigator.language||'en').slice(0,2);if(!UI[PL])PL='en';
 var U=UI[PL];document.documentElement.lang=PL;var $=function(i){return document.getElementById(i)};
 function T(o){return o[PL]||o.en||o.tr}
@@ -120,10 +120,10 @@ function openFilm(f,focus){film=f;[].forEach.call(document.querySelectorAll('.fi
  try{history.replaceState(null,'','?'+new URLSearchParams({lang:PL,film:f.id}).toString())}catch(x){}
  if(focus){$('room').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){$('rt').focus({preventScroll:true})},400)}}
 function list(){var a=film.eps[vl];$('eps').innerHTML=a.map(function(x,i){return '<li><button type="button" class="ep" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><img src="'+thumb(x[0])+'" alt="" loading="lazy"><span><span class="n">'+U.ep+' '+(i+1)+'</span><span>'+e(x[1])+'</span></span></button></li>'}).join('');
- [].forEach.call($('eps').querySelectorAll('.ep'),function(b){b.onclick=function(){cur=+b.dataset.i;play()}});$('next').hidden=cur>=a.length-1}
+ [].forEach.call($('eps').querySelectorAll('.ep'),function(b){b.onclick=function(){cur=+b.dataset.i;play()}});$('next').hidden=cur>=a.length-1;$('yt').href='https://www.youtube.com/watch?v='+a[cur][0];$('yt').textContent=U.yt}
 function cover(){var x=film.eps[vl][cur];$('screen').innerHTML='<div class="ph" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url('+thumb(x[0])+')"><button type="button" id="pb">'+U.play+'</button><span>'+e(x[1])+'</span></div>';$('pb').onclick=play}
 function play(){var x=film.eps[vl][cur];list();
- $('screen').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+x[0]+'?autoplay=1&rel=0&playsinline=1&hl='+vl+'" title="'+e(T(film.title)+' – '+x[1])+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+ $('screen').innerHTML='<iframe src="https://www.youtube.com/embed/'+x[0]+'?autoplay=1&rel=0&playsinline=1&hl='+vl+'&origin='+encodeURIComponent(location.origin)+'" referrerpolicy="strict-origin-when-cross-origin" title="'+e(T(film.title)+' – '+x[1])+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
  $('next').hidden=cur>=film.eps[vl].length-1}
 $('next').onclick=function(){if(cur<film.eps[vl].length-1){cur++;play()}};
 $('fs').onclick=function(){var s=$('screen');if(!s.querySelector('iframe'))play();var r=s.requestFullscreen||s.webkitRequestFullscreen;if(r)r.call(s);else{var f=s.querySelector('iframe');if(f&&f.webkitEnterFullscreen)f.webkitEnterFullscreen()}};
