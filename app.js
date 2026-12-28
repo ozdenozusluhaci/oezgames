@@ -174,7 +174,11 @@
       }).join('');
     }
     var tl = $('[data-timeline]');
-    if (tl && S.about) tl.innerHTML = (S.about.timeline || []).map(function (r) { return '<li><b>' + esc(r.year) + '</b><span>' + esc(tx(r.text)) + '</span></li>'; }).join('');
+    if (tl && S.about && S.about.career) {
+      if (tl.tagName !== 'DIV') { var story = document.createElement('div'); story.setAttribute('data-timeline', ''); story.className = 'career-story'; tl.replaceWith(story); tl = story; }
+      var paragraphs = S.about.career[lang] || S.about.career.en || S.about.career.tr || [];
+      tl.innerHTML = paragraphs.map(function (p) { return '<p class="muted bio" style="line-height:1.7;margin:0 0 1em">' + esc(p) + '</p>'; }).join('');
+    } else if (tl && S.about) tl.innerHTML = (S.about.timeline || []).map(function (r) { return '<li><b>' + esc(r.year) + '</b><span>' + esc(tx(r.text)) + '</span></li>'; }).join('');
     $$('[data-cv]').forEach(function (a) { if (S.about && S.about.cvPdf) a.href = S.about.cvPdf; });
 
     var books = $('[data-books]');
