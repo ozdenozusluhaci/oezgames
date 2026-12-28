@@ -1403,7 +1403,7 @@ function openStage() {
   camGoalLook.copy(g.position).add(new THREE.Vector3(0, 2.0, 0));
   openPanel({ title: '🎭 ' + S.stage, hint: S.stageHint, tabs: [S.tabShows, S.tabVideos], render: (i, el) => {
     if (i === 0) el.innerHTML = '<ul class="shows">' + SHOWS.map(x => `<li><img src="${x.img}" alt="${esc(L(x.alt))}" loading="lazy"><div class="it"><h3>${esc(x.title)}</h3><p>${esc(L(x))}</p></div></li>`).join('') + '</ul>';
-    if (i === 1) el.innerHTML = `<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${YT.uploads}" title="${esc(S.ytTitle)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    if (i === 1) el.innerHTML = `<a class="btn" style="display:block;text-align:center;margin-bottom:12px" href="../sinema/?lang=${LANG}">🎬 ${esc(S.cinema||"Sinema")}</a><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${YT.uploads}" title="${esc(S.ytTitle)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="acts" style="margin-top:10px">${YT.channels.map(c => `<a class="btn sec sm" href="${esc(c.url)}" target="_blank" rel="noopener">▶ ${esc(L(c))}</a>`).join(' ')}</div>`;
   } });
 }
