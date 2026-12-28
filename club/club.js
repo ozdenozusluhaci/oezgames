@@ -97,7 +97,7 @@
     if (!s || s.synced || !window.fetch) return Promise.resolve(false);
     return fetch('/api/club', { method: 'POST', headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ email: s.email, news: !!s.news, lang: s.lang || L, source: s.source || '' }) })
-      .then(function (r) { if (r.ok) { s.synced = true; ls(KEY, JSON.stringify(s)); return true; } return false; })
+      .then(function (r) { if (!r.ok) return false; return r.json().catch(function () { return {}; }).then(function (j) { s.synced = true; if (j && j.code) { s.code = j.code; s.confirmed = !!j.confirmed; s.to = j.to; } ls(KEY, JSON.stringify(s)); return true; }); })
       .catch(function () { return false; });
   }
 
@@ -209,7 +209,7 @@
       if (!EMAIL.test(v) || v.length > 254) { err.textContent = t.bad; inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
       var s = { email: v.toLowerCase(), news: form.news.checked, lang: L, source: opts.source || '', at: new Date().toISOString(), synced: false };
       ls(KEY, JSON.stringify(s));
-      sync(s);
+      sync(s).then(function () { var st = state(); if (st && st.news && st.code && !st.confirmed) setTimeout(function () { confirmBox(st); }, 1400); });
       close(true);
       announce(t.ok);
       if (opts.onJoin) opts.onJoin();
@@ -217,6 +217,33 @@
     setTimeout(function () { dlg.querySelector('h2').focus(); }, 30);
   }
 
+
+  // E-posta onayı (ücretsiz): üye, hazır yazılmış bir e-postayı kulup@ozdenozuslu.com adresine kendisi gönderir.
+  var CONF = {
+    tr: ['Son bir adım: e-postanızı onaylayın', 'Haberleri alabilmeniz için adresinizin size ait olduğunu doğrulamamız gerekiyor. Düğmeye dokunun: e-posta uygulamanız hazır yazılmış olarak açılır, yalnızca Gönder’e basın.', '✉️ Onay e-postasını aç', 'Sonra', 'Öz Club onay', 'Merhaba, Öz Club üyeliğimi onaylıyorum.', 'Kod'],
+    en: ['One last step: confirm your email', 'To receive news, we need to check that this address is yours. Tap the button: your email app opens with a ready message, just press Send.', '✉️ Open the confirmation email', 'Later', 'Öz Club confirmation', 'Hello, I confirm my Öz Club membership.', 'Code'],
+    de: ['Ein letzter Schritt: E-Mail bestätigen', 'Damit Sie Neuigkeiten erhalten, prüfen wir, ob die Adresse Ihnen gehört. Tippen Sie auf die Schaltfläche: Ihre Mail-App öffnet eine fertige Nachricht, drücken Sie nur auf Senden.', '✉️ Bestätigungs-E-Mail öffnen', 'Später', 'Öz Club Bestätigung', 'Hallo, ich bestätige meine Öz-Club-Mitgliedschaft.', 'Code'],
+    es: ['Un último paso: confirme su correo', 'Para recibir novedades necesitamos comprobar que la dirección es suya. Toque el botón: su app de correo se abre con un mensaje listo; solo pulse Enviar.', '✉️ Abrir el correo de confirmación', 'Más tarde', 'Confirmación Öz Club', 'Hola, confirmo mi membresía en Öz Club.', 'Código'],
+    fr: ['Dernière étape : confirmez votre e-mail', 'Pour recevoir les nouvelles, nous devons vérifier que l’adresse est bien la vôtre. Touchez le bouton : votre messagerie s’ouvre avec un message prêt, il suffit d’appuyer sur Envoyer.', '✉️ Ouvrir l’e-mail de confirmation', 'Plus tard', 'Confirmation Öz Club', 'Bonjour, je confirme mon adhésion à l’Öz Club.', 'Code'],
+    it: ['Un ultimo passo: conferma la tua e-mail', 'Per ricevere le novità dobbiamo verificare che l’indirizzo sia tuo. Tocca il pulsante: l’app di posta si apre con un messaggio pronto, premi solo Invia.', '✉️ Apri l’e-mail di conferma', 'Più tardi', 'Conferma Öz Club', 'Ciao, confermo la mia iscrizione all’Öz Club.', 'Codice'],
+    nl: ['Nog één stap: bevestig je e-mail', 'Om nieuws te ontvangen controleren we of het adres van jou is. Tik op de knop: je mailapp opent met een kant-en-klaar bericht, druk alleen op Verzenden.', '✉️ Bevestigingsmail openen', 'Later', 'Öz Club bevestiging', 'Hallo, ik bevestig mijn Öz Club-lidmaatschap.', 'Code']
+  };
+  function confirmBox(st) {
+    if (open) return;
+    css();
+    var c = CONF[L] || CONF.en, prev = document.activeElement;
+    var href = 'mailto:' + (st.to || 'kulup@ozdenozuslu.com') + '?subject=' + encodeURIComponent(c[4] + ' ' + st.code) + '&body=' + encodeURIComponent(c[5] + '\n' + c[6] + ': ' + st.code);
+    var back = document.createElement('div'); back.className = 'oezc-back';
+    back.innerHTML = '<div class="oezc" role="dialog" aria-modal="true" aria-labelledby="oezcct" aria-describedby="oezccd">' + CORNER('tl') + CORNER('br') + FLOWER +
+      '<h2 id="oezcct" tabindex="-1">' + c[0] + '</h2><p id="oezccd">' + c[1] + '</p>' +
+      '<div class="row"><a class="bt pri" href="' + href + '" data-go>' + c[2] + '</a><button type="button" class="sec" data-x>' + c[3] + '</button></div></div>';
+    document.body.appendChild(back); open = back;
+    function close() { back.remove(); open = null; if (prev && prev.focus) try { prev.focus(); } catch (e) {} }
+    back.querySelector('[data-x]').addEventListener('click', close);
+    back.querySelector('[data-go]').addEventListener('click', function () { setTimeout(close, 600); });
+    back.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    setTimeout(function () { back.querySelector('h2').focus(); }, 30);
+  }
   function announce(msg) {
     var a = document.createElement('div');
     a.setAttribute('role', 'status');
