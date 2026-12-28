@@ -15,7 +15,7 @@ nav,section,.box{padding:1.1rem 1.3rem;margin:1rem 0;background:var(--paper);bor
 </style><script src="/club/club.js" defer data-book="1"></script></head><body><a class="skip" href="#chapters">Skip to the chapters</a><main>
 <header><img src="cover.jpg" width="1000" height="1000" alt="Audiobook cover. Mira the green sea turtle, Clackety the red crab in a seashell hat and Bloo the little blue fish gather around a glowing blade of sea grass on the sea floor."><p class="series">The Tideglow Chronicles · Book One</p><h1>The Secret of Luma Reef</h1><p>Audiobook by Özden Öz Uslu</p><p class="small">For children • 19 chapters • about 4 hours 40 minutes • with soft sea music</p><p class="small" lang="tr">Luma Resifi’nin Sırrı’nın İngilizce sesli kitabı. Türkçesini <a href="/kitaplik/luma-resifinin-sirri/">okuyabilir</a> ya da <a href="/kitaplik/luma-resifinin-sirri-sesli-kitap/">Türkçe sesli kitabı dinleyebilirsiniz</a>.</p>
 <button type="button" class="button" id="go">Start listening</button><p id="msg" class="small" role="status"></p></header>
-<div class="box" role="group" aria-labelledby="sp"><h2 id="sp">Listening speed</h2><button type="button" class="button sec" data-r="0.85" aria-pressed="false">Slower</button><button type="button" class="button sec" data-r="1" aria-pressed="true">Normal</button><button type="button" class="button sec" data-r="1.2" aria-pressed="false">Faster</button><p class="small">When a chapter ends, the next one starts by itself. Your place is remembered on this device.</p></div>
+<div class="box" role="group" aria-labelledby="sp"><h2 id="sp">Listening speed</h2><button type="button" class="button sec" data-r="0.85" aria-pressed="false">Slower</button><button type="button" class="button sec" data-r="1" aria-pressed="true">Normal</button><button type="button" class="button sec" data-r="1.25" aria-pressed="false">1.25×</button><button type="button" class="button sec" data-r="1.5" aria-pressed="false">1.5×</button><p class="small">When a chapter ends, the next one starts by itself. Your place is remembered on this device.</p></div>
 <nav aria-labelledby="toc"><h2 id="toc">Chapters</h2><ol><li><a href="#chapter-1">Mira’s Little Home</a></li><li><a href="#chapter-2">The Grass That Whispered</a></li><li><a href="#chapter-3">Bloo’s Brave Bubble</a></li><li><a href="#chapter-4">Otti Looks Again</a></li><li><a href="#chapter-5">Sefi Hears a Tiny Wave</a></li><li><a href="#chapter-6">The First Friendship Promise</a></li><li><a href="#chapter-7">The Shell That Said No</a></li><li><a href="#chapter-8">Carrying a No</a></li><li><a href="#chapter-9">The Bubble Mix-Up</a></li><li><a href="#chapter-10">Three Ideas and One Wobbly Plan</a></li><li><a href="#chapter-11">Sefi Joins the Swim</a></li><li><a href="#chapter-12">The Current Slows</a></li><li><a href="#chapter-13">The Day the Current Stopped</a></li><li><a href="#chapter-14">The First Blue-Green Spark</a></li><li><a href="#chapter-15">Whispering Kelp Forest</a></li><li><a href="#chapter-16">The Echo That Knew Mira</a></li><li><a href="#chapter-17">The Kelp That Would Not Let Go</a></li><li><a href="#chapter-18">Cora of the Old Currents</a></li><li><a href="#chapter-19">The Reef Breathes Once</a></li></ol></nav>
 <div id="chapters" tabindex="-1"><section id="chapter-1" aria-labelledby="h-1"><h2 id="h-1">Chapter 1: Mira’s Little Home</h2><p class="small">17 min</p><audio controls preload="none" src="chapter-01.mp3" aria-label="Chapter 1: Mira’s Little Home"></audio></section>
 <section id="chapter-2" aria-labelledby="h-2"><h2 id="h-2">Chapter 2: The Grass That Whispered</h2><p class="small">15 min</p><audio controls preload="none" src="chapter-02.mp3" aria-label="Chapter 2: The Grass That Whispered"></audio></section>
@@ -38,23 +38,4 @@ nav,section,.box{padding:1.1rem 1.3rem;margin:1rem 0;background:var(--paper);bor
 <section id="chapter-19" aria-labelledby="h-19"><h2 id="h-19">Chapter 19: The Reef Breathes Once</h2><p class="small">12 min</p><audio controls preload="none" src="chapter-19.mp3" aria-label="Chapter 19: The Reef Breathes Once"></audio></section>
 </div>
 <p class="small">© Özden Öz Uslu. All rights reserved. • <a href="/en/">Back to the website</a></p></main>
-<script>
-(function(){
-  var A=[].slice.call(document.querySelectorAll('audio')),KEY='oez.audio.luma1',go=document.getElementById('go'),msg=document.getElementById('msg'),rate=1,last=0;
-  function get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-  function put(i,t){try{localStorage.setItem(KEY,JSON.stringify({i:i,t:t}))}catch(e){}}
-  function title(i){return A[i].getAttribute('aria-label')}
-  function open(i){return A[i]&&!A[i].closest('section').hidden}
-  function start(i,t){var a=A[i];if(!open(i))return;var p=function(){if(t)a.currentTime=t};if(t){if(a.readyState>0)p();else a.addEventListener('loadedmetadata',p,{once:true})}a.play().catch(function(){msg.textContent='Press play on '+title(i)+'.'})}
-  var s=get();if(s&&A[s.i]&&(s.i>0||s.t>5))go.textContent='Continue: '+title(s.i);
-  go.addEventListener('click',function(){var s=get()||{i:0,t:0};if(!open(s.i))s={i:0,t:0};start(s.i,s.t)});
-  A.forEach(function(a,i){
-    a.addEventListener('play',function(){A.forEach(function(b){if(b!==a)b.pause();b.closest('section').classList.toggle('now',b===a)});a.playbackRate=rate;msg.textContent='Now playing: '+title(i);
-      if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title(i),artist:'Özden Öz Uslu',album:'The Secret of Luma Reef',artwork:[{src:'cover.jpg',sizes:'1000x1000',type:'image/jpeg'}]})});
-    a.addEventListener('timeupdate',function(){if(!a.paused&&Date.now()-last>4000){last=Date.now();put(i,a.currentTime)}});
-    a.addEventListener('pause',function(){if(!a.ended)put(i,a.currentTime)});
-    a.addEventListener('ended',function(){if(i+1<A.length){put(i+1,0);if(open(i+1))start(i+1,0);else msg.textContent='The next chapters are open to Öz Club members. Membership is free.'}else{put(0,0);msg.textContent='The end of Book One.'}});
-  });
-  document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){rate=+b.dataset.r;A.forEach(function(a){a.playbackRate=rate});document.querySelectorAll('[data-r]').forEach(function(q){q.setAttribute('aria-pressed',String(q===b))})})});
-})();
-</script></body></html>
+<script src="/kitaplik/audiobook.js" data-key="oez.audio.luma1" data-album="The Secret of Luma Reef" data-lang="en" data-cover="cover.jpg"></script></body></html>

@@ -15,7 +15,7 @@ nav,section,.box{padding:1.1rem 1.3rem;margin:1rem 0;background:var(--paper);bor
 </style><script src="/club/club.js" defer data-book="1"></script></head><body><a class="skip" href="#chapters">Skip to the chapters</a><main>
 <header><img src="cover.jpg" width="1000" height="1000" alt="Audiobook cover. A fluffy cream dog in a red beret with a camera and a white kitten in a navy beret and scarf lean over an old map in a painter’s studio, with an arched window looking out over an Italian city with a great dome. A navy Audiobook ribbon sits below."><p class="series">Curio &amp; Lamu · The Art of Wonder · Book One</p><h1>The Vanishing Painter</h1><p>Audiobook by Özden Öz Uslu</p><p class="small">For children • 14 chapters • about 2 hours 50 minutes • with music</p><p class="small"><a href="/kitaplik/the-vanishing-painter/">Read the book</a> · <span lang="tr">Kaybolan Ressam’ın İngilizce sesli kitabı.</span> Çizgi filmi <a href="/sinema/?lang=tr">Sinema’da</a>.</p>
 <button type="button" class="button" id="go">Start listening</button><p id="msg" class="small" role="status"></p></header>
-<div class="box" role="group" aria-labelledby="sp"><h2 id="sp">Listening speed</h2><button type="button" class="button sec" data-r="0.85" aria-pressed="false">Slower</button><button type="button" class="button sec" data-r="1" aria-pressed="true">Normal</button><button type="button" class="button sec" data-r="1.2" aria-pressed="false">Faster</button><p class="small">When a chapter ends, the next one starts by itself. Your place is remembered on this device.</p></div>
+<div class="box" role="group" aria-labelledby="sp"><h2 id="sp">Listening speed</h2><button type="button" class="button sec" data-r="0.85" aria-pressed="false">Slower</button><button type="button" class="button sec" data-r="1" aria-pressed="true">Normal</button><button type="button" class="button sec" data-r="1.25" aria-pressed="false">1.25×</button><button type="button" class="button sec" data-r="1.5" aria-pressed="false">1.5×</button><p class="small">When a chapter ends, the next one starts by itself. Your place is remembered on this device.</p></div>
 <nav aria-labelledby="toc"><h2 id="toc">Chapters</h2><ol><li><a href="#chapter-1">The Chair by the Window</a></li><li><a href="#chapter-2">The Little Suitcase at the Gate</a></li><li><a href="#chapter-3">Two Ways of Waiting</a></li><li><a href="#chapter-4">The Map of Golden Dots</a></li><li><a href="#chapter-5">Rewind the Movie</a></li><li><a href="#chapter-6">The Room Behind the Room</a></li><li><a href="#chapter-7">The World Beyond the Button</a></li><li><a href="#chapter-8">The City That Couldn’t See Them</a></li><li><a href="#chapter-9">The Cup That Was Still Warm</a></li><li><a href="#chapter-10">Behind the Blue Door</a></li><li><a href="#chapter-11">The Two Sides of the Wall</a></li><li><a href="#chapter-12">Two Very Bad Plans</a></li><li><a href="#chapter-13">The Word for Home</a></li><li><a href="#chapter-14">The Blue Bird</a></li></ol></nav>
 <div id="chapters" tabindex="-1"><section id="chapter-1" aria-labelledby="h-1"><h2 id="h-1">Chapter 1: The Chair by the Window</h2><p class="small">11 min</p><audio controls preload="none" src="chapter-01.mp3" aria-label="Chapter 1: The Chair by the Window"></audio></section>
 <section id="chapter-2" aria-labelledby="h-2"><h2 id="h-2">Chapter 2: The Little Suitcase at the Gate</h2><p class="small">12 min</p><audio controls preload="none" src="chapter-02.mp3" aria-label="Chapter 2: The Little Suitcase at the Gate"></audio></section>
@@ -33,23 +33,4 @@ nav,section,.box{padding:1.1rem 1.3rem;margin:1rem 0;background:var(--paper);bor
 <section id="chapter-14" aria-labelledby="h-14"><h2 id="h-14">Chapter 14: The Blue Bird</h2><p class="small">12 min</p><audio controls preload="none" src="chapter-14.mp3" aria-label="Chapter 14: The Blue Bird"></audio></section>
 </div>
 <p class="small">© Özden Öz Uslu. All rights reserved. • <a href="/en/">Back to the website</a></p></main>
-<script>
-(function(){
-  var A=[].slice.call(document.querySelectorAll('audio')),KEY='oez.audio.painter1',go=document.getElementById('go'),msg=document.getElementById('msg'),rate=1,last=0;
-  function get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-  function put(i,t){try{localStorage.setItem(KEY,JSON.stringify({i:i,t:t}))}catch(e){}}
-  function title(i){return A[i].getAttribute('aria-label')}
-  function open(i){return A[i]&&!A[i].closest('section').hidden}
-  function start(i,t){var a=A[i];if(!open(i))return;var p=function(){if(t)a.currentTime=t};if(t){if(a.readyState>0)p();else a.addEventListener('loadedmetadata',p,{once:true})}a.play().catch(function(){msg.textContent='Press play on '+title(i)+'.'})}
-  var s=get();if(s&&A[s.i]&&(s.i>0||s.t>5))go.textContent='Continue: '+title(s.i);
-  go.addEventListener('click',function(){var s=get()||{i:0,t:0};if(!open(s.i))s={i:0,t:0};start(s.i,s.t)});
-  A.forEach(function(a,i){
-    a.addEventListener('play',function(){A.forEach(function(b){if(b!==a)b.pause();b.closest('section').classList.toggle('now',b===a)});a.playbackRate=rate;msg.textContent='Now playing: '+title(i);
-      if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title(i),artist:'Özden Öz Uslu',album:'The Vanishing Painter',artwork:[{src:'cover.jpg',sizes:'1000x1000',type:'image/jpeg'}]})});
-    a.addEventListener('timeupdate',function(){if(!a.paused&&Date.now()-last>4000){last=Date.now();put(i,a.currentTime)}});
-    a.addEventListener('pause',function(){if(!a.ended)put(i,a.currentTime)});
-    a.addEventListener('ended',function(){if(i+1<A.length){put(i+1,0);if(open(i+1))start(i+1,0);else msg.textContent='The next chapters are open to Öz Club members. Membership is free.'}else{put(0,0);msg.textContent='The end of Book One.'}});
-  });
-  document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){rate=+b.dataset.r;A.forEach(function(a){a.playbackRate=rate});document.querySelectorAll('[data-r]').forEach(function(q){q.setAttribute('aria-pressed',String(q===b))})})});
-})();
-</script></body></html>
+<script src="/kitaplik/audiobook.js" data-key="oez.audio.painter1" data-album="The Vanishing Painter" data-lang="en" data-cover="cover.jpg"></script></body></html>

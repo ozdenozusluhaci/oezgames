@@ -15,7 +15,7 @@ nav,section,.box{padding:1.1rem 1.3rem;margin:1rem 0;background:var(--paper);bor
 </style><script src="/club/club.js" defer data-book="1"></script></head><body><a class="skip" href="#chapters">Bölümlere geç</a><main>
 <header><img src="cover.jpg" width="1000" height="1000" alt="Sesli kitap kapağı. Mavi balık Bloo, pembe denizatı Sefi, gözlüklü turuncu ahtapot Otti ve yeşil kaplumbağa Mira, denizin dibinde parlayan bir kristalin çevresinde. Altta altın renkli Sesli Kitap şeridi."><p class="series">Işıldayan Deniz Günlükleri · Birinci Kitap</p><h1>Luma Resifi’nin Sırrı</h1><p>Sesli kitap · Yazan: Özden Öz Uslu</p><p class="small">Çocuklar için • 19 bölüm • yaklaşık 5 saat • çizgi filmin deniz müziği eşliğinde</p><p class="small">Kitabı <a href="/kitaplik/luma-resifinin-sirri/">buradan okuyabilirsiniz</a>. <span lang="en">English audiobook: <a href="/kitaplik/the-secret-of-luma-reef-audiobook/">The Secret of Luma Reef</a>.</span></p>
 <button type="button" class="button" id="go">Dinlemeye başla</button><p id="msg" class="small" role="status"></p></header>
-<div class="box" role="group" aria-labelledby="sp"><h2 id="sp">Dinleme hızı</h2><button type="button" class="button sec" data-r="0.85" aria-pressed="false">Daha yavaş</button><button type="button" class="button sec" data-r="1" aria-pressed="true">Normal</button><button type="button" class="button sec" data-r="1.2" aria-pressed="false">Daha hızlı</button><p class="small">Bir bölüm bitince sıradaki kendiliğinden başlar. Kaldığınız yer bu cihazda hatırlanır.</p></div>
+<div class="box" role="group" aria-labelledby="sp"><h2 id="sp">Dinleme hızı</h2><button type="button" class="button sec" data-r="0.85" aria-pressed="false">Daha yavaş</button><button type="button" class="button sec" data-r="1" aria-pressed="true">Normal</button><button type="button" class="button sec" data-r="1.25" aria-pressed="false">1.25×</button><button type="button" class="button sec" data-r="1.5" aria-pressed="false">1.5×</button><p class="small">Bir bölüm bitince sıradaki kendiliğinden başlar. Kaldığınız yer bu cihazda hatırlanır.</p></div>
 <nav aria-labelledby="toc"><h2 id="toc">Bölümler</h2><ol><li><a href="#bolum-1">Mira’nın Küçük Yuvası</a></li><li><a href="#bolum-2">Fısıldayan Deniz Otu</a></li><li><a href="#bolum-3">Bloo’nun Cesur Baloncuğu</a></li><li><a href="#bolum-4">Otti Yeniden Bakıyor</a></li><li><a href="#bolum-5">Sefi Minicik Bir Dalga Duyuyor</a></li><li><a href="#bolum-6">İlk Dostluk Sözü</a></li><li><a href="#bolum-7">Hayır Diyen Kabuk</a></li><li><a href="#bolum-8">Bir Hayırı Taşımak</a></li><li><a href="#bolum-9">Baloncuk Karmaşası</a></li><li><a href="#bolum-10">Üç Fikir ve Yalpalayan Bir Plan</a></li><li><a href="#bolum-11">Sefi Yüzüşe Katılıyor</a></li><li><a href="#bolum-12">Akıntı Yavaşlıyor</a></li><li><a href="#bolum-13">Akıntının Durduğu Gün</a></li><li><a href="#bolum-14">İlk Mavi Yeşil Kıvılcım</a></li><li><a href="#bolum-15">Fısıldayan Yosun Ormanı</a></li><li><a href="#bolum-16">Mira’yı Tanıyan Yankı</a></li><li><a href="#bolum-17">Bırakmak İstemeyen Yosunlar</a></li><li><a href="#bolum-18">Eski Akıntıların Cora’sı</a></li><li><a href="#bolum-19">Resif Bir Kez Nefes Alıyor</a></li></ol></nav>
 <div id="chapters" tabindex="-1"><section id="bolum-1" aria-labelledby="h-1"><h2 id="h-1">1. Bölüm: Mira’nın Küçük Yuvası</h2><p class="small">18 dakika</p><audio controls preload="none" src="bolum-01.mp3" aria-label="1. Bölüm: Mira’nın Küçük Yuvası"></audio></section>
 <section id="bolum-2" aria-labelledby="h-2"><h2 id="h-2">2. Bölüm: Fısıldayan Deniz Otu</h2><p class="small">16 dakika</p><audio controls preload="none" src="bolum-02.mp3" aria-label="2. Bölüm: Fısıldayan Deniz Otu"></audio></section>
@@ -38,23 +38,4 @@ nav,section,.box{padding:1.1rem 1.3rem;margin:1rem 0;background:var(--paper);bor
 <section id="bolum-19" aria-labelledby="h-19"><h2 id="h-19">19. Bölüm: Resif Bir Kez Nefes Alıyor</h2><p class="small">13 dakika</p><audio controls preload="none" src="bolum-19.mp3" aria-label="19. Bölüm: Resif Bir Kez Nefes Alıyor"></audio></section>
 </div>
 <p class="small">© Özden Öz Uslu. Tüm hakları saklıdır. • <a href="/?stay=1">Siteye dön</a></p></main>
-<script>
-(function(){
-  var A=[].slice.call(document.querySelectorAll('audio')),KEY='oez.audio.luma1tr',go=document.getElementById('go'),msg=document.getElementById('msg'),rate=1,last=0;
-  function get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
-  function put(i,t){try{localStorage.setItem(KEY,JSON.stringify({i:i,t:t}))}catch(e){}}
-  function title(i){return A[i].getAttribute('aria-label')}
-  function open(i){return A[i]&&!A[i].closest('section').hidden}
-  function start(i,t){var a=A[i];if(!open(i))return;var p=function(){if(t)a.currentTime=t};if(t){if(a.readyState>0)p();else a.addEventListener('loadedmetadata',p,{once:true})}a.play().catch(function(){msg.textContent=title(i)+' için oynat düğmesine basın.'})}
-  var s=get();if(s&&A[s.i]&&(s.i>0||s.t>5))go.textContent='Devam et: '+title(s.i);
-  go.addEventListener('click',function(){var s=get()||{i:0,t:0};if(!open(s.i))s={i:0,t:0};start(s.i,s.t)});
-  A.forEach(function(a,i){
-    a.addEventListener('play',function(){A.forEach(function(b){if(b!==a)b.pause();b.closest('section').classList.toggle('now',b===a)});a.playbackRate=rate;msg.textContent='Şimdi çalıyor: '+title(i);
-      if('mediaSession' in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:title(i),artist:'Özden Öz Uslu',album:'Luma Resifi’nin Sırrı',artwork:[{src:'cover.jpg',sizes:'1000x1000',type:'image/jpeg'}]})});
-    a.addEventListener('timeupdate',function(){if(!a.paused&&Date.now()-last>4000){last=Date.now();put(i,a.currentTime)}});
-    a.addEventListener('pause',function(){if(!a.ended)put(i,a.currentTime)});
-    a.addEventListener('ended',function(){if(i+1<A.length){put(i+1,0);if(open(i+1))start(i+1,0);else msg.textContent='Sonraki bölümler Öz Club üyelerine açık. Üyelik ücretsiz.'}else{put(0,0);msg.textContent='Birinci Kitabın sonu.'}});
-  });
-  document.querySelectorAll('[data-r]').forEach(function(b){b.addEventListener('click',function(){rate=+b.dataset.r;A.forEach(function(a){a.playbackRate=rate});document.querySelectorAll('[data-r]').forEach(function(q){q.setAttribute('aria-pressed',String(q===b))})})});
-})();
-</script></body></html>
+<script src="/kitaplik/audiobook.js" data-key="oez.audio.luma1tr" data-album="Luma Resifi’nin Sırrı" data-lang="tr" data-cover="cover.jpg"></script></body></html>
