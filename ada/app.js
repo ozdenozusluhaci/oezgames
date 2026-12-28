@@ -523,6 +523,37 @@ const school = {};
     const sl = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.4, 6), wood); sl.position.set(x, 0.2, 1.1); g.add(sl); }
   faceCentre(g); add(g); school.board = g; treeSpots.push([g.position.x, g.position.z]);
 }
+{ // cinema: a sweet little picture house with a bulb marquee, red curtains and a giant popcorn box on the roof
+  const g = new THREE.Group(); g.position.copy(SV(4.3, -4.5));
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.3, 2.2), mat('#f4c9d6')); body.position.y = 1.15; g.add(body);
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3.0, 0.25, 2.4), mat('#8b2332')); base.position.y = 0.12; g.add(base);
+  const cornice = new THREE.Mesh(new THREE.BoxGeometry(3.05, 0.22, 2.45), mat('#d9b45a', { metalness: 0.3, roughness: 0.5 })); cornice.position.y = 2.38; g.add(cornice);
+  // stepped art-deco top
+  const top1 = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.3), mat('#f4c9d6')); top1.position.set(0, 2.72, 0.98); g.add(top1);
+  const top2 = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.4, 0.3), mat('#d9b45a')); top2.position.set(0, 3.12, 0.98); g.add(top2);
+  const star = new THREE.Mesh(new THREE.OctahedronGeometry(0.2, 0), mat('#ffd25e', { emissive: '#ffb02e', emissiveIntensity: 0.6 })); star.position.set(0, 3.55, 0.98); g.add(star);
+  // marquee sign
+  const cv = document.createElement('canvas'); cv.width = 512; cv.height = 160; const cx = cv.getContext('2d');
+  cx.fillStyle = '#14213D'; cx.fillRect(0, 0, 512, 160);
+  for (let i = 0; i < 22; i++) { cx.fillStyle = i % 2 ? '#ffe7a1' : '#ffd56a'; cx.beginPath(); cx.arc(16 + i * 22.7, 12, 6, 0, 7); cx.fill(); cx.beginPath(); cx.arc(16 + i * 22.7, 148, 6, 0, 7); cx.fill(); }
+  cx.fillStyle = '#d9b45a'; cx.font = 'bold 84px Georgia, serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText((S.cinT || 'Sinema').toLocaleUpperCase(LANG === 'tr' ? 'tr-TR' : 'en-US'), 256, 84);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+  const sign = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.75, 0.12), mat('#14213D')); sign.position.set(0, 1.95, 1.2); g.add(sign);
+  const signF = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 0.7), new THREE.MeshBasicMaterial({ map: tex })); signF.position.set(0, 1.95, 1.265); g.add(signF);
+  // red curtain doorway
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.3), new THREE.MeshStandardMaterial({ color: '#ffe9a8', emissive: '#ffcf6a', emissiveIntensity: 0.5 })); door.position.set(0, 0.9, 1.105); g.add(door);
+  for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.26, 1.35, 8, 1, false, 0, Math.PI), mat('#a3263a')); c.position.set(sx * 0.42, 0.92, 1.12); c.rotation.y = Math.PI; g.add(c); }
+  // posters beside the door
+  [['#7fd3ef', -0.95], ['#f6c06b', 0.95]].forEach(([c, x]) => { const fr = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.75, 0.04), mat('#d9b45a')); fr.position.set(x, 0.95, 1.12); g.add(fr);
+    const pp = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.66), mat(c)); pp.position.set(x, 0.95, 1.145); g.add(pp); });
+  // popcorn box on the roof
+  const pc = new THREE.Group(); pc.position.set(0.85, 2.5, -0.35);
+  const box = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.3, 0.8, 8, 1, true), new THREE.MeshStandardMaterial({ color: '#ffffff', side: THREE.DoubleSide })); box.position.y = 0.4; pc.add(box);
+  for (let i = 0; i < 4; i++) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.43, 0.31, 0.8, 8, 1, true, i * Math.PI / 2, Math.PI / 8), new THREE.MeshStandardMaterial({ color: '#d8402f', side: THREE.DoubleSide })); st.position.y = 0.4; st.scale.setScalar(1.01); pc.add(st); }
+  for (let i = 0; i < 14; i++) { const k = new THREE.Mesh(new THREE.IcosahedronGeometry(0.11, 0), mat(i % 3 ? '#fff6d8' : '#ffe08a')); const a = i * 2.4, r = (i % 4) * 0.1; k.position.set(Math.cos(a) * r, 0.82 + (i % 3) * 0.08, Math.sin(a) * r); pc.add(k); }
+  g.add(pc); g.userData.star = star;
+  faceCentre(g); add(g); school.cinema = g;
+}
 // village destinations for the open car
 const houses = [];
 function addDest(obj, key, n, e, c, open) {
@@ -539,6 +570,7 @@ addDest(school.apps, 'apps', S.eduApps, '💡', '#8a5a9e', () => openApps());
 addDest(school.garden, 'garden', S.garden, '🌸', '#7cc562', () => openGarden());
 addDest(school.audio, 'audio', S.audio, '🎧', '#4a8fd6', () => openAudio());
 addDest(school.board, 'chalk', S.chalk, '🖍', '#2f4b3f', () => openBoard());
+addDest(school.cinema, 'cinema', S.cinT || 'Sinema', '🎬', '#8b2332', () => openCinema());
 // ---------- crystal dome (honeycomb / Goldberg sphere) ----------
 const vitP = track.getPointAt(stopBy('vitrin').t);
 const domeC = outward(vitP).multiplyScalar(5); domeC.y = TOP - 0.6;
@@ -1288,6 +1320,12 @@ function mediaList(list, kind) {
 function openAudio() {
   chime();
   openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), tabs: AUDIO_SHELVES[LANG] || AUDIO_SHELVES.en, render: (i, el) => { el.innerHTML = mediaList(AUDIOBOOKS.filter(x => (x.b === 'en') === (i === 0)), 'listen'); } });
+}
+function openCinema() {
+  openPanel({ title: '🎬 ' + (S.cinT || 'Sinema'), back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<p class="prose">${esc(S.cinD || '')}</p><ul class="items">
+      <li><span class="tile" style="background:#7fd3ef" aria-hidden="true">🐢</span><div class="it"><h3>${LANG === 'tr' ? 'Luma Resifi’nin Sırrı' : 'The Secret of Luma Reef'}</h3><p>Türkçe · English</p></div></li>
+      <li><span class="tile" style="background:#f6c06b" aria-hidden="true">🎨</span><div class="it"><h3>${LANG === 'tr' ? 'Kaybolan Ressam' : LANG === 'it' ? 'Il pittore scomparso' : 'The Vanishing Painter'}</h3><p>Türkçe · English · Italiano</p></div></li>
+    </ul><div class="acts" style="margin-top:12px"><a class="btn pri" href="/sinema/?lang=${LANG}">🎬 ${esc(S.cinGo || 'Sinemaya gir')}</a></div>`; } });
 }
 function openBoard() {
   openPanel({ title: '🖍 ' + S.chalk, back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<ul class="items">
