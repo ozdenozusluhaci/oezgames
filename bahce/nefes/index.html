@@ -46,11 +46,22 @@ function label(){$('go').textContent=on?S.stop:S.start;$('snd').textContent=snd?
 label();
 function tone(kind,dur){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';
  var f0={in:220,hold:330,out:330}[kind],f1={in:330,hold:330,out:196}[kind];o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+dur);
- g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='hold'?0.03:0.07,t+0.4);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(kind==='hold'?0.03:0.035,t+0.4);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur+0.05)}catch(e){}}
+
+// Nefes sesleri: gürültüden süzülmüş hava sesi. "Al": içe çekilen, yükselen bir "hhh" sesi; "Ver": başta "püf", sonra yavaşça azalan üfleme.
+var nbuf=null;
+function noise(){if(nbuf)return nbuf;var n=ac.sampleRate*2,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0),last=0;for(var i=0;i<n;i++){var wv=Math.random()*2-1;last=(last+0.02*wv)/1.02;d[i]=wv*0.6+last*3}return nbuf=bf}
+function air(kind,dur){if(!snd||kind==='hold')return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime,src=ac.createBufferSource();src.buffer=noise();src.loop=true;
+ var f=ac.createBiquadFilter(),g=ac.createGain();f.type='bandpass';f.Q.value=0.9;src.connect(f).connect(g).connect(ac.destination);g.gain.setValueAtTime(0,t);
+ if(kind==='in'){f.frequency.setValueAtTime(700,t);f.frequency.linearRampToValueAtTime(1700,t+dur);
+  g.gain.linearRampToValueAtTime(0.18,t+dur*0.35);g.gain.linearRampToValueAtTime(0.26,t+dur*0.85);g.gain.linearRampToValueAtTime(0,t+dur)}
+ else{f.type='lowpass';f.Q.value=0.7;f.frequency.setValueAtTime(2600,t);f.frequency.exponentialRampToValueAtTime(500,t+dur);
+  g.gain.linearRampToValueAtTime(0.55,t+0.04);g.gain.exponentialRampToValueAtTime(0.2,t+0.35);g.gain.linearRampToValueAtTime(0.14,t+dur*0.6);g.gain.linearRampToValueAtTime(0,t+dur)}
+ src.start(t);src.stop(t+dur+0.05)}catch(e){}}
 function vib(kind){if(navigator.vibrate){navigator.vibrate(kind==='in'?[120]:kind==='out'?[60,80,60]:[30])}}
 function run(steps,i){if(!on)return;var s=steps[i%steps.length],k=s[0],d=s[1];
  b.style.setProperty('--d',d+'s');if(k==='in')b.classList.add('big');if(k==='out')b.classList.remove('big');
- w.textContent=S[k];live.textContent=S[k];tone(k,d);vib(k);
+ w.textContent=S[k];live.textContent=S[k];tone(k,d);air(k,d);vib(k);
  var n=d;c.textContent=n;var iv=setInterval(function(){n--;if(n>0&&on)c.textContent=n;else clearInterval(iv)},1000);
  timer=setTimeout(function(){run(steps,i+1)},d*1000)}
 $('go').onclick=function(){on=!on;label();clearTimeout(timer);if(on){run(PACES[+$('pace').value],0)}else{b.classList.remove('big');w.textContent='';c.textContent='';live.textContent=S.done}};
