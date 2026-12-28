@@ -175,6 +175,14 @@ export const AUDIOBOOKS = [
 ];
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
 export const FREE_READS = [
+  { n: 'The Vanishing Painter', b: 'en', e: '🎨', c: '#8b3a2e', cover: 'covers/the-vanishing-painter.jpg',
+    read: '/kitaplik/the-vanishing-painter/',
+    tr: 'Curio & Lamu: The Art of Wonder, Birinci Kitap (İngilizce). Kedi Curio ile köpek Lamu, İtalya’da iz bırakmadan kaybolan bir ressamı arıyor. 14 bölüm, resimli; EPUB ve PDF olarak da indirilebilir.',
+    en: 'Curio & Lamu: The Art of Wonder, Book One. Curio the cat and Lamu the dog search Italy for a painter who vanished without a trace. 14 illustrated chapters; also as EPUB and PDF.' },
+  { n: 'The Map of Golden Dots', b: 'en', e: '🗺️', c: '#1c2d52', cover: 'covers/the-map-of-golden-dots.jpg',
+    read: '/kitaplik/the-map-of-golden-dots/',
+    tr: 'Curio & Lamu: The Art of Wonder, İkinci Kitap (İngilizce). Altın noktalı haritanın peşinde, kırmızı kubbenin altındaki sır. 20 bölüm, resimli; EPUB ve PDF olarak da indirilebilir.',
+    en: 'Curio & Lamu: The Art of Wonder, Book Two. Following a map of golden dots to the secret beneath a red dome. 20 illustrated chapters; also as EPUB and PDF.' },
   { n: 'Luma Resifi’nin Sırrı', e: '🐠', c: '#0f7c86', cover: 'covers/luma-resifinin-sirri.jpg',
     read: '/kitaplik/luma-resifinin-sirri/',
     tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap. Kaplumbağa Mira, mavi balık Bloo, ahtapot Otti ve denizatı Sefi’nin Luma Resifi’ndeki macerası. Çocuklar için, 19 bölüm. (Türkçe)',
