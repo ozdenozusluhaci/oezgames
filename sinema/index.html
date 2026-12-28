@@ -49,6 +49,9 @@ main{max-width:1000px;margin:auto;padding:0 16px 40px}
 .note{font-size:14px;opacity:.7;margin-top:18px}
 footer{text-align:center;font-size:14px;opacity:.7;padding:20px}
 @media(max-width:520px){.ep img{width:96px}}
+.film{cursor:default}.film h2{font-family:Georgia,serif;font-size:22px;margin:2px 0 6px}.film p{margin:0 0 12px;font-size:15px;opacity:.9}
+.langs a{display:inline-block;font-weight:800;color:#14213D;background:var(--gold);border-radius:999px;padding:10px 16px;margin:0 6px 6px 0;text-decoration:none;min-height:44px}
+.soonpic{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#0a1324;font-size:44px}
 </style></head>
 <body>
 <div class="curtain" aria-hidden="true"></div>
@@ -58,76 +61,41 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:20px}
 <p class="lead" id="lead"></p>
 <main>
  <ul class="films" id="films"></ul>
- <section class="room" id="room" aria-labelledby="rt">
-  <h2 id="rt" tabindex="-1"></h2>
-  <p class="desc" id="rd"></p>
-  <div class="langs" id="langs" role="group"></div>
-  <div class="screen" id="screen"></div>
-  <div class="ctrl"><button id="fs" type="button"></button><button id="next" type="button"></button><a id="yt" target="_blank" rel="noopener" style="font-weight:700;align-self:center"></a></div>
-  <h3 id="epsT"></h3>
-  <ul class="eps" id="eps"></ul>
-  <p class="note" id="note"></p>
- </section>
+ <p class="note" id="note"></p>
 </main>
 <footer>© 2026 Özden Öz Uslu · Özden Studio · <a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a></footer>
 <script>
 (function(){
-// ---- films: add new episodes here (YouTube video id) ----
+// Each language button opens a YouTube channel search, so new episodes appear without editing this page.
+var TRC='https://www.youtube.com/@ozdenozuslu5606/search?query=',ENC='https://www.youtube.com/@ozdenozusluenglish/search?query=';
 var FILMS=[
- {id:'tideglow', series:{tr:'Işıldayan Deniz Günlükleri',en:'Tideglow Chronicles'},
-  title:{tr:'Luma Resifi’nin Sırrı',en:'The Secret of Luma Reef'},
-  desc:{tr:'Kaplumbağa Mira, mavi balık Bloo, ahtapot Otti ve denizatı Sefi, Luma Resifi’nin kaybolan kristalinin peşinde.',en:'Mira the turtle, Bloo the blue fish, Otti the octopus and Sefi the seahorse search for Luma Reef’s missing crystal.'},
-  eps:{tr:[['Bfyt2d6OjkY','Mira’nın Küçük Yuvası · 1'],['xATrbu_JUU8','Mira’nın Küçük Yuvası · 2'],['-5MFYikHQE0','Fısıldayan Deniz Otu']],
-       en:[['6XSLOyCRcKs','Mira’s Little Home · 1'],['eJ1kQucVGjA','Mira’s Little Home · 2'],['8kecjscxZF4','The Grass That Whispered']]}},
- {id:'ressam', series:{tr:'Merakın Sanatı',en:'The Art of Wonder',it:'L’arte della meraviglia'},
-  title:{tr:'Kaybolan Ressam',en:'The Vanishing Painter',it:'Il pittore scomparso'},
-  desc:{tr:'Kedi Curio ve köpek Lamu, İtalya’da iz bırakmadan kaybolan bir ressamın gizemini çözüyor.',en:'Curio the cat and Lamu the dog unravel the mystery of a painter who vanished without a trace in Italy.',it:'Il gatto Curio e il cane Lamu risolvono il mistero di un pittore scomparso nel nulla in Italia.'},
-  eps:{tr:[['WHSwVfFySSE','Pencerenin Yanındaki Sandalye']],en:[['-IYHpMnZnk0','The Chair by the Window']],it:[['DM4PDzySqOQ','La sedia accanto alla finestra']]}},
- {id:'ollie', soon:true, title:{tr:'Devekuşu Ollie ve Ayı Benny',en:'Ostrich Ollie & Bear Benny'}, series:{tr:'Yakında',en:'Coming soon'},
-  poster:'', desc:{tr:'Yakında sinemada.',en:'Coming soon.'}, eps:{}}
+ {img:'6XSLOyCRcKs', series:{tr:'Işıldayan Deniz Günlükleri',en:'Tideglow Chronicles'}, title:{tr:'Luma Resifi’nin Sırrı',en:'The Secret of Luma Reef'},
+  desc:{tr:'Kaplumbağa Mira, mavi balık Bloo, ahtapot Otti ve denizatı Sefi, Luma Resifi’nin kaybolan kristalinin peşinde.',en:'Mira the turtle, Bloo the blue fish, Otti the octopus and Sefi the seahorse search for Luma Reef’s missing crystal.',de:'Schildkröte Mira, Blaufisch Bloo, Krake Otti und Seepferdchen Sefi suchen den verschwundenen Kristall des Luma-Riffs.',es:'La tortuga Mira, el pez azul Bloo, el pulpo Otti y el caballito de mar Sefi buscan el cristal perdido del arrecife Luma.',fr:'La tortue Mira, le poisson bleu Bloo, la pieuvre Otti et l’hippocampe Sefi cherchent le cristal disparu du récif de Luma.',it:'La tartaruga Mira, il pesce blu Bloo, il polpo Otti e il cavalluccio Sefi cercano il cristallo scomparso della barriera di Luma.',nl:'Schildpad Mira, blauwe vis Bloo, octopus Otti en zeepaardje Sefi zoeken het verdwenen kristal van het Luma-rif.'},
+  links:[['tr',TRC+'Luma%20Resifi'],['en',ENC+'Tideglow']]},
+ {img:'-IYHpMnZnk0', series:{tr:'Merakın Sanatı',en:'The Art of Wonder',it:'L’arte della meraviglia'}, title:{tr:'Kaybolan Ressam',en:'The Vanishing Painter',it:'Il pittore scomparso'},
+  desc:{tr:'Kedi Curio ve köpek Lamu, İtalya’da iz bırakmadan kaybolan bir ressamın gizemini çözüyor.',en:'Curio the cat and Lamu the dog unravel the mystery of a painter who vanished without a trace in Italy.',de:'Katze Curio und Hund Lamu lösen das Rätsel eines Malers, der in Italien spurlos verschwand.',es:'El gato Curio y el perro Lamu resuelven el misterio de un pintor desaparecido en Italia.',fr:'Le chat Curio et le chien Lamu percent le mystère d’un peintre disparu en Italie.',it:'Il gatto Curio e il cane Lamu risolvono il mistero di un pittore scomparso nel nulla in Italia.',nl:'Kat Curio en hond Lamu ontrafelen het mysterie van een schilder die in Italië spoorloos verdween.'},
+  links:[['tr',TRC+'Kaybolan%20Ressam'],['en',ENC+'Vanishing%20Painter'],['it',ENC+'pittore%20scomparso']]},
+ {soon:true, series:{tr:'Yakında',en:'Coming soon',de:'Demnächst',es:'Próximamente',fr:'Bientôt',it:'Prossimamente',nl:'Binnenkort'}, title:{tr:'Devekuşu Ollie ve Ayı Benny',en:'Ostrich Ollie & Bear Benny'}, desc:{tr:'Ormandan kaçan iki dostun macerası yakında sinemada.',en:'Two friends on the run from the forest, coming soon.'}, links:[]}
 ];
 var LN={tr:'Türkçe',en:'English',it:'Italiano',de:'Deutsch',es:'Español',fr:'Français',nl:'Nederlands'};
-var UI={
- tr:{yt:'YouTube’da aç ↗',back:'Siteye dön',t:'Sinema',lead:'Çizgi filmlerimiz burada. Bir film seçin, dilini seçin ve izlemeye başlayın.',lang:'Dil',play:'▶ İzle',fs:'⛶ Tam ekran',next:'Sonraki bölüm ⟶',eps:'Bölümler',ep:'Bölüm',soon:'Yakında',note:'Videolar YouTube’dan oynatılır. Telefonda tam ekran için videonun içindeki tam ekran simgesine de dokunabilirsiniz.',now:'Şimdi oynatılıyor:'},
- en:{yt:'Open on YouTube ↗',back:'Back to the website',t:'Cinema',lead:'Our animated films live here. Choose a film, choose a language and start watching.',lang:'Language',play:'▶ Watch',fs:'⛶ Full screen',next:'Next episode ⟶',eps:'Episodes',ep:'Episode',soon:'Coming soon',note:'Videos play from YouTube. On a phone you can also tap the full-screen icon inside the video.',now:'Now playing:'},
- de:{yt:'Auf YouTube öffnen ↗',back:'Zurück zur Website',t:'Kino',lead:'Hier laufen unsere Zeichentrickfilme. Film wählen, Sprache wählen und los geht’s.',lang:'Sprache',play:'▶ Ansehen',fs:'⛶ Vollbild',next:'Nächste Folge ⟶',eps:'Folgen',ep:'Folge',soon:'Demnächst',note:'Die Videos werden über YouTube abgespielt.',now:'Läuft gerade:'},
- es:{yt:'Abrir en YouTube ↗',back:'Volver a la web',t:'Cine',lead:'Aquí están nuestras películas animadas. Elige una película, el idioma y empieza a verla.',lang:'Idioma',play:'▶ Ver',fs:'⛶ Pantalla completa',next:'Siguiente episodio ⟶',eps:'Episodios',ep:'Episodio',soon:'Próximamente',note:'Los vídeos se reproducen desde YouTube.',now:'Reproduciendo:'},
- fr:{yt:'Ouvrir sur YouTube ↗',back:'Retour au site',t:'Cinéma',lead:'Nos films d’animation sont ici. Choisis un film, une langue, et c’est parti.',lang:'Langue',play:'▶ Regarder',fs:'⛶ Plein écran',next:'Épisode suivant ⟶',eps:'Épisodes',ep:'Épisode',soon:'Bientôt',note:'Les vidéos sont lues depuis YouTube.',now:'En cours :'},
- it:{yt:'Apri su YouTube ↗',back:'Torna al sito',t:'Cinema',lead:'Qui ci sono i nostri film d’animazione. Scegli un film, la lingua e inizia a guardare.',lang:'Lingua',play:'▶ Guarda',fs:'⛶ Schermo intero',next:'Episodio successivo ⟶',eps:'Episodi',ep:'Episodio',soon:'Prossimamente',note:'I video vengono riprodotti da YouTube.',now:'In riproduzione:'},
- nl:{yt:'Openen op YouTube ↗',back:'Terug naar de website',t:'Bioscoop',lead:'Hier draaien onze tekenfilms. Kies een film, kies een taal en kijk.',lang:'Taal',play:'▶ Kijken',fs:'⛶ Volledig scherm',next:'Volgende aflevering ⟶',eps:'Afleveringen',ep:'Aflevering',soon:'Binnenkort',note:'De video’s worden via YouTube afgespeeld.',now:'Nu te zien:'}};
+var UI={tr:{back:'Siteye dön',t:'Sinema',lead:'Çizgi filmlerimiz burada! Bir film seçin, dilinize dokunun; bölümler YouTube’da açılır.',note:'Bölümler YouTube’da açılır. Yeni bölümler geldikçe orada kendiliğinden görünür.'},
+ en:{back:'Back to the website',t:'Cinema',lead:'Our cartoons live here! Pick a film, tap your language and the episodes open on YouTube.',note:'Episodes open on YouTube, where new ones appear as soon as they are out.'},
+ de:{back:'Zurück zur Website',t:'Kino',lead:'Hier laufen unsere Zeichentrickfilme! Film wählen, Sprache antippen – die Folgen öffnen sich auf YouTube.',note:'Die Folgen öffnen sich auf YouTube.'},
+ es:{back:'Volver a la web',t:'Cine',lead:'¡Aquí están nuestros dibujos animados! Elige una película, toca tu idioma y los episodios se abren en YouTube.',note:'Los episodios se abren en YouTube.'},
+ fr:{back:'Retour au site',t:'Cinéma',lead:'Nos dessins animés sont ici ! Choisis un film, touche ta langue, et les épisodes s’ouvrent sur YouTube.',note:'Les épisodes s’ouvrent sur YouTube.'},
+ it:{back:'Torna al sito',t:'Cinema',lead:'Qui ci sono i nostri cartoni! Scegli un film, tocca la tua lingua e gli episodi si aprono su YouTube.',note:'Gli episodi si aprono su YouTube.'},
+ nl:{back:'Terug naar de website',t:'Bioscoop',lead:'Hier draaien onze tekenfilms! Kies een film, tik op je taal en de afleveringen openen op YouTube.',note:'De afleveringen openen op YouTube.'}};
 var qs=new URLSearchParams(location.search),PL=qs.get('lang')||(function(){try{return localStorage.getItem('oez.lang')}catch(e){}})()||(navigator.language||'en').slice(0,2);if(!UI[PL])PL='en';
 var U=UI[PL];document.documentElement.lang=PL;var $=function(i){return document.getElementById(i)};
 function T(o){return o[PL]||o.en||o.tr}
 function e(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 $('lang').innerHTML=['tr','en','de','es','fr','it','nl'].map(function(k){return '<option value="'+k+'"'+(k===PL?' selected':'')+'>'+LN[k]+'</option>'}).join('');
-$('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(x){}var q=new URLSearchParams(location.search);q.set('lang',this.value);location.search=q.toString()};
-$('t').textContent=U.t;$('lead').textContent=U.lead;$('back').textContent='⟵ '+U.back;$('back').href={tr:'/?stay=1',en:'/en/',de:'/de/',es:'/es/',fr:'/fr/',it:'/it/',nl:'/nl/'}[PL];
-$('fs').textContent=U.fs;$('next').textContent=U.next;$('epsT').textContent=U.eps;$('note').textContent=U.note;$('langs').setAttribute('aria-label',U.lang);document.title=U.t+' · Özden Studio';
-function thumb(v){return 'https://i.ytimg.com/vi/'+v+'/hqdefault.jpg'}
-var film=null,vl=null,cur=0;
-// film cards
-$('films').innerHTML=FILMS.map(function(f){var first=f.eps.en||f.eps.tr;var img=f.soon?'':thumb((first&&first[0][0])||'');
- return '<li><button type="button" class="film'+(f.soon?' soon':'')+'" data-id="'+f.id+'" aria-pressed="false"'+(f.soon?' aria-disabled="true"':'')+'>'+
-  (f.soon?'<div style="aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#0a1324;font-size:40px" aria-hidden="true">🎬</div>':'<img src="'+img+'" alt="" loading="lazy">')+
-  '<div class="tx"><small>'+e(T(f.series))+'</small><b>'+e(T(f.title))+'</b>'+(f.soon?'':'<span>'+Object.keys(f.eps).map(function(k){return LN[k]}).join(' · ')+'</span>')+'</div></button></li>'}).join('');
-[].forEach.call(document.querySelectorAll('.film'),function(b){b.onclick=function(){var f=FILMS.filter(function(x){return x.id===b.dataset.id})[0];if(f.soon)return;openFilm(f,true)}});
-function openFilm(f,focus){film=f;[].forEach.call(document.querySelectorAll('.film'),function(b){b.setAttribute('aria-pressed',b.dataset.id===f.id)});
- vl=f.eps[PL]?PL:(f.eps.en?'en':Object.keys(f.eps)[0]);
- $('rt').textContent=T(f.title);$('rd').textContent=T(f.desc);
- $('langs').innerHTML=Object.keys(f.eps).map(function(k){return '<button type="button" data-l="'+k+'" aria-pressed="'+(k===vl)+'">'+LN[k]+'</button>'}).join('');
- [].forEach.call($('langs').children,function(b){b.onclick=function(){vl=b.dataset.l;[].forEach.call($('langs').children,function(x){x.setAttribute('aria-pressed',x===b)});cur=Math.min(cur,f.eps[vl].length-1);list();cover()}});
- cur=0;list();cover();$('room').classList.add('on');
- try{history.replaceState(null,'','?'+new URLSearchParams({lang:PL,film:f.id}).toString())}catch(x){}
- if(focus){$('room').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(function(){$('rt').focus({preventScroll:true})},400)}}
-function list(){var a=film.eps[vl];$('eps').innerHTML=a.map(function(x,i){return '<li><button type="button" class="ep" data-i="'+i+'"'+(i===cur?' aria-current="true"':'')+'><img src="'+thumb(x[0])+'" alt="" loading="lazy"><span><span class="n">'+U.ep+' '+(i+1)+'</span><span>'+e(x[1])+'</span></span></button></li>'}).join('');
- [].forEach.call($('eps').querySelectorAll('.ep'),function(b){b.onclick=function(){cur=+b.dataset.i;play()}});$('next').hidden=cur>=a.length-1;$('yt').href='https://www.youtube.com/watch?v='+a[cur][0];$('yt').textContent=U.yt}
-function cover(){var x=film.eps[vl][cur];$('screen').innerHTML='<div class="ph" style="background-image:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.55)),url('+thumb(x[0])+')"><button type="button" id="pb">'+U.play+'</button><span>'+e(x[1])+'</span></div>';$('pb').onclick=play}
-function play(){var x=film.eps[vl][cur];list();
- $('screen').innerHTML='<iframe src="https://www.youtube.com/embed/'+x[0]+'?autoplay=1&rel=0&playsinline=1&hl='+vl+'&origin='+encodeURIComponent(location.origin)+'" referrerpolicy="strict-origin-when-cross-origin" title="'+e(T(film.title)+' – '+x[1])+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
- $('next').hidden=cur>=film.eps[vl].length-1}
-$('next').onclick=function(){if(cur<film.eps[vl].length-1){cur++;play()}};
-$('fs').onclick=function(){var s=$('screen');if(!s.querySelector('iframe'))play();var r=s.requestFullscreen||s.webkitRequestFullscreen;if(r)r.call(s);else{var f=s.querySelector('iframe');if(f&&f.webkitEnterFullscreen)f.webkitEnterFullscreen()}};
-var want=qs.get('film');var f0=FILMS.filter(function(x){return x.id===want&&!x.soon})[0];if(f0)openFilm(f0,false);
+$('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(x){}location.search='lang='+this.value};
+$('t').textContent=U.t;$('lead').textContent=U.lead;$('note').textContent=U.note;$('back').textContent='⟵ '+U.back;$('back').href={tr:'/?stay=1',en:'/en/',de:'/de/',es:'/es/',fr:'/fr/',it:'/it/',nl:'/nl/'}[PL];document.title=U.t+' · Özden Studio';
+$('films').innerHTML=FILMS.map(function(f){
+ return '<li class="film'+(f.soon?' soon':'')+'">'+(f.soon?'<div class="pic soonpic" aria-hidden="true">🎬</div>':'<img src="https://i.ytimg.com/vi/'+f.img+'/hqdefault.jpg" alt="" loading="lazy">')+
+ '<div class="tx"><small>'+e(T(f.series))+'</small><h2>'+e(T(f.title))+'</h2><p>'+e(T(f.desc))+'</p>'+
+ (f.links.length?'<div class="langs">'+f.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener" aria-label="'+e(T(f.title))+' – '+LN[l[0]]+' (YouTube)">▶ '+LN[l[0]]+'</a>'}).join('')+'</div>':'')+'</div></li>'}).join('');
 })();
 </script>
 </body></html>
