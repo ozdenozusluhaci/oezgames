@@ -248,6 +248,10 @@ export const BOOKS = [
     tr: 'Amazon’da yayımlanan bütün kitaplarımın listesi.', en: 'All my books published on Amazon.',
     links: [{ label: 'Amazon', url: AMAZON_AUTHOR }] },
   // BİLİMSEL YAYINLAR (sec: 'sci') — makaleleriniz buraya eklenecek
+  { sec: 'sci', b: 'en', n: 'The Psychological Architecture of the Workplace', e: '🏛️', c: '#1C2B4B', price: 'paid',
+    links: [{ label: 'Kitap sayfası · Book page', url: '/kitaplik/the-psychological-architecture-of-the-workplace/' }, { label: 'Örnek bölüm · Sample (PDF)', url: '/kitaplik/the-psychological-architecture-of-the-workplace/sample-chapter-1.pdf' }],
+    tr: 'İş yeri psikolojisi serisinin 1. kitabı (İngilizce, 2026, 328 sayfa): güç, aidiyet, performans ve sağlıklı iş yerlerinin arkasındaki insan sistemleri. İşverenler, yöneticiler ve İK liderleri için uygulamalı rehber.',
+    en: 'Book one of the workplace psychology series (2026, 328 pages): power, belonging, performance and the human systems behind healthy workplaces. A practical guide for employers, managers and HR leaders.' },
 ];
 export const SHOWCASE = [
   // Satılık kitaplar: asin varsa vitrin kartında "Satın al" ülke menüsü çıkar.

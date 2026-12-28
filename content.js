@@ -132,7 +132,7 @@ window.SITE = {
     { title: 'The Psychological Architecture of the Workplace', lang: 'en', color: '#1C2B4B', ink: '#F6EFE0',
       tag: { tr: 'İş yeri psikolojisi, 1. kitap', en: 'Workplace psychology, book 1', de: 'Arbeitspsychologie, Band 1', es: 'Psicología del trabajo, libro 1', fr: 'Psychologie du travail, tome 1', it: 'Psicologia del lavoro, volume 1' },
       note: { tr: 'Yayımlandı, 2026', en: 'Published 2026', de: 'Erschienen 2026', es: 'Publicado en 2026', fr: 'Paru en 2026', it: 'Pubblicato nel 2026' },
-      price: '', buyUrl: '', freePdf: '' },
+      price: '', buyUrl: '', freePdf: 'kitaplik/the-psychological-architecture-of-the-workplace/sample-chapter-1.pdf', url: 'kitaplik/the-psychological-architecture-of-the-workplace/' },
     { title: 'The Team Lab', lang: 'en', color: '#2E4A6B', ink: '#F6EFE0',
       tag: { tr: 'İş yeri psikolojisi, 2. kitap', en: 'Workplace psychology, book 2', de: 'Arbeitspsychologie, Band 2', es: 'Psicología del trabajo, libro 2', fr: 'Psychologie du travail, tome 2', it: 'Psicologia del lavoro, volume 2' },
       price: '', buyUrl: '', freePdf: '' },
@@ -224,7 +224,7 @@ window.SITE = {
 
   // ---- Yayınlar (damgalar) ----
   stamps: [
-    { country: 'Workplace', what: 'The Psychological Architecture of the Workplace', year: '2026' },
+    { country: 'Workplace', what: 'The Psychological Architecture of the Workplace', year: '2026', url: 'kitaplik/the-psychological-architecture-of-the-workplace/' },
     { country: 'Elsevier', what: 'Procedia – Social and Behavioral Sciences', year: '2010' },
     { country: 'Türkiye', what: 'Çağdaş Eğitim Dergisi', year: '2009' },
     { country: 'Deutsch', what: 'Die Sozialpsychologie', year: '2006' },

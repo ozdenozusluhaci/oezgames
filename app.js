@@ -189,7 +189,7 @@
         var action = b.buyUrl
           ? '<button type="button" class="btn small press hold" data-url="' + esc(b.buyUrl) + '" aria-label="' + esc(b.title + ': ' + t('holdHint')) + '">' + t('buy') + '</button>'
           : (b.freePdf ? '<a class="btn small ghost press" href="' + esc(b.freePdf) + '" download>' + t('free') + '</a>' : '<span class="muted">' + esc(b.note ? tx(b.note) : t('soon')) + '</span>');
-        return '<article class="book"><div class="cover" style="background:' + esc(b.color) + ';color:' + esc(b.ink) + '"><h3>' + esc(b.title) + '</h3><small>' + esc(tx(b.tag)) + '</small>' + (b.lang ? '<span class="blang">' + esc(langName(b.lang)) + '</span>' : '') + '</div>' +
+        return '<article class="book"><div class="cover" style="background:' + esc(b.color) + ';color:' + esc(b.ink) + '"><h3>' + (b.url ? '<a href="' + esc(b.url) + '" style="color:inherit;text-decoration:none">' + esc(b.title) + '</a>' : esc(b.title)) + '</h3><small>' + esc(tx(b.tag)) + '</small>' + (b.lang ? '<span class="blang">' + esc(langName(b.lang)) + '</span>' : '') + '</div>' +
           '<div class="row"><strong>' + esc(b.price || '') + '</strong>' + action + '</div></article>';
       }).join('');
       books.querySelectorAll('.hold').forEach(bindHold);
@@ -249,7 +249,8 @@
     if (stamps) {
       var rot = [-12, 6, -4, 9, -16, 3];
       stamps.innerHTML = (S.stamps || []).map(function (s, i) {
-        return '<div class="stamp" style="--r:' + rot[i % rot.length] + 'deg"><strong>' + esc(tx(s.country)) + '</strong><span>' + esc(tx(s.what)) + '</span><span>' + esc(s.year) + '</span></div>';
+        var inner = '<strong>' + esc(tx(s.country)) + '</strong><span>' + esc(tx(s.what)) + '</span><span>' + esc(s.year) + '</span>';
+        return s.url ? '<a class="stamp" href="' + esc(s.url) + '" style="--r:' + rot[i % rot.length] + 'deg;color:inherit;text-decoration:none">' + inner + '</a>' : '<div class="stamp" style="--r:' + rot[i % rot.length] + 'deg">' + inner + '</div>';
       }).join('') + '<div class="stamp next">' + t('nextStamp') + '</div>';
       observeStamps();
     }
