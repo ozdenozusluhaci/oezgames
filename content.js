@@ -144,10 +144,6 @@ window.SITE = {
       tag: { tr: 'Almanca sosyal psikoloji kitabı', en: 'Social psychology, in German', de: 'Lehrbuch der Sozialpsychologie', es: 'Psicología social, en alemán', fr: 'Psychologie sociale, en allemand', it: 'Psicologia sociale, in tedesco' },
       note: { tr: 'Yeditepe Üniversitesi Yayınları, 2006', en: 'Yeditepe University Press, 2006', de: 'Yeditepe University Press, 2006', es: 'Yeditepe University Press, 2006', fr: 'Yeditepe University Press, 2006', it: 'Yeditepe University Press, 2006' },
       price: '', buyUrl: '', freePdf: '' },
-    { title: 'Engelli Kişilerle İletişim Rehberi', lang: 'tr', color: '#4F6B4A', ink: '#F6EFE0',
-      tag: { tr: 'Engelli kişilerle iletişim rehberi', en: 'Guide to communicating with persons with disabilities', de: 'Leitfaden zur Kommunikation mit Menschen mit Behinderung', es: 'Guía para comunicarse con personas con discapacidad', fr: 'Guide de communication avec les personnes handicapées', it: 'Guida alla comunicazione con le persone con disabilità' },
-      note: { tr: 'Yeditepe Üniversitesi Yayınları, 2005', en: 'Yeditepe University Press, 2005', de: 'Yeditepe University Press, 2005', es: 'Yeditepe University Press, 2005', fr: 'Yeditepe University Press, 2005', it: 'Yeditepe University Press, 2005' },
-      price: '', buyUrl: '', freePdf: '' },
     { title: 'Little Learners', lang: 'en', color: '#F2C46D', ink: '#121D36',
       tag: { tr: 'Çocuk etkinlik kitapları', en: 'Kids activity books', de: 'Aktivitätsbücher für Kinder', es: 'Libros de actividades para niños', fr: 'Cahiers d’activités pour enfants', it: 'Libri di attività per bambini' },
       price: '', buyUrl: '', freePdf: '' }

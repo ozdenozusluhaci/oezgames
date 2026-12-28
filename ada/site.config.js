@@ -174,15 +174,6 @@ export const AUDIOBOOKS = [
     listen: '/kitaplik/luma-resifinin-sirri-sesli-kitap/', same: true,
     tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap. Türkçe sesli kitap: 19 bölüm, yaklaşık 5 saat, çizgi filmin deniz müziği eşliğinde. Birinci bölüm herkese açık.',
     en: 'Tideglow Book One in Turkish. An audiobook for children: 19 chapters, about 5 hours, with the cartoon’s sea music. The first chapter is open to everyone.' },
-  { n: 'Engelli Kişilerle İletişim Rehberi', b: 'tr', e: '🤝', c: '#4a8fd6', listen: '', pdf: '', src: 'GETEM',
-    tr: 'Engelli kişilerle doğru iletişim için rehberim. Sesli ve PDF olarak GETEM’de.', en: 'My guide to communicating well with disabled people (in Turkish). Audio and PDF at GETEM.' }
-];
-// ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
-export const FREE_READS = [
-  { n: 'THINK', b: 'en', e: '💭', c: '#0d1a33', cover: 'covers/think.jpg',
-    read: '/kitaplik/think/',
-    tr: 'Uyanık Yaşam Üçlemesi’nin ikinci kitabı (İngilizce): zihninin emin olduğu şeyleri sorgulamak. 20 bölüm, Think Lab çalışmaları ve pratikler. Online okunur, PDF olarak indirilebilir.',
-    en: 'Book Two of The Awake Life Trilogy: questioning what your mind is certain about. 20 chapters with Think Labs and practices. Read online, or download the PDF.' },
   { n: 'There’s No Need to Be Stupid', b: 'en', e: '🧩', c: '#b0392b', cover: 'covers/there-is-no-need-to-be-stupid.jpg',
     read: '/kitaplik/there-is-no-need-to-be-stupid/',
     tr: 'Aptallığın Lüzumu Yok’un İngilizce çevirisi: istemek, seçmek ve kendi hayatını tasarlamak üzerine 22 kısa, esprili bölüm. Online okunur; PDF ve EPUB olarak da indirilebilir.',
