@@ -179,6 +179,10 @@ export const AUDIOBOOKS = [
 ];
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
 export const FREE_READS = [
+  { n: 'There’s No Need to Be Stupid', b: 'en', e: '🧩', c: '#b0392b', cover: 'covers/there-is-no-need-to-be-stupid.jpg',
+    read: '/kitaplik/there-is-no-need-to-be-stupid/',
+    tr: 'Aptallığın Lüzumu Yok’un İngilizce çevirisi: istemek, seçmek ve kendi hayatını tasarlamak üzerine 22 kısa, esprili bölüm. Online okunur; PDF ve EPUB olarak da indirilebilir.',
+    en: 'A short, witty book in 22 chapters about wanting, choosing and designing your own life. The English edition of Aptallığın Lüzumu Yok. Read online, or download the PDF and EPUB.' },
   { n: 'The Vanishing Painter', b: 'en', e: '🎨', c: '#8b3a2e', cover: 'covers/the-vanishing-painter.jpg',
     read: '/kitaplik/the-vanishing-painter/',
     tr: 'Curio & Lamu: The Art of Wonder, Birinci Kitap (İngilizce). Kedi Curio ile köpek Lamu, İtalya’da iz bırakmadan kaybolan bir ressamı arıyor. 14 bölüm, resimli; EPUB ve PDF olarak da indirilebilir.',
