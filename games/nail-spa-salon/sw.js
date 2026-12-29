@@ -1,5 +1,5 @@
 // sw.js — offline cache for the web / PWA build (not used inside the native app).
-const CACHE = "glory-salon-v1.0.4";
+const CACHE = "glory-salon-v1.0.5";
 const ASSETS = [
   "./fonts/Nunito-var.woff",
   "./icons/icon-128.png",

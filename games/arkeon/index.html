@@ -503,7 +503,7 @@ body.ap #topbar .brand{opacity:0}
 
   <section id="s-splash" class="screen active"><div class="sp-logo">ARKEON</div><div class="sp-tap" data-i="splash"></div><div class="sp-hp" data-i="splashHp"></div></section>
   <section id="s-trailer" class="screen"><canvas id="trCv" aria-hidden="true"></canvas><p id="trCap"></p>
-    <div id="trTitle"><h1 class="logo">ARKEON</h1><p class="subt" data-i="tag"></p><p class="desc" data-i="desc"></p></div><ul id="trHow"></ul><div class="trskip" data-i="skip"></div></section>
+    <div id="trTitle"><p class="logo" role="presentation">ARKEON</p><p class="subt" data-i="tag"></p><p class="desc" data-i="desc"></p></div><ul id="trHow"></ul><div class="trskip" data-i="skip"></div></section>
   <section id="s-book" class="screen"><div class="book"><div id="bookText"></div></div><button class="btn" id="bookGo" data-i="startJourney"></button></section>
   <section id="s-title" class="screen">
     <div>
@@ -522,8 +522,8 @@ body.ap #topbar .brand{opacity:0}
   <section id="s-about" class="screen">
     <h2 data-i="abTitle"></h2>
     <p data-i="abPub"></p>
-    <p><a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a></p>
-    <p><a href="privacy.html" target="_blank" rel="noopener" data-i="abPriv"></a> · <a href="terms.html" target="_blank" rel="noopener" data-i="abTerms"></a></p>
+    <p class="legal"><a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a></p>
+    <p class="legal"><a href="privacy.html" target="_blank" rel="noopener" data-i="abPriv"></a> · <a href="terms.html" target="_blank" rel="noopener" data-i="abTerms"></a></p>
     <p data-i="abNote"></p>
     <p data-i="abLic"></p>
     <ul><li>Three.js — MIT License</li><li>Cinzel, Cormorant Garamond, Noto Sans Cuneiform — SIL Open Font License 1.1</li></ul>
@@ -4711,5 +4711,6 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addE
 
 })();
 </script>
+<style>footer a,.legal a,.links a{display:inline-block;min-height:24px;padding:2px 0}</style>
 </body>
 </html>
