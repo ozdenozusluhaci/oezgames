@@ -15,6 +15,16 @@
   function put(i, t) { ls(KEY, { i: i, t: t }); }
   var done = ls(KEY + '.done') || {};
   function title(i) { return A[i].getAttribute('aria-label'); }
+  // Kilitli bölüme gelinince Öz Club kayıt penceresini aç; üye olunca bölümleri aç ve kaldığı yerden devam et
+  function gate(j) {
+    say(T.club);
+    if (!window.OEZClub) return;
+    window.OEZClub.require('audio:' + location.pathname, function () {
+      Array.prototype.forEach.call(document.querySelectorAll('main section[hidden]'), function (s) { s.hidden = false; });
+      var lk = document.querySelector('.oezc-lock'); if (lk) lk.remove();
+      if (j >= 0 && A[j]) start(j, 0);
+    });
+  }
   function open(i) { return A[i] && !A[i].closest('section').hidden; }
   function say(t) { if (msg) msg.textContent = t; }
   function fmt(s) { s = Math.max(0, Math.floor(s || 0)); var h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ':' + (m < 10 ? '0' : '') : '') + m + ':' + (x < 10 ? '0' : '') + x; }
@@ -64,7 +74,7 @@
   $('abBack').onclick = function () { var a = A[cur]; if (a) a.currentTime = Math.max(0, a.currentTime - 15); };
   $('abFwd').onclick = function () { var a = A[cur]; if (a) a.currentTime = Math.min((a.duration || 1e9) - 1, a.currentTime + 30); };
   $('abPrev').onclick = function () { var a = A[cur]; if (a && a.currentTime > 5) { a.currentTime = 0; return; } var j = nearestOpen(cur, -1); if (j >= 0) start(j, 0); };
-  $('abNext').onclick = function () { var j = nearestOpen(cur, 1); if (j >= 0) start(j, 0); else say(T.club); };
+  $('abNext').onclick = function () { var j = nearestOpen(cur, 1); if (j >= 0) start(j, 0); else gate(cur + 1 < A.length ? cur + 1 : -1); };
   $('abSleep').onchange = function () { var v = this.value; sleepEnd = v === 'e'; sleepAt = (v === '0' || v === 'e') ? 0 : Date.now() + v * 60000; };
   if ('mediaSession' in navigator) {
     var ms = navigator.mediaSession, h = function (n, f) { try { ms.setActionHandler(n, f); } catch (e) {} };
@@ -86,7 +96,7 @@
     a.addEventListener('ended', function () {
       mark(i);
       if (sleepEnd) { sleepEnd = false; $('abSleep').value = '0'; put(Math.min(i + 1, A.length - 1), 0); say(T.slept); upd(); return; }
-      if (i + 1 < A.length) { put(i + 1, 0); if (open(i + 1)) start(i + 1, 0); else say(T.club); } else { put(0, 0); say(T.end); }
+      if (i + 1 < A.length) { put(i + 1, 0); if (open(i + 1)) start(i + 1, 0); else gate(i + 1); } else { put(0, 0); say(T.end); }
     });
   });
   document.querySelectorAll('[data-r]').forEach(function (b) {
