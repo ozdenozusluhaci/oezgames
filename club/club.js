@@ -19,7 +19,7 @@
       bad: 'Lütfen geçerli bir e-posta adresi yazın.', ok: 'Hoş geldiniz! Kulüp üyesisiniz.',
       bookLock: 'Devamı kulüp üyelerine açık', bookLead: 'Kitabın tamamını ücretsiz okumak için Öz Club’a katılın. Yalnızca e-posta adresiniz yeterli.',
       bookBtn: 'Kulübe katıl, okumaya devam et', gameLead: 'İlk oyununuzu oynadınız. Diğer oyunlar Öz Club üyelerine ücretsiz açık.',
-      close: 'Kapat' },
+      gameLock: "Oyunun devamı Öz Club üyelerine açık. Üyelik ücretsiz; yalnızca e-posta adresiniz yeterli.", kidsLead: "Oyunun devamı Öz Club üyelerine açık. Üyelik ücretsiz; ebeveynin e-posta adresi yeterli.", parT: "Bu kısım ebeveynler için", parP: "Lütfen bir yetişkin devam etsin. Bu toplamanın sonucunu yazın:", parBad: "Yanıt doğru değil, lütfen tekrar deneyin.", parOk: "Devam", backGames: "Oyun salonuna dön", parAns: "Yanıt", close: 'Kapat' },
     en: { club: 'Öz Club', about: 'Öz Club is Özden Studio’s free community of readers and players.', perks: 'All free books in full|Colouring and activity pages|Every game|Hear about new work first (if you wish)', member: 'You are an Öz Club member', active: 'Membership is active on this device:', joinBtn: 'Join the club', clubX: 'Öz Club', title: 'Join the Öz Club',
       lead: 'Free books, colouring pages and all games are open to club members. Membership is free; your email address is all we need.',
       email: 'Your email address', news: 'I would like to hear about new books, games and events by email. (Optional)',
@@ -28,7 +28,7 @@
       bad: 'Please enter a valid email address.', ok: 'Welcome! You are now a club member.',
       bookLock: 'The rest is for club members', bookLead: 'Join the Öz Club to read the whole book for free. Your email address is all we need.',
       bookBtn: 'Join the club and keep reading', gameLead: 'You have played your first game. The other games are free for Öz Club members.',
-      close: 'Close' },
+      gameLock: "The rest of this game is for Öz Club members. Membership is free; your email address is all we need.", kidsLead: "The rest of this game is for Öz Club members. Membership is free; a parent’s email address is all we need.", parT: "This part is for parents", parP: "Please ask a grown-up to continue. Type the answer to this sum:", parBad: "That is not right, please try again.", parOk: "Continue", backGames: "Back to the games", parAns: "Answer", close: 'Close' },
     de: { club: 'Öz Club', about: 'Der Öz Club ist die kostenlose Gemeinschaft von Özden Studio für Lesende und Spielende.', perks: 'Alle kostenlosen Bücher vollständig|Mal- und Aktivitätsseiten|Alle Spiele|Als Erste von neuen Arbeiten erfahren (wenn Sie möchten)', member: 'Sie sind Mitglied im Öz Club', active: 'Mitgliedschaft auf diesem Gerät aktiv:', joinBtn: 'Dem Club beitreten', clubX: 'Öz Club', title: 'Treten Sie dem Öz Club bei',
       lead: 'Kostenlose Bücher, Malvorlagen und alle Spiele stehen Clubmitgliedern offen. Die Mitgliedschaft ist kostenlos; Ihre E-Mail-Adresse genügt.',
       email: 'Ihre E-Mail-Adresse', news: 'Ich möchte per E-Mail über neue Bücher, Spiele und Veranstaltungen informiert werden. (Freiwillig)',
@@ -37,7 +37,7 @@
       bad: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.', ok: 'Willkommen! Sie sind jetzt Clubmitglied.',
       bookLock: 'Der Rest ist für Clubmitglieder', bookLead: 'Treten Sie dem Öz Club bei, um das ganze Buch kostenlos zu lesen. Ihre E-Mail-Adresse genügt.',
       bookBtn: 'Beitreten und weiterlesen', gameLead: 'Sie haben Ihr erstes Spiel gespielt. Die weiteren Spiele sind für Mitglieder des Öz Club kostenlos.',
-      close: 'Schließen' },
+      gameLock: "Der Rest dieses Spiels ist für Mitglieder des Öz Club. Die Mitgliedschaft ist kostenlos; Ihre E-Mail-Adresse genügt.", kidsLead: "Der Rest dieses Spiels ist für Mitglieder des Öz Club. Die Mitgliedschaft ist kostenlos; die E-Mail-Adresse eines Elternteils genügt.", parT: "Dieser Teil ist für Eltern", parP: "Bitte lass eine erwachsene Person weitermachen. Geben Sie das Ergebnis ein:", parBad: "Das stimmt nicht, bitte noch einmal.", parOk: "Weiter", backGames: "Zurück zu den Spielen", parAns: "Antwort", close: 'Schließen' },
     es: { club: 'Öz Club', about: 'El Öz Club es la comunidad gratuita de lectores y jugadores de Özden Studio.', perks: 'Todos los libros gratuitos completos|Páginas para colorear y de actividades|Todos los juegos|Entérese primero de las novedades (si lo desea)', member: 'Es miembro del Öz Club', active: 'Membresía activa en este dispositivo:', joinBtn: 'Unirme al club', clubX: 'Öz Club', title: 'Únase al Öz Club',
       lead: 'Los libros gratuitos, las páginas para colorear y todos los juegos están abiertos a los miembros. La membresía es gratuita; solo necesitamos su correo.',
       email: 'Su correo electrónico', news: 'Quiero recibir por correo noticias de nuevos libros, juegos y eventos. (Opcional)',
@@ -46,7 +46,7 @@
       bad: 'Escriba un correo electrónico válido.', ok: '¡Bienvenido! Ya es miembro del club.',
       bookLock: 'El resto es para miembros del club', bookLead: 'Únase al Öz Club para leer el libro completo gratis. Solo necesitamos su correo.',
       bookBtn: 'Unirme y seguir leyendo', gameLead: 'Ya ha jugado su primer juego. Los demás juegos son gratuitos para los miembros del Öz Club.',
-      close: 'Cerrar' },
+      gameLock: "El resto de este juego es para miembros de Öz Club. La membresía es gratis; solo necesitamos tu correo.", kidsLead: "El resto de este juego es para miembros de Öz Club. La membresía es gratis; basta el correo de un adulto.", parT: "Esta parte es para madres y padres", parP: "Pide a una persona adulta que continúe. Escribe el resultado de esta suma:", parBad: "No es correcto, inténtalo de nuevo.", parOk: "Continuar", backGames: "Volver a los juegos", parAns: "Respuesta", close: 'Cerrar' },
     fr: { club: 'Öz Club', about: 'L’Öz Club est la communauté gratuite de lecteurs et de joueurs d’Özden Studio.', perks: 'Tous les livres gratuits en entier|Coloriages et activités|Tous les jeux|Être informé(e) en premier (si vous le souhaitez)', member: 'Vous êtes membre de l’Öz Club', active: 'Adhésion active sur cet appareil :', joinBtn: 'Rejoindre le club', clubX: 'Öz Club', title: 'Rejoignez l’Öz Club',
       lead: 'Les livres gratuits, les coloriages et tous les jeux sont ouverts aux membres. L’adhésion est gratuite ; votre adresse e-mail suffit.',
       email: 'Votre adresse e-mail', news: 'Je souhaite être informé(e) par e-mail des nouveaux livres, jeux et événements. (Facultatif)',
@@ -55,7 +55,7 @@
       bad: 'Veuillez saisir une adresse e-mail valide.', ok: 'Bienvenue ! Vous êtes membre du club.',
       bookLock: 'La suite est réservée aux membres', bookLead: 'Rejoignez l’Öz Club pour lire tout le livre gratuitement. Votre adresse e-mail suffit.',
       bookBtn: 'Rejoindre et continuer la lecture', gameLead: 'Vous avez joué à votre premier jeu. Les autres jeux sont gratuits pour les membres de l’Öz Club.',
-      close: 'Fermer' },
+      gameLock: "La suite de ce jeu est réservée aux membres de l’Öz Club. L’adhésion est gratuite ; votre e-mail suffit.", kidsLead: "La suite de ce jeu est réservée aux membres de l’Öz Club. L’adhésion est gratuite ; l’e-mail d’un parent suffit.", parT: "Cette partie est pour les parents", parP: "Demande à un adulte de continuer. Écrivez le résultat de cette addition :", parBad: "Ce n’est pas juste, réessayez.", parOk: "Continuer", backGames: "Retour aux jeux", parAns: "Réponse", close: 'Fermer' },
     it: { club: 'Öz Club', about: 'L’Öz Club è la comunità gratuita di lettori e giocatori di Özden Studio.', perks: 'Tutti i libri gratuiti completi|Disegni da colorare e attività|Tutti i giochi|Notizie in anteprima sui nuovi lavori (se vuoi)', member: 'Sei membro dell’Öz Club', active: 'Iscrizione attiva su questo dispositivo:', joinBtn: 'Iscriviti al club', clubX: 'Öz Club', title: 'Unisciti all’Öz Club',
       lead: 'Libri gratuiti, disegni da colorare e tutti i giochi sono aperti ai membri. L’iscrizione è gratuita; basta il tuo indirizzo e-mail.',
       email: 'Il tuo indirizzo e-mail', news: 'Desidero ricevere per e-mail notizie su nuovi libri, giochi ed eventi. (Facoltativo)',
@@ -64,7 +64,7 @@
       bad: 'Inserisci un indirizzo e-mail valido.', ok: 'Benvenuto! Ora sei membro del club.',
       bookLock: 'Il resto è per i membri del club', bookLead: 'Unisciti all’Öz Club per leggere tutto il libro gratis. Basta il tuo indirizzo e-mail.',
       bookBtn: 'Iscriviti e continua a leggere', gameLead: 'Hai giocato il tuo primo gioco. Gli altri giochi sono gratuiti per i membri dell’Öz Club.',
-      close: 'Chiudi' },
+      gameLock: "Il resto di questo gioco è per i membri di Öz Club. L’iscrizione è gratuita; basta il tuo indirizzo e-mail.", kidsLead: "Il resto di questo gioco è per i membri di Öz Club. L’iscrizione è gratuita; basta l’e-mail di un genitore.", parT: "Questa parte è per i genitori", parP: "Chiedi a un adulto di continuare. Scrivi il risultato di questa somma:", parBad: "Non è corretto, riprova.", parOk: "Continua", backGames: "Torna ai giochi", parAns: "Risposta", close: 'Chiudi' },
     nl: { club: 'Öz Club', about: 'De Öz Club is de gratis gemeenschap van lezers en spelers van Özden Studio.', perks: 'Alle gratis boeken volledig|Kleur- en activiteitenpagina’s|Alle spellen|Als eerste horen over nieuw werk (als je wilt)', member: 'Je bent lid van de Öz Club', active: 'Lidmaatschap actief op dit apparaat:', joinBtn: 'Word lid', clubX: 'Öz Club', title: 'Word lid van de Öz Club',
       lead: 'Gratis boeken, kleurplaten en alle spellen zijn open voor clubleden. Lidmaatschap is gratis; alleen je e-mailadres is nodig.',
       email: 'Je e-mailadres', news: 'Ik wil per e-mail horen over nieuwe boeken, spellen en evenementen. (Optioneel)',
@@ -73,7 +73,7 @@
       bad: 'Vul een geldig e-mailadres in.', ok: 'Welkom! Je bent nu clublid.',
       bookLock: 'De rest is voor clubleden', bookLead: 'Word lid van de Öz Club om het hele boek gratis te lezen. Alleen je e-mailadres is nodig.',
       bookBtn: 'Word lid en lees verder', gameLead: 'Je hebt je eerste spel gespeeld. De andere spellen zijn gratis voor leden van de Öz Club.',
-      close: 'Sluiten' }
+      gameLock: "De rest van dit spel is voor leden van Öz Club. Lid worden is gratis; je e-mailadres is genoeg.", kidsLead: "De rest van dit spel is voor leden van Öz Club. Lid worden is gratis; het e-mailadres van een ouder is genoeg.", parT: "Dit deel is voor ouders", parP: "Vraag een volwassene om verder te gaan. Typ de uitkomst van deze som:", parBad: "Dat klopt niet, probeer het opnieuw.", parOk: "Verder", backGames: "Terug naar de spellen", parAns: "Antwoord", close: 'Sluiten' }
   };
 
   function ls(k, v) {
@@ -125,7 +125,7 @@
       '.oezc p{margin:.3rem 0 .8rem}.oezc label{display:block;font-weight:600;margin:.6rem 0 .3rem}' +
       '.oezc input[type=email]{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:.7rem .8rem;border:2px solid #14233B;border-radius:10px;background:#fff;color:#14233B}' +
       '.oezc .ck{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;margin:.8rem 0;font-size:.95rem}.oezc .ck input{width:1.3rem;height:1.3rem;margin-top:.15rem;flex:none;accent-color:#14233B}' +
-      '.oezc .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}.oezc button,.oezc a.bt{font:inherit;font-weight:600;border-radius:999px;padding:.7rem 1.2rem;cursor:pointer;text-decoration:none;text-align:center}' +
+      '.oezc .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}.oezc-back .oezc a.bt{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1.2rem!important;box-sizing:border-box;line-height:1.2}.oezc button,.oezc a.bt{font:inherit;font-weight:600;border-radius:999px;padding:.7rem 1.2rem;cursor:pointer;text-decoration:none;text-align:center}' +
       '.oezc .pri{flex:1 1 12rem;background:#14233B;color:#FBF7EE;border:2px solid #14233B}.oezc .sec{background:transparent;color:#14233B;border:2px solid #14233B}' +
       '.oezc .small{font-size:.85rem;color:#3c4a60;margin:.9rem 0 0}.oezc .small a{color:#14233B}.oezc .err{color:#A3261B;font-weight:600;min-height:1.2em;margin:.35rem 0 0}' +
       '.oezc h2:focus{outline:none}.oezc input[type=checkbox]{background:#fff;width:24px;height:24px;min-width:24px}' +
@@ -177,7 +177,7 @@
       '<p class="err" id="' + id + 'x" role="alert"></p>' +
       '<label class="ck"><input type="checkbox" name="news"><span>' + t.news + '</span></label>' +
       '<div class="row"><button type="submit" class="pri">' + t.join + '</button>' +
-      (opts.blocking ? '<a class="bt sec" href="' + (opts.backHref || '/') + '">' + t.back + '</a>' : '<button type="button" class="sec" data-x>' + (opts.closeLabel || t.later) + '</button>') +
+      (opts.blocking ? '<a class="bt sec" href="' + (opts.backHref || '/') + '">' + (opts.backLabel || t.back) + '</a>' : '<button type="button" class="sec" data-x>' + (opts.closeLabel || t.later) + '</button>') +
       '</div></form>' +
       '<p class="small">' + t.priv + ' <a href="/gizlilik/' + (L === 'tr' ? '#kulup' : '#club') + '" target="_blank" rel="noopener">' + t.privLink + '</a></p></div>';
     document.body.appendChild(back);
@@ -294,18 +294,58 @@
     });
   }
 
-  // Yetişkin oyunları: ilk oyun serbest, ikinci farklı oyundan itibaren üyelik
-  function game(slug) {
+  // Oyunlar: ilk 10 dakika serbest; sonra devamı Öz Club üyelerine.
+  // Çocuk oyunlarında (data-kids) kayıt penceresinden önce ebeveyn sorusu gelir.
+  var FREE_MS = 10 * 60 * 1000;
+  function game(slug, kids) {
     if (isMember()) return;
-    var played = [];
-    try { played = JSON.parse(ls(PLAYED) || '[]'); } catch (e) {}
-    if (played.indexOf(slug) >= 0 || played.length === 0) {
-      if (played.indexOf(slug) < 0) { played.push(slug); ls(PLAYED, JSON.stringify(played)); }
-      return;
+    var KP = 'oez.play.' + slug, used = +(ls(KP) || 0), last = Date.now(), timer = null, shown = false;
+    var backHref = { tr: '/?stay=1', en: '/en/', de: '/de/', es: '/es/', fr: '/fr/', it: '/it/', nl: '/nl/' }[L] + '#oyunlar';
+    function lock() {
+      if (shown || isMember()) return; shown = true; if (timer) clearInterval(timer);
+      var join = function () { show({ blocking: true, backLabel: t.backGames, lead: kids ? t.kidsLead : t.gameLock, source: 'game:' + slug, backHref: backHref, onJoin: function () {} }); };
+      if (kids) parentGate(join, backHref); else join();
     }
-    var backHref = { tr: '/', en: '/en/', de: '/de/', es: '/es/', fr: '/fr/', it: '/it/', nl: '/nl/' }[L] + '#oyunlar';
-    var go = function () { show({ blocking: true, lead: t.gameLead, source: 'game:' + slug, backHref: backHref, onJoin: function () {} }); };
-    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
+    function tick() {
+      var now = Date.now();
+      if (!document.hidden) { used += Math.min(now - last, 15000); ls(KP, String(used)); }
+      last = now;
+      if (used >= FREE_MS) lock();
+    }
+    var startIt = function () {
+      if (used >= FREE_MS) { lock(); return; }
+      timer = setInterval(tick, 5000);
+      document.addEventListener('visibilitychange', function () { last = Date.now(); });
+    };
+    if (document.body) startIt(); else document.addEventListener('DOMContentLoaded', startIt);
+  }
+
+  // Ebeveyn sorusu: basit bir toplama; doğruysa kulüp penceresi açılır
+  function parentGate(then, backHref) {
+    if (open) return;
+    css();
+    var a = 11 + Math.floor(Math.random() * 20), b = 7 + Math.floor(Math.random() * 12), id = 'oezp' + Math.random().toString(36).slice(2, 7);
+    var back = document.createElement('div'); back.className = 'oezc-back';
+    back.innerHTML = '<div class="oezc" role="dialog" aria-modal="true" aria-labelledby="' + id + 't" aria-describedby="' + id + 'd">' + CORNER('tl') + CORNER('br') + FLOWER +
+      '<h2 id="' + id + 't" tabindex="-1">' + t.parT + '</h2><p id="' + id + 'd">' + t.parP + '</p>' +
+      '<form novalidate><label for="' + id + 'a"><span style="font-size:1.4em;font-weight:800">' + a + ' + ' + b + ' = ?</span></label>' +
+      '<input id="' + id + 'a" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-label="' + a + ' + ' + b + ', ' + t.parAns + '" aria-describedby="' + id + 'x">' +
+      '<p class="err" id="' + id + 'x" role="alert"></p>' +
+      '<div class="row"><button type="submit" class="pri">' + t.parOk + '</button><a class="bt sec" href="' + backHref + '">' + t.backGames + '</a></div></form></div>';
+    document.body.appendChild(back); open = back;
+    var hideRest = [];
+    Array.prototype.forEach.call(document.body.children, function (el) { if (el !== back && !el.hasAttribute('aria-hidden')) { el.setAttribute('aria-hidden', 'true'); hideRest.push(el); } });
+    var dlg = back.firstChild, f = back.querySelector('form'), inp = f.querySelector('input'), err = back.querySelector('.err');
+    back.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') { var q = dlg.querySelectorAll('input,button,a[href]'), first = q[0], lastEl = q[q.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); } else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); } }
+    });
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (parseInt(inp.value, 10) === a + b) { hideRest.forEach(function (el) { el.removeAttribute('aria-hidden'); }); back.remove(); open = null; then(); }
+      else { err.textContent = t.parBad; inp.value = ''; inp.focus(); }
+    });
+    setTimeout(function () { dlg.querySelector('h2').focus(); }, 30);
   }
 
   // Atölye vb. için satır içi kulüp kartı
@@ -333,7 +373,7 @@
     sync(state());
     if (!me) return;
     var b = me.getAttribute('data-book'); if (b) book(parseInt(b, 10) || 2);
-    var g = me.getAttribute('data-game'); if (g) game(g);
+    var g = me.getAttribute('data-game'); if (g) game(g, me.hasAttribute('data-kids'));
     var c = me.getAttribute('data-card'); if (c && document.getElementById(c)) card(document.getElementById(c));
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
