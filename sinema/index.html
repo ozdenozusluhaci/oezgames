@@ -3,7 +3,7 @@
 <title>Sinema · Cinema | Özden Studio</title>
 <meta name="description" content="Özden Öz Uslu'nun çizgi filmleri: Luma Resifi'nin Sırrı (Tideglow) ve Kaybolan Ressam. Türkçe, İngilizce ve İtalyanca izleyin. Animated films by Özden Öz Uslu.">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0e1a2f">
-<meta property="og:image" content="https://i.ytimg.com/vi/6XSLOyCRcKs/hqdefault.jpg">
+<meta property="og:image" content="https://ozdenozuslu.com/ada/covers/luma-resifinin-sirri.jpg">
 <script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("/sw.js").catch(function(){});</script>
 <style>
 :root{--bg:#0e1a2f;--ink:#f6efe0;--gold:#d9b45a;--card:#16264a;--line:#2b3f6b;--red:#7d1f2b}
@@ -22,7 +22,7 @@ main{max-width:1000px;margin:auto;padding:0 16px 40px}
 .films{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;list-style:none;padding:0;margin:0 0 26px}
 .film{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;padding:0}
 .film[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,180,90,.35)}
-.film img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0a1324}
+.film img{width:100%;aspect-ratio:16/9;object-fit:contain;display:block;background:#0a1324}
 .film .tx{padding:10px 14px 14px}
 .film b{display:block;font-family:Georgia,serif;font-size:20px;line-height:1.2}
 .film small{color:var(--gold);font-weight:700;letter-spacing:.04em}
@@ -69,10 +69,10 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:20px}
 // Each language button opens a YouTube channel search, so new episodes appear without editing this page.
 var TRC='https://www.youtube.com/@ozdenozuslu5606/search?query=',ENC='https://www.youtube.com/@ozdenozusluenglish/search?query=';
 var FILMS=[
- {img:'6XSLOyCRcKs', series:{tr:'Işıldayan Deniz Günlükleri',en:'Tideglow Chronicles'}, title:{tr:'Luma Resifi’nin Sırrı',en:'The Secret of Luma Reef'},
+ {img:'/ada/covers/luma-resifinin-sirri.jpg', series:{tr:'Işıldayan Deniz Günlükleri',en:'Tideglow Chronicles'}, title:{tr:'Luma Resifi’nin Sırrı',en:'The Secret of Luma Reef'},
   desc:{tr:'Kaplumbağa Mira, mavi balık Bloo, ahtapot Otti ve denizatı Sefi, Luma Resifi’nin kaybolan kristalinin peşinde.',en:'Mira the turtle, Bloo the blue fish, Otti the octopus and Sefi the seahorse search for Luma Reef’s missing crystal.',de:'Schildkröte Mira, Blaufisch Bloo, Krake Otti und Seepferdchen Sefi suchen den verschwundenen Kristall des Luma-Riffs.',es:'La tortuga Mira, el pez azul Bloo, el pulpo Otti y el caballito de mar Sefi buscan el cristal perdido del arrecife Luma.',fr:'La tortue Mira, le poisson bleu Bloo, la pieuvre Otti et l’hippocampe Sefi cherchent le cristal disparu du récif de Luma.',it:'La tartaruga Mira, il pesce blu Bloo, il polpo Otti e il cavalluccio Sefi cercano il cristallo scomparso della barriera di Luma.',nl:'Schildpad Mira, blauwe vis Bloo, octopus Otti en zeepaardje Sefi zoeken het verdwenen kristal van het Luma-rif.'},
   links:[['tr',TRC+'Luma%20Resifi'],['en',ENC+'Tideglow']]},
- {img:'-IYHpMnZnk0', series:{tr:'Merakın Sanatı',en:'The Art of Wonder',it:'L’arte della meraviglia'}, title:{tr:'Kaybolan Ressam',en:'The Vanishing Painter',it:'Il pittore scomparso'},
+ {img:'/ada/covers/the-vanishing-painter.jpg', series:{tr:'Merakın Sanatı',en:'The Art of Wonder',it:'L’arte della meraviglia'}, title:{tr:'Kaybolan Ressam',en:'The Vanishing Painter',it:'Il pittore scomparso'},
   desc:{tr:'Kedi Curio ve köpek Lamu, İtalya’da iz bırakmadan kaybolan bir ressamın gizemini çözüyor.',en:'Curio the cat and Lamu the dog unravel the mystery of a painter who vanished without a trace in Italy.',de:'Katze Curio und Hund Lamu lösen das Rätsel eines Malers, der in Italien spurlos verschwand.',es:'El gato Curio y el perro Lamu resuelven el misterio de un pintor desaparecido en Italia.',fr:'Le chat Curio et le chien Lamu percent le mystère d’un peintre disparu en Italie.',it:'Il gatto Curio e il cane Lamu risolvono il mistero di un pittore scomparso nel nulla in Italia.',nl:'Kat Curio en hond Lamu ontrafelen het mysterie van een schilder die in Italië spoorloos verdween.'},
   links:[['tr',TRC+'Kaybolan%20Ressam'],['en',ENC+'Vanishing%20Painter'],['it',ENC+'pittore%20scomparso']]},
  {soon:true, series:{tr:'Yakında',en:'Coming soon',de:'Demnächst',es:'Próximamente',fr:'Bientôt',it:'Prossimamente',nl:'Binnenkort'}, title:{tr:'Devekuşu Ollie ve Ayı Benny',en:'Ostrich Ollie & Bear Benny'}, desc:{tr:'Ormandan kaçan iki dostun macerası yakında sinemada.',en:'Two friends on the run from the forest, coming soon.'}, links:[]}
@@ -93,7 +93,7 @@ $('lang').innerHTML=['tr','en','de','es','fr','it','nl'].map(function(k){return 
 $('lang').onchange=function(){try{localStorage.setItem('oez.lang',this.value)}catch(x){}location.search='lang='+this.value};
 $('t').textContent=U.t;$('lead').textContent=U.lead;$('note').textContent=U.note;$('back').textContent='⟵ '+U.back;$('back').href={tr:'/?stay=1',en:'/en/',de:'/de/',es:'/es/',fr:'/fr/',it:'/it/',nl:'/nl/'}[PL];document.title=U.t+' · Özden Studio';
 $('films').innerHTML=FILMS.map(function(f){
- return '<li class="film'+(f.soon?' soon':'')+'">'+(f.soon?'<div class="pic soonpic" aria-hidden="true">🎬</div>':'<img src="https://i.ytimg.com/vi/'+f.img+'/hqdefault.jpg" alt="" loading="lazy">')+
+ return '<li class="film'+(f.soon?' soon':'')+'">'+(f.soon?'<div class="pic soonpic" aria-hidden="true">🎬</div>':'<img src="'+f.img+'" alt="" decoding="async">')+
  '<div class="tx"><small>'+e(T(f.series))+'</small><h2>'+e(T(f.title))+'</h2><p>'+e(T(f.desc))+'</p>'+
  (f.links.length?'<div class="langs">'+f.links.map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener" aria-label="'+e(T(f.title))+' – '+LN[l[0]]+' (YouTube)">▶ '+LN[l[0]]+'</a>'}).join('')+'</div>':'')+'</div></li>'}).join('');
 })();
