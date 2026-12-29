@@ -145,13 +145,13 @@ window.SITE = {
       note: { tr: 'Yeditepe Üniversitesi Yayınları, 2006', en: 'Yeditepe University Press, 2006', de: 'Yeditepe University Press, 2006', es: 'Yeditepe University Press, 2006', fr: 'Yeditepe University Press, 2006', it: 'Yeditepe University Press, 2006' },
       price: '', buyUrl: '', freePdf: '' },
     { title: 'Little Learners', lang: 'en', color: '#F2C46D', ink: '#121D36',
-      tag: { tr: 'Çocuk etkinlik kitapları', en: 'Kids activity books', de: 'Aktivitätsbücher für Kinder', es: 'Libros de actividades para niños', fr: 'Cahiers d’activités pour enfants', it: 'Libri di attività per bambini' },
+      tag: { tr: 'Aile etkinlik kitapları', en: 'Family activity books', de: 'Aktivitätsbücher für Familien', es: 'Libros de actividades para familias', fr: 'Cahiers d’activités pour les familles', it: 'Libri di attività per famiglie' },
       price: '', buyUrl: '', freePdf: '' }
   ],
 
   // ---- Oyunlar ----
   // Her oyunun dosyalarını games/<klasör>/ içine koy. index.html o klasörde olmalı.
-  // cat: 'kids' (Çocuklar için), 'all' (Herkes için), 'teen' (Gençler ve yetişkinler için)
+  // cat: 'kids' (Aile için), 'all' (Herkes için), 'teen' (Gençler ve yetişkinler için)
   // Dosyası yüklenmemiş bir oyunu (örn. doga-evim) listeye ancak yükledikten sonra ekle.
   games: [
     { folder: 'arkeon', cat: 'teen', name: 'ARKEON: Tarihin İzinde', screen: '#2A2650', art: 'tablet',
