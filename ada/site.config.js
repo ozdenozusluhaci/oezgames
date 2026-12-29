@@ -162,6 +162,9 @@ export const AUDIOBOOKS = [
     listen: '/kitaplik/the-secret-of-luma-reef-audiobook/', same: true,
     tr: 'The Tideglow Chronicles, Birinci Kitap. Luma Resifi’nin Sırrı’nın İngilizce sesli kitabı: 19 bölüm, yaklaşık 4 saat 40 dakika, yumuşak deniz müziği eşliğinde. Birinci bölüm herkese açık.',
     en: 'The Tideglow Chronicles, Book One. An audiobook for children: 19 chapters, about 4 hours 40 minutes, with soft sea music. The first chapter is open to everyone.' },
+  { n: 'There’s No Need to Be Stupid · Audiobook', b: 'en', e: '🎧', c: '#b0392b', cover: 'covers/there-is-no-need-to-be-stupid-audiobook.jpg', listen: '/kitaplik/there-is-no-need-to-be-stupid-audiobook/',
+    tr: 'Aptallığın Lüzumu Yok’un İngilizce sesli kitabı: 22 kısa bölüm, arkada dalga, rüzgâr ve kuş sesli sakin bir sahil fonu.',
+    en: 'The English audiobook: 22 short chapters with a calm seaside soundscape of waves, wind and birds.' },
   { n: 'WAKE', b: 'en', e: '🎧', c: '#0b1330', cover: 'covers/wake-audiobook.jpg',
     listen: '/kitaplik/wake-audiobook/', same: true,
     tr: 'Uyanık Yaşam Üçlemesi, Birinci Kitap: UYAN’ın İngilizce sesli kitabı. 20 bölüm, alıştırmalar ve kapanış düşünceleriyle; yaklaşık 3 saat 40 dakika, sakin bir fon müziği ve kuş sesleri eşliğinde. İlk bölüm herkese açık.',
@@ -174,6 +177,13 @@ export const AUDIOBOOKS = [
     listen: '/kitaplik/luma-resifinin-sirri-sesli-kitap/', same: true,
     tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap. Türkçe sesli kitap: 19 bölüm, yaklaşık 5 saat, çizgi filmin deniz müziği eşliğinde. Birinci bölüm herkese açık.',
     en: 'Tideglow Book One in Turkish. An audiobook for children: 19 chapters, about 5 hours, with the cartoon’s sea music. The first chapter is open to everyone.' },
+];
+// ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
+export const FREE_READS = [
+  { n: 'THINK', b: 'en', e: '💭', c: '#0d1a33', cover: 'covers/think.jpg',
+    read: '/kitaplik/think/',
+    tr: 'Uyanık Yaşam Üçlemesi’nin ikinci kitabı (İngilizce): zihninin emin olduğu şeyleri sorgulamak. 20 bölüm, Think Lab çalışmaları ve pratikler. Online okunur, PDF olarak indirilebilir.',
+    en: 'Book Two of The Awake Life Trilogy: questioning what your mind is certain about. 20 chapters with Think Labs and practices. Read online, or download the PDF.' },
   { n: 'There’s No Need to Be Stupid', b: 'en', e: '🧩', c: '#b0392b', cover: 'covers/there-is-no-need-to-be-stupid.jpg',
     read: '/kitaplik/there-is-no-need-to-be-stupid/',
     tr: 'Aptallığın Lüzumu Yok’un İngilizce çevirisi: istemek, seçmek ve kendi hayatını tasarlamak üzerine 22 kısa, esprili bölüm. Online okunur; PDF ve EPUB olarak da indirilebilir.',
