@@ -155,10 +155,29 @@
     root.lang = lang;
     $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
     $$('[data-i18n-label]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-label'))); });
+    var LNAME = { tr: 'Türkçe', en: 'English', de: 'Deutsch', es: 'Español', fr: 'Français', it: 'Italiano', nl: 'Nederlands' };
     $$('[data-langs]').forEach(function (box) {
+      if (box.closest('.tools') && PAGE_LANG) {
+        box.classList.add('lang-dd');
+        box.removeAttribute('role');
+        box.innerHTML = '<button type="button" class="tap lang-toggle" aria-expanded="false" aria-controls="langPop" aria-label="' + esc(t('langLabel') || 'Dil') + ': ' + LNAME[lang] + '"><span aria-hidden="true">🌐 ' + lang.toUpperCase() + ' ▾</span></button>' +
+          '<ul class="lang-pop" id="langPop" hidden>' + LANGS.map(function (l) {
+            return '<li><a href="' + LANG_URL[l] + (l === 'tr' ? '?stay=1' : '') + '" data-lang-link="' + l + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="page"' : '') + '>' + LNAME[l] + '</a></li>';
+          }).join('') + '</ul>';
+        var tg = box.querySelector('.lang-toggle'), pop = box.querySelector('.lang-pop');
+        var close = function (focus) { pop.hidden = true; tg.setAttribute('aria-expanded', 'false'); if (focus) tg.focus(); };
+        tg.addEventListener('click', function () { var o = pop.hidden; pop.hidden = !o; tg.setAttribute('aria-expanded', String(o)); if (o) { var c = pop.querySelector('[aria-current]') || pop.querySelector('a'); c && c.focus(); } });
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && !pop.hidden) { e.preventDefault(); close(true); }
+          if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !pop.hidden) { e.preventDefault(); var a = [].slice.call(pop.querySelectorAll('a')), i = a.indexOf(document.activeElement); i = (i + (e.key === 'ArrowDown' ? 1 : a.length - 1)) % a.length; a[i].focus(); }
+        });
+        document.addEventListener('click', function (e) { if (!box.contains(e.target)) close(false); });
+        box.addEventListener('focusout', function () { setTimeout(function () { if (!box.contains(document.activeElement)) close(false); }, 0); });
+        return;
+      }
       box.innerHTML = LANGS.map(function (l) {
-        if (PAGE_LANG) return '<a class="tap" href="' + LANG_URL[l] + (l === 'tr' ? '?stay=1' : '') + '" data-lang-link="' + l + '" hreflang="' + l + '" lang="' + l + '"' + (l === lang ? ' aria-current="page"' : '') + '>' + l.toUpperCase() + '</a>';
-        return '<button type="button" class="tap" data-lang="' + l + '" aria-pressed="' + (l === lang) + '" lang="' + l + '">' + l.toUpperCase() + '</button>';
+        if (PAGE_LANG) return '<a class="tap" href="' + LANG_URL[l] + (l === 'tr' ? '?stay=1' : '') + '" data-lang-link="' + l + '" hreflang="' + l + '" lang="' + l + '" aria-label="' + LNAME[l] + '"' + (l === lang ? ' aria-current="page"' : '') + '>' + l.toUpperCase() + '</a>';
+        return '<button type="button" class="tap" data-lang="' + l + '" aria-pressed="' + (l === lang) + '" lang="' + l + '" aria-label="' + LNAME[l] + '">' + l.toUpperCase() + '</button>';
       }).join('');
     });
     $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
