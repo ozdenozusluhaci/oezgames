@@ -177,7 +177,7 @@
       '<p class="err" id="' + id + 'x" role="alert"></p>' +
       '<label class="ck"><input type="checkbox" name="news"><span>' + t.news + '</span></label>' +
       '<div class="row"><button type="submit" class="pri">' + t.join + '</button>' +
-      (opts.blocking ? '<a class="bt sec" href="' + (opts.backHref || '/') + '">' + t.back + '</a>' : '<button type="button" class="sec" data-x>' + t.later + '</button>') +
+      (opts.blocking ? '<a class="bt sec" href="' + (opts.backHref || '/') + '">' + t.back + '</a>' : '<button type="button" class="sec" data-x>' + (opts.closeLabel || t.later) + '</button>') +
       '</div></form>' +
       '<p class="small">' + t.priv + ' <a href="/gizlilik/' + (L === 'tr' ? '#kulup' : '#club') + '" target="_blank" rel="noopener">' + t.privLink + '</a></p></div>';
     document.body.appendChild(back);
@@ -192,6 +192,7 @@
       hideRest.forEach(function (el) { el.removeAttribute('aria-hidden'); });
       document.documentElement.style.overflow = oldOverflow;
       back.remove(); open = null;
+      if (!done && opts.onCancel) { try { opts.onCancel(); } catch (e) {} return; }
       if (!done && prev && prev.focus) try { prev.focus(); } catch (e) {}
     }
     back.addEventListener('keydown', function (e) {
@@ -269,7 +270,15 @@
       var asked = false, io = new IntersectionObserver(function (en) {
         if (asked || !en.some(function (x) { return x.isIntersecting; })) return;
         asked = true; io.disconnect();
-        if (!isMember() && !document.querySelector('.oezc-back')) require('book:' + location.pathname, unlock);
+        var AK = 'oez.club.asked:' + location.pathname;
+        if (isMember() || document.querySelector('.oezc-back') || ls(AK)) return;
+        ls(AK, '1');
+        require('book:' + location.pathname, unlock, { closeLabel: t.close, onCancel: function () {
+          // Kapatınca kitabın başına dön
+          var start = document.querySelector('main header h1, main h1') || main;
+          window.scrollTo({ top: 0 });
+          if (start) { start.setAttribute('tabindex', '-1'); start.focus({ preventScroll: true }); }
+        } });
       }, { threshold: 0.6 });
       io.observe(box);
     }
