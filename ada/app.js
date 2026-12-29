@@ -1577,6 +1577,7 @@ requestAnimationFrame(tick);
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 window.__oez = { go, goHome, driveTo, state: () => state };
 
+window.__oezReady = true;
 { const bt = document.getElementById('boot'); if (bt) requestAnimationFrame(() => requestAnimationFrame(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 700); })); }
 
 if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('/sw.js').catch(() => {});
