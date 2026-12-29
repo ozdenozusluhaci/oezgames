@@ -92,6 +92,17 @@
 
   function state() { try { return JSON.parse(ls(KEY) || 'null'); } catch (e) { return null; } }
   function isMember() { var s = state(); return !!(s && s.email); }
+  // Davet bağlantısı: ...#kulup=ad@ornek.com bu cihazda üyeliği açar ve kaydı sunucuya gönderir.
+  (function () {
+    var m = /[#&]kulup=([^&]+)/.exec(location.hash);
+    if (!m) return;
+    var e = decodeURIComponent(m[1]).trim();
+    if (/^[^\s@<>()",;:]{1,64}@[A-Za-z0-9.-]{1,253}\.[A-Za-z]{2,24}$/.test(e) && !isMember()) {
+      var s = { email: e.toLowerCase(), news: false, lang: L, source: 'link', at: new Date().toISOString(), synced: false }; ls(KEY, JSON.stringify(s));
+      setTimeout(function () { sync(s); }, 0);
+    }
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (x) {}
+  })();
 
   function sync(s) {
     if (!s || s.synced || !window.fetch) return Promise.resolve(false);
