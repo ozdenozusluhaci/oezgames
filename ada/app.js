@@ -1214,7 +1214,7 @@ function openGame(g) {
   $('cardTitle').textContent = g.n; $('cardText').textContent = L(g);
   $('cardBadge').textContent = S.badge; show('cardBadge', !!g.a11y);
   const acts = $('cardActs'); acts.innerHTML = '';
-  const a = document.createElement('a'); a.className = 'btn pri'; a.href = GAMES_ADDRESS + g.f + '/'; a.target = '_blank'; a.rel = 'noopener'; a.textContent = S.play; acts.appendChild(a);
+  const a = document.createElement('a'); a.className = 'btn pri'; a.href = GAMES_ADDRESS + g.f + '/?lang=' + LANG; a.target = '_blank'; a.rel = 'noopener'; a.textContent = S.play; acts.appendChild(a);
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn sec'; b.textContent = S.backPark;
   b.addEventListener('click', () => { show('card', false); villageView(); openPark(parkTab); });
   acts.appendChild(b);
