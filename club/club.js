@@ -264,6 +264,15 @@
       var h = locked[0].querySelector('h2,h3'); if (h) { h.setAttribute('tabindex', '-1'); h.focus(); }
     }
     box.querySelector('button').addEventListener('click', function () { require('book:' + location.pathname, unlock); });
+    // Okur kilit noktasına gelince kayıt penceresi kendiliğinden açılır (sayfa başına bir kez)
+    if ('IntersectionObserver' in window) {
+      var asked = false, io = new IntersectionObserver(function (en) {
+        if (asked || !en.some(function (x) { return x.isIntersecting; })) return;
+        asked = true; io.disconnect();
+        if (!isMember() && !document.querySelector('.oezc-back')) require('book:' + location.pathname, unlock);
+      }, { threshold: 0.6 });
+      io.observe(box);
+    }
     // İçindekilerden kilitli bölüme gidilirse
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || isMember()) return;
