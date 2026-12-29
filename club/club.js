@@ -128,7 +128,7 @@
       '.oezc .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}.oezc button,.oezc a.bt{font:inherit;font-weight:600;border-radius:999px;padding:.7rem 1.2rem;cursor:pointer;text-decoration:none;text-align:center}' +
       '.oezc .pri{flex:1 1 12rem;background:#14233B;color:#FBF7EE;border:2px solid #14233B}.oezc .sec{background:transparent;color:#14233B;border:2px solid #14233B}' +
       '.oezc .small{font-size:.85rem;color:#3c4a60;margin:.9rem 0 0}.oezc .small a{color:#14233B}.oezc .err{color:#A3261B;font-weight:600;min-height:1.2em;margin:.35rem 0 0}' +
-      '.oezc h2:focus{outline:none}.oezc input[type=checkbox]{background:#fff}' +
+      '.oezc h2:focus{outline:none}.oezc input[type=checkbox]{background:#fff;width:24px;height:24px;min-width:24px}' +
       '.oezc a,.oezc-card a{background:none!important;padding:0!important;box-shadow:none!important;font-weight:600;text-decoration:underline}' +
       '.oezc :focus-visible{outline:3px solid #C9A24A;outline-offset:3px}' +
       '.oezc-lock{margin:1.5rem 0;padding:1.4rem 1.2rem;border:1px solid #C9A24A;border-radius:14px;background:#FBF7EE;color:#14233B;text-align:center;font-family:system-ui,sans-serif}' +

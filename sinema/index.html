@@ -53,17 +53,17 @@ footer{text-align:center;font-size:14px;opacity:.7;padding:20px}
 .langs a{display:inline-block;font-weight:800;color:#14213D;background:var(--gold);border-radius:999px;padding:10px 16px;margin:0 6px 6px 0;text-decoration:none;min-height:44px}
 .soonpic{aspect-ratio:16/9;display:flex;align-items:center;justify-content:center;background:#0a1324;font-size:44px}
 </style></head>
-<body>
+<body><a class="skiplink" href="#main" data-skip>İçeriğe geç</a><style>.skiplink{position:absolute;left:12px;top:-60px;z-index:999;background:#14213D;color:#fff;padding:10px 16px;border-radius:10px;font:700 16px system-ui,sans-serif;text-decoration:none}.skiplink:focus{top:12px;outline:3px solid #E2B94F}</style><script>addEventListener('DOMContentLoaded',function(){var m={tr:'İçeriğe geç',en:'Skip to content',de:'Zum Inhalt springen',es:'Saltar al contenido',fr:'Aller au contenu',it:'Vai al contenuto',nl:'Naar de inhoud'},l=(document.documentElement.lang||'tr').slice(0,2),a=document.querySelector('[data-skip]');if(a)a.textContent=m[l]||m.en;});</script>
 <div class="curtain" aria-hidden="true"></div>
 <header><a id="back" href="/">⟵</a><select id="lang" aria-label="Language / Dil"></select></header>
 <h1 id="t">Sinema</h1>
 <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <p class="lead" id="lead"></p>
-<main>
+<main id="main" tabindex="-1">
  <ul class="films" id="films"></ul>
  <p class="note" id="note"></p>
 </main>
-<footer>© 2026 Özden Öz Uslu · Özden Studio · <a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a></footer>
+<footer>© 2026 Özden Öz Uslu · Özden Studio · <a href="mailto:info@ozdenozuslu.com" style="display:inline-block;padding:4px 0">info@ozdenozuslu.com</a></footer>
 <script>
 (function(){
 // Each language button opens a YouTube channel search, so new episodes appear without editing this page.
