@@ -1619,16 +1619,45 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.se
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();
 
-/* YouTube klip: sayfa açılınca hiçbir şey yüklenmez; kapak bir düğmedir, basınca oynatıcı gelir. */
+/* YouTube klip: sayfa açılınca hiçbir şey yüklenmez; kapak bir düğmedir, basınca oynatıcı gelir.
+   Oynatıcının üstünde "Videoyu kapat" düğmesi var; video bitince kendiliğinden kapanır (YouTube'un öneri ekranı çıkmaz).
+   Oynatıcı korumalı çerçevede açılır: YouTube logosuna dokunmak sitenin dışına, YouTube'a götürmez. */
 (function () {
   if (window.__oezYT) return; window.__oezYT = 1;
+  var CL = { tr: 'Videoyu kapat', en: 'Close video', de: 'Video schließen', es: 'Cerrar vídeo', fr: 'Fermer la vidéo', it: 'Chiudi il video', nl: 'Video sluiten' };
+  var open = [];
+  function close(rec) {
+    if (!rec.box.parentNode) return;
+    rec.box.replaceWith(rec.btn); rec.btn.focus();
+    open = open.filter(function (r) { return r !== rec; });
+  }
+  window.addEventListener('message', function (e) {
+    if (!/youtube(-nocookie)?\.com$/.test((e.origin || '').replace(/^https?:\/\/(www\.)?/, ''))) return;
+    var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (!d) return;
+    var st = d.info && d.info.playerState != null ? d.info.playerState : (d.event === 'onStateChange' ? d.info : null);
+    if (st === 0) open.forEach(function (rec) { if (rec.f.contentWindow === e.source) close(rec); });
+  });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.yt-facade'); if (!b) return;
-    var box = document.createElement('div'); box.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-bottom:8px';
+    var L = (document.documentElement.lang || 'tr').slice(0, 2);
+    var box = document.createElement('div'); box.className = 'yt-box'; box.style.cssText = 'margin-bottom:8px';
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'btn yt-close';
+    c.textContent = '✕ ' + (CL[L] || CL.en);
+    c.style.cssText = 'display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;margin:0 0 8px;border-radius:999px;border:0;background:#14213D;color:#fbf6ec;font-weight:700;font-size:1rem;cursor:pointer';
+    var w = document.createElement('div'); w.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000';
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1&hl=' + (document.documentElement.lang || 'tr').slice(0, 2);
-    f.title = b.getAttribute('data-title'); f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '&hl=' + L;
+    f.title = b.getAttribute('data-title');
+    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-    box.appendChild(f); b.replaceWith(box); f.focus();
+    w.appendChild(f); box.appendChild(c); box.appendChild(w);
+    var rec = { box: box, btn: b, f: f }; open.push(rec);
+    c.addEventListener('click', function () { close(rec); });
+    f.addEventListener('load', function () { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (x) {} });
+    b.replaceWith(box); c.focus();
   });
 })();

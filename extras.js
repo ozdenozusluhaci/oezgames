@@ -104,13 +104,13 @@
   var L = (document.documentElement.lang || 'tr').slice(0, 2);
   var main = document.getElementById('main'); if (!main || !document.getElementById('sahne')) return;
   var X = {
-    tr: { back: 'Geri', home: 'Ana sayfa', books: 'Kitaplar', games: 'Oyunlar', show: 'Sahne ve Sinema', read: 'Oku', play: 'Oyna', watch: 'İzle', ebook: 'E-kitaplar', audio: 'Sesli kitaplar', sale: 'Satıştaki kitaplar', pc: 'Bilgisayar oyunları', sense: 'Duyu oyunları', fam: 'Aile için', all: 'Herkes için', teen: 'Gençler ve yetişkinler için', every: 'Bütün oyunlar', stage: 'Sahne ve şarkılar', cinema: 'Sinema', cinemaD: 'Çizgi filmler', stageD: 'Stand-up ve şarkılar', nb: '{n} kitap', ng: '{n} oyun', ne: '{e} e-kitap · {a} sesli kitap', pick: 'Birini seçin', nav: 'Özden Studio’nun bölümleri' },
-    en: { back: 'Back', home: 'Home', books: 'Books', games: 'Games', show: 'Stage & Cinema', read: 'Read', play: 'Play', watch: 'Watch', ebook: 'E-books', audio: 'Audiobooks', sale: 'Books for sale', pc: 'Computer games', sense: 'Sensory games', fam: 'For families', all: 'For everyone', teen: 'For teens and adults', every: 'All games', stage: 'Stage & songs', cinema: 'Cinema', cinemaD: 'Cartoons', stageD: 'Stand-up and songs', nb: '{n} books', ng: '{n} games', ne: '{e} e-books · {a} audiobooks', pick: 'Choose one', nav: 'Özden Studio sections' },
-    de: { back: 'Zurück', home: 'Startseite', books: 'Bücher', games: 'Spiele', show: 'Bühne & Kino', read: 'Lesen', play: 'Spielen', watch: 'Ansehen', ebook: 'E-Books', audio: 'Hörbücher', sale: 'Bücher im Handel', pc: 'Computerspiele', sense: 'Sinnesspiele', fam: 'Für Familien', all: 'Für alle', teen: 'Für Jugendliche und Erwachsene', every: 'Alle Spiele', stage: 'Bühne & Lieder', cinema: 'Kino', cinemaD: 'Zeichentrickfilme', stageD: 'Stand-up und Lieder', nb: '{n} Bücher', ng: '{n} Spiele', ne: '{e} E-Books · {a} Hörbücher', pick: 'Bitte wählen', nav: 'Bereiche von Özden Studio' },
-    es: { back: 'Atrás', home: 'Inicio', books: 'Libros', games: 'Juegos', show: 'Escenario y cine', read: 'Leer', play: 'Jugar', watch: 'Ver', ebook: 'Libros electrónicos', audio: 'Audiolibros', sale: 'Libros a la venta', pc: 'Juegos de ordenador', sense: 'Juegos sensoriales', fam: 'Para familias', all: 'Para todos', teen: 'Para jóvenes y adultos', every: 'Todos los juegos', stage: 'Escenario y canciones', cinema: 'Cine', cinemaD: 'Dibujos animados', stageD: 'Stand-up y canciones', nb: '{n} libros', ng: '{n} juegos', ne: '{e} e-books · {a} audiolibros', pick: 'Elige uno', nav: 'Secciones de Özden Studio' },
-    fr: { back: 'Retour', home: 'Accueil', books: 'Livres', games: 'Jeux', show: 'Scène et cinéma', read: 'Lire', play: 'Jouer', watch: 'Regarder', ebook: 'Livres numériques', audio: 'Livres audio', sale: 'Livres en vente', pc: 'Jeux vidéo', sense: 'Jeux sensoriels', fam: 'Pour les familles', all: 'Pour tous', teen: 'Pour ados et adultes', every: 'Tous les jeux', stage: 'Scène et chansons', cinema: 'Cinéma', cinemaD: 'Dessins animés', stageD: 'Stand-up et chansons', nb: '{n} livres', ng: '{n} jeux', ne: '{e} livres numériques · {a} livres audio', pick: 'Choisissez', nav: 'Sections d’Özden Studio' },
-    it: { back: 'Indietro', home: 'Home', books: 'Libri', games: 'Giochi', show: 'Palco e cinema', read: 'Leggi', play: 'Gioca', watch: 'Guarda', ebook: 'E-book', audio: 'Audiolibri', sale: 'Libri in vendita', pc: 'Videogiochi', sense: 'Giochi sensoriali', fam: 'Per famiglie', all: 'Per tutti', teen: 'Per ragazzi e adulti', every: 'Tutti i giochi', stage: 'Palco e canzoni', cinema: 'Cinema', cinemaD: 'Cartoni animati', stageD: 'Stand-up e canzoni', nb: '{n} libri', ng: '{n} giochi', ne: '{e} e-book · {a} audiolibri', pick: 'Scegli', nav: 'Sezioni di Özden Studio' },
-    nl: { back: 'Terug', home: 'Home', books: 'Boeken', games: 'Spellen', show: 'Podium en bioscoop', read: 'Lees', play: 'Speel', watch: 'Kijk', ebook: 'E-boeken', audio: 'Luisterboeken', sale: 'Boeken te koop', pc: 'Computerspellen', sense: 'Zintuigspellen', fam: 'Voor gezinnen', all: 'Voor iedereen', teen: 'Voor tieners en volwassenen', every: 'Alle spellen', stage: 'Podium en liedjes', cinema: 'Bioscoop', cinemaD: 'Tekenfilms', stageD: 'Stand-up en liedjes', nb: '{n} boeken', ng: '{n} spellen', ne: '{e} e-boeken · {a} luisterboeken', pick: 'Kies er een', nav: 'Onderdelen van Özden Studio' }
+    tr: { free: 'Ücretsiz', listen: 'Dinle', pcsense: 'Bilgisayar ve duyu oyunları', ns: '{s} şarkı · {f} çizgi film', back: 'Geri', home: 'Ana sayfa', books: 'Kitaplar', games: 'Oyunlar', show: 'Sahne ve Sinema', read: 'Oku', play: 'Oyna', watch: 'İzle', ebook: 'E-kitaplar', audio: 'Sesli kitaplar', sale: 'Satıştaki kitaplar', pc: 'Bilgisayar oyunları', sense: 'Duyu oyunları', fam: 'Aile için', all: 'Herkes için', teen: 'Gençler ve yetişkinler için', every: 'Bütün oyunlar', stage: 'Sahne ve şarkılar', cinema: 'Sinema', cinemaD: 'Çizgi filmler', stageD: 'Stand-up ve şarkılar', nb: '{n} kitap', ng: '{n} oyun', ne: '{e} e-kitap · {a} sesli kitap', pick: 'Birini seçin', nav: 'Özden Studio’nun bölümleri' },
+    en: { free: 'Free', listen: 'Listen', pcsense: 'Computer and sensory games', ns: '{s} songs · {f} cartoons', back: 'Back', home: 'Home', books: 'Books', games: 'Games', show: 'Stage & Cinema', read: 'Read', play: 'Play', watch: 'Watch', ebook: 'E-books', audio: 'Audiobooks', sale: 'Books for sale', pc: 'Computer games', sense: 'Sensory games', fam: 'For families', all: 'For everyone', teen: 'For teens and adults', every: 'All games', stage: 'Stage & songs', cinema: 'Cinema', cinemaD: 'Cartoons', stageD: 'Stand-up and songs', nb: '{n} books', ng: '{n} games', ne: '{e} e-books · {a} audiobooks', pick: 'Choose one', nav: 'Özden Studio sections' },
+    de: { free: 'Kostenlos', listen: 'Hören', pcsense: 'Computer- und Sinnesspiele', ns: '{s} Lieder · {f} Zeichentrickfilme', back: 'Zurück', home: 'Startseite', books: 'Bücher', games: 'Spiele', show: 'Bühne & Kino', read: 'Lesen', play: 'Spielen', watch: 'Ansehen', ebook: 'E-Books', audio: 'Hörbücher', sale: 'Bücher im Handel', pc: 'Computerspiele', sense: 'Sinnesspiele', fam: 'Für Familien', all: 'Für alle', teen: 'Für Jugendliche und Erwachsene', every: 'Alle Spiele', stage: 'Bühne & Lieder', cinema: 'Kino', cinemaD: 'Zeichentrickfilme', stageD: 'Stand-up und Lieder', nb: '{n} Bücher', ng: '{n} Spiele', ne: '{e} E-Books · {a} Hörbücher', pick: 'Bitte wählen', nav: 'Bereiche von Özden Studio' },
+    es: { free: 'Gratis', listen: 'Escuchar', pcsense: 'Juegos de ordenador y sensoriales', ns: '{s} canciones · {f} dibujos animados', back: 'Atrás', home: 'Inicio', books: 'Libros', games: 'Juegos', show: 'Escenario y cine', read: 'Leer', play: 'Jugar', watch: 'Ver', ebook: 'Libros electrónicos', audio: 'Audiolibros', sale: 'Libros a la venta', pc: 'Juegos de ordenador', sense: 'Juegos sensoriales', fam: 'Para familias', all: 'Para todos', teen: 'Para jóvenes y adultos', every: 'Todos los juegos', stage: 'Escenario y canciones', cinema: 'Cine', cinemaD: 'Dibujos animados', stageD: 'Stand-up y canciones', nb: '{n} libros', ng: '{n} juegos', ne: '{e} e-books · {a} audiolibros', pick: 'Elige uno', nav: 'Secciones de Özden Studio' },
+    fr: { free: 'Gratuit', listen: 'Écouter', pcsense: 'Jeux vidéo et sensoriels', ns: '{s} chansons · {f} dessins animés', back: 'Retour', home: 'Accueil', books: 'Livres', games: 'Jeux', show: 'Scène et cinéma', read: 'Lire', play: 'Jouer', watch: 'Regarder', ebook: 'Livres numériques', audio: 'Livres audio', sale: 'Livres en vente', pc: 'Jeux vidéo', sense: 'Jeux sensoriels', fam: 'Pour les familles', all: 'Pour tous', teen: 'Pour ados et adultes', every: 'Tous les jeux', stage: 'Scène et chansons', cinema: 'Cinéma', cinemaD: 'Dessins animés', stageD: 'Stand-up et chansons', nb: '{n} livres', ng: '{n} jeux', ne: '{e} livres numériques · {a} livres audio', pick: 'Choisissez', nav: 'Sections d’Özden Studio' },
+    it: { free: 'Gratis', listen: 'Ascolta', pcsense: 'Videogiochi e giochi sensoriali', ns: '{s} canzoni · {f} cartoni animati', back: 'Indietro', home: 'Home', books: 'Libri', games: 'Giochi', show: 'Palco e cinema', read: 'Leggi', play: 'Gioca', watch: 'Guarda', ebook: 'E-book', audio: 'Audiolibri', sale: 'Libri in vendita', pc: 'Videogiochi', sense: 'Giochi sensoriali', fam: 'Per famiglie', all: 'Per tutti', teen: 'Per ragazzi e adulti', every: 'Tutti i giochi', stage: 'Palco e canzoni', cinema: 'Cinema', cinemaD: 'Cartoni animati', stageD: 'Stand-up e canzoni', nb: '{n} libri', ng: '{n} giochi', ne: '{e} e-book · {a} audiolibri', pick: 'Scegli', nav: 'Sezioni di Özden Studio' },
+    nl: { free: 'Gratis', listen: 'Luister', pcsense: 'Computer- en zintuigspellen', ns: '{s} liedjes · {f} tekenfilms', back: 'Terug', home: 'Home', books: 'Boeken', games: 'Spellen', show: 'Podium en bioscoop', read: 'Lees', play: 'Speel', watch: 'Kijk', ebook: 'E-boeken', audio: 'Luisterboeken', sale: 'Boeken te koop', pc: 'Computerspellen', sense: 'Zintuigspellen', fam: 'Voor gezinnen', all: 'Voor iedereen', teen: 'Voor tieners en volwassenen', every: 'Alle spellen', stage: 'Podium en liedjes', cinema: 'Bioscoop', cinemaD: 'Tekenfilms', stageD: 'Stand-up en liedjes', nb: '{n} boeken', ng: '{n} spellen', ne: '{e} e-boeken · {a} luisterboeken', pick: 'Kies er een', nav: 'Onderdelen van Özden Studio' }
   }[L] || null;
   if (!X) return;
   function f(s, o) { return s.replace(/\{(\w)\w*\}/g, function (m, k) { return o[k] != null ? o[k] : ''; }); }
@@ -132,7 +132,7 @@
     izle: { t: X.show, p: '', it: [['sahne', '🎤', X.stage, function () { return X.stageD; }], [CINEMA, '🎬', X.cinema, function () { return X.cinemaD; }]] }
   };
   // list screens: route -> [section ids, parent menu, game category]
-  var S = { okuma: [['okuma'], 'kitap'], kutuphane: [['kutuphane'], 'kitap'], satis: [['kitaplar', 'diger-kitaplar'], 'kitap'], kitaplar: [['kitaplar', 'okuma', 'diger-kitaplar'], 'kitap'],
+  var S = { okuma: [['okuma', 'kitaplar', 'diger-kitaplar'], ''], kutuphane: [['kutuphane'], ''], satis: [['kitaplar', 'diger-kitaplar'], 'kitap'], kitaplar: [['kitaplar', 'okuma', 'diger-kitaplar'], 'kitap'],
     bahce: [['bahce'], 'oyun'], sahne: [['sahne'], 'izle'], oyunlar: [['oyunlar'], 'oyun-sec', ''],
     'oyun-kids': [['oyunlar'], 'oyun-sec', 'kids'], 'oyun-all': [['oyunlar'], 'oyun-sec', 'all'], 'oyun-teen': [['oyunlar'], 'oyun-sec', 'teen'], 'oyun-hepsi': [['oyunlar'], 'oyun-sec', ''] };
   var secs = [].slice.call(main.children).filter(function (el) { return el.tagName !== 'SCRIPT'; });
@@ -140,15 +140,19 @@
   var stack = [], cur = null, lastLink = null;
   // the three doors
   var nav = document.querySelector('.doors');
+  var FILMS = 2; // cartoons on the cinema page (sinema/index.html)
   function doors() {
     if (!nav) return;
     nav.setAttribute('aria-label', X.nav);
-    var e = C.okuma(), a = C.kutuphane();
+    var e = C.okuma(), a = C.kutuphane(), songs = cnt('#sahne audio');
     nav.innerHTML = '<ul class="doors3">' + [
-      ['kitap', '📚', X.books, (e || a) ? f(X.ne, { e: e, a: a }) : '', X.read],
-      ['oyun', '🎮', X.games, f(X.ng, { n: gc('') + C.bahce() }), X.play],
-      ['izle', '🎤', X.show, X.stageD + ' · ' + X.cinemaD, X.watch]
-    ].map(function (d) { return '<li><a href="#' + d[0] + '"><span class="di" aria-hidden="true">' + d[1] + '</span><b>' + d[2] + '</b><small>' + d[3] + '</small><span class="go">' + d[4] + ' →</span></a></li>'; }).join('') + '</ul>';
+      ['okuma', '📖', X.ebook, e, X.free, X.read],
+      ['kutuphane', '🎧', X.audio, a, X.free, X.listen],
+      ['oyun', '🎮', X.games, gc('') + C.bahce(), X.pcsense, X.play],
+      ['izle', '🎤', X.show, songs + FILMS, f(X.ns, { s: songs, f: FILMS }), X.watch]
+    ].map(function (d) {
+      return '<li><a href="#' + d[0] + '"' + (d[3] ? ' aria-label="' + d[2] + ', ' + d[3] + '. ' + d[4] + '. ' + d[5] + '"' : '') + '><span class="top"><span class="di" aria-hidden="true">' + d[1] + '</span>' + (d[3] ? '<span class="num" aria-hidden="true">' + d[3] + '</span>' : '') + '</span><b>' + d[2] + '</b><small>' + d[4] + '</small><span class="go">' + d[5] + ' →</span></a></li>';
+    }).join('') + '</ul>';
   }
   doors(); setTimeout(doors, 1500); setTimeout(doors, 4000);
   function bar() {
@@ -205,16 +209,45 @@
   if (M[location.hash.slice(1)] || S[location.hash.slice(1)]) { stack.push(location.hash.slice(1)); apply(); }
 })();
 
-/* YouTube klip: sayfa açılınca hiçbir şey yüklenmez; kapak bir düğmedir, basınca oynatıcı gelir. */
+/* YouTube klip: sayfa açılınca hiçbir şey yüklenmez; kapak bir düğmedir, basınca oynatıcı gelir.
+   Oynatıcının üstünde "Videoyu kapat" düğmesi var; video bitince kendiliğinden kapanır (YouTube'un öneri ekranı çıkmaz).
+   Oynatıcı korumalı çerçevede açılır: YouTube logosuna dokunmak sitenin dışına, YouTube'a götürmez. */
 (function () {
   if (window.__oezYT) return; window.__oezYT = 1;
+  var CL = { tr: 'Videoyu kapat', en: 'Close video', de: 'Video schließen', es: 'Cerrar vídeo', fr: 'Fermer la vidéo', it: 'Chiudi il video', nl: 'Video sluiten' };
+  var open = [];
+  function close(rec) {
+    if (!rec.box.parentNode) return;
+    rec.box.replaceWith(rec.btn); rec.btn.focus();
+    open = open.filter(function (r) { return r !== rec; });
+  }
+  window.addEventListener('message', function (e) {
+    if (!/youtube(-nocookie)?\.com$/.test((e.origin || '').replace(/^https?:\/\/(www\.)?/, ''))) return;
+    var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
+    if (!d) return;
+    var st = d.info && d.info.playerState != null ? d.info.playerState : (d.event === 'onStateChange' ? d.info : null);
+    if (st === 0) open.forEach(function (rec) { if (rec.f.contentWindow === e.source) close(rec); });
+  });
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.yt-facade'); if (!b) return;
-    var box = document.createElement('div'); box.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-bottom:8px';
+    var L = (document.documentElement.lang || 'tr').slice(0, 2);
+    var box = document.createElement('div'); box.className = 'yt-box'; box.style.cssText = 'margin-bottom:8px';
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'btn yt-close';
+    c.textContent = '✕ ' + (CL[L] || CL.en);
+    c.style.cssText = 'display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;margin:0 0 8px;border-radius:999px;border:0;background:#14213D;color:#fbf6ec;font-weight:700;font-size:1rem;cursor:pointer';
+    var w = document.createElement('div'); w.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000';
     var f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1&hl=' + (document.documentElement.lang || 'tr').slice(0, 2);
-    f.title = b.getAttribute('data-title'); f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=1&origin=' + encodeURIComponent(location.origin) + '&hl=' + L;
+    f.title = b.getAttribute('data-title');
+    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-presentation');
+    f.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
-    box.appendChild(f); b.replaceWith(box); f.focus();
+    w.appendChild(f); box.appendChild(c); box.appendChild(w);
+    var rec = { box: box, btn: b, f: f }; open.push(rec);
+    c.addEventListener('click', function () { close(rec); });
+    f.addEventListener('load', function () { try { f.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), '*'); } catch (x) {} });
+    b.replaceWith(box); c.focus();
   });
 })();
