@@ -343,5 +343,3 @@ footer a,.foot a,a[href^="mailto:"]{display:inline-block;min-height:24px;padding
 .solo-back{min-height:48px;font-size:1.05rem}
 html.solo #main>[hidden]{display:none!important}
 html.solo{scroll-behavior:auto}
-
-.videos.shows .show-card.has-video{grid-column:1/-1}

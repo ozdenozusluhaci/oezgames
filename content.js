@@ -195,9 +195,9 @@ window.SITE = {
   videos: [ '', '', '' ],
   photos: [ '', '', '', '', '' ],        // örn: 'images/sahne1.jpg' (boşsa görünmez)
   shows: [
-    { title: 'Mükemmel Babandır', youtube: 'qmcHRHdz5mE', poster: '/images/mukemmel-babandir-kapak.jpg', text: {
-      tr: 'Stand-up gösterim, 2019’dan beri sahnede. Ankara kaydının tamamı (1 saat 18 dakika): gerçek sahne sesi ve seyirci alkışlarıyla, Dünya karakterinin eşlik ettiği çizgi film görsellerle.',
-      en: 'My stand-up show, on stage since 2019. The full Ankara recording (1 h 18 min, in Turkish), with the real stage sound and audience applause, illustrated with cartoon scenes featuring the Earth character.',
+    { title: 'Mükemmel Babandır', text: {
+      tr: 'Stand-up gösterim, 2019’dan beri sahnede.',
+      en: 'My stand-up show, on stage since 2019.',
       de: 'Meine Stand-up-Show, seit 2019 auf der Bühne.',
       es: 'Mi espectáculo de stand-up, en escena desde 2019.',
       fr: 'Mon spectacle de stand-up, sur scène depuis 2019.',
