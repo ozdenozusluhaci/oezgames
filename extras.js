@@ -87,7 +87,7 @@
         var FT = { tr: 'Aile şarkıları', en: 'Family songs', de: 'Familienlieder', es: 'Canciones en familia', fr: 'Chansons en famille', it: 'Canzoni per la famiglia', nl: 'Familieliedjes' };
         var LY = { tr: 'Şarkı sözleri', en: 'Lyrics', de: 'Text', es: 'Letra', fr: 'Paroles', it: 'Testo', nl: 'Songtekst' };
         var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-        g.insertAdjacentHTML('beforeend', '<h3 style="margin:28px 0 12px">🎵 ' + (FT[L] || FT.en) + '</h3><ul class="lib-list">' + fam.map(function (x) {
+        var famHost = document.querySelector('#sahne .songs-home') || g; famHost.insertAdjacentHTML('beforeend', '<h3 style="margin:28px 0 12px">🎵 ' + (FT[L] || FT.en) + '</h3><ul class="lib-list">' + fam.map(function (x) {
           return '<li style="display:block"><h4 style="margin:0 0 4px">' + e(x.title) + ' <span style="font-weight:400">(' + e(x.dur) + ')</span></h4><p style="margin:0 0 8px">' + e(desc(x)) + '</p>' +
             '<audio controls preload="none" src="' + x.src + '" aria-label="' + e(x.title) + '" style="width:100%"></audio>' +
             '<details style="margin-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">' + (LY[L] || LY.en) + '</summary><div lang="tr" style="white-space:pre-line;line-height:1.6">' + e(x.lyrics) + '</div></details></li>';
@@ -95,4 +95,53 @@
       }
     }
   }).catch(function () { /* ada ayarları yüklenemezse bölümler boş kalır */ });
+})();
+
+/* Odaklı görünüm: ana sayfadaki kapılardan biri seçilince yalnızca o bölüm görünür.
+   Üstte "Ana sayfaya dön" düğmesi; telefonun geri tuşu da ana sayfaya döndürür. */
+(function () {
+  var L = (document.documentElement.lang || 'tr').slice(0, 2);
+  var G = { kitaplar: ['kitaplar', 'diger-kitaplar'], kutuphane: ['kutuphane'], oyunlar: ['oyunlar'], bahce: ['bahce'], sahne: ['sahne'] };
+  var BACK = { tr: 'Ana sayfaya dön', en: 'Back to home', de: 'Zur Startseite', es: 'Volver al inicio', fr: 'Retour à l’accueil', it: 'Torna alla home', nl: 'Terug naar home' };
+  var main = document.getElementById('main'); if (!main) return;
+  var secs = [].slice.call(main.children).filter(function (el) { return el.tagName !== 'SCRIPT'; });
+  if (!secs.length || !document.getElementById('sahne')) return;
+  var cur = null, fromHome = false, lastDoor = null;
+  function bar() {
+    var b = document.createElement('div'); b.className = 'solo-bar';
+    b.innerHTML = '<div class="wrap"><button type="button" class="btn solo-back">⟵ ' + (BACK[L] || BACK.en) + '</button></div>';
+    b.querySelector('button').addEventListener('click', function () { if (fromHome) history.back(); else location.hash = 'top'; });
+    return b;
+  }
+  function apply() {
+    var id = decodeURIComponent(location.hash.slice(1)), grp = G[id];
+    var old = document.querySelector('.solo-bar'); if (old) old.remove();
+    if (grp) {
+      cur = id;
+      document.documentElement.classList.add('solo');
+      secs.forEach(function (s) { s.hidden = grp.indexOf(s.id) < 0; });
+      var first = document.getElementById(grp[0]); first.parentNode.insertBefore(bar(), first);
+      window.scrollTo(0, 0);
+      var h = first.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    } else if (cur || document.documentElement.classList.contains('solo')) {
+      var was = cur; cur = null; fromHome = false;
+      document.documentElement.classList.remove('solo');
+      secs.forEach(function (s) { s.hidden = false; });
+      var target = id && document.getElementById(id);
+      if (target && id !== 'top') { target.scrollIntoView(); }
+      else {
+        var d = document.querySelector('.hero-doors') || document.getElementById('top');
+        if (d) d.scrollIntoView({ block: 'start' });
+        var link = lastDoor || document.querySelector('.doors a[href="#' + was + '"]'); if (link) link.focus({ preventScroll: true });
+      }
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    if (G[id] && !cur) { fromHome = true; lastDoor = a; }
+    if (G[id] && location.hash === '#' + id) { e.preventDefault(); apply(); }
+  });
+  window.addEventListener('hashchange', apply);
+  if (G[location.hash.slice(1)]) apply();
 })();
