@@ -98,53 +98,111 @@
   }).catch(function () { /* ada ayarları yüklenemezse bölümler boş kalır */ });
 })();
 
-/* Odaklı görünüm: ana sayfadaki kapılardan biri seçilince yalnızca o bölüm görünür.
-   Üstte "Ana sayfaya dön" düğmesi; telefonun geri tuşu da ana sayfaya döndürür. */
+/* Yol haritası: ana sayfada üç büyük kapı (Kitaplar · Oyunlar · Sahne ve Sinema).
+   Kapı -> seçim menüsü -> liste. Her ekranda "Geri" ve "Ana sayfa"; telefonun geri tuşu da bir önceki ekrana döner. */
 (function () {
   var L = (document.documentElement.lang || 'tr').slice(0, 2);
-  var G = { kitaplar: ['kitaplar', 'okuma', 'diger-kitaplar'], kutuphane: ['kutuphane'], oyunlar: ['oyunlar'], bahce: ['bahce'], sahne: ['sahne'] };
-  var BACK = { tr: 'Ana sayfaya dön', en: 'Back to home', de: 'Zur Startseite', es: 'Volver al inicio', fr: 'Retour à l’accueil', it: 'Torna alla home', nl: 'Terug naar home' };
-  var main = document.getElementById('main'); if (!main) return;
+  var main = document.getElementById('main'); if (!main || !document.getElementById('sahne')) return;
+  var X = {
+    tr: { back: 'Geri', home: 'Ana sayfa', books: 'Kitaplar', games: 'Oyunlar', show: 'Sahne ve Sinema', read: 'Oku', play: 'Oyna', watch: 'İzle', ebook: 'E-kitaplar', audio: 'Sesli kitaplar', sale: 'Satıştaki kitaplar', pc: 'Bilgisayar oyunları', sense: 'Duyu oyunları', fam: 'Aile için', all: 'Herkes için', teen: 'Gençler ve yetişkinler için', every: 'Bütün oyunlar', stage: 'Sahne ve şarkılar', cinema: 'Sinema', cinemaD: 'Çizgi filmler', stageD: 'Stand-up ve şarkılar', nb: '{n} kitap', ng: '{n} oyun', ne: '{e} e-kitap · {a} sesli kitap', pick: 'Birini seçin', nav: 'Özden Studio’nun bölümleri' },
+    en: { back: 'Back', home: 'Home', books: 'Books', games: 'Games', show: 'Stage & Cinema', read: 'Read', play: 'Play', watch: 'Watch', ebook: 'E-books', audio: 'Audiobooks', sale: 'Books for sale', pc: 'Computer games', sense: 'Sensory games', fam: 'For families', all: 'For everyone', teen: 'For teens and adults', every: 'All games', stage: 'Stage & songs', cinema: 'Cinema', cinemaD: 'Cartoons', stageD: 'Stand-up and songs', nb: '{n} books', ng: '{n} games', ne: '{e} e-books · {a} audiobooks', pick: 'Choose one', nav: 'Özden Studio sections' },
+    de: { back: 'Zurück', home: 'Startseite', books: 'Bücher', games: 'Spiele', show: 'Bühne & Kino', read: 'Lesen', play: 'Spielen', watch: 'Ansehen', ebook: 'E-Books', audio: 'Hörbücher', sale: 'Bücher im Handel', pc: 'Computerspiele', sense: 'Sinnesspiele', fam: 'Für Familien', all: 'Für alle', teen: 'Für Jugendliche und Erwachsene', every: 'Alle Spiele', stage: 'Bühne & Lieder', cinema: 'Kino', cinemaD: 'Zeichentrickfilme', stageD: 'Stand-up und Lieder', nb: '{n} Bücher', ng: '{n} Spiele', ne: '{e} E-Books · {a} Hörbücher', pick: 'Bitte wählen', nav: 'Bereiche von Özden Studio' },
+    es: { back: 'Atrás', home: 'Inicio', books: 'Libros', games: 'Juegos', show: 'Escenario y cine', read: 'Leer', play: 'Jugar', watch: 'Ver', ebook: 'Libros electrónicos', audio: 'Audiolibros', sale: 'Libros a la venta', pc: 'Juegos de ordenador', sense: 'Juegos sensoriales', fam: 'Para familias', all: 'Para todos', teen: 'Para jóvenes y adultos', every: 'Todos los juegos', stage: 'Escenario y canciones', cinema: 'Cine', cinemaD: 'Dibujos animados', stageD: 'Stand-up y canciones', nb: '{n} libros', ng: '{n} juegos', ne: '{e} e-books · {a} audiolibros', pick: 'Elige uno', nav: 'Secciones de Özden Studio' },
+    fr: { back: 'Retour', home: 'Accueil', books: 'Livres', games: 'Jeux', show: 'Scène et cinéma', read: 'Lire', play: 'Jouer', watch: 'Regarder', ebook: 'Livres numériques', audio: 'Livres audio', sale: 'Livres en vente', pc: 'Jeux vidéo', sense: 'Jeux sensoriels', fam: 'Pour les familles', all: 'Pour tous', teen: 'Pour ados et adultes', every: 'Tous les jeux', stage: 'Scène et chansons', cinema: 'Cinéma', cinemaD: 'Dessins animés', stageD: 'Stand-up et chansons', nb: '{n} livres', ng: '{n} jeux', ne: '{e} livres numériques · {a} livres audio', pick: 'Choisissez', nav: 'Sections d’Özden Studio' },
+    it: { back: 'Indietro', home: 'Home', books: 'Libri', games: 'Giochi', show: 'Palco e cinema', read: 'Leggi', play: 'Gioca', watch: 'Guarda', ebook: 'E-book', audio: 'Audiolibri', sale: 'Libri in vendita', pc: 'Videogiochi', sense: 'Giochi sensoriali', fam: 'Per famiglie', all: 'Per tutti', teen: 'Per ragazzi e adulti', every: 'Tutti i giochi', stage: 'Palco e canzoni', cinema: 'Cinema', cinemaD: 'Cartoni animati', stageD: 'Stand-up e canzoni', nb: '{n} libri', ng: '{n} giochi', ne: '{e} e-book · {a} audiolibri', pick: 'Scegli', nav: 'Sezioni di Özden Studio' },
+    nl: { back: 'Terug', home: 'Home', books: 'Boeken', games: 'Spellen', show: 'Podium en bioscoop', read: 'Lees', play: 'Speel', watch: 'Kijk', ebook: 'E-boeken', audio: 'Luisterboeken', sale: 'Boeken te koop', pc: 'Computerspellen', sense: 'Zintuigspellen', fam: 'Voor gezinnen', all: 'Voor iedereen', teen: 'Voor tieners en volwassenen', every: 'Alle spellen', stage: 'Podium en liedjes', cinema: 'Bioscoop', cinemaD: 'Tekenfilms', stageD: 'Stand-up en liedjes', nb: '{n} boeken', ng: '{n} spellen', ne: '{e} e-boeken · {a} luisterboeken', pick: 'Kies er een', nav: 'Onderdelen van Özden Studio' }
+  }[L] || null;
+  if (!X) return;
+  function f(s, o) { return s.replace(/\{(\w)\w*\}/g, function (m, k) { return o[k] != null ? o[k] : ''; }); }
+  function cnt(sel) { return document.querySelectorAll(sel).length; }
+  var games = (window.SITE && window.SITE.games) || [];
+  function gc(c) { return games.filter(function (g) { return !c || g.cat === c; }).length; }
+  var C = {
+    okuma: function () { return cnt('#okuma-list .lib-item'); },
+    kutuphane: function () { return cnt('#kutuphane-list .lib-item'); },
+    satis: function () { return cnt('#kitaplar [data-books] > .book') + cnt('#diger-kitaplar-list .lib-item'); },
+    bahce: function () { return cnt('#bahce-list .lib-item'); }
+  };
+  var CINEMA = '/sinema/?lang=' + L;
+  // menus: id -> {title, parent, items:[route, icon, label, desc()]}
+  var M = {
+    kitap: { t: X.books, p: '', it: [['okuma', '📖', X.ebook, function () { return f(X.nb, { n: C.okuma() }); }], ['kutuphane', '🎧', X.audio, function () { return f(X.nb, { n: C.kutuphane() }); }], ['satis', '🛒', X.sale, function () { return f(X.nb, { n: C.satis() }); }]] },
+    oyun: { t: X.games, p: '', it: [['oyun-sec', '🎮', X.pc, function () { return f(X.ng, { n: gc('') }); }], ['bahce', '🌸', X.sense, function () { return f(X.ng, { n: C.bahce() }); }]] },
+    'oyun-sec': { t: X.pc, p: 'oyun', it: [['oyun-kids', '👨‍👩‍👧', X.fam, function () { return f(X.ng, { n: gc('kids') }); }], ['oyun-all', '🌍', X.all, function () { return f(X.ng, { n: gc('all') }); }], ['oyun-teen', '🧩', X.teen, function () { return f(X.ng, { n: gc('teen') }); }], ['oyun-hepsi', '🎮', X.every, function () { return f(X.ng, { n: gc('') }); }]] },
+    izle: { t: X.show, p: '', it: [['sahne', '🎤', X.stage, function () { return X.stageD; }], [CINEMA, '🎬', X.cinema, function () { return X.cinemaD; }]] }
+  };
+  // list screens: route -> [section ids, parent menu, game category]
+  var S = { okuma: [['okuma'], 'kitap'], kutuphane: [['kutuphane'], 'kitap'], satis: [['kitaplar', 'diger-kitaplar'], 'kitap'], kitaplar: [['kitaplar', 'okuma', 'diger-kitaplar'], 'kitap'],
+    bahce: [['bahce'], 'oyun'], sahne: [['sahne'], 'izle'], oyunlar: [['oyunlar'], 'oyun-sec', ''],
+    'oyun-kids': [['oyunlar'], 'oyun-sec', 'kids'], 'oyun-all': [['oyunlar'], 'oyun-sec', 'all'], 'oyun-teen': [['oyunlar'], 'oyun-sec', 'teen'], 'oyun-hepsi': [['oyunlar'], 'oyun-sec', ''] };
   var secs = [].slice.call(main.children).filter(function (el) { return el.tagName !== 'SCRIPT'; });
-  if (!secs.length || !document.getElementById('sahne')) return;
-  var cur = null, fromHome = false, lastDoor = null;
+  var menu = document.createElement('section'); menu.id = 'yol'; menu.className = 'yol'; menu.hidden = true; main.insertBefore(menu, main.firstChild);
+  var stack = [], cur = null, lastLink = null;
+  // the three doors
+  var nav = document.querySelector('.doors');
+  function doors() {
+    if (!nav) return;
+    nav.setAttribute('aria-label', X.nav);
+    var e = C.okuma(), a = C.kutuphane();
+    nav.innerHTML = '<ul class="doors3">' + [
+      ['kitap', '📚', X.books, (e || a) ? f(X.ne, { e: e, a: a }) : '', X.read],
+      ['oyun', '🎮', X.games, f(X.ng, { n: gc('') + C.bahce() }), X.play],
+      ['izle', '🎤', X.show, X.stageD + ' · ' + X.cinemaD, X.watch]
+    ].map(function (d) { return '<li><a href="#' + d[0] + '"><span class="di" aria-hidden="true">' + d[1] + '</span><b>' + d[2] + '</b><small>' + d[3] + '</small><span class="go">' + d[4] + ' →</span></a></li>'; }).join('') + '</ul>';
+  }
+  doors(); setTimeout(doors, 1500); setTimeout(doors, 4000);
   function bar() {
     var b = document.createElement('div'); b.className = 'solo-bar';
-    b.innerHTML = '<div class="wrap"><button type="button" class="btn solo-back">⟵ ' + (BACK[L] || BACK.en) + '</button></div>';
-    b.querySelector('button').addEventListener('click', function () { if (fromHome) history.back(); else location.hash = 'top'; });
+    b.innerHTML = '<div class="wrap"><button type="button" class="btn solo-back">⟵ ' + X.back + '</button> <button type="button" class="btn solo-home">🏠 ' + X.home + '</button></div>';
+    b.querySelector('.solo-back').addEventListener('click', function () {
+      if (stack.length > 1) history.back();
+      else { var p = (M[cur] && M[cur].p) || (S[cur] && S[cur][1]) || 'top'; location.hash = p || 'top'; }
+    });
+    b.querySelector('.solo-home').addEventListener('click', function () { location.hash = 'top'; });
     return b;
   }
-  function apply() {
-    var id = decodeURIComponent(location.hash.slice(1)), grp = G[id];
+  function show(ids) {
+    document.documentElement.classList.add('solo');
+    secs.forEach(function (s) { s.hidden = ids.indexOf(s.id) < 0; });
+    menu.hidden = ids.indexOf('yol') < 0;
     var old = document.querySelector('.solo-bar'); if (old) old.remove();
-    if (grp) {
-      cur = id;
-      document.documentElement.classList.add('solo');
-      secs.forEach(function (s) { s.hidden = grp.indexOf(s.id) < 0; });
-      var first = document.getElementById(grp[0]); first.parentNode.insertBefore(bar(), first);
-      window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 60);
-      var h = first.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+    var first = document.getElementById(ids[0]); first.parentNode.insertBefore(bar(), first);
+    window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 60);
+    var h = first.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  }
+  function apply() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (M[id]) {
+      cur = id; var m = M[id];
+      menu.innerHTML = '<div class="wrap"><div class="head"><h2>' + m.t + '</h2></div><p class="sub">' + X.pick + '</p><ul class="yol-list">' + m.it.map(function (x) {
+        return '<li><a href="' + (x[0].charAt(0) === '/' ? x[0] : '#' + x[0]) + '"><span class="di" aria-hidden="true">' + x[1] + '</span><b>' + x[2] + '</b><small>' + x[3]() + '</small><span class="go" aria-hidden="true">→</span></a></li>';
+      }).join('') + '</ul></div>';
+      show(['yol']);
+    } else if (S[id]) {
+      cur = id; show(S[id][0]);
+      if (S[id][2] != null) { var cb = document.querySelector('[data-cat="' + S[id][2] + '"]'); if (cb && cb.getAttribute('aria-pressed') !== 'true') cb.click(); var h = document.querySelector('#oyunlar h2'); if (h) h.focus({ preventScroll: true }); }
     } else if (cur || document.documentElement.classList.contains('solo')) {
-      var was = cur; cur = null; fromHome = false;
+      cur = null; stack = [];
       document.documentElement.classList.remove('solo');
-      secs.forEach(function (s) { s.hidden = false; });
+      secs.forEach(function (s) { s.hidden = false; }); menu.hidden = true;
+      var old = document.querySelector('.solo-bar'); if (old) old.remove();
       var target = id && document.getElementById(id);
-      if (target && id !== 'top') { target.scrollIntoView(); }
-      else {
-        var d = document.querySelector('.hero-doors') || document.getElementById('top');
-        if (d) d.scrollIntoView({ block: 'start' });
-        var link = lastDoor || document.querySelector('.doors a[href="#' + was + '"]'); if (link) link.focus({ preventScroll: true });
-      }
+      if (target && id !== 'top') target.scrollIntoView();
+      else { var d = document.querySelector('.hero-doors') || document.getElementById('top'); if (d) d.scrollIntoView({ block: 'start' }); if (lastLink && document.contains(lastLink)) lastLink.focus({ preventScroll: true }); }
     }
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
     var id = a.getAttribute('href').slice(1);
-    if (G[id] && !cur) { fromHome = true; lastDoor = a; }
-    if (G[id] && location.hash === '#' + id) { e.preventDefault(); apply(); }
+    if ((M[id] || S[id]) && !cur) lastLink = a;
+    if ((M[id] || S[id]) && location.hash === '#' + id) { e.preventDefault(); apply(); }
   });
-  window.addEventListener('hashchange', apply);
-  if (G[location.hash.slice(1)]) apply();
+  window.addEventListener('hashchange', function () {
+    var id = location.hash.slice(1);
+    if (M[id] || S[id]) { if (stack.length > 1 && stack[stack.length - 2] === id) stack.pop(); else stack.push(id); }
+    apply();
+  });
+  if (M[location.hash.slice(1)] || S[location.hash.slice(1)]) { stack.push(location.hash.slice(1)); apply(); }
 })();
 
 /* YouTube klip: sayfa açılınca hiçbir şey yüklenmez; kapak bir düğmedir, basınca oynatıcı gelir. */

@@ -343,3 +343,17 @@ footer a,.foot a,a[href^="mailto:"]{display:inline-block;min-height:24px;padding
 .solo-back{min-height:48px;font-size:1.05rem}
 html.solo #main>[hidden]{display:none!important}
 html.solo{scroll-behavior:auto}
+
+/* yol haritası: üç kapı ve seçim menüleri */
+.doors3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;list-style:none;margin:0;padding:0}
+@media (max-width:700px){.doors3{grid-template-columns:1fr}}
+.doors3 a,.yol-list a{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:18px 20px;border-radius:18px;background:var(--card,#fff);border:2px solid rgba(20,33,61,.12);color:inherit;text-decoration:none;min-height:48px}
+.doors3 a:hover,.doors3 a:focus-visible,.yol-list a:hover,.yol-list a:focus-visible{border-color:#14213D}
+.doors3 .di,.yol-list .di{font-size:2rem;line-height:1}
+.doors3 b,.yol-list b{font-size:1.25rem}
+.doors3 .go{margin-top:6px;font-weight:700;background:#14213D;color:#fbf6ec;border-radius:999px;padding:6px 16px}
+.yol-list{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.yol-list a{position:relative}
+.yol-list .go{position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:1.4rem}
+html.solo .yol{display:block}
+.solo-bar .btn{margin-right:8px}
