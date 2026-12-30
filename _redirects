@@ -1,0 +1,17 @@
+# Eski oyun adresleri yeni adlarına kalıcı olarak yönlenir
+/games/birdy-namnam/*  /games/chiki/:splat  301
+/games/birdy-namnam    /games/chiki/  301
+/games/uniforms/*      /games/american-uniforms/:splat  301
+/games/uniforms        /games/american-uniforms/  301
+/games/tabula/*        /games/arkeon/:splat  301
+/games/tabula          /games/arkeon/  301
+# Kütüphane klasörünün kendisi: ana sayfadaki e-kitaplara
+/kitaplik/             /#okuma  302
+/kitaplik              /#okuma  302
+# Dil klasörlerinden sinema sayfasına
+/en/sinema/*  /sinema/?lang=en  301
+/de/sinema/*  /sinema/?lang=de  301
+/es/sinema/*  /sinema/?lang=es  301
+/fr/sinema/*  /sinema/?lang=fr  301
+/it/sinema/*  /sinema/?lang=it  301
+/nl/sinema/*  /sinema/?lang=nl  301
