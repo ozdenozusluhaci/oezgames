@@ -11,7 +11,7 @@ if (OK.includes(urlLang)) { try { localStorage.setItem('oez.lang', urlLang); } c
 const LANG = OK.includes(urlLang) ? urlLang : OK.includes(savedLang) ? savedLang : (navL || 'en');
 document.documentElement.lang = LANG;
 import { MORE_TEXTS, GAME_TEXTS } from './lang.js';
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, AUDIO_SHELVES, FREE_READS } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, AUDIO_SHELVES, FREE_READS, SONGS } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const deep = (b, o) => { const r = { ...b }; for (const k in (o || {})) r[k] = (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) ? deep(b[k] || {}, o[k]) : o[k]; return r; };
 const S = fillBrand(deep(TEXTS.en, TEXTS[LANG] || MORE_TEXTS[LANG]));
@@ -1454,7 +1454,8 @@ function openStage() {
   const g = window.__stage; const f = new THREE.Vector3(0, 0, 1).applyQuaternion(g.quaternion);
   camGoalPos.copy(g.position).addScaledVector(f, 8.5).add(new THREE.Vector3(0, 6.5, 0));
   camGoalLook.copy(g.position).add(new THREE.Vector3(0, 2.0, 0));
-  openPanel({ title: '🎭 ' + S.stage, hint: S.stageHint, tabs: [S.tabShows, S.tabVideos], render: (i, el) => {
+  openPanel({ title: '🎭 ' + S.stage, hint: S.stageHint, tabs: [S.tabShows, S.tabVideos, S.tabSongs || 'Şarkılarım'], render: (i, el) => {
+    if (i === 2) el.innerHTML = '<ul class="songs" style="list-style:none;padding:0;margin:0">' + SONGS.map(x => `<li style="margin-bottom:16px"><h3 style="margin:0 0 4px">🎵 ${esc(x.title)} <span style="font-weight:400;font-size:.85em">(${esc(x.dur)})</span></h3><p style="margin:0 0 8px">${esc(L(x))}</p><audio controls preload="none" src="${x.src}" aria-label="${esc(x.title)}" style="width:100%"></audio><details style="margin-top:8px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">${esc(S.lyricsBtn || 'Şarkı sözleri')}</summary><div lang="${x.lang}" style="white-space:pre-line;line-height:1.6">${esc(x.lyrics)}</div></details></li>`).join('') + '</ul>';
     if (i === 0) el.innerHTML = '<ul class="shows">' + SHOWS.map(x => `<li><img src="${x.img}" alt="${esc(L(x.alt))}" loading="lazy"><div class="it"><h3>${esc(x.title)}</h3><p>${esc(L(x))}</p></div></li>`).join('') + '</ul>';
     if (i === 1) el.innerHTML = `<a class="btn" style="display:block;text-align:center;margin-bottom:12px" href="../sinema/?lang=${LANG}">🎬 ${esc(S.cinema||"Sinema")}</a><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${YT.uploads}" title="${esc(S.ytTitle)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
       <div class="acts" style="margin-top:10px">${YT.channels.map(c => `<a class="btn sec sm" href="${esc(c.url)}" target="_blank" rel="noopener">▶ ${esc(L(c))}</a>`).join(' ')}</div>`;
