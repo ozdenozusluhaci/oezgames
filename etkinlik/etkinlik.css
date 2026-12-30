@@ -57,3 +57,5 @@ fieldset{border:0;padding:0;margin:0 0 .9rem}legend{font-weight:700;margin-botto
   .pp footer{margin-top:12pt;border-top:1px solid #ccc;padding-top:4pt;font-size:8.5pt;color:#555}
   .pp.img img{width:100%;height:auto;max-height:250mm;object-fit:contain}
 }
+.tray[hidden]{display:none!important}
+@media (max-width:520px){.tray{gap:.4rem;padding:.5rem .6rem}.tray p{width:100%;text-align:center;font-size:.95rem}.tray .btn{min-height:44px;padding:.4rem .8rem;font-size:.92rem}}
