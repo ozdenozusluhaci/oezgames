@@ -71,12 +71,13 @@
         if (!st || !own.length || st.querySelector('.songs-home')) return;
         var ST = { tr: 'Şarkılarım', en: 'My songs', de: 'Meine Lieder', es: 'Mis canciones', fr: 'Mes chansons', it: 'Le mie canzoni', nl: 'Mijn liedjes' };
         var CR = { tr: 'Söz ve müzik: Özden Öz Uslu', en: 'Words and music: Özden Öz Uslu', de: 'Text und Musik: Özden Öz Uslu', es: 'Letra y música: Özden Öz Uslu', fr: 'Paroles et musique : Özden Öz Uslu', it: 'Testo e musica: Özden Öz Uslu', nl: 'Tekst en muziek: Özden Öz Uslu' };
+        var PL = { tr: 'Klibi oynat', en: 'Play the music video', de: 'Musikvideo abspielen', es: 'Reproducir el videoclip', fr: 'Lire le clip', it: 'Riproduci il videoclip', nl: 'Videoclip afspelen' };
         var LYR = { tr: 'Şarkı sözleri', en: 'Lyrics', de: 'Text', es: 'Letra', fr: 'Paroles', it: 'Testo', nl: 'Songtekst' };
         var es = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
         var box = document.createElement('div'); box.className = 'songs-home'; box.style.marginTop = '28px';
         box.innerHTML = '<h3 style="margin:0 0 12px">🎵 ' + (ST[L] || ST.en) + '</h3>' + own.map(function (x) {
           return '<div style="max-width:760px;margin:0 0 20px"><h4 style="margin:0 0 4px">' + es(x.title) + ' <span style="font-weight:400">(' + es(x.dur) + ')</span></h4><p style="margin:0 0 8px">' + es(desc(x)) + '</p>' +
-            (x.video ? '<video controls preload="none" playsinline poster="' + x.poster + '" src="' + x.video + '" aria-label="' + es(x.title) + '" style="width:100%;border-radius:12px;background:#000;margin-bottom:8px"></video>' : '') +
+            (x.youtube ? '<button type="button" class="yt-facade" data-yt="' + x.youtube + '" data-title="' + es(x.title) + ' – YouTube" aria-label="' + (PL[L] || PL.en) + ': ' + es(x.title) + ' (YouTube)" style="position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#000 url(' + x.poster + ') center/cover;cursor:pointer;margin-bottom:8px"><span aria-hidden="true" style="position:absolute;inset:0;margin:auto;width:78px;height:56px;border-radius:16px;background:rgba(204,0,0,.92);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center">▶</span></button>' : '') +
             '<audio controls preload="none" src="' + x.src + '" aria-label="' + es(x.title) + '" style="width:100%"></audio>' +
             '<details style="margin-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">' + (LYR[L] || LYR.en) + '</summary><div lang="' + x.lang + '" style="white-space:pre-line;line-height:1.6">' + es(x.lyrics) + '</div></details></div>';
         }).join('');
@@ -121,7 +122,7 @@
       document.documentElement.classList.add('solo');
       secs.forEach(function (s) { s.hidden = grp.indexOf(s.id) < 0; });
       var first = document.getElementById(grp[0]); first.parentNode.insertBefore(bar(), first);
-      window.scrollTo(0, 0);
+      window.scrollTo(0, 0); setTimeout(function () { window.scrollTo(0, 0); }, 60);
       var h = first.querySelector('h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
     } else if (cur || document.documentElement.classList.contains('solo')) {
       var was = cur; cur = null; fromHome = false;
@@ -144,4 +145,18 @@
   });
   window.addEventListener('hashchange', apply);
   if (G[location.hash.slice(1)]) apply();
+})();
+
+/* YouTube klip: sayfa açılınca hiçbir şey yüklenmez; kapak bir düğmedir, basınca oynatıcı gelir. */
+(function () {
+  if (window.__oezYT) return; window.__oezYT = 1;
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.yt-facade'); if (!b) return;
+    var box = document.createElement('div'); box.style.cssText = 'position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000;margin-bottom:8px';
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.getAttribute('data-yt') + '?autoplay=1&rel=0&playsinline=1&hl=' + (document.documentElement.lang || 'tr').slice(0, 2);
+    f.title = b.getAttribute('data-title'); f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen'); f.setAttribute('allowfullscreen', '');
+    f.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border:0';
+    box.appendChild(f); b.replaceWith(box); f.focus();
+  });
 })();
