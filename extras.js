@@ -66,6 +66,22 @@
       g.innerHTML = '<ul class="lib-list">' +
         games.map(function (x) { x.go = open; return item(x); }).join('') +
         pdfs.map(function (x) { x.go = pdf; x.attrs = ' download data-club="boyama"'; return item(x); }).join('') + '</ul>';
+      (function () {
+        var st = document.querySelector('#sahne .wrap'); var own = (m.SONGS || []).filter(function (x) { return !x.family; });
+        if (!st || !own.length || st.querySelector('.songs-home')) return;
+        var ST = { tr: 'Şarkılarım', en: 'My songs', de: 'Meine Lieder', es: 'Mis canciones', fr: 'Mes chansons', it: 'Le mie canzoni', nl: 'Mijn liedjes' };
+        var CR = { tr: 'Söz ve müzik: Özden Öz Uslu', en: 'Words and music: Özden Öz Uslu', de: 'Text und Musik: Özden Öz Uslu', es: 'Letra y música: Özden Öz Uslu', fr: 'Paroles et musique : Özden Öz Uslu', it: 'Testo e musica: Özden Öz Uslu', nl: 'Tekst en muziek: Özden Öz Uslu' };
+        var LYR = { tr: 'Şarkı sözleri', en: 'Lyrics', de: 'Text', es: 'Letra', fr: 'Paroles', it: 'Testo', nl: 'Songtekst' };
+        var es = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        var box = document.createElement('div'); box.className = 'songs-home'; box.style.marginTop = '28px';
+        box.innerHTML = '<h3 style="margin:0 0 12px">🎵 ' + (ST[L] || ST.en) + '</h3>' + own.map(function (x) {
+          return '<div style="max-width:760px;margin:0 0 20px"><h4 style="margin:0 0 4px">' + es(x.title) + ' <span style="font-weight:400">(' + es(x.dur) + ')</span></h4><p style="margin:0 0 8px">' + es(CR[L] || CR.en) + '</p>' +
+            (x.video ? '<video controls preload="none" playsinline poster="' + x.poster + '" src="' + x.video + '" aria-label="' + es(x.title) + '" style="width:100%;border-radius:12px;background:#000;margin-bottom:8px"></video>' : '') +
+            '<audio controls preload="none" src="' + x.src + '" aria-label="' + es(x.title) + '" style="width:100%"></audio>' +
+            '<details style="margin-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">' + (LYR[L] || LYR.en) + '</summary><div lang="' + x.lang + '" style="white-space:pre-line;line-height:1.6">' + es(x.lyrics) + '</div></details></div>';
+        }).join('');
+        st.appendChild(box);
+      })();
       var fam = (m.SONGS || []).filter(function (x) { return x.family; });
       if (fam.length) {
         var FT = { tr: 'Aile şarkıları', en: 'Family songs', de: 'Familienlieder', es: 'Canciones en familia', fr: 'Chansons en famille', it: 'Canzoni per la famiglia', nl: 'Familieliedjes' };
