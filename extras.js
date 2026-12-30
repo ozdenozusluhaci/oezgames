@@ -6,15 +6,15 @@
   var L = (document.documentElement.lang || 'tr').slice(0, 2);
   function esc(x) { return String(x || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var U = {
-    tr: { more: 'Diğer kitaplarım', moreSub: 'Basılı ve e-kitap olarak satışta olan kitaplarım.', buy: 'Amazon’da', gardenSub: 'Dokunarak, dinleyerek ve nefes alarak oynanan sakin oyunlar ve yazdırılabilir sayfalar.' },
-    en: { more: 'More of my books', moreSub: 'My books available in print and as e-books.', buy: 'On Amazon', gardenSub: 'Calm games to play by touch, sound and breath, plus printable pages.' },
-    de: { more: 'Weitere Bücher', moreSub: 'Meine Bücher, gedruckt und als E-Book erhältlich.', buy: 'Bei Amazon', gardenSub: 'Ruhige Spiele zum Tasten, Hören und Atmen, dazu Seiten zum Ausdrucken.' },
-    es: { more: 'Más libros míos', moreSub: 'Mis libros disponibles en papel y como e-book.', buy: 'En Amazon', gardenSub: 'Juegos tranquilos para tocar, escuchar y respirar, y páginas para imprimir.' },
-    fr: { more: 'Mes autres livres', moreSub: 'Mes livres disponibles en version imprimée et numérique.', buy: 'Sur Amazon', gardenSub: 'Des jeux calmes à toucher, écouter et respirer, et des pages à imprimer.' },
-    it: { more: 'Altri miei libri', moreSub: 'I miei libri disponibili in versione stampata ed e-book.', buy: 'Su Amazon', gardenSub: 'Giochi tranquilli da toccare, ascoltare e respirare, e pagine da stampare.' },
-    nl: { more: 'Meer boeken van mij', moreSub: 'Mijn boeken, gedrukt en als e-book verkrijgbaar.', buy: 'Bij Amazon', gardenSub: 'Rustige spellen om te voelen, te luisteren en te ademen, en pagina’s om te printen.' }
+    tr: { more: 'Satıştaki kitaplar', moreSub: 'Basılı ve e-kitap olarak satışta olan kitaplar.', buy: 'Amazon’da', gardenSub: 'Dokunarak, dinleyerek ve nefes alarak oynanan sakin oyunlar ve yazdırılabilir sayfalar.' },
+    en: { more: 'Books for sale', moreSub: 'Books available in print and as e-books.', buy: 'On Amazon', gardenSub: 'Calm games to play by touch, sound and breath, plus printable pages.' },
+    de: { more: 'Bücher im Handel', moreSub: 'Bücher, gedruckt und als E-Book erhältlich.', buy: 'Bei Amazon', gardenSub: 'Ruhige Spiele zum Tasten, Hören und Atmen, dazu Seiten zum Ausdrucken.' },
+    es: { more: 'Libros a la venta', moreSub: 'Libros disponibles en papel y como e-book.', buy: 'En Amazon', gardenSub: 'Juegos tranquilos para tocar, escuchar y respirar, y páginas para imprimir.' },
+    fr: { more: 'Livres en vente', moreSub: 'Livres disponibles en version imprimée et numérique.', buy: 'Sur Amazon', gardenSub: 'Des jeux calmes à toucher, écouter et respirer, et des pages à imprimer.' },
+    it: { more: 'Libri in vendita', moreSub: 'Libri disponibili in versione stampata ed e-book.', buy: 'Su Amazon', gardenSub: 'Giochi tranquilli da toccare, ascoltare e respirare, e pagine da stampare.' },
+    nl: { more: 'Boeken te koop', moreSub: 'Boeken, gedrukt en als e-book verkrijgbaar.', buy: 'Bij Amazon', gardenSub: 'Rustige spellen om te voelen, te luisteren en te ademen, en pagina’s om te printen.' }
   }[L] || null;
-  if (!U) U = { more: 'More of my books', moreSub: 'My books available in print and as e-books.', buy: 'On Amazon', gardenSub: 'Calm games to play by touch, sound and breath, plus printable pages.' };
+  if (!U) U = { more: 'Books for sale', moreSub: 'Books available in print and as e-books.', buy: 'On Amazon', gardenSub: 'Calm games to play by touch, sound and breath, plus printable pages.' };
 
   Promise.all([import('/ada/site.config.js'), import('/ada/lang.js')]).then(function (r) {
     var m = r[0], more = r[1].MORE_TEXTS || {};
