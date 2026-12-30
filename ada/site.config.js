@@ -162,6 +162,10 @@ export const AUDIOBOOKS = [
     listen: '/kitaplik/the-secret-of-luma-reef-audiobook/', same: true,
     tr: 'The Tideglow Chronicles, Birinci Kitap. Luma Resifi’nin Sırrı’nın İngilizce sesli kitabı: 19 bölüm, yaklaşık 4 saat 40 dakika, yumuşak deniz müziği eşliğinde. Birinci bölüm herkese açık.',
     en: 'The Tideglow Chronicles, Book One. A family audiobook: 19 chapters, about 4 hours 40 minutes, with soft sea music. The first chapter is open to everyone.' },
+  { n: 'The Courage Shard', b: 'en', e: '🎧', c: '#0f7c86', cover: 'covers/the-courage-shard-audiobook.jpg',
+    listen: '/kitaplik/the-courage-shard-audiobook/', same: true,
+    tr: 'The Tideglow Chronicles, İkinci Kitap. Cesaret Kristali’nin İngilizce sesli kitabı: 16 bölüm, yaklaşık 4 saat, serinin yumuşak deniz müziği eşliğinde. İlk bölümler herkese açık.',
+    en: 'The Tideglow Chronicles, Book Two. A family audiobook: 16 chapters, about 4 hours, with the series’ soft sea music. The first chapters are open to everyone.' },
   { n: 'There’s No Need to Be Stupid · Audiobook', b: 'en', e: '🎧', c: '#b0392b', cover: 'covers/there-is-no-need-to-be-stupid-audiobook.jpg', listen: '/kitaplik/there-is-no-need-to-be-stupid-audiobook/',
     tr: 'Aptallığın Lüzumu Yok’un İngilizce sesli kitabı: 22 kısa bölüm, arkada dalga, rüzgâr ve kuş sesli sakin bir sahil fonu.',
     en: 'The English audiobook: 22 short chapters with a calm seaside soundscape of waves, wind and birds.' },
@@ -183,6 +187,10 @@ export const AUDIOBOOKS = [
 ];
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
 export const FREE_READS = [
+  { n: 'The Courage Shard', b: 'en', e: '🐠', c: '#0f7c86', cover: 'covers/the-courage-shard.jpg',
+    read: '/kitaplik/the-courage-shard/',
+    tr: 'The Tideglow Chronicles, İkinci Kitap (İngilizce). Mira, Bloo, Otti ve Sefi cesaretin yavaş, küçük ve paylaşılan bir şey olabileceğini öğreniyor. Aile için, 16 bölüm. Online okunur; PDF ve EPUB olarak indirilebilir.',
+    en: 'The Tideglow Chronicles, Book Two. Mira, Bloo, Otti and Sefi learn that courage can be slow, small and shared. For families, 16 chapters. Read online, or download the PDF and EPUB.' },
   { n: 'THINK', b: 'en', e: '💭', c: '#0d1a33', cover: 'covers/think.jpg',
     read: '/kitaplik/think/',
     tr: 'Uyanık Yaşam Üçlemesi’nin ikinci kitabı (İngilizce): zihninin emin olduğu şeyleri sorgulamak. 20 bölüm, Think Lab çalışmaları ve pratikler. Online okunur, PDF olarak indirilebilir.',
