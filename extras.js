@@ -251,3 +251,29 @@
     b.replaceWith(box); c.focus();
   });
 })();
+
+/* Siteyi paylaş: telefonda telefonun kendi paylaşım menüsü (WhatsApp, Instagram…), bilgisayarda bağlantıyı kopyalar. */
+(function () {
+  var host = document.querySelector('.hero-doors'); if (!host || document.querySelector('.share-site')) return;
+  var L = (document.documentElement.lang || 'tr').slice(0, 2);
+  var T = {
+    tr: ['Siteyi paylaş', 'Bağlantı kopyalandı', 'Özden Öz Uslu: ücretsiz e-kitaplar, sesli kitaplar, oyunlar, şarkılar ve çizgi filmler. Birlikte öğrenelim, üretelim ve hayatı güzelleştirelim.'],
+    en: ['Share this site', 'Link copied', 'Özden Öz Uslu: free e-books, audiobooks, games, songs and cartoons.'],
+    de: ['Seite teilen', 'Link kopiert', 'Özden Öz Uslu: kostenlose E-Books, Hörbücher, Spiele, Lieder und Zeichentrickfilme.'],
+    es: ['Compartir el sitio', 'Enlace copiado', 'Özden Öz Uslu: libros electrónicos, audiolibros, juegos, canciones y dibujos animados gratis.'],
+    fr: ['Partager le site', 'Lien copié', 'Özden Öz Uslu : livres numériques, livres audio, jeux, chansons et dessins animés gratuits.'],
+    it: ['Condividi il sito', 'Link copiato', 'Özden Öz Uslu: e-book, audiolibri, giochi, canzoni e cartoni animati gratuiti.'],
+    nl: ['Deel deze site', 'Link gekopieerd', 'Özden Öz Uslu: gratis e-boeken, luisterboeken, spellen, liedjes en tekenfilms.']
+  }[L] || null; if (!T) return;
+  var url = location.origin + (L === 'tr' ? '/' : '/' + L + '/');
+  var w = document.createElement('p'); w.className = 'share-site'; w.style.cssText = 'text-align:center;margin:18px 0 0';
+  w.innerHTML = '<button type="button" class="btn" style="min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid #14213D;background:transparent;color:inherit;font-weight:700;font-size:1rem;cursor:pointer">🔗 ' + T[0] + '</button> <span role="status" aria-live="polite" style="margin-left:8px"></span>';
+  var b = w.querySelector('button'), st = w.querySelector('span');
+  b.addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ title: 'Özden Öz Uslu', text: T[2], url: url }).catch(function () {}); return; }
+    var done = function () { st.textContent = T[1]; setTimeout(function () { st.textContent = ''; }, 3000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, function () { prompt('', url); });
+    else prompt('', url);
+  });
+  host.appendChild(w);
+})();
