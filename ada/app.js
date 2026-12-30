@@ -1027,9 +1027,9 @@ const introLook0 = domeC.clone().add(new THREE.Vector3(0, 4, 0));
 // ---------- animation helpers ----------
 const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 let anim = null; // {dur, t, step(p), done()}
-function run(dur, step) {
+function run(dur, step, keep = false) {
   return new Promise(res => {
-    if (reduce) dur = Math.min(dur, 0.01);
+    if (reduce && !keep) dur = Math.min(dur, 0.01);
     anim = { dur, t: 0, step, done: res };
   });
 }
@@ -1070,7 +1070,8 @@ function paperSound() {
   if (!ac || !soundOn) return; const t = ac.currentTime;
   for (let i = 0; i < 3; i++) { const s = ac.createBufferSource(); s.buffer = ac._noise; const hp = ac.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 2500; const g = ac.createGain(); const st = t + i * 0.18; g.gain.setValueAtTime(0, st); g.gain.linearRampToValueAtTime(0.09, st + 0.03); g.gain.exponentialRampToValueAtTime(0.001, st + 0.25); s.connect(hp); hp.connect(g); g.connect(master); s.start(st, Math.random()); s.stop(st + 0.3); }
 }
-['pointerdown', 'keydown'].forEach(ev => addEventListener(ev, () => { initAudio(); if (ac && ac.state === 'suspended') ac.resume(); }, { once: false, passive: true }));
+// VoiceOver double-tap sends click/touchend rather than pointerdown, so listen to all of them
+['pointerdown', 'keydown', 'click', 'touchend'].forEach(ev => addEventListener(ev, () => { initAudio(); if (ac && ac.state === 'suspended') ac.resume(); }, { once: false, passive: true, capture: true }));
 function setSound(on) {
   soundOn = on; $('sound').textContent = on ? S.soundOn : S.soundOff; $('sound').setAttribute('aria-pressed', String(on));
   if (master) master.gain.value = on ? 0.6 : 0;
@@ -1138,8 +1139,10 @@ async function rideTo(k, { express = true } = {}) {
   const t0 = trainT; const dist = delta * TRACK_LEN;
   const dur = Math.max(3.3, dist / (express ? 22 : 14));
   noZoom = false; announce(fmt(S.next, { s: S[k] }), Math.min(dur * 1000, 3600));
+  initAudio(); if (ac && ac.state === 'suspended') ac.resume();
   whistle(); camMode = 'train'; chugOn = true;
-  await run(dur, (p) => { trainT = t0 + delta * ease(p); placeTrain(trainT); });
+  // the ride (and its chuff-chuff sound) also plays with Reduce Motion / VoiceOver, just a little shorter
+  await run(reduce ? Math.min(dur, 3.2) : dur, (p) => { trainT = t0 + delta * ease(p); placeTrain(trainT); }, true);
   trainT = ((t0 + delta) % 1 + 1) % 1; placeTrain(trainT); chugOn = false;
   ding(); announce(fmt(S.arrived, { s: S[k] }));
 }
