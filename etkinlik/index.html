@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etkinlik ve Boyama Odası | Özden Öz Uslu</title>
+<meta name="description" content="Aileler için ücretsiz, erişilebilir evde oyun etkinlikleri ve yazdırılabilir boyama sayfaları. Görmeyen ve az gören, işitmeyen ve az işiten çocuklara uyarlamalarla. Seçtiklerinizi işaretleyin, yazdırın ya da PDF olarak kaydedin.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="canonical" href="https://ozdenozuslu.com/etkinlik/">
+<meta property="og:image" content="https://ozdenozuslu.com/etkinlik/sablon/k-47.jpg">
+<link rel="stylesheet" href="etkinlik.css?v=1">
+</head><body>
+<a class="skip" href="#liste">Etkinliklere geç</a>
+<main id="app">
+<header class="top">
+  <p class="kicker">Özden Studio · Aileler için</p>
+  <h1>Etkinlik ve Boyama Odası</h1>
+  <p class="lead">Evde, elinizdeki malzemelerle 5–10 dakikalık erişilebilir oyunlar ve yazdırılabilir boyama sayfaları. Hepsi ücretsiz. Beğendiklerinizi yazdırma listenize ekleyin; yaptıklarınızı işaretleyin, karışmasın.</p>
+  <p class="small">Etkinlikler <a href="/kitaplik/adim-adim-bagimsizliga/">Adım Adım Bağımsızlığa</a> rehberini tamamlar. Tıbbi değerlendirme ya da uzman önerisi yerine geçmez.</p>
+</header>
+
+<section class="today" aria-labelledby="today-h">
+  <h2 id="today-h">☀️ Bugünün etkinliği</h2>
+  <div id="today"></div>
+  <button type="button" class="btn ghost" id="another">🔄 Başka bir öneri</button>
+</section>
+
+<details class="guide" id="guide"><summary><span>📌 Başlamadan önce: güvenlik ve uyarlama önerileri</span></summary><div id="guide-body"></div></details>
+
+<section aria-labelledby="f-h" class="filters">
+  <h2 id="f-h">Etkinlikleri seçin</h2>
+  <fieldset><legend>Kimin için?</legend>
+    <div class="chips" data-f="who">
+      <button type="button" data-v="all" aria-pressed="true">Bütün çocuklar</button>
+      <button type="button" data-v="gorme" aria-pressed="false">👁 Görmeyen ve az gören çocuklar</button>
+      <button type="button" data-v="isitme" aria-pressed="false">👂 İşitmeyen ve az işiten çocuklar</button>
+    </div></fieldset>
+  <fieldset><legend>Konu</legend>
+    <div class="chips" data-f="cat">
+      <button type="button" data-v="all" aria-pressed="true">Hepsi</button>
+      <button type="button" data-v="dokunma" aria-pressed="false">✋ Dokunma ve duyusal keşif</button>
+      <button type="button" data-v="ses" aria-pressed="false">🥁 Ses, ritim ve dikkat</button>
+      <button type="button" data-v="gorsel" aria-pressed="false">🔷 Görsel ve mekânsal keşif</button>
+      <button type="button" data-v="el" aria-pressed="false">🧶 El becerileri ve hareket</button>
+      <button type="button" data-v="iletisim" aria-pressed="false">💬 İletişim ve duygular</button>
+      <button type="button" data-v="gunluk" aria-pressed="false">🏠 Günlük yaşam ve yaratıcılık</button>
+    </div></fieldset>
+  <fieldset><legend>Göster</legend>
+    <div class="chips" data-f="done">
+      <button type="button" data-v="all" aria-pressed="true">Hepsi</button>
+      <button type="button" data-v="todo" aria-pressed="false">Henüz yapmadıklarımız</button>
+      <button type="button" data-v="done" aria-pressed="false">✓ Yaptıklarımız</button>
+    </div></fieldset>
+  <p id="count" role="status" aria-live="polite"></p>
+</section>
+
+<ul id="liste" class="acts"></ul>
+
+<section aria-labelledby="b-h" class="coloring">
+  <h2 id="b-h">🎨 Boyama ve şablon sayfaları</h2>
+  <p>Her birini tek başına yazdırabilir ya da yazdırma listenize ekleyebilirsiniz. Kalın kontürlü şablonların sınırları, görmeyen ve az gören çocuklar için tutkal, ip ya da kabartma boyayla dokunulabilir hale getirilebilir.</p>
+  <ul id="sheets" class="sheets"></ul>
+</section>
+
+<section class="more" aria-labelledby="m-h">
+  <h2 id="m-h">Kitabın tamamı</h2>
+  <p>Birlikte Oynayalım: Evde 40 Erişilebilir Etkinlik. 51 sayfa; haftalık oyun planı ve küçük keşiflerin günlüğü dahil.</p>
+  <p><a class="btn" href="birlikte-oynayalim-40-etkinlik.pdf" download>⬇ PDF olarak indir</a> <a class="btn ghost" href="birlikte-oynayalim-40-etkinlik.txt" download>⬇ Ekran okuyucu için metin sürümü</a></p>
+</section>
+
+<footer class="sig"><p class="script">Özden Studio <span>by</span> Özden Öz Uslu</p><p>© 2026 Özden Öz Uslu · <a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a> · <a href="/">ozdenozuslu.com</a></p></footer>
+</main>
+
+<div class="tray" id="tray" hidden>
+  <p><b id="tray-n">0</b> sayfa yazdırma listenizde</p>
+  <button type="button" class="btn" id="print">🖨 Yazdır / PDF olarak kaydet</button>
+  <button type="button" class="btn ghost" id="clear">Listeyi temizle</button>
+</div>
+<div id="printarea" aria-hidden="true"></div>
+<script src="etkinlik.js?v=2"></script>
+<script src="/kitaplik/exit.js" defer></script>
+</body></html>

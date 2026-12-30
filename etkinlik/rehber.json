@@ -1,0 +1,56 @@
+[
+ {
+  "h": "Önce güvenlik ve seçim",
+  "items": [
+   {
+    "h": "Rahat ve gönüllü katılım",
+    "p": "Önce etkinliği tanıtın. Çocuğun isteğine göre başlatın; geri çekilmesi, yüzünü çevirmesi, donması, huzursuzluğu veya “dur” demesi bir mola nedeni olabilir. Zorla dokundurma, hareket ettirme, göz teması kurdurma ve ödül-ceza ile duyusal uyarana maruz bırakma yok."
+   },
+   {
+    "h": "Malzemeler",
+    "p": "Büyük, sağlam, temiz ve yaşına/becerisine uygun nesneler seçin. Küçük parçalar, su boncukları, mıknatıslar, düğme piller, balonlar, ip ve poşetler, kırılabilir veya keskin nesneler oyun için kullanılmasın. Ağza götürme eğilimi varsa malzeme seçiminde özellikle dikkatli olun."
+   },
+   {
+    "h": "Su, ışık, ses ve hareket",
+    "p": "Su etkinliklerinde bir yetişkin kesintisiz ve yakından gözetim sağlasın; çok az su kullanın ve hemen boşaltın. Sıcak/çok soğuk yüzeyler, yüksek ses, yanıp sönen ışık, ağırlıklı örtü, zorlayıcı egzersiz kullanmayın. Çocuğun güvenli konumunu ve varsa yardımcı ekipmanını koruyun."
+   },
+   {
+    "h": "Sağlık ve kişiye özel ihtiyaçlar",
+    "p": "Nöbet, aspirasyon/yutma güçlüğü, alerji, cilt duyusu, denge veya hareket kısıtlılığı gibi durumlarda çocuğu tanıyan sağlık/rehabilitasyon uzmanının önerilerini izleyin. Yeme-içme ve tıbbi egzersizleri bu rehberden öğrenmeye çalışmayın. Ani ağrı, nefes alma güçlüğü veya ciddi yaralanmada etkinliği bırakıp uygun tıbbi yardım alın."
+   },
+   {
+    "h": "İletişim ve mahremiyet",
+    "p": "Çocuğun iletişim aracına her zaman erişimi olsun. Açlık, susuzluk, tuvalet, rahatlama ve güvenlik hiçbir zaman ödül ya da pazarlık konusu olmasın. Fotoğraf ve video paylaşımı çocuğun onayı ve gerekli ebeveyn izniyle yapılmalı."
+   }
+  ]
+ },
+ {
+  "h": "Etkinliği çocuğunuza uyarlayın",
+  "items": [
+   {
+    "h": "Görme yetersizliği",
+    "p": "Yerleri ve nesneleri sesli anlatın; dokunulabilir gerçek nesne, sabit konum ve dokunsal işaretler kullanın. Az gören çocuklarda kişiye uygun kontrast ve aydınlatmayı deneyin. Görsel başarıyı tek katılım göstergesi saymayın."
+   },
+   {
+    "h": "İşitme yetersizliği",
+    "p": "Yüzünüzü ya da ellerinizi görebileceği konum, yazı, işaret, nesneler veya çocuğun tercih ettiği iletişim yolunu kullanın. Ses etkinliğinin görsel veya titreşimli alternatifi olabilir; yüksek ses çözüm değildir."
+   },
+   {
+    "h": "Motor güçlükler",
+    "p": "Rahat, güvenli konum ve tanıdık destek ekipmanı korunmalı. Gereksiz uzanmaları azaltın; materyali sabitleyin, büyütün ve yaklaşılabilir kılın. Seçim yapmak, yönlendirmek ve tasarlamak da etkinliğe katılmaktır."
+   },
+   {
+    "h": "Duyusal hassasiyet veya farklı duyusal tercih",
+    "p": "Yeni uyaranı önceden bildirin; bir seferde tek değişiklik yapın. Çocuğa dozunu, süresini ve istemediğinde durmayı seçme olanağı verin. Her çocuğun sakinleşme veya heyecan duyma yolu farklıdır."
+   },
+   {
+    "h": "Konuşma ve iletişim farklılıkları",
+    "p": "Sözcük, işaret, mimik, nesne, yazı, Braille ve artırıcı-alternatif iletişim (AAC) gibi yolları kabul edin. AAC için konuşmanın başlamasını veya belirli becerinin kazanılmasını beklemeyin; çocuğun kişisel iletişim yolunu ve kararını destekleyin."
+   },
+   {
+    "h": "Öğrenme hızı ve dikkat",
+    "p": "Önce tanıdık ve kısa bir adım; sonra çocuğun isteğiyle ikinci adım. Yetişkin bir kez örnek olabilir; sonra bekleyin. Başarı ölçüsü çocuğun başka bir çocukla karşılaştırılması değil, anlamlı bir fırsat ve kendi katılımıdır."
+   }
+  ]
+ }
+]
