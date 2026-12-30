@@ -66,6 +66,17 @@
       g.innerHTML = '<ul class="lib-list">' +
         games.map(function (x) { x.go = open; return item(x); }).join('') +
         pdfs.map(function (x) { x.go = pdf; x.attrs = ' download data-club="boyama"'; return item(x); }).join('') + '</ul>';
+      var fam = (m.SONGS || []).filter(function (x) { return x.family; });
+      if (fam.length) {
+        var FT = { tr: 'Aile şarkıları', en: 'Family songs', de: 'Familienlieder', es: 'Canciones en familia', fr: 'Chansons en famille', it: 'Canzoni per la famiglia', nl: 'Familieliedjes' };
+        var LY = { tr: 'Şarkı sözleri', en: 'Lyrics', de: 'Text', es: 'Letra', fr: 'Paroles', it: 'Testo', nl: 'Songtekst' };
+        var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+        g.insertAdjacentHTML('beforeend', '<h3 style="margin:28px 0 12px">🎵 ' + (FT[L] || FT.en) + '</h3><ul class="lib-list">' + fam.map(function (x) {
+          return '<li style="display:block"><h4 style="margin:0 0 4px">' + e(x.title) + ' <span style="font-weight:400">(' + e(x.dur) + ')</span></h4><p style="margin:0 0 8px">' + e(desc(x)) + '</p>' +
+            '<audio controls preload="none" src="' + x.src + '" aria-label="' + e(x.title) + '" style="width:100%"></audio>' +
+            '<details style="margin-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">' + (LY[L] || LY.en) + '</summary><div lang="tr" style="white-space:pre-line;line-height:1.6">' + e(x.lyrics) + '</div></details></li>';
+        }).join('') + '</ul>');
+      }
     }
   }).catch(function () { /* ada ayarları yüklenemezse bölümler boş kalır */ });
 })();
