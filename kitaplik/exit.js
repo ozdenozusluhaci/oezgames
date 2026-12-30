@@ -3,6 +3,8 @@
   var l = (document.documentElement.lang || 'tr').slice(0, 2);
   var T = { tr: ['Siteye dön', 'Kitaptan çık ve siteye dön'], en: ['Back to site', 'Leave the book and go back to the website'], de: ['Zur Website', 'Buch verlassen, zurück zur Website'], es: ['Volver al sitio', 'Salir del libro y volver al sitio'], fr: ['Retour au site', 'Quitter le livre et revenir au site'], it: ['Torna al sito', 'Esci dal libro e torna al sito'], nl: ['Terug naar site', 'Boek verlaten, terug naar de website'] }[l] || ['Back to site', 'Leave the book and go back to the website'];
   var home = (l === 'tr' ? '/' : '/' + l + '/') + '#kutuphane';
+  var ISL = {"tr": ["Adaya dön", "Adaya geri dön"], "en": ["Back to the island", "Go back to the island"], "de": ["Zurück zur Insel", "Zurück zur Insel"], "es": ["Volver a la isla", "Volver a la isla"], "fr": ["Retour à l’île", "Retourner à l’île"], "it": ["Torna all’isola", "Torna all’isola"], "nl": ["Terug naar het eiland", "Terug naar het eiland"]};
+  try { var r = document.referrer ? new URL(document.referrer) : null; if (r && r.origin === location.origin && /^\/ada\//.test(r.pathname)) { home = '/ada/?lang=' + l; T = ISL[l] || ISL.en; } } catch (e) {}
   function add() {
     if (document.querySelector('.oez-exit')) return;
     var a = document.createElement('a');

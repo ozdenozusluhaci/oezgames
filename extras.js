@@ -75,12 +75,12 @@
         var es = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
         var box = document.createElement('div'); box.className = 'songs-home'; box.style.marginTop = '28px';
         box.innerHTML = '<h3 style="margin:0 0 12px">🎵 ' + (ST[L] || ST.en) + '</h3>' + own.map(function (x) {
-          return '<div style="max-width:760px;margin:0 0 20px"><h4 style="margin:0 0 4px">' + es(x.title) + ' <span style="font-weight:400">(' + es(x.dur) + ')</span></h4><p style="margin:0 0 8px">' + es(CR[L] || CR.en) + '</p>' +
+          return '<div style="max-width:760px;margin:0 0 20px"><h4 style="margin:0 0 4px">' + es(x.title) + ' <span style="font-weight:400">(' + es(x.dur) + ')</span></h4><p style="margin:0 0 8px">' + es(desc(x)) + '</p>' +
             (x.video ? '<video controls preload="none" playsinline poster="' + x.poster + '" src="' + x.video + '" aria-label="' + es(x.title) + '" style="width:100%;border-radius:12px;background:#000;margin-bottom:8px"></video>' : '') +
             '<audio controls preload="none" src="' + x.src + '" aria-label="' + es(x.title) + '" style="width:100%"></audio>' +
             '<details style="margin-top:6px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">' + (LYR[L] || LYR.en) + '</summary><div lang="' + x.lang + '" style="white-space:pre-line;line-height:1.6">' + es(x.lyrics) + '</div></details></div>';
         }).join('');
-        st.appendChild(box);
+        var v0 = st.querySelector('.videos'); if (v0) st.insertBefore(box, v0); else st.appendChild(box); box.style.marginTop = '8px'; box.style.marginBottom = '24px';
       })();
       var fam = (m.SONGS || []).filter(function (x) { return x.family; });
       if (fam.length) {

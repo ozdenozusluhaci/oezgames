@@ -1259,6 +1259,9 @@ function openPanel({ title, hint = '', tabs = null, active = 0, render, note = '
   setTimeout(() => $('panelTitle').focus({ preventScroll: true }), 80);
 }
 $('panelClose').addEventListener('click', goHome);
+{ const PC = { tr: ['✕ Kapat', 'Pencereyi kapat'], en: ['✕ Close', 'Close this window'], de: ['✕ Schließen', 'Fenster schließen'], es: ['✕ Cerrar', 'Cerrar esta ventana'], fr: ['✕ Fermer', 'Fermer cette fenêtre'], it: ['✕ Chiudi', 'Chiudi questa finestra'], nl: ['✕ Sluiten', 'Dit venster sluiten'] }[LANG] || ['✕ Close', 'Close this window'];
+  $('panelClose').textContent = PC[0]; $('panelClose').setAttribute('aria-label', PC[1]);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('panel').classList.contains('hidden')) { document.querySelectorAll('#panel video, #panel audio').forEach(m => m.pause()); goHome(); } }); }
 
 // library
 function openBook() { const b = window.__book; if (!b) return; run(1.3, (p) => { b.pops.scale.y = 0.02 + 0.98 * ease(p); }); }
@@ -1454,7 +1457,8 @@ function openStage() {
   const g = window.__stage; const f = new THREE.Vector3(0, 0, 1).applyQuaternion(g.quaternion);
   camGoalPos.copy(g.position).addScaledVector(f, 8.5).add(new THREE.Vector3(0, 6.5, 0));
   camGoalLook.copy(g.position).add(new THREE.Vector3(0, 2.0, 0));
-  openPanel({ title: '🎭 ' + S.stage, hint: S.stageHint, tabs: [S.tabShows, S.tabVideos, S.tabSongs || 'Şarkılarım'], render: (i, el) => {
+  openPanel({ title: '🎭 ' + S.stage, hint: S.stageHint, tabs: [S.tabSongs || 'Şarkılarım', S.tabShows, S.tabVideos], render: (i, el) => {
+    i = (i + 2) % 3;
     if (i === 2) el.innerHTML = '<ul class="songs" style="list-style:none;padding:0;margin:0">' + SONGS.map(x => `<li style="margin-bottom:16px"><h3 style="margin:0 0 4px">🎵 ${esc(x.title)} <span style="font-weight:400;font-size:.85em">(${esc(x.dur)})</span></h3><p style="margin:0 0 8px">${esc(L(x))}</p>${x.video ? `<video controls preload="none" playsinline poster="${x.poster}" src="${x.video}" aria-label="${esc(x.title)} – klip" style="width:100%;border-radius:10px;margin-bottom:8px;background:#000"></video>` : ""}<audio controls preload="none" src="${x.src}" aria-label="${esc(x.title)}" style="width:100%"></audio><details style="margin-top:8px"><summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">${esc(S.lyricsBtn || 'Şarkı sözleri')}</summary><div lang="${x.lang}" style="white-space:pre-line;line-height:1.6">${esc(x.lyrics)}</div></details></li>`).join('') + '</ul>';
     if (i === 0) el.innerHTML = '<ul class="shows">' + SHOWS.map(x => `<li><img src="${x.img}" alt="${esc(L(x.alt))}" loading="lazy"><div class="it"><h3>${esc(x.title)}</h3><p>${esc(L(x))}</p></div></li>`).join('') + '</ul>';
     if (i === 1) el.innerHTML = `<a class="btn" style="display:block;text-align:center;margin-bottom:12px" href="../sinema/?lang=${LANG}">🎬 ${esc(S.cinema||"Sinema")}</a><div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/videoseries?list=${YT.uploads}" title="${esc(S.ytTitle)}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
