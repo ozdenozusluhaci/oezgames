@@ -244,7 +244,9 @@
       if (!vidList.length && S.shows && S.shows.length) {
         vids.classList.add('shows');
         vids.innerHTML = S.shows.map(function (sh) {
-          return '<article class="show-card"><h3>' + esc(tx(sh.title)) + '</h3><p>' + esc(tx(sh.text)) + '</p></article>';
+          var PL = { tr: 'Gösteriyi izle', en: 'Watch the show', de: 'Show ansehen', es: 'Ver el espectáculo', fr: 'Voir le spectacle', it: 'Guarda lo spettacolo', nl: 'Bekijk de show' }, lg = (document.documentElement.lang || 'tr').slice(0, 2);
+          var v = sh.youtube ? '<button type="button" class="yt-facade" data-yt="' + esc(sh.youtube) + '" data-title="' + esc(tx(sh.title)) + ' – YouTube" aria-label="' + (PL[lg] || PL.en) + ': ' + esc(tx(sh.title)) + ' (YouTube)" style="position:relative;display:block;width:100%;max-width:760px;aspect-ratio:16/9;border:0;padding:0;border-radius:12px;overflow:hidden;background:#000 url(' + sh.poster + ') center/cover;cursor:pointer;margin:14px 0 0"><span aria-hidden="true" style="position:absolute;inset:0;margin:auto;width:78px;height:56px;border-radius:16px;background:rgba(204,0,0,.92);color:#fff;font-size:28px;display:flex;align-items:center;justify-content:center">▶</span></button>' : '';
+          return '<article class="show-card' + (sh.youtube ? ' has-video' : '') + '"><h3>' + esc(tx(sh.title)) + '</h3><p>' + esc(tx(sh.text)) + '</p>' + v + '</article>';
         }).join('');
       } else vids.innerHTML = (vidList.length ? vidList : (S.videos || [])).map(function (id) {
         if (!id) return '<div class="yt" role="img" aria-label="' + t('video') + '">' + t('video') + '</div>';
