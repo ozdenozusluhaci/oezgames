@@ -102,7 +102,7 @@
    Üstte "Ana sayfaya dön" düğmesi; telefonun geri tuşu da ana sayfaya döndürür. */
 (function () {
   var L = (document.documentElement.lang || 'tr').slice(0, 2);
-  var G = { kitaplar: ['kitaplar', 'diger-kitaplar'], kutuphane: ['kutuphane'], oyunlar: ['oyunlar'], bahce: ['bahce'], sahne: ['sahne'] };
+  var G = { kitaplar: ['kitaplar', 'okuma', 'diger-kitaplar'], kutuphane: ['kutuphane'], oyunlar: ['oyunlar'], bahce: ['bahce'], sahne: ['sahne'] };
   var BACK = { tr: 'Ana sayfaya dön', en: 'Back to home', de: 'Zur Startseite', es: 'Volver al inicio', fr: 'Retour à l’accueil', it: 'Torna alla home', nl: 'Terug naar home' };
   var main = document.getElementById('main'); if (!main) return;
   var secs = [].slice.call(main.children).filter(function (el) { return el.tagName !== 'SCRIPT'; });
