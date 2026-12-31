@@ -49,13 +49,23 @@ fieldset{border:0;padding:0;margin:0 0 .9rem}legend{font-weight:700;margin-botto
   main,.tray,.skip,#oez-exit,.exit-link,a[href="/"]{display:none!important}
   body>*:not(#printarea){display:none!important}
   #printarea{display:block!important}
-  .pp{page-break-after:always;break-after:page;color:#111}
+  .pp{page-break-after:always;break-after:page;color:#111;height:264mm;display:flex;flex-direction:column;font-size:10.5pt;line-height:1.4}
+  .pp.img{display:block;height:auto}
   .pp:last-child{page-break-after:auto}
   .pp header{border-bottom:2px solid #c79a3a;margin-bottom:10pt;padding-bottom:4pt;font-size:9pt;color:#444}
-  .pp h2{font-size:20pt;margin:2pt 0 6pt}.pp dt{font-weight:700;margin-top:8pt}.pp dd{margin:2pt 0 0}.pp ol{margin:2pt 0 0 16pt;padding:0}
-  .pp .box{border:1.5px solid #999;border-radius:6pt;min-height:60mm;margin-top:10pt;padding:6pt;font-size:10pt;color:#555}
-  .pp footer{margin-top:12pt;border-top:1px solid #ccc;padding-top:4pt;font-size:8.5pt;color:#555}
+  .pp h2{font-size:20pt;margin:2pt 0 6pt}.pp dt{font-weight:700;margin-top:6pt}.pp dd{margin:2pt 0 0}.pp ol{margin:2pt 0 0 16pt;padding:0}
+  .pp .box{flex:1;border:1.5px solid #999;border-radius:6pt;min-height:22mm;margin-top:10pt;padding:6pt;font-size:10pt;color:#555}
+  .pp footer.ppbrand{margin-top:12pt;border-top:1px solid #ccc;padding-top:6pt;font-size:8.5pt;color:#14213D;display:flex;align-items:flex-end;justify-content:space-between;gap:10pt;break-inside:avoid}
+  .ppbrand .q{text-align:center;font-size:7pt}.ppbrand .q img{display:block;width:17mm;height:17mm}.ppbrand .m{text-align:center;line-height:1.4}
+  .ppbrand .script{font-family:'TeX Gyre Chorus','Snell Roundhand','Apple Chancery','Segoe Script',cursive;font-style:italic;font-size:15pt}
   .pp.img img{width:100%;height:auto;max-height:250mm;object-fit:contain}
 }
 .tray[hidden]{display:none!important}
 @media (max-width:520px){.tray{gap:.4rem;padding:.5rem .6rem}.tray p{width:100%;text-align:center;font-size:.95rem}.tray .btn{min-height:44px;padding:.4rem .8rem;font-size:.92rem}}
+
+.langs{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;margin:1rem 0 0;font-size:.98rem}
+.langs a{color:var(--ink);font-weight:600;min-height:44px;display:inline-flex;align-items:center;padding:0 .2rem}
+.langs a[aria-current]{text-decoration:none;border-bottom:3px solid var(--gold)}
+.sig .brand{display:flex;align-items:flex-end;justify-content:center;gap:1.2rem;flex-wrap:wrap}
+.sig .qr{display:flex;flex-direction:column;align-items:center;font-size:.8rem;color:var(--ink);text-decoration:none}
+.sig .qr img{display:block;width:84px;height:84px;border-radius:6px}

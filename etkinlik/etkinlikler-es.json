@@ -1,0 +1,725 @@
+[
+ {
+  "n": 1,
+  "cat": "dokunma",
+  "t": "El baile de las texturas",
+  "steps": [
+   "Presente dos texturas una al lado de la otra; tóquelas usted primero y diga qué siente.",
+   "Deje que el niño o la niña elija la textura que quiera. Puede explorarla con la mano o a través de un paño.",
+   "Nombre la textura con sus propias palabras, como «suave», «rugoso» o «no quiero», o con la herramienta de comunicación del niño."
+  ],
+  "why": "Descubrir semejanzas y diferencias con el tacto; expresar preferencias.",
+  "need": "Una toalla, un paño de algodón, un cepillo suave (resistentes y limpios).",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño con discapacidad visual, diga antes dónde están las texturas; un niño que no quiere tocar puede solo mirarle o elegir.",
+  "note": "¿A qué textura se acercó por su cuenta? ¿Cuál rechazó?",
+  "safety": "Pare si la piel se irrita o pica. Nunca obligue a tocar.",
+  "id": "b40-01",
+  "src": "b40"
+ },
+ {
+  "n": 2,
+  "cat": "dokunma",
+  "t": "La mesa del objeto misterioso",
+  "steps": [
+   "Coloque los objetos en la bandeja con espacio entre ellos. Diga el nombre y el uso de cada uno.",
+   "Exploren juntos el objeto que elija el niño. Pregunte: «¿Qué podemos hacer con esto?».",
+   "Relacione el objeto con su uso diario; por ejemplo, remueva un cuenco vacío con la cuchara."
+  ],
+  "why": "Reconocer objetos por el tacto, su función y las palabras.",
+  "need": "Un vaso grande de plástico, una cuchara de madera, una toalla limpia doblada, una bandeja.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Use el objeto real, una foto o una descripción hablada con dos opciones. Si el niño no puede extender la mano, basta con que elija.",
+  "note": "¿Reconoció el objeto, recordó su uso, propuso otro uso?",
+  "safety": "Los objetos deben ser irrompibles, limpios, grandes y sin bordes afilados.",
+  "id": "b40-02",
+  "src": "b40"
+ },
+ {
+  "n": 3,
+  "cat": "dokunma",
+  "t": "¿Esponja o paño?",
+  "steps": [
+   "Un adulto humedece un paño y una esponja con un poco de agua; presente primero el seco.",
+   "Observen juntos cuál retiene más agua. Si el niño quiere, puede probar a escurrir.",
+   "Relacione las palabras «seco», «húmedo» y «gota» con lo que pasa; describan juntos el resultado."
+  ],
+  "why": "Absorción, seco y mojado, causa y efecto.",
+  "need": "Un paño limpio y una esponja resistente; muy poca agua tibia y una bandeja vacía.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Un niño que no quiere tocar el agua puede decirle al adulto «seco» o «mojado»; si ve poco, puede descubrir la diferencia por el tacto o la descripción.",
+  "note": "¿Qué material eligió? ¿Notó que el resultado cambiaba?",
+  "safety": "Un adulto permanece junto al agua todo el tiempo; no use una esponja que se deshace. Vacíe el agua al terminar.",
+  "id": "b40-03",
+  "src": "b40"
+ },
+ {
+  "n": 4,
+  "cat": "dokunma",
+  "t": "No caliente, solo fresco",
+  "steps": [
+   "El adulto comprueba los dos paños con su propia mano; nada de hielo, agua caliente ni materiales muy fríos.",
+   "Ofrezca primero el paño conocido. Pregunte: «¿Un poco fresco o igual?» y espere.",
+   "Si el niño quiere, coloca en la bandeja el paño que eligió. Cuando diga «para», termine enseguida."
+  ],
+  "why": "Notar diferencias seguras de temperatura y expresar molestia.",
+  "need": "Dos paños limpios a temperatura ambiente; humedezca uno ligeramente con agua fresca del grifo.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si la sensibilidad a la temperatura está reducida o la piel es sensible, no compare temperaturas; compare las texturas de paños secos.",
+  "note": "¿Expresó la diferencia con una palabra, un gesto, una tarjeta o un signo?",
+  "safety": "Evite el calor y el frío extremos; consulte a un especialista si hay problemas de sensibilidad de la piel o de circulación.",
+  "id": "b40-04",
+  "src": "b40"
+ },
+ {
+  "n": 5,
+  "cat": "dokunma",
+  "t": "Un viaje por las telas",
+  "steps": [
+   "Ordene las telas en la bandeja de izquierda a derecha. Preséntelas: «Primero lisa, luego suave, luego gruesa».",
+   "El niño elige un trozo. Puede explorar las telas con un dedo o con toda la mano.",
+   "Cambien juntos el orden y describan la nueva secuencia."
+  ],
+  "why": "Seguir una secuencia de texturas; palabras de dirección y lugar.",
+  "need": "Tres trozos grandes de tela, una bandeja antideslizante.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para la discapacidad visual, posiciones fijas descritas en voz alta; para el movimiento limitado, acerque la bandeja o coloque los trozos como el niño indique.",
+  "note": "¿Cómo empezó a pasar de una textura a otra? ¿Quiso cambiar el orden?",
+  "safety": "No cubra la cara del niño con la tela; quite hilos y trocitos sueltos.",
+  "id": "b40-05",
+  "src": "b40"
+ },
+ {
+  "n": 6,
+  "cat": "dokunma",
+  "t": "El sonido que me gusta, la textura que me gusta",
+  "steps": [
+   "Ofrezca dos opciones y presente cada una antes.",
+   "Si el niño elige una, pruébenla un momento. Pregunte: «¿Otra vez, otra cosa o terminamos?».",
+   "Recuerden juntos las elecciones; por ejemplo, hagan una pequeña lista de las actividades sensoriales que le gustan."
+  ],
+  "why": "Descubrir preferencias sensoriales y expresarse.",
+  "need": "Un paño suave, un juguete conocido y seguro, una grabación suave o la voz de un adulto.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con sensibilidad al sonido, ofrezca un objeto silencioso en lugar de un sonido; con discapacidad auditiva, use textura, movimiento o una señal visual.",
+  "note": "¿A qué estímulo prefirió acercarse, alejarse o hacer una pausa?",
+  "safety": "Pare ante cualquier señal de molestia; mantenga los sonidos bajos.",
+  "id": "b40-06",
+  "src": "b40"
+ },
+ {
+  "n": 7,
+  "cat": "ses",
+  "t": "Caza de sonidos en casa",
+  "steps": [
+   "Haga un sonido suave y luego muestre el objeto o deje que el niño lo toque.",
+   "Presente un segundo sonido; pregunte al niño cuál quiere oír otra vez.",
+   "Si el niño quiere, hace él un sonido y le pide que usted adivine."
+  ],
+  "why": "Distinguir sonidos conocidos y relacionarlos con su origen.",
+  "need": "Un vaso irrompible, una cuchara de madera y papel; los usa solo el adulto.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad auditiva, use el movimiento del objeto, una vibración suave o una señal visual; con discapacidad visual, describa de dónde viene el sonido.",
+  "note": "¿Qué le interesó más: el sonido, el movimiento o la vibración?",
+  "safety": "No haga sonidos cerca del oído; evite ruidos fuertes y repentinos.",
+  "id": "b40-07",
+  "src": "b40"
+ },
+ {
+  "n": 8,
+  "cat": "ses",
+  "t": "Déjame el ritmo a mí",
+  "steps": [
+   "Dé un golpecito suave en el cojín y espere.",
+   "El niño responde con un sonido, un movimiento, un signo o una herramienta de comunicación; usted lo imita.",
+   "Deje que el niño dirija. Siga su ritmo y pida permiso antes de empezar uno nuevo."
+  ],
+  "why": "Turnarse, patrones y atención compartida.",
+  "need": "Sus propias manos o un cojín blando.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si mover la mano es difícil, puede iniciar el ritmo con la mirada, la cabeza, un pulsador o un sonido. Para niños sordos, use golpes visibles o una vibración suave que se sienta.",
+  "note": "¿Quién empezó? ¿El niño quiso repetir o cambiar?",
+  "safety": "No es obligatorio mantener la velocidad ni el ritmo; paren cuando se canse.",
+  "id": "b40-08",
+  "src": "b40"
+ },
+ {
+  "n": 9,
+  "cat": "ses",
+  "t": "¿De dónde viene el sonido?",
+  "steps": [
+   "Mantenga al niño en una postura cómoda. Primero diga «estoy a tu izquierda» y haga un sonido suave.",
+   "Luego hable otra vez diciendo «estoy a tu derecha». Anuncie cada sonido antes de hacerlo.",
+   "Si el niño quiere, elige de qué lado quiere oír el sonido y se intercambian los papeles."
+  ],
+  "why": "Una introducción jugando a las direcciones y al entorno.",
+  "need": "La voz natural del adulto; un lugar seguro y estable para sentarse.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad auditiva, presente las direcciones con gestos o un objeto visible; con discapacidad visual, use un punto de referencia fijo y palabras.",
+  "note": "¿Se giró hacia un lado, señaló o describió el origen?",
+  "safety": "No obligue a girar la cabeza ni a estirarse; nunca lo deje solo para seguir un sonido.",
+  "id": "b40-09",
+  "src": "b40"
+ },
+ {
+  "n": 10,
+  "cat": "ses",
+  "t": "El silencio también suena",
+  "steps": [
+   "Dediquen un momento a notar juntos los sonidos de alrededor.",
+   "Pregunte al niño qué sonido le gusta o cuál es demasiado; respete su deseo de silencio.",
+   "Marque el final del juego con la palabra «terminado», un signo o una tarjeta."
+  ],
+  "why": "Atención, elección y acostumbrarse a las pausas.",
+  "need": "Un lugar cómodo para sentarse; si quiere, el sonido conocido de una cortina o de la habitación.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad auditiva, fíjense en el movimiento, la luz y las texturas; con discapacidad visual, describa lo que ve sin hacerlo obligatorio.",
+  "note": "¿Notó el sonido? ¿Usó su propia señal para pedir descanso?",
+  "safety": "El silencio, apagar un sonido o taparse los oídos nunca es un castigo; reduzca la carga sensorial.",
+  "id": "b40-10",
+  "src": "b40"
+ },
+ {
+  "n": 11,
+  "cat": "ses",
+  "t": "¿Sigo o paro?",
+  "steps": [
+   "Empiece el ritmo que elija el niño. Muestre sus señales de «sigue» y «para».",
+   "Cuando el niño diga para, pare enseguida; si dice sigue, continúe.",
+   "Tras unas rondas, deje que empiece el niño; terminen cuando él quiera."
+  ],
+  "why": "La relación entre parar y empezar, autocontrol y comunicación.",
+  "need": "Su voz, un signo sencillo o una tarjeta.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "No hace falta hablar: pulsador, gesto, mirada, escritura, símbolos o signos. Con discapacidad auditiva, elija una señal visual en movimiento y otra quieta.",
+  "note": "¿Cómo mostró su elección? ¿Cómo respondimos cuando pidió parar?",
+  "safety": "No imponga sonidos ni movimientos como premio; respete siempre la petición de parar.",
+  "id": "b40-11",
+  "src": "b40"
+ },
+ {
+  "n": 12,
+  "cat": "ses",
+  "t": "Un sonido, un cuento",
+  "steps": [
+   "Presente cada sonido y relaciónelo con algo: el papel puede ser lluvia, un golpecito puede ser una puerta.",
+   "Pregunte: «¿Cuál ahora?» e invente un cuento de dos frases según la respuesta.",
+   "Terminen el cuento con un sonido o una palabra que elija el niño."
+  ],
+  "why": "Atención al oír, comprensión e imaginación.",
+  "need": "Tres sonidos conocidos y lentos, por ejemplo papel, golpear la mesa con la mano y la voz de un adulto.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad auditiva, use expresiones de la cara, signos, escritura y objetos; con discapacidad visual, descripción hablada y objetos para tocar.",
+  "note": "¿Aportó algo al cuento con un sonido, un signo, un gesto o una elección?",
+  "safety": "Los sonidos deben ser suaves y previsibles; nunca empiece una grabación de golpe.",
+  "id": "b40-12",
+  "src": "b40"
+ },
+ {
+  "n": 13,
+  "cat": "gorsel",
+  "t": "No es el color, es la diferencia",
+  "steps": [
+   "Muestre el objeto sobre un fondo o deje que el niño lo toque.",
+   "Páselo al otro fondo. Pregunte: «¿En cuál se nota más fácil?».",
+   "El niño elige el fondo que mejor le va y pide que pongan el objeto allí."
+  ],
+  "why": "Descubrir lo igual, lo distinto y el alto contraste.",
+  "need": "Dos cartulinas grandes, una clara y una oscura; un objeto grande y conocido.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si distinguir colores es difícil, relacione por forma, textura, posición o sonido; con discapacidad visual, describa con palabras la diferencia de textura.",
+  "note": "¿Sobre qué fondo exploró más a gusto?",
+  "safety": "No use luces brillantes ni intermitentes; las necesidades de luz y contraste varían en cada persona.",
+  "id": "b40-13",
+  "src": "b40"
+ },
+ {
+  "n": 14,
+  "cat": "gorsel",
+  "t": "La casa de las formas grandes",
+  "steps": [
+   "Exploren juntos los bordes y el nombre de cada forma.",
+   "Busquen la pareja de cada forma; si hace falta, ofrezca solo dos opciones.",
+   "Imaginen un barco, una casa u otro diseño con las formas que elija el niño."
+  ],
+  "why": "Formas, colocar cosas y resolver problemas.",
+  "need": "Tres formas grandes de cartón preparadas por el adulto, una bandeja.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Los bordes del cartón pueden ir en relieve para sentirse; describa las formas en voz alta. Con movimiento limitado, mueva usted la forma que elija.",
+  "note": "¿Encontró la forma igual? ¿Eligió su propio diseño?",
+  "safety": "No deje bordes duros ni afilados; no use piezas pequeñas ni relieves sueltos.",
+  "id": "b40-14",
+  "src": "b40"
+ },
+ {
+  "n": 15,
+  "cat": "gorsel",
+  "t": "¿Dónde está?",
+  "steps": [
+   "Muestre el peluche al lado del cuenco y diga «al lado» como ejemplo.",
+   "Luego póngalo dentro del cuenco; el niño elige su lugar a su manera de comunicarse.",
+   "El niño le dice un lugar; usted coloca el peluche y lo comprueban juntos."
+  ],
+  "why": "Ideas de lugar: dentro, al lado, encima.",
+  "need": "Un cuenco grande irrompible, un peluche grande.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad visual, bandeja y objetos en lugares fijos; con discapacidad auditiva, signos o tarjetas; acerque el objeto para que pueda alcanzarlo.",
+  "note": "¿Usó una palabra nueva de lugar? ¿Hizo poner el peluche donde quería?",
+  "safety": "El cuenco debe ser estable e irrompible. El peluche debe ser demasiado grande para tragarlo.",
+  "id": "b40-15",
+  "src": "b40"
+ },
+ {
+  "n": 16,
+  "cat": "gorsel",
+  "t": "Dos objetos, un parecido",
+  "steps": [
+   "Presente los objetos por su aspecto, su tacto o para qué sirven.",
+   "Pregunte: «¿Cuáles pueden ir juntos?». El niño decide su propia razón.",
+   "Clasifiquen de otra manera: por dónde se usan, la forma o la textura."
+  ],
+  "why": "Clasificar y comparar características.",
+  "need": "Dos trozos grandes de tela y dos vasos grandes irrompibles.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Use el tacto y la explicación hablada en lugar de la vista; si el niño no puede señalar, ofrezca las opciones una por una.",
+  "note": "¿En qué se basó para elegir? ¿Propuso otra forma de agrupar?",
+  "safety": "Ninguna agrupación tiene que ser la única correcta; los materiales deben ser seguros.",
+  "id": "b40-16",
+  "src": "b40"
+ },
+ {
+  "n": 17,
+  "cat": "gorsel",
+  "t": "El mapa de mi habitación",
+  "steps": [
+   "Nombren juntos los lugares fijos y seguros de la habitación: puerta, mesa, silla.",
+   "Dibuje en el papel, con símbolos grandes, dos objetos que elija el niño; describa cada símbolo.",
+   "El niño escoge un lugar en su mapa. Explique dónde está con palabras, tacto o signos."
+  ],
+  "why": "Comprender un lugar conocido y describir el entorno con palabras.",
+  "need": "Papel, un rotulador grueso o tarjetas grandes; una habitación conocida.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un mapa táctil, tarjetas grandes de bordes firmes; no exija buscar con la vista. Para moverse por casa, siga los consejos de un especialista si los tiene.",
+  "note": "¿Eligió el niño su propio punto de referencia?",
+  "safety": "Despeje el camino de obstáculos; el mapa no sustituye un entrenamiento real de orientación y movilidad.",
+  "id": "b40-17",
+  "src": "b40"
+ },
+ {
+  "n": 18,
+  "cat": "gorsel",
+  "t": "Luz, sombra y cortina",
+  "steps": [
+   "El adulto presenta un lugar seguro con luz del día. Avise antes de hacer un pequeño cambio en la cortina.",
+   "Si el niño nota el cambio, puede contarlo con una palabra, un signo, un gesto o una elección.",
+   "Deje que elija entre un lugar más luminoso y otro con más sombra."
+  ],
+  "why": "Notar cambios de luz y sombra y elegir.",
+  "need": "Luz del día, una cortina; cartulina mate.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad visual, percibir la luz no es obligatorio; describa con palabras los lugares con luz y con sombra, o haga la misma comparación con texturas.",
+  "note": "¿Con qué luz está más a gusto? ¿Entrecierra los ojos?",
+  "safety": "Nunca haga mirar al sol, a láseres ni al flash. Sáltese esta actividad si hay sensibilidad a la luz.",
+  "id": "b40-18",
+  "src": "b40"
+ },
+ {
+  "n": 19,
+  "cat": "el",
+  "t": "Pásame la pelota",
+  "steps": [
+   "Presente la pelota y colóquela a una distancia adecuada.",
+   "Ruede la pelota despacio hacia el niño; puede pararla o elegir devolvérsela.",
+   "Cambien la distancia o la velocidad según indique el niño."
+  ],
+  "why": "Alcanzar, jugar juntos y planificar el movimiento.",
+  "need": "Una pelota grande y blanda o una toalla limpia enrollada; una bandeja o mesa antideslizante.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Puede hacerse sentado, tumbado o en la bandeja de la silla de ruedas; se puede iniciar con una mano, un pie o un signo. Para la vista, describa con claridad y seguridad.",
+  "note": "¿Qué movimiento hizo con la pelota por su cuenta?",
+  "safety": "Terminen si hay dolor, cansancio o pérdida de equilibrio; nunca fuerce las articulaciones.",
+  "id": "b40-19",
+  "src": "b40"
+ },
+ {
+  "n": 20,
+  "cat": "el",
+  "t": "Cuchara grande, gran tarea",
+  "steps": [
+   "Coloque los recipientes en una bandeja estable. Lleve un trozo de tela de un recipiente al otro con la cuchara.",
+   "Deje que el niño pruebe con la cuchara o con la mano.",
+   "El niño descubre su propia manera; usted solo da la ayuda que pide."
+  ],
+  "why": "Agarrar, trasladar cosas y usar herramientas cotidianas.",
+  "need": "Una cuchara grande de madera o silicona, dos recipientes anchos irrompibles, trozos grandes de tela limpia.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Cuchara de mango grueso, bandeja antideslizante y altura de mesa adecuada; si mover la mano es limitado, el niño puede elegir a qué recipiente va la tela.",
+  "note": "¿Cambió de método? ¿Qué ayuda funcionó?",
+  "safety": "No use granos pequeños, cuentas ni botones. Nunca guíe la mano del niño a la fuerza.",
+  "id": "b40-20",
+  "src": "b40"
+ },
+ {
+  "n": 21,
+  "cat": "el",
+  "t": "Sinfonía de papel",
+  "steps": [
+   "Doble una hoja despacio; describa el sonido y la forma que aparece.",
+   "Si el niño quiere, la arruga, la dobla, la rompe o se lo pide a usted.",
+   "Hagan juntos una gran escultura de papel y pónganle un nombre imaginario."
+  ],
+  "why": "Agarrar, movimientos de la mano, causa y efecto, creatividad.",
+  "need": "Trozos grandes de papel limpio, una papelera.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Participación completa a través de la textura y el sonido; con movimiento limitado, el adulto sigue las indicaciones del niño.",
+  "note": "¿Quiso repetir un movimiento? ¿Le puso nombre a su obra?",
+  "safety": "No rompan papel con un niño que se lleva papel a la boca; recoja enseguida los trocitos.",
+  "id": "b40-21",
+  "src": "b40"
+ },
+ {
+  "n": 22,
+  "cat": "el",
+  "t": "La tapa de la caja",
+  "steps": [
+   "Presente la caja. Cuando se abra la tapa, muestre el peluche o descríbalo en voz alta.",
+   "El niño puede intentar abrirla o pedírselo con un signo de «abre».",
+   "Meta el peluche en la caja y ciérrela. Describa los pasos con sus propias palabras."
+  ],
+  "why": "Una tarea en dos pasos, resolver problemas y sujetar.",
+  "need": "Una caja grande de plástico con tapa ancha y fácil de abrir; un peluche grande.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Tapa suelta, asa ancha o caja fijada; la acción se puede elegir con un signo, un pulsador o un sistema de CAA.",
+  "note": "¿Pidió ayuda? ¿Esperó a que la caja se abriera y se cerrara?",
+  "safety": "No use tapas con bisagra, que pellizquen o pesadas. Nada de cajas con cerradura ni objetos pequeños.",
+  "id": "b40-22",
+  "src": "b40"
+ },
+ {
+  "n": 23,
+  "cat": "el",
+  "t": "Mi escultura de tela",
+  "steps": [
+   "El niño elige un color o una textura. Coloque la tela lisa, redonda o doblada.",
+   "Ofrezca opciones como «¿Una montaña, un camino o una almohada?»; acepte también otras ideas.",
+   "El niño elige la disposición y el nombre de la obra."
+  ],
+  "why": "Usar las dos manos juntas, ordenar y pensar con creatividad.",
+  "need": "Tres trozos grandes de tela, una superficie ancha de cartón.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Una superficie adecuada para una sola mano; arte táctil para la discapacidad visual; el niño también puede dirigir la obra solo explicándola.",
+  "note": "¿Tuvo una idea propia o una preferencia de disposición?",
+  "safety": "Nunca enrolle la tela alrededor del cuello o la cara; nada de cuerdas, agujas ni adornos pequeños.",
+  "id": "b40-23",
+  "src": "b40"
+ },
+ {
+  "n": 24,
+  "cat": "el",
+  "t": "Tú sigues mi movimiento",
+  "steps": [
+   "Imite con suavidad un movimiento seguro que el niño haga por sí mismo.",
+   "Diga «¡Ahora te toca a ti!» y espere; puede ser un movimiento, un gesto o un sonido.",
+   "Proponga un movimiento suyo; el niño no está obligado a hacerlo."
+  ],
+  "why": "Conciencia del cuerpo, tomar la iniciativa y divertirse juntos.",
+  "need": "No hace falta material; un lugar cómodo y estable para sentarse.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Se puede jugar solo con los ojos, las cejas, la cabeza, un dedo, un sonido o un dispositivo de comunicación. No cambie la postura en la que el niño se siente seguro.",
+  "note": "¿Inició un movimiento? ¿Quiso cambiar los papeles?",
+  "safety": "Nada de estiramientos forzados, saltos, ejercicios de equilibrio ni quitar el equipo de apoyo.",
+  "id": "b40-24",
+  "src": "b40"
+ },
+ {
+  "n": 25,
+  "cat": "iletisim",
+  "t": "Hoy elijo yo",
+  "steps": [
+   "Presente las dos opciones de una en una; pregunte «¿Cuál quieres?» y espere.",
+   "El niño elige a su manera. Si no está seguro, compruébelo con suavidad.",
+   "Jueguen de verdad al juego elegido. Si no quiere ninguno, acéptelo también con respeto."
+  ],
+  "why": "Preferencia, autonomía y comunicación alternativa.",
+  "need": "Dos objetos de juego grandes y conocidos o tarjetas significativas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Mirada, movimiento del cuerpo, escritura, signos, objetos, imágenes, braille o CAA; la mejor forma es distinta para cada persona.",
+  "note": "¿Se respetó su elección? ¿Le resultó fácil la forma de comunicarse?",
+  "safety": "La comida, el agua, el baño y las necesidades básicas nunca son el premio de un ejercicio de elección.",
+  "id": "b40-25",
+  "src": "b40"
+ },
+ {
+  "n": 26,
+  "cat": "iletisim",
+  "t": "Tarjetas de emociones",
+  "steps": [
+   "Presente cada emoción con un breve ejemplo cotidiano; no es obligatorio poner cara de emoción.",
+   "Pregunte: «¿Cuál se parece más a ti hoy?». El niño puede elegir más de una tarjeta.",
+   "Comparta también su emoción. Haga una pregunta de apoyo como «Cuando estás triste, ¿qué te gustaría tener cerca?»."
+  ],
+  "why": "Reconocer emociones; expresar las propias.",
+  "need": "Tarjetas grandes, por ejemplo contento, triste, enfadado, tranquilo, no sé/otra.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Opciones habladas que no requieren la vista, símbolos táctiles, braille, signos o escritura. Si no quiere expresarse, pasen a otra cosa.",
+  "note": "¿Expresó una palabra de emoción o de necesidad?",
+  "safety": "Adivinar una emoción nunca sustituye la verdad del niño; las emociones no son correctas ni incorrectas.",
+  "id": "b40-26",
+  "src": "b40"
+ },
+ {
+  "n": 27,
+  "cat": "iletisim",
+  "t": "Te toca hablar",
+  "steps": [
+   "Haga un comentario usando el objeto: «Esta toalla es muy suave».",
+   "Espere un rato sin bombardear con preguntas. Acepte una respuesta que llegue como movimiento, sonido o gesto.",
+   "Responda brevemente a su respuesta; siga el nuevo tema del niño."
+  ],
+  "why": "Turnarse, oportunidades de comunicación y conversar.",
+  "need": "Un objeto real o un tema que al niño le encante.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "No hace falta responder hablando; use como modelo el mismo sistema de CAA, pero nunca use la mano o el dispositivo del niño por él.",
+  "note": "¿El niño empezó un tema por sí mismo? ¿El adulto esperó lo suficiente?",
+  "safety": "Responder no es obligatorio; el dispositivo de comunicación debe estar siempre a su alcance.",
+  "id": "b40-27",
+  "src": "b40"
+ },
+ {
+  "n": 28,
+  "cat": "iletisim",
+  "t": "¿Ayuda o un poco de tiempo?",
+  "steps": [
+   "Proponga una tarea y pregunte cuánta ayuda quiere.",
+   "Según lo que elija, espere, dé una pista hablada o haga la parte que le pide.",
+   "Dé una respuesta sincera, como «Gracias, me dijiste cómo querías que te ayudara»."
+  ],
+  "why": "Pedir ayuda, intentarlo solo y poner límites.",
+  "need": "Un juego seguro o una tarea diaria que el niño ya conoce.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Las opciones ayuda, espera y terminado deben estar disponibles por el tacto, el oído o con signos.",
+  "note": "¿Qué tipo de ayuda eligió? ¿Quiso menos ayuda o no?",
+  "safety": "Nunca se niega ayuda para la seguridad y las necesidades básicas; nunca se exige independencia.",
+  "id": "b40-28",
+  "src": "b40"
+ },
+ {
+  "n": 29,
+  "cat": "iletisim",
+  "t": "Un cuento pequeño, una emoción grande",
+  "steps": [
+   "Monte una escena corta: un personaje no encuentra su lápiz y se pone triste.",
+   "Pregunte: «¿Qué puede estar sintiendo?»; acepte respuestas diferentes.",
+   "Piensen opciones juntos, como ayudar al personaje, esperar o encontrar otra solución."
+  ],
+  "why": "Empatía, narración y buscar soluciones distintas.",
+  "need": "Juguetes grandes irrompibles o dos objetos cotidianos.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad visual, presente los objetos por el tacto; con discapacidad auditiva, escritura o signos; elegir en lugar de hablar también hace avanzar el cuento.",
+  "note": "¿Cuál fue la solución propia del niño?",
+  "safety": "Si no quiere hablar de emociones, cambie de tema; nunca le presione para contar experiencias personales.",
+  "id": "b40-29",
+  "src": "b40"
+ },
+ {
+  "n": 30,
+  "cat": "iletisim",
+  "t": "Diseño mi rincón de descanso",
+  "steps": [
+   "Dé al niño dos opciones seguras para el lugar de descanso. Él elige.",
+   "Si el ruido o la luz le molestan, redúzcalos; pregunte si está a gusto.",
+   "Después de la pausa, ofrezca seguir, hacer otra actividad o terminar del todo."
+  ],
+  "why": "Decidir cómo calmarse y cómo volver a participar.",
+  "need": "Su cojín favorito, un paño limpio o un objeto conocido y seguro; un espacio tranquilo.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "No tiene que ir a un rincón; cambiar el sonido, la luz o los materiales donde está sentado también puede ser una pausa.",
+  "note": "¿Con qué señal pidió descanso? ¿Qué ajuste le resultó cómodo?",
+  "safety": "Una pausa nunca es un castigo, dejarlo solo ni un premio. No use mantas pesadas, presión ni sujetar al niño.",
+  "id": "b40-30",
+  "src": "b40"
+ },
+ {
+  "n": 31,
+  "cat": "gunluk",
+  "t": "Pongamos la mesa juntos",
+  "steps": [
+   "Presente dos cosas que van en la mesa. El niño elige la tarea que quiera.",
+   "Muestre o describa una vez dónde va el objeto; el niño lo hace o le dirige a usted.",
+   "Destaque su aportación: «Hoy elegiste esta tarea en la mesa»."
+  ],
+  "why": "Participar en la vida diaria, el orden de una tarea e ideas de lugar.",
+  "need": "Platos y vasos irrompibles, servilletas grandes de tela.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Una superficie lisa y uniforme, alto contraste o marcas táctiles; puede participar sentado o dando indicaciones habladas.",
+  "note": "¿Qué tarea eligió? ¿Necesitó menos ayuda?",
+  "safety": "Lo caliente, afilado o rompible es cosa del adulto; si hay dificultades para comer o tragar, no hagan juegos de comida.",
+  "id": "b40-31",
+  "src": "b40"
+ },
+ {
+  "n": 32,
+  "cat": "gunluk",
+  "t": "Emparejar calcetines",
+  "steps": [
+   "Presente dos calcetines por el tacto, el color o el dibujo.",
+   "El niño puede encontrar y juntar la pareja, o decirle su elección.",
+   "Formen una pareja nueva o inventen personajes divertidos con los calcetines."
+  ],
+  "why": "Clasificar, reconocer dos elementos y una tarea compartida.",
+  "need": "Cuatro calcetines grandes y limpios: dos pares parecidos.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Use textura y largo en lugar del color; con movimiento limitado, ofrezca las opciones una por una.",
+  "note": "¿Cómo notó la pareja? ¿Pensó en otra forma de clasificar?",
+  "safety": "Nunca ponga un calcetín sobre la cara; revise hilos sueltos y adornos pequeños.",
+  "id": "b40-32",
+  "src": "b40"
+ },
+ {
+  "n": 33,
+  "cat": "gunluk",
+  "t": "Mini taller de diseño",
+  "steps": [
+   "Pregunte: «¿Diseñamos hoy una casita o un camino?».",
+   "Coloque las piezas grandes según la idea del niño; propóngale tareas seguras.",
+   "Pongan nombre al diseño. Si el niño quiere un cambio, háganlo juntos."
+  ],
+  "why": "Planificar, crear, elegir y resolver problemas.",
+  "need": "Cartones grandes, telas y cinta de papel que usa el adulto.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "El niño puede ser el diseñador sin hacerlo con sus manos; use un plano táctil y explicación hablada.",
+  "note": "¿Cómo expresó su propia idea? ¿Qué quiso cambiar?",
+  "safety": "El niño nunca usa tijeras, cúteres ni pegamento caliente; retire las piezas pequeñas.",
+  "id": "b40-33",
+  "src": "b40"
+ },
+ {
+  "n": 34,
+  "cat": "gunluk",
+  "t": "El diario de una planta",
+  "steps": [
+   "Conozcan juntos la planta; describa la forma de las hojas y de la maceta.",
+   "El adulto la riega cuando haga falta. El niño puede recordar cuándo toca, hacer una marca en el diario o contar lo que observa.",
+   "Pasados unos días, comparen los cambios. No es obligatorio ver crecer algo cada día."
+  ],
+  "why": "Notar cambios naturales, responsabilidad de cuidado y continuidad.",
+  "need": "Una planta de interior segura que se sepa que no es tóxica; supervisión de un adulto.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad visual, una textura segura sin olor fuerte y descripción hablada; con discapacidad auditiva, fotos o tarjetas; si no quiere tocar, solo dirige.",
+  "note": "¿Qué cambio notó? ¿Quiso encargarse de una tarea?",
+  "safety": "No use plantas venenosas, con espinas o que den alergia; vigile que tierra, agua y hojas no vayan a la boca.",
+  "id": "b40-34",
+  "src": "b40"
+ },
+ {
+  "n": 35,
+  "cat": "gunluk",
+  "t": "El orden de mi día",
+  "steps": [
+   "Elijan juntos tres acciones que el niño conoce; preséntelas con una tarjeta u objeto.",
+   "Formen una secuencia: «primero, después, terminado».",
+   "Si el niño quiere hacer un cambio seguro en el orden, reorganícenlo juntos."
+  ],
+  "why": "Rutina, idea del tiempo y previsibilidad.",
+  "need": "Tres tarjetas grandes u objetos reales: una toalla, un libro, un juguete.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Un plan hablado, táctil, visual o con CAA; avise de los cambios antes. Se pueden usar objetos reales en lugar de símbolos que el niño no entiende.",
+  "note": "¿Anticipó algún paso? ¿Pidió un cambio?",
+  "safety": "El plan debe ser flexible; las necesidades y el descanso nunca se retrasan para cumplir la rutina.",
+  "id": "b40-35",
+  "src": "b40"
+ },
+ {
+  "n": 36,
+  "cat": "gunluk",
+  "t": "Una exposición en casa",
+  "steps": [
+   "El niño decide qué habrá en la exposición.",
+   "Coloquen juntos las obras y deje que presente cada una a su manera. Si quiere, usted lo explica por él, pidiendo antes su permiso.",
+   "Un familiar puede ser el visitante; den las gracias y terminen como elija el niño."
+  ],
+  "why": "Comunicación, autoestima, crear y compartir juntos.",
+  "need": "Dos obras u objetos seguros que el niño hizo o eligió antes; una mesa.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad visual, una exposición con sonido y tacto; con discapacidad auditiva, escritura y signos. Las obras nunca se comparten sin el acuerdo del niño.",
+  "note": "¿Qué quiso exponer? ¿Cómo se expresó?",
+  "safety": "Para compartir fotos o vídeos, respete el consentimiento del niño de forma adecuada y el permiso de la familia; si no quiere, no comparta.",
+  "id": "b40-36",
+  "src": "b40"
+ },
+ {
+  "n": 37,
+  "cat": "gunluk",
+  "t": "Taller de formas en relieve",
+  "steps": [
+   "El adulto desmenuza las cáscaras de huevo cocido dentro de un recipiente cerrado y resistente; el niño puede escuchar el sonido o arrugar trozos grandes de papel sobre un paño. El niño elige el círculo u otra forma.",
+   "El adulto extiende pegamento dentro de la forma elegida. Si es seguro, el niño puede espolvorear las cáscaras con una cuchara grande; el adulto quita los trozos afilados o sueltos. Como alternativa, pega trozos grandes de papel.",
+   "Cuando esté totalmente seco, el niño lo pinta con pincel de los colores que quiera. Explora con el tacto la superficie seca, lisa y segura; prueben también las otras formas."
+  ],
+  "why": "Descubrir con el tacto el círculo, el cuadrado, el triángulo y el rectángulo; creatividad, habilidad manual y elegir colores.",
+  "need": "Papel grueso, una plantilla grande de formas, pegamento y pintura al agua aptos para niños; mejor trozos grandes de papel arrugado. Para niños a los que les convenga, cáscara limpia y seca de un huevo que el adulto haya cocido.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad visual, presente antes el contorno ancho en relieve de la forma con cartón seguro y firme. El niño puede elegir la pintura y el adulto describirla; un niño que no puede sujetar el pincel puede dirigir la colocación o los colores.",
+  "note": "¿Qué forma, textura, sonido o color eligió? ¿Reconoció el borde, diseñó su propio dibujo?",
+  "safety": "Nunca use cáscara cruda; la preparación la hace el adulto y se lavan manos y superficies. Si hay cáscaras afiladas o sueltas, riesgo de tragar, alergia al huevo o piel sensible, use papel o cartón grande en lugar de cáscara. Nunca haga que el niño aplaste cáscaras con las manos desnudas.",
+  "id": "b40-37",
+  "src": "b40",
+  "tpl": "kabartmali-sekiller"
+ },
+ {
+  "n": 38,
+  "cat": "gunluk",
+  "t": "Del corazón al mosaico",
+  "steps": [
+   "Presente la plantilla imprimible del corazón. El adulto extiende una capa fina de pegamento dentro del corazón; si el niño quiere, lo extiende con un pincel. Coloca los elementos como prefiera; los materiales pequeños solo se usan cuando es seguro.",
+   "El niño hace un corazón entero o un patrón de texturas y colores en distintas partes. El adulto solo da la ayuda que el niño pide. Después del corazón, diseñen la flor, el árbol, la casa o la figura imaginaria que elija.",
+   "Deje secar el dibujo en una superficie plana. Diga al niño: «Ahora esperamos; volveremos cuando esté seco». Una vez seco, el adulto comprueba que esté firme; el niño explora las diferencias con el tacto. Si quiere, puede pintarlo y ponerle nombre."
+  ],
+  "why": "Distinguir texturas y formas; elegir, motricidad fina, diseño, seguir una secuencia y aprender a esperar con paciencia.",
+  "need": "Papel grueso, pegamento blanco al agua lavable para niños, una cuchara grande, pasta seca, lentejas, habas o arroz; si no son adecuados, trozos grandes y firmes de papel o cartón. Proteja la mesa con un mantel grande lavable.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad visual, resalte antes el borde del corazón con un relieve firme. Describa las texturas con palabras; con movimiento limitado, el adulto puede usar la cuchara o el pincel según lo que elija el niño. No exija belleza visual.",
+  "note": "¿Qué textura eligió, desarrolló su propio diseño? ¿Planearon juntos el siguiente paso para el tiempo de secado?",
+  "safety": "Los granos pequeños suponen riesgo de atragantamiento, de tragarlos o de aspiración; si puede llevárselos a la boca, use solo papel y cartón grandes. Tenga en cuenta las alergias; no coman los materiales. Mejor pincel que extender con los dedos; quite el pegamento de la piel con agua y jabón según la etiqueta, nunca arrancándolo a la fuerza.",
+  "id": "b40-38",
+  "src": "b40",
+  "tpl": "kalbim-ve-tasarimim"
+ },
+ {
+  "n": 39,
+  "cat": "gunluk",
+  "t": "Un cuento de invierno de algodón",
+  "steps": [
+   "Marque dos o tres círculos grandes en la cartulina oscura. El niño puede separar el algodón, darle un trozo, colocarlo donde quiera o elegir. El adulto ayuda poniendo pegamento donde el niño quiera.",
+   "Formen la cabeza y el cuerpo del muñeco de nieve. El niño elige detalles como la nieve que cae o una escoba; el adulto coloca con seguridad la ramita o la tira de cartón. Colaboren con frases cortas como «¿Me pasas eso?» o «¿Arrancamos otro trocito?».",
+   "Del mismo modo, diseñen una casa, un coche, un árbol, una nube o una forma totalmente imaginaria. El niño elige el nombre de la obra. Cuando esté seca, colóquenla en el rincón de exposición familiar que elija."
+  ],
+  "why": "Descubrir contraste y textura, habilidad manual, organizar el espacio, pensar con creatividad y crear juntos.",
+  "need": "Cartulina oscura, trozos grandes de algodón o tela blanca suave, pegamento blanco al agua apto para niños. Tiras anchas de cartón preparadas por el adulto; si conviene, una ramita fina y limpia sin punta que solo el adulto fija.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño con baja visión, contraste de fondo oscuro y claro; para un niño ciego, un borde en relieve seguro, texturas anchas y descripción hablada. Si no puede hacer el movimiento, puede ser el diseñador que decide el lugar, el tamaño y el material.",
+  "note": "¿Qué detalle eligió él mismo? ¿En qué paso pidió ayuda? ¿Quiso contar o exponer su diseño?",
+  "safety": "Si las fibras sueltas de algodón y los trozos pequeños van a la boca, use un solo trozo grande de tela o cartón. El niño no corta ramitas; si hay riesgo de astillas o puntas, use cartón en su lugar. Mantenga la obra bajo supervisión adulta hasta que esté seca y firme.",
+  "id": "b40-39",
+  "src": "b40",
+  "tpl": "kardan-adam-dunya"
+ },
+ {
+  "n": 40,
+  "cat": "gunluk",
+  "t": "La orquesta de ritmo de nuestra casa",
+  "steps": [
+   "El adulto asegura y revisa las tapas. Agite los recipientes de uno en uno y suavemente; el niño puede escuchar los sonidos distintos de las alubias y las lentejas o mirar el movimiento de la mano. El niño elige cuál se toca.",
+   "Mamá, papá y los demás familiares eligen cada uno un sonido. Formen un ritmo sencillo: un golpe, una pausa corta, dos golpes. El niño puede decir más despacio, más rápido o para con un sonido, un signo, un movimiento o una herramienta de comunicación.",
+   "Con el niño de director, todos se turnan para empezar un ritmo e imitar a los demás. Si quiere, pone nombre a la orquesta familiar. Añadan un recuerdo de la orquesta a la exposición de casa, como prefiera el niño."
+  ],
+  "why": "Distinguir sonidos, descubrir ritmos y patrones, atención compartida, turnarse y crear en familia.",
+  "need": "Dos recipientes resistentes e irrompibles preparados por el adulto, con tapa bien ajustada que se pueda cerrar de forma permanente; uno con unas alubias secas y otro con lentejas. Alternativa: la voz y las manos del adulto o juguetes de ritmo comerciales y seguros.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con discapacidad auditiva, movimientos de brazos visibles, tarjetas de ritmo o una vibración suave que no moleste. Con discapacidad visual, digan en voz alta a quién le toca. Un niño que no puede sujetar un recipiente puede ser el director.",
+  "note": "¿Distinguió un sonido, indicó su turno o su deseo de parar, propuso un ritmo nuevo?",
+  "safety": "No use tarros de cristal, tapas sueltas ni granos pequeños a su alcance; los recipientes quedan bajo control del adulto. Si puede llevarse cosas a la boca o tragarlas, prefiera el ritmo con las manos. Evite sonidos fuertes y repentinos.",
+  "id": "b40-40",
+  "src": "b40"
+ }
+]

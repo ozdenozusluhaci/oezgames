@@ -1,0 +1,725 @@
+[
+ {
+  "n": 1,
+  "cat": "dokunma",
+  "t": "The Dance of Textures",
+  "steps": [
+   "Introduce two textures side by side; touch them yourself first and say how they feel.",
+   "Let the child choose the texture they want. They can explore it with their hand or through a cloth.",
+   "Name the texture with your own words, such as “soft”, “bumpy” or “I don’t want it”, or with the child’s communication tool."
+  ],
+  "why": "Exploring similarities and differences by touch; expressing preferences.",
+  "need": "A towel, a cotton cloth, a soft brush (sturdy and clean).",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For a child with a visual impairment, say where the textures are beforehand; a child who does not want to touch can simply watch you or choose.",
+  "note": "Which texture did they approach on their own? Which one did they refuse?",
+  "safety": "Stop if the skin is rubbed or itches. Never force touch.",
+  "id": "b40-01",
+  "src": "b40"
+ },
+ {
+  "n": 2,
+  "cat": "dokunma",
+  "t": "The Mystery Object Table",
+  "steps": [
+   "Place the objects on the tray with space between them. Say the name and use of each one.",
+   "Explore the object the child chooses together. Ask, “What can we do with this?”",
+   "Match the object to its everyday use; for example, stir an empty bowl with the spoon."
+  ],
+  "why": "Recognising objects through touch, function and words.",
+  "need": "A large plastic cup, a wooden spoon, a clean folded towel, a tray.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Use the real object, a photo of it, or a spoken description with two choices. If the child cannot reach out, choosing is enough.",
+  "note": "Did they recognise the object, remember its use, suggest another use?",
+  "safety": "Objects should be unbreakable, clean, large and without sharp edges.",
+  "id": "b40-02",
+  "src": "b40"
+ },
+ {
+  "n": 3,
+  "cat": "dokunma",
+  "t": "Sponge or Cloth?",
+  "steps": [
+   "An adult dampens a cloth and a sponge with a little water; introduce the dry one first.",
+   "Watch together which one holds more water. If the child wants, they can try squeezing.",
+   "Match the words “dry”, “damp” and “drop” to what is happening; describe the result together."
+  ],
+  "why": "Absorption, dry versus wet, and cause and effect.",
+  "need": "A clean cloth and a sturdy sponge; a very small amount of lukewarm water and an empty tray.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "A child who does not want to touch water can tell the adult “dry” or “wet”; a child with low vision can explore the difference by touch or description.",
+  "note": "Which material did they choose? Did they notice the result changing?",
+  "safety": "An adult stays next to the water at all times; do not use a sponge that is falling apart. Empty the water when you finish.",
+  "id": "b40-03",
+  "src": "b40"
+ },
+ {
+  "n": 4,
+  "cat": "dokunma",
+  "t": "Not Warm, Just Cool",
+  "steps": [
+   "The adult checks both cloths with their own hand; no ice, hot water or very cold materials.",
+   "Offer the familiar cloth first. Ask, “A little cool, or the same?” and wait.",
+   "If the child wants, they place the cloth they chose on the tray. When they say “stop”, finish at once."
+  ],
+  "why": "Noticing safe differences in temperature and expressing discomfort.",
+  "need": "Two clean cloths at room temperature; dampen one lightly with cool tap water.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "If the sense of temperature is reduced or the skin is sensitive, do not compare temperatures; compare the textures of dry cloths instead.",
+  "note": "Did they express the difference with a word, a facial expression, a card or a sign?",
+  "safety": "Avoid extremes of hot and cold; ask a specialist if there are problems with skin sensation or circulation.",
+  "id": "b40-04",
+  "src": "b40"
+ },
+ {
+  "n": 5,
+  "cat": "dokunma",
+  "t": "A Journey Across Fabrics",
+  "steps": [
+   "Line the fabrics up on the tray from left to right. Introduce them: “First smooth, then soft, then thick.”",
+   "The child chooses a piece. They can explore the fabrics with one finger or the whole hand.",
+   "Change the order together and describe the new sequence."
+  ],
+  "why": "Following a sequence of textures; words for direction and place.",
+  "need": "Three large pieces of fabric, a non-slip tray.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For visual impairment, keep fixed positions and describe them aloud; for limited movement, bring the tray closer or place the pieces as the child directs.",
+  "note": "How did they start moving from one texture to the next? Did they want to change the order?",
+  "safety": "Do not cover the child’s face with fabric; remove threads and loose bits.",
+  "id": "b40-05",
+  "src": "b40"
+ },
+ {
+  "n": 6,
+  "cat": "dokunma",
+  "t": "The Sound I Like, the Texture I Like",
+  "steps": [
+   "Offer two choices and introduce each one beforehand.",
+   "If the child chooses one, try it for a short time. Ask, “Again, something else, or finished?”",
+   "Remember the choices together; for example, make a small list of the sensory activities they enjoy."
+  ],
+  "why": "Exploring sensory preferences and self-expression.",
+  "need": "A soft cloth, a safe familiar toy, a gentle sound recording or an adult’s voice.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For sound sensitivity, offer a silent object instead of a sound; for hearing impairment, use texture, movement or a visual signal.",
+  "note": "Which stimulus did they prefer to approach, move away from, or take a break from?",
+  "safety": "Stop at any sign of discomfort; keep sounds quiet.",
+  "id": "b40-06",
+  "src": "b40"
+ },
+ {
+  "n": 7,
+  "cat": "ses",
+  "t": "Sound Hunt at Home",
+  "steps": [
+   "Make a sound gently, then show the object or let the child touch it.",
+   "Introduce a second sound; ask the child which sound they want to hear again.",
+   "If the child wants, they make a sound themselves and ask you to guess."
+  ],
+  "why": "Telling familiar sounds apart and matching them to their source.",
+  "need": "An unbreakable cup, a wooden spoon and paper; used only by the adult.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For hearing impairment, use the object’s movement, a gentle vibration or a visual signal; for visual impairment, describe where the sound is coming from.",
+  "note": "What interested them most: the sound, the movement or the vibration?",
+  "safety": "Do not make sounds close to the ear; avoid sudden, loud noises.",
+  "id": "b40-07",
+  "src": "b40"
+ },
+ {
+  "n": 8,
+  "cat": "ses",
+  "t": "Leave the Rhythm to Me",
+  "steps": [
+   "Tap the cushion gently once and wait.",
+   "The child answers with a sound, a movement, a sign or a communication tool; you copy it.",
+   "Let the child lead. Follow their rhythm and ask permission before starting a new one."
+  ],
+  "why": "Taking turns, patterns and shared attention.",
+  "need": "Your own hands or a soft cushion.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "If hand movement is hard, the child can start the rhythm with their eyes, head, a switch or a sound. For deaf children, use visible taps or a gentle vibration they can feel.",
+  "note": "Who started? Did the child want repetition or change?",
+  "safety": "Keeping speed or rhythm is not required; stop when the child is tired.",
+  "id": "b40-08",
+  "src": "b40"
+ },
+ {
+  "n": 9,
+  "cat": "ses",
+  "t": "Where Is the Sound Coming From?",
+  "steps": [
+   "Keep the child in a comfortable position. First say “I’m on your left” and make a gentle sound.",
+   "Then speak again, saying “I’m on your right”. Announce every sound before you make it.",
+   "If the child wants, they choose which side they want to hear the sound from, and you swap roles."
+  ],
+  "why": "A playful introduction to directions and awareness of surroundings.",
+  "need": "The adult’s natural voice; a safe, stable place to sit.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For hearing impairment, introduce directions with hand signs or a visible object; for visual impairment, use a fixed reference point and words.",
+  "note": "Did they turn towards a side, point, or describe the source?",
+  "safety": "Do not force the child to turn their head or reach; never leave them alone to follow a sound.",
+  "id": "b40-09",
+  "src": "b40"
+ },
+ {
+  "n": 10,
+  "cat": "ses",
+  "t": "Silence Has a Sound Too",
+  "steps": [
+   "Spend a short moment noticing the sounds around you together.",
+   "Ask the child which sound they like or which one is too much; respect their wish for quiet.",
+   "Mark the end of the game clearly with the word “finished”, a sign or a card."
+  ],
+  "why": "Awareness, choosing, and getting used to rest breaks.",
+  "need": "A comfortable place to sit; if you like, the familiar sound of a curtain or the room.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For hearing impairment, notice the movement, light and textures around you; for visual impairment, describe what you see without making it compulsory.",
+  "note": "Did the child notice the sound? Did they use their own sign to ask for a rest?",
+  "safety": "Silence, turning a sound off or covering the ears is never a punishment; reduce the sensory load.",
+  "id": "b40-10",
+  "src": "b40"
+ },
+ {
+  "n": 11,
+  "cat": "ses",
+  "t": "Go or Stop?",
+  "steps": [
+   "Start the rhythm the child chooses. Show your “go” and “stop” signs.",
+   "When the child says stop, stop at once; if they say go, carry on.",
+   "After a few rounds, let the child start; finish whenever they want."
+  ],
+  "why": "The link between stopping and starting, self-control and communication.",
+  "need": "Your voice, a simple sign or a card.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Speech is not needed: a switch, facial expression, eye gaze, writing, symbols or signs can all be used. For hearing impairment, choose a moving and a still visual signal.",
+  "note": "How did they show their choice? How did we respond when they asked to stop?",
+  "safety": "Do not impose sound or movement as a reward; always respect a request to stop.",
+  "id": "b40-11",
+  "src": "b40"
+ },
+ {
+  "n": 12,
+  "cat": "ses",
+  "t": "One Sound, One Story",
+  "steps": [
+   "Introduce each sound and link it to an event: paper can be rain, a gentle tap can be a door.",
+   "Ask the child, “Which one now?” and make up a two-sentence story based on the answer.",
+   "End the story with a sound or word the child chooses."
+  ],
+  "why": "Listening attention, understanding and imagination.",
+  "need": "Three familiar, slow sounds, for example paper, tapping the table with your hand, and an adult’s voice.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For hearing impairment, use facial expression, signs, writing and objects; for visual impairment, spoken description and objects to touch.",
+  "note": "Did they add to the story with a sound, a sign, a facial expression or a choice?",
+  "safety": "Keep sounds soft and predictable; never start a recording suddenly.",
+  "id": "b40-12",
+  "src": "b40"
+ },
+ {
+  "n": 13,
+  "cat": "gorsel",
+  "t": "Not Colour, but Difference",
+  "steps": [
+   "Show the object on one background or let the child touch it.",
+   "Move it to the other background. Ask, “On which one is it easier to notice?”",
+   "The child chooses the background that suits them best and has the object placed there."
+  ],
+  "why": "Exploring sameness, difference and high contrast.",
+  "need": "Two large pieces of card, one light and one dark; a large familiar object.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "If telling colours apart is hard, match by shape, texture, position or sound; for visual impairment, describe the difference in texture with words.",
+  "note": "On which background did the child explore more comfortably?",
+  "safety": "Do not use bright or flashing lights; light and contrast needs differ from person to person.",
+  "id": "b40-13",
+  "src": "b40"
+ },
+ {
+  "n": 14,
+  "cat": "gorsel",
+  "t": "The House of Big Shapes",
+  "steps": [
+   "Explore the edges and the name of each shape together.",
+   "Look for each shape’s match; offer only two choices if needed.",
+   "Imagine a ship, a house or another design with the shapes the child picks."
+  ],
+  "why": "Shapes, placing things and problem solving.",
+  "need": "Three large card shapes prepared by the adult, a tray.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Card edges can be raised so they can be felt; describe the shapes aloud. For limited movement, move the shape the child chooses for them.",
+  "note": "Did they find the matching shape? Did they choose their own design?",
+  "safety": "Leave no hard or sharp edges; do not use small parts or loose raised pieces.",
+  "id": "b40-14",
+  "src": "b40"
+ },
+ {
+  "n": 15,
+  "cat": "gorsel",
+  "t": "Where Is It?",
+  "steps": [
+   "Show the toy next to the bowl and say “next to” as a model.",
+   "Then put it inside the bowl; the child chooses its place in their own way of communicating.",
+   "The child tells you a place; you put the toy there and check together."
+  ],
+  "why": "Ideas of place: in, next to, on.",
+  "need": "A large unbreakable bowl, a large soft toy.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For visual impairment, keep the tray and objects in fixed places; for hearing impairment, use signs or cards; bring the object closer so the child can reach it.",
+  "note": "Did they use a new word for a place? Did they have the toy put where they wanted?",
+  "safety": "The bowl must be stable and unbreakable. The toy must be too big to swallow.",
+  "id": "b40-15",
+  "src": "b40"
+ },
+ {
+  "n": 16,
+  "cat": "gorsel",
+  "t": "Two Objects, One Similarity",
+  "steps": [
+   "Introduce the objects by how they look, feel or what they are used for.",
+   "Ask, “Which ones could go together?” The child decides their own reason.",
+   "Sort them a different way: by where they are used, shape or texture."
+  ],
+  "why": "Sorting and comparing features.",
+  "need": "Two large pieces of fabric and two large unbreakable cups.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Use touch and spoken explanation instead of sight; if the child cannot point, offer the choices one by one.",
+  "note": "What did they base their choices on? Did they suggest another grouping?",
+  "safety": "No grouping has to be the only right one; materials must be safe.",
+  "id": "b40-16",
+  "src": "b40"
+ },
+ {
+  "n": 17,
+  "cat": "gorsel",
+  "t": "My Room Map",
+  "steps": [
+   "Name the safe, fixed places in the room together: door, table, chair.",
+   "Draw two objects the child chooses as big symbols on paper; describe each symbol.",
+   "The child picks a place on their map. Explain where it is with words, touch or signs."
+  ],
+  "why": "Understanding a familiar place and describing surroundings in words.",
+  "need": "Paper, a thick pen or large cards; a familiar room.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For a tactile map, use large cards with sturdy edges; do not require searching by sight. For moving around at home, follow a specialist’s advice if you have it.",
+  "note": "Did the child choose their own reference point?",
+  "safety": "Clear the way of obstacles; the map does not replace real orientation and mobility training.",
+  "id": "b40-17",
+  "src": "b40"
+ },
+ {
+  "n": 18,
+  "cat": "gorsel",
+  "t": "Light, Shadow and Curtain",
+  "steps": [
+   "The adult introduces a safe spot in daylight. Say before you make a small change to the curtain.",
+   "If the child notices the change, they can describe it with a word, sign, facial expression or choice.",
+   "Let the child choose between a brighter and a shadier place."
+  ],
+  "why": "Noticing changes in light and shadow and making choices.",
+  "need": "Daylight, a curtain; matt card.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "If there is a visual impairment, sensing light is not required; describe the bright and shady places with words, or make the same comparison with textures.",
+  "note": "In which light is the child more comfortable? Do they squint?",
+  "safety": "Never have the child look at the sun, lasers or a camera flash. Skip this if they are sensitive to light.",
+  "id": "b40-18",
+  "src": "b40"
+ },
+ {
+  "n": 19,
+  "cat": "el",
+  "t": "Roll the Ball to Me",
+  "steps": [
+   "Introduce the ball and place it at a suitable distance.",
+   "Roll the ball slowly towards the child; they can stop it or choose to send it back to you.",
+   "Change the distance or speed as the child directs."
+  ],
+  "why": "Reaching, playing together and planning movement.",
+  "need": "A large soft ball or a rolled-up clean towel; a non-slip tray or table.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "This can be done sitting, lying down or at a wheelchair tray; it can be started with a hand, a foot or a sign. For visual impairment, describe clearly and safely.",
+  "note": "Which movement did they make with the ball on their own?",
+  "safety": "Finish if there is pain, tiredness or loss of balance; never strain the joints.",
+  "id": "b40-19",
+  "src": "b40"
+ },
+ {
+  "n": 20,
+  "cat": "el",
+  "t": "Big Spoon, Big Job",
+  "steps": [
+   "Place the containers on a stable tray. Carry a piece of cloth from one container to the other with the spoon.",
+   "Let the child try with the spoon or with their hand.",
+   "The child discovers their own way; you only give the help they ask for."
+  ],
+  "why": "Grasping, moving things and using everyday tools.",
+  "need": "A large wooden or silicone spoon, two wide unbreakable containers, large clean pieces of cloth.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "A thick-handled spoon, a non-slip tray and a suitable table height; if hand movement is limited, the child can choose which container the cloth goes to.",
+  "note": "Did they change their method? Which kind of help worked?",
+  "safety": "Do not use small grains, beads or buttons. Never guide the child’s hand by force.",
+  "id": "b40-20",
+  "src": "b40"
+ },
+ {
+  "n": 21,
+  "cat": "el",
+  "t": "Paper Symphony",
+  "steps": [
+   "Fold a sheet of paper slowly; describe the sound and the shape it makes.",
+   "If the child wants, they scrunch, fold or tear it, or have you do it.",
+   "Make a big paper sculpture together and give it an imaginary name."
+  ],
+  "why": "Grasping, hand movements, cause and effect, and creativity.",
+  "need": "Large clean pieces of paper, a bin.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Full participation through texture and sound; for limited movement, the adult follows the child’s instructions.",
+  "note": "Did they want to repeat a movement? Did they name their creation?",
+  "safety": "Do not tear paper with a child who puts paper in their mouth; pick up small pieces at once.",
+  "id": "b40-21",
+  "src": "b40"
+ },
+ {
+  "n": 22,
+  "cat": "el",
+  "t": "The Lid of the Box",
+  "steps": [
+   "Introduce the box. When the lid opens, show the toy or describe it aloud.",
+   "The child can try to open it, or ask you with an “open” sign.",
+   "Put the toy in the box and close it. Describe the steps in your own words."
+  ],
+  "why": "A two-step task, problem solving and holding.",
+  "need": "A large plastic box with a wide lid that opens easily; a large soft toy.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "A loose lid, a wide handle or a box fixed in place; the action can be chosen with a sign, a switch or AAC.",
+  "note": "Did the child ask for help? Did they wait for the box to open and close?",
+  "safety": "Do not use hinged, pinching or heavy lids. No locked boxes and no small objects.",
+  "id": "b40-22",
+  "src": "b40"
+ },
+ {
+  "n": 23,
+  "cat": "el",
+  "t": "My Fabric Sculpture",
+  "steps": [
+   "The child chooses a colour or texture. Lay the fabric flat, round or folded.",
+   "Offer choices such as “A mountain, a road or a pillow?”; welcome other ideas too.",
+   "The child chooses the layout and the name of the work."
+  ],
+  "why": "Using both hands together, arranging and creative thinking.",
+  "need": "Three large pieces of fabric, a wide card surface.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "A surface suitable for one hand; tactile art for visual impairment; the child can also direct the work by explaining only.",
+  "note": "Did the child have an original idea or a preference for the arrangement?",
+  "safety": "Never wrap fabric around the neck or face; no string, needles or small decorations.",
+  "id": "b40-23",
+  "src": "b40"
+ },
+ {
+  "n": 24,
+  "cat": "el",
+  "t": "You Follow My Move",
+  "steps": [
+   "Gently copy a safe movement the child makes on their own.",
+   "Say “Now it’s your move!” and wait; it can be a movement, a facial expression or a sound.",
+   "Offer a movement of your own; the child does not have to do it."
+  ],
+  "why": "Body awareness, taking the lead and having fun together.",
+  "need": "No materials needed; a comfortable, stable place to sit.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Can be played with only the eyes, eyebrows, head, a finger, a sound or a communication device. Do not change the sitting position the child trusts.",
+  "note": "Did the child start a movement? Did they want to swap roles?",
+  "safety": "No forced stretching, jumping, balance exercises or removing support equipment.",
+  "id": "b40-24",
+  "src": "b40"
+ },
+ {
+  "n": 25,
+  "cat": "iletisim",
+  "t": "Today I Choose",
+  "steps": [
+   "Introduce the two choices one at a time; ask “Which one would you like?” and wait.",
+   "The child chooses in their own way. If you are not sure, check gently.",
+   "Really play the chosen game. If they want neither, accept that with respect too."
+  ],
+  "why": "Preference, independence and alternative communication.",
+  "need": "Two large familiar play objects or meaningful cards.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Eye gaze, body movement, writing, signs, objects, pictures, Braille or AAC; the best way is different for each person.",
+  "note": "Was their choice respected? Was the way of communicating easy for them?",
+  "safety": "Food, water, the toilet and basic needs are never the reward for a choosing exercise.",
+  "id": "b40-25",
+  "src": "b40"
+ },
+ {
+  "n": 26,
+  "cat": "iletisim",
+  "t": "Feeling Cards",
+  "steps": [
+   "Introduce each feeling with a short everyday example; making a feeling face is not required.",
+   "Ask, “Which one is closest to you today?” The child can choose more than one card.",
+   "Share your own feeling too. Ask a supportive question such as “When you’re sad, what would you like near you?”"
+  ],
+  "why": "Noticing feelings; expressing one’s own feelings.",
+  "need": "Large cards, for example happy, sad, angry, calm, I don’t know/other.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Spoken choices that need no sight, tactile symbols, Braille, signs or writing. If the child does not want to express a feeling, move on.",
+  "note": "Did they express a word for a feeling or a need?",
+  "safety": "Guessing a feeling never replaces the child’s own truth; feelings are never right or wrong.",
+  "id": "b40-26",
+  "src": "b40"
+ },
+ {
+  "n": 27,
+  "cat": "iletisim",
+  "t": "Your Turn to Talk",
+  "steps": [
+   "Make a comment using the object: “This towel is so soft.”",
+   "Wait a while without firing questions. Accept an answer that comes as a movement, a sound or a facial expression.",
+   "Give a short reply to their answer; follow the child’s new topic."
+  ],
+  "why": "Taking turns, chances to communicate and having a conversation.",
+  "need": "A real object or topic the child loves.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "A spoken answer is not needed; model with the same AAC system, but never use the child’s hand or device for them.",
+  "note": "Did the child start a topic themselves? Did the adult wait long enough?",
+  "safety": "Answering is not compulsory; the communication device should always be within reach.",
+  "id": "b40-27",
+  "src": "b40"
+ },
+ {
+  "n": 28,
+  "cat": "iletisim",
+  "t": "Help, or a Little Time?",
+  "steps": [
+   "Offer a task and ask how much help they want.",
+   "Depending on the child’s choice, wait, give a spoken hint, or do the part they ask for.",
+   "Give real feedback, such as “Thank you, you told me how you wanted me to help.”"
+  ],
+  "why": "Asking for help, trying alone and setting limits.",
+  "need": "A safe game or everyday task the child already knows.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "The choices help, wait and finished should be available by touch, by sound or with signs.",
+  "note": "Which kind of help did they choose? Did they want less help, or not?",
+  "safety": "Help is never withheld for safety and basic needs; independence is never demanded.",
+  "id": "b40-28",
+  "src": "b40"
+ },
+ {
+  "n": 29,
+  "cat": "iletisim",
+  "t": "A Small Story, a Big Feeling",
+  "steps": [
+   "Set up a short scene: a character cannot find their pencil and is sad about it.",
+   "Ask the child, “What might they be feeling?”; accept different answers.",
+   "Come up with options together, such as helping the character, waiting or finding another solution."
+  ],
+  "why": "Empathy, storytelling and finding different solutions.",
+  "need": "Large unbreakable toys or two everyday objects.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For visual impairment, introduce the objects by touch; for hearing impairment, use writing or signs; choosing instead of speaking also moves the story on.",
+  "note": "What was the child’s own solution?",
+  "safety": "If the child does not want to talk about feelings, change the subject; never push them to share personal experiences.",
+  "id": "b40-29",
+  "src": "b40"
+ },
+ {
+  "n": 30,
+  "cat": "iletisim",
+  "t": "I Design My Break Corner",
+  "steps": [
+   "Give the child two safe choices for a break spot. They choose.",
+   "If noise or light is bothering them, reduce it; ask whether they are comfortable.",
+   "After the break, offer to carry on, do another activity or finish completely."
+  ],
+  "why": "Deciding how to calm down and how to rejoin.",
+  "need": "A favourite cushion, a clean cloth or a familiar safe object; a calm space.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "They do not need to go to a corner; changing the sound, light or materials where they sit can also be a break.",
+  "note": "With which sign did they ask for a break? Which arrangement felt comfortable?",
+  "safety": "A break is never a punishment, being left alone, or a reward. Do not use heavy covers, pressure or holding the child down.",
+  "id": "b40-30",
+  "src": "b40"
+ },
+ {
+  "n": 31,
+  "cat": "gunluk",
+  "t": "Let’s Set the Table Together",
+  "steps": [
+   "Introduce two things that go on the table. The child chooses the job they want.",
+   "Show or describe once where the object goes; the child does it or directs you.",
+   "Point out their contribution: “Today you chose this job at the table.”"
+  ],
+  "why": "Taking part in daily life, the order of a task and ideas of place.",
+  "need": "Unbreakable plates and cups, large cloth napkins.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "A flat, plain surface, high contrast or tactile markers; the child can take part sitting down or by giving spoken directions.",
+  "note": "Which job did the child choose? Was less help needed?",
+  "safety": "Hot, sharp and breakable items belong to the adult; with eating or swallowing difficulties, do not play feeding games.",
+  "id": "b40-31",
+  "src": "b40"
+ },
+ {
+  "n": 32,
+  "cat": "gunluk",
+  "t": "Sock Matching",
+  "steps": [
+   "Introduce two socks by touch, colour or pattern.",
+   "The child can find and match the pair, or tell you their choice.",
+   "Make a new pair, or invent funny pretend characters with the socks."
+  ],
+  "why": "Sorting, recognising two items and a shared task.",
+  "need": "Four clean large socks: two pairs that look alike.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "Use texture and length instead of colour; for limited movement, offer the choices one by one.",
+  "note": "How did they notice the match? Did they think of a new way to sort?",
+  "safety": "Never pull a sock over the face; check for loose threads and small decorations.",
+  "id": "b40-32",
+  "src": "b40"
+ },
+ {
+  "n": 33,
+  "cat": "gunluk",
+  "t": "Mini Design Workshop",
+  "steps": [
+   "Ask, “Shall we design a toy house or a road today?”",
+   "Place the large pieces according to the child’s idea; suggest safe jobs for them.",
+   "Give the design a name. If the child wants a change, make it together."
+  ],
+  "why": "Planning, creativity, preference and problem solving.",
+  "need": "Large pieces of card, fabrics, and paper tape for the adult to use.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "The child can be the designer without making it themselves; use a tactile plan and spoken explanation.",
+  "note": "How did they express their own idea? What did they want to change?",
+  "safety": "Scissors, cutters and hot glue are never used by the child; remove small pieces.",
+  "id": "b40-33",
+  "src": "b40"
+ },
+ {
+  "n": 34,
+  "cat": "gunluk",
+  "t": "A Plant’s Diary",
+  "steps": [
+   "Get to know the plant together; describe the shape of the leaves and the pot.",
+   "The adult waters it when needed. The child can remind you when it is time, make a mark in the diary or share what they notice.",
+   "After a few days, compare the changes. Seeing growth every day is not required."
+  ],
+  "why": "Noticing natural change, responsibility for care and continuity.",
+  "need": "A safe indoor plant known to be non-toxic; adult supervision.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For visual impairment, a safe texture without strong smell and spoken description; for hearing impairment, photos or cards; if the child does not want to touch, they can just direct.",
+  "note": "Which change did they notice? Did they want to take on a job?",
+  "safety": "Do not use a plant that is poisonous, thorny or causes allergies; make sure soil, water and leaves do not go in the mouth.",
+  "id": "b40-34",
+  "src": "b40"
+ },
+ {
+  "n": 35,
+  "cat": "gunluk",
+  "t": "The Order of My Day",
+  "steps": [
+   "Choose three actions the child knows together; introduce them with a card or object.",
+   "Build a sequence: “first, then, finished”.",
+   "If the child wants to make a safe change to the order, rearrange it together."
+  ],
+  "why": "Routine, the idea of time and predictability.",
+  "need": "Three large cards or real objects: a towel, a book, a toy.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "A spoken, tactile, visual or AAC plan; announce changes beforehand. Real objects can be used instead of symbols the child does not understand.",
+  "note": "Did the child anticipate a step? Did they ask for a change?",
+  "safety": "The plan must be flexible; needs and rest are never delayed to fit the routine.",
+  "id": "b40-35",
+  "src": "b40"
+ },
+ {
+  "n": 36,
+  "cat": "gunluk",
+  "t": "An Exhibition at Home",
+  "steps": [
+   "The child decides what will be in the exhibition.",
+   "Arrange the works together and let the child present each one in their own way. If they want, you explain for them, after asking their permission first.",
+   "A family member can be the visitor; say thank you and finish the way the child chooses."
+  ],
+  "why": "Communication, self-confidence, making and sharing together.",
+  "need": "Two safe works or objects the child made or chose before; a table.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For visual impairment, an exhibition with sound and touch; for hearing impairment, writing and signs. Works are never shared without the child’s agreement.",
+  "note": "What did the child want to show? How did they express themselves?",
+  "safety": "For sharing photos or videos, respect the child’s consent in a suitable form and the parent’s permission; if they do not want it, do not share.",
+  "id": "b40-36",
+  "src": "b40"
+ },
+ {
+  "n": 37,
+  "cat": "gunluk",
+  "t": "Raised Shapes Workshop",
+  "steps": [
+   "The adult crumbles the hard-boiled egg shells inside a closed, sturdy container; the child can listen to the sound, or scrunch large pieces of paper on a cloth. The child chooses the circle or another shape.",
+   "The adult spreads glue inside the chosen shape. If it is safe, the child can sprinkle the shells with a large spoon; the adult removes sharp or loose bits. Alternatively, the child sticks on large pieces of paper.",
+   "When it is completely dry, the child paints it with a brush in the colours they want. They explore the dry, smooth, safe surface by touch; try the other shapes too."
+  ],
+  "why": "Exploring a circle, square, triangle and rectangle by touch; creativity, hand skills and choosing colours.",
+  "need": "Thick paper, a large shape template, child-safe water-based glue and paint; preferably large scrunched pieces of paper. For suitable children, clean, dry shell from an egg the adult has hard-boiled.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For visual impairment, introduce the wide raised outline of the shape beforehand with safe, sturdy card. The child can choose the paint and the adult can describe it; a child who cannot hold a brush can direct the placing or the colours.",
+  "note": "Which shape, texture, sound or colour did they choose? Did they recognise the edge, did they design their own pattern?",
+  "safety": "Never use raw shell; the adult does the preparation, and hands and surfaces are washed. If there are sharp or loose shells, a risk of swallowing, an egg allergy or sensitive skin, use large paper or card instead of shell. Never have the child crush shells with bare hands.",
+  "id": "b40-37",
+  "src": "b40",
+  "tpl": "kabartmali-sekiller"
+ },
+ {
+  "n": 38,
+  "cat": "gunluk",
+  "t": "From a Heart to a Mosaic",
+  "steps": [
+   "Introduce the printable heart template. The adult spreads a thin layer of glue inside the heart; the child can spread it with a brush if they want. They arrange the pieces the way they choose; small materials are used only when it is safe.",
+   "The child makes a whole heart, or a pattern of textures and colours in different parts. The adult gives only the help the child asks for. After the heart, design a flower, tree, house or imaginary figure the child chooses.",
+   "Leave the picture to dry on a flat surface. Tell the child, “Now we wait; we’ll come back when it’s dry.” When dry, the adult checks it is firm; the child explores the differences by touch. If they want, they can paint it and give their picture a name."
+  ],
+  "why": "Telling textures and shapes apart; choosing, fine hand skills, design, following a sequence, and a chance to wait patiently.",
+  "need": "Thick paper, white water-based washable children’s glue, a large spoon, dry pasta, lentils, broad beans or rice; if these are not suitable, large sturdy pieces of paper or card. Protect the table with a large washable cover.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For visual impairment, make the edge of the heart stand out beforehand with a firm raised line. Describe the textures in words; for limited movement, the adult can use the spoon or brush following the child’s choices. Do not require visual beauty.",
+  "note": "Which texture did the child choose, did they develop their own design? Did you plan the next step together for the drying time?",
+  "safety": "Small grains are a choking, swallowing or aspiration risk; if the child may put things in their mouth, use only large paper and card. Check for allergies; do not eat the materials. Prefer a brush to spreading with fingers; remove glue from skin with soapy water as the label says, never peel it off by force.",
+  "id": "b40-38",
+  "src": "b40",
+  "tpl": "kalbim-ve-tasarimim"
+ },
+ {
+  "n": 39,
+  "cat": "gunluk",
+  "t": "A Cotton Winter Tale",
+  "steps": [
+   "Mark two or three large circles on the dark card. The child can pull the cotton apart, hand you a piece, place it where they like or make a choice. The adult helps by spreading glue where the child wants.",
+   "Make the snowman’s head and body. The child chooses details such as falling snow or a broom; the adult places the clean twig or card strip safely. Work together with short phrases such as “Could you pass me that?” or “Shall we pull off another piece?”",
+   "In the same way, design a house, a car, a tree, a cloud or a completely imaginary shape. The child chooses the name of the work. When it is dry, put it in the family exhibition corner they choose."
+  ],
+  "why": "Exploring contrast and texture, hand skills, arranging space, creative thinking and making things together.",
+  "need": "Dark card, large pieces of cotton wool or soft white cloth, child-safe white water-based glue. Wide card strips prepared by the adult; if suitable, a clean thin twig with no sharp point, fixed in place only by the adult.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For a child with low vision, a dark and light background contrast; for a blind child, a safe raised edge, wide textures and spoken description. If the child cannot make the movement, they can be the designer who decides the place, size and material.",
+  "note": "Which detail did the child choose themselves? At which step did they ask for help? Did they want to describe or show their design?",
+  "safety": "If loose cotton fibres and small pieces go in the mouth, use a single large piece of cloth or card. The child must not cut twigs; if there is a risk of splinters or sharp points, use card instead. Keep the work under adult supervision until it is dry and firm.",
+  "id": "b40-39",
+  "src": "b40",
+  "tpl": "kardan-adam-dunya"
+ },
+ {
+  "n": 40,
+  "cat": "gunluk",
+  "t": "Our Home Rhythm Orchestra",
+  "steps": [
+   "The adult secures and checks the lids. Shake the containers one at a time, quietly; the child can listen to the different sounds of the beans and the lentils, or watch the hand movement. The child chooses which one is played.",
+   "Mum, dad and any other family members each choose a sound. Set up a simple beat: one tap, a short pause, two taps. The child can say slower, faster or stop with a sound, a sign, a body movement or a communication tool.",
+   "With the child leading, everyone takes turns starting a rhythm and copying the others. If they like, they give the family orchestra its own name. Add a memory of the orchestra to the home exhibition, in the way the child prefers."
+  ],
+  "why": "Telling sounds apart, exploring rhythm and patterns, shared attention, taking turns and making something as a family.",
+  "need": "Two sturdy, unbreakable containers prepared by the adult, with tight lids that can be closed permanently; one with a few dry beans, the other with lentils. Alternative: the adult’s voice and hands, or safe shop-bought rhythm toys.",
+  "dur": "5–10 minutes, shorter if needed.",
+  "adapt": "For hearing impairment, visible arm movements, rhythm cards or a gentle vibration that does not bother them. For visual impairment, say aloud whose turn it is. A child who cannot hold a container can be the conductor.",
+  "note": "Did the child tell a sound apart, show their turn or their wish to stop, suggest a new rhythm?",
+  "safety": "Do not use glass jars, loose lids or small grains within reach; the containers stay under adult control. If the child may put things in their mouth or swallow them, prefer natural hand rhythms. Avoid loud and sudden sounds.",
+  "id": "b40-40",
+  "src": "b40"
+ }
+]
