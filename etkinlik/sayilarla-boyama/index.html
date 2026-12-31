@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sayılarla Boyama Atölyesi | Özden Studio</title>
+<meta name="description" content="Özden Studio karakterleriyle yaşa göre dört zorlukta, yazdırılabilir sayılarla boyama sayfaları.">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="canonical" href="https://ozdenozuslu.com/etkinlik/sayilarla-boyama/">
+<link rel="alternate" hreflang="tr" href="https://ozdenozuslu.com/etkinlik/sayilarla-boyama/">
+<link rel="alternate" hreflang="en" href="https://ozdenozuslu.com/etkinlik/sayilarla-boyama/?lang=en">
+<link rel="alternate" hreflang="es" href="https://ozdenozuslu.com/etkinlik/sayilarla-boyama/?lang=es">
+<meta property="og:image" content="https://ozdenozuslu.com/etkinlik/sayilarla-boyama/og.jpg">
+<link rel="stylesheet" href="../etkinlik.css?v=3">
+<style>
+.lv{display:flex;flex-wrap:wrap;gap:.5rem;margin:.4rem 0 0}
+.lv button{min-height:44px;padding:.45rem .9rem;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--ink);font-size:.98rem;cursor:pointer}
+.lv button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fbf6ec;font-weight:700}
+.bands{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fill,minmax(12.5rem,1fr));padding:0;list-style:none}
+.bands li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.7rem .9rem;font-size:.97rem}
+.bands b{display:block;color:var(--accent)}
+.pbn{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));padding:0;list-style:none}
+.pbn li{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.pbn .pics{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.pbn img{width:100%;height:11rem;object-fit:contain;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.pbn h3{margin:.2rem 0 0;font-size:1.08rem}
+.pbn .grp{font-size:.85rem;color:#6b6b6b;margin:0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin:1.2rem 0}
+</style>
+</head><body>
+<a class="skip" href="#liste" data-i="skip">Sayfalara geç</a>
+<main>
+<nav class="langs" aria-label="Dil · Language · Idioma"><a href="../" id="back" data-i="back">← Etkinlik ve Boyama Odası</a> <span class="lsw"><a href="?lang=tr" lang="tr" hreflang="tr">Türkçe</a> · <a href="?lang=en" lang="en" hreflang="en">English</a> · <a href="?lang=es" lang="es" hreflang="es">Español</a></span></nav>
+<header class="top">
+  <p class="kicker" data-i="kicker">Özden Studio · Aileler için</p>
+  <h1 data-i="title">Sayılarla Boyama Atölyesi</h1>
+  <p class="lead" data-i="lead"></p>
+</header>
+
+<section class="box" aria-labelledby="y-h">
+  <h2 id="y-h" data-i="ages_h">Hangi yaşa hangisi?</h2>
+  <ul class="bands" id="bands"></ul>
+  <p class="small" data-i="ages_note"></p>
+</section>
+
+<section class="box" aria-labelledby="h-h">
+  <h2 id="h-h" data-i="how_h">Nasıl kullanılır?</h2>
+  <ol id="how"></ol>
+</section>
+
+<section class="box" aria-labelledby="l-h" id="liste">
+  <h2 id="l-h" data-i="pick">Yaş grubunu seçin</h2>
+  <div class="lv" id="lv" role="group" aria-labelledby="l-h"></div>
+  <p id="all"></p>
+  <ul class="pbn" id="cards"></ul>
+</section>
+
+<footer class="sig">
+  <div class="brand">
+    <a class="qr" id="qryt" href="https://www.youtube.com/channel/UC6wkxqsQmjzJuPtkUa09w2g" target="_blank" rel="noopener"><img id="qrytimg" src="../qr/yt-tr.svg" alt="" width="84" height="84">YouTube</a>
+    <div><p class="script">Özden Studio <span>by</span> Özden Öz Uslu</p><p>© 2026 Özden Öz Uslu · <a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a> · <a href="/">ozdenozuslu.com</a></p></div>
+    <a class="qr" href="https://www.instagram.com/ozdenozuslu/" target="_blank" rel="noopener"><img src="../qr/ig.svg" alt="" width="84" height="84">Instagram</a>
+  </div>
+</footer>
+</main>
+<script src="data.js?v=1"></script>
+<script>
+(function(){
+var T={
+tr:{skip:'Sayfalara geç',back:'← Etkinlik ve Boyama Odası',kicker:'Özden Studio · Aileler için',title:'Sayılarla Boyama Atölyesi',
+ lead:'Dünya, Özden, Luma Resifi’nin deniz dostları ve oyunlarımızdaki askerler sayılarla boyamayı bekliyor. Her karakterin dört zorluk düzeyi var: yaş büyüdükçe bölgeler küçülür, renkler çoğalır. Her sayfanın sol üstünde örnek resim, yanında renk anahtarı bulunur.',
+ ages_h:'Hangi yaşa hangisi?',ages_note:'Yaşlar yalnızca öneridir. Çocuğunuz rahat ediyorsa bir üst düzeye geçin; zorlanıyorsa bir alttakini deneyin.',
+ bands:[['3–4 yaş','Az sayıda büyük bölge, en çok 6 renk. Kalın çizgiler, iri sayılar. Pastel boya ya da kalın keçeli kalemle.'],['5–6 yaş','Daha çok bölge, 8 renk. Göz ve ağız gibi ayrıntılar belirginleşir.'],['7–9 yaş','Pek çok küçük bölge, 10 renk. İnce uçlu kalem ya da kuru boya ile.'],['10 yaş ve üstü','Çok sayıda küçük bölge, 14 renk. Sabır ve ince el becerisi ister; yetişkinler için de keyifli.']],
+ how_h:'Nasıl kullanılır?',how:['Yaş grubunu seçin, sonra karakterin sayfasını açıp A4 kâğıda yazdırın.','Sol üstteki renk anahtarında her sayının hangi renk olduğu yazar.','Her bölgedeki sayıyı bulun ve o renkle boyayın. Büyük bölgelerden başlamak kolaylaştırır.','Bitince örnek resimle karşılaştırın. Renkleri değiştirmek de serbest!'],
+ pick:'Yaş grubunu seçin',open:'Sayfayı aç (PDF)',allbook:'Bu yaş grubunun bütün sayfaları tek PDF’te',orig:'örnek resim',line:'sayılı boyama sayfası',
+ grp:{fam:'Özden Studio',ob:'Devekuşu Ollie ve Ayı Benny',cl:'Merakın Sanatı',tg:'Işıldayan Deniz Günlükleri',us:'American Battle Uniforms',uk:'British Battle Uniforms'},
+ lv:['3–4 yaş','5–6 yaş','7–9 yaş','10+ yaş'],yt:'https://www.youtube.com/channel/UC6wkxqsQmjzJuPtkUa09w2g'},
+en:{skip:'Skip to the pages',back:'← Activity & Colouring Room',kicker:'Özden Studio · For families',title:'Paint-by-Numbers Workshop',
+ lead:'Earth, Özden, the sea friends of Luma Reef and the soldiers from our games are waiting to be painted by numbers. Every character comes in four levels: as children grow, the areas get smaller and the colours more numerous. Each page shows the sample picture top left, with the colour key beside it.',
+ ages_h:'Which level for which age?',ages_note:'The ages are only a guide. If your child finds it easy, move up a level; if it feels hard, try the one below.',
+ bands:[['Ages 3–4','A few big areas, up to 6 colours. Thick lines and large numbers. Use crayons or chunky felt tips.'],['Ages 5–6','More areas, 8 colours. Details such as eyes and mouths appear.'],['Ages 7–9','Many small areas, 10 colours. Fine felt tips or colouring pencils.'],['Ages 10+','Lots of small areas, 14 colours. Takes patience and a steady hand; adults enjoy it too.']],
+ how_h:'How to use it',how:['Choose an age group, open a character’s page and print it on A4 paper.','The colour key at the top says which colour goes with each number.','Find the number in each area and fill it with that colour. Starting with the big areas makes it easier.','When you finish, compare it with the sample picture. Choosing your own colours is fine too!'],
+ pick:'Choose an age group',open:'Open the page (PDF)',allbook:'All pages for this age group in one PDF',orig:'sample picture',line:'numbered colouring page',
+ grp:{fam:'Özden Studio',ob:'Ostrich Ollie & Bear Benny',cl:'The Art of Wonder',tg:'The Tideglow Chronicles',us:'American Battle Uniforms',uk:'British Battle Uniforms'},
+ lv:['Ages 3–4','Ages 5–6','Ages 7–9','Ages 10+'],yt:'https://www.youtube.com/@ozdenozusluenglish'},
+es:{skip:'Ir a las láminas',back:'← Sala de actividades y colorear',kicker:'Özden Studio · Para familias',title:'Taller de pintar por números',
+ lead:'La Tierra, Özden, los amigos marinos del arrecife Luma y los soldados de nuestros juegos esperan que los pintes por números. Cada personaje tiene cuatro niveles: con la edad, las zonas son más pequeñas y hay más colores. Cada lámina muestra la imagen de muestra arriba a la izquierda, con la clave de colores al lado.',
+ ages_h:'¿Qué nivel para qué edad?',ages_note:'Las edades son solo orientativas. Si a su hijo le resulta fácil, suba un nivel; si le cuesta, pruebe el anterior.',
+ bands:[['3–4 años','Pocas zonas grandes, hasta 6 colores. Líneas gruesas y números grandes. Con ceras o rotuladores gruesos.'],['5–6 años','Más zonas, 8 colores. Aparecen detalles como ojos y boca.'],['7–9 años','Muchas zonas pequeñas, 10 colores. Con rotuladores finos o lápices de colores.'],['10 años o más','Muchísimas zonas pequeñas, 14 colores. Requiere paciencia y pulso; también gusta a los adultos.']],
+ how_h:'Cómo se usa',how:['Elija la edad, abra la lámina del personaje e imprímala en papel A4.','La clave de colores de arriba indica qué color corresponde a cada número.','Busque el número de cada zona y píntela de ese color. Empezar por las zonas grandes ayuda.','Al terminar, compare con la imagen de muestra. ¡También vale elegir otros colores!'],
+ pick:'Elija la edad',open:'Abrir la lámina (PDF)',allbook:'Todas las láminas de esta edad en un PDF',orig:'imagen de muestra',line:'lámina numerada',
+ grp:{fam:'Özden Studio',ob:'Avestruz Ollie y Oso Benny',cl:'El arte del asombro',tg:'Crónicas de Tideglow',us:'American Battle Uniforms',uk:'British Battle Uniforms'},
+ lv:['3–4 años','5–6 años','7–9 años','10+ años'],yt:'https://www.youtube.com/@ozdenozusluenglish'}};
+var q=new URLSearchParams(location.search).get('lang'),st=null;
+try{st=localStorage.getItem('oez.etk.lang')}catch(e){}
+var nav=(navigator.language||'tr').slice(0,2);
+var L=q||st||(nav==='tr'?'tr':nav==='es'?'es':'en'); if(!T[L])L='en';
+try{if(q)localStorage.setItem('oez.etk.lang',L)}catch(e){}
+var t=T[L],LV=['3-4','5-6','7-9','10p'],cur=+(localStorage.getItem&&(function(){try{return localStorage.getItem('oez.pbn.lv')}catch(e){return null}})()||1);
+if(!(cur>=0&&cur<4))cur=1;
+document.documentElement.lang=L;document.title=t.title+' | Özden Studio';
+document.querySelectorAll('[data-i]').forEach(function(e){var k=e.getAttribute('data-i');if(typeof t[k]==='string')e.textContent=t[k]});
+document.getElementById('back').href='../'+(L==='tr'?'':'?lang='+L);
+document.getElementById('qryt').href=t.yt;document.getElementById('qrytimg').src='../qr/'+(L==='tr'?'yt-tr':'yt-en')+'.svg';
+document.getElementById('bands').innerHTML=t.bands.map(function(b){return '<li><b>'+b[0]+'</b>'+b[1]+'</li>'}).join('');
+document.getElementById('how').innerHTML=t.how.map(function(s){return '<li>'+s+'</li>'}).join('');
+var lvBox=document.getElementById('lv');
+lvBox.innerHTML=t.lv.map(function(s,i){return '<button type="button" data-l="'+i+'">'+s+'</button>'}).join('');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){
+  lvBox.querySelectorAll('button').forEach(function(b,i){b.setAttribute('aria-pressed',i===cur?'true':'false')});
+  var lv=LV[cur],li={tr:0,en:1,es:2}[L];
+  document.getElementById('all').innerHTML='<a class="btn" href="pdf/hepsi-'+lv+'-'+L+'.pdf" data-club="pdf:sayilarla-boyama" download>⬇ '+esc(t.allbook)+' · '+esc(t.lv[cur])+'</a>';
+  document.getElementById('cards').innerHTML=PBN.map(function(c){var n=c.n[li];
+    return '<li><div class="pics"><img src="k/'+c.id+'.jpg" alt="'+esc(n+' – '+t.orig)+'" loading="lazy"><img src="k/'+c.id+'-'+lv+'.jpg" alt="'+esc(n+' – '+t.line+', '+t.lv[cur])+'" loading="lazy"></div>'+
+      '<h3>'+esc(n)+'</h3><p class="grp">'+esc(t.grp[c.g])+'</p>'+
+      '<a class="btn ghost" href="pdf/'+c.id+'-'+lv+'-'+L+'.pdf" data-club="pdf:sayilarla-boyama" target="_blank" rel="noopener">'+esc(t.open)+'</a></li>'}).join('');
+}
+lvBox.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;cur=+b.getAttribute('data-l');try{localStorage.setItem('oez.pbn.lv',cur)}catch(x){}draw()});
+draw();
+})();
+</script>
+<script src="/kitaplik/exit.js" defer></script>
+<script src="/club/club.js" defer></script>
+</body></html>

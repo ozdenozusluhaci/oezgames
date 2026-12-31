@@ -19,6 +19,7 @@
   $('homelink').href = X.home;
   document.querySelectorAll('.lsw a').forEach(function (a) { if (a.getAttribute('lang') === L) a.setAttribute('aria-current', 'page'); });
   $('dlpdf').href = PDF + '.pdf'; $('dltxt').href = PDF + '.txt';
+  if ($('pbnlink')) $('pbnlink').href = 'sayilarla-boyama/' + (L === 'tr' ? '' : '?lang=' + L);
   var YT = X.yt; $('qryt').href = YT; $('qrytimg').src = L === 'tr' ? 'qr/yt-tr.svg' : 'qr/yt-en.svg';
   var CAT = X.cats;
   var cc = $('catchips'); Object.keys(CAT).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-v', k); b.setAttribute('aria-pressed', 'false'); b.textContent = CAT[k]; cc.appendChild(b); });
