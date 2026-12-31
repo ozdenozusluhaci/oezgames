@@ -1300,7 +1300,7 @@ function renderBooks(secs, anims) {
       el.innerHTML = groups.map(gr => { const list = gr.items; return shelfHead(gr.label, groups.length) + `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
         <div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
         <span class="tag ${x.price === 'free' ? 'free' : 'paid'}">${x.price === 'free' ? S.free : x.price === 'soon' ? S.soonShort : S.paid}</span>
-        <div class="acts">${x.asin ? `<button type="button" class="btn pri sm" data-buy="${esc(x.asin)}" aria-label="${esc(x.n + ' · ' + S.buyVitrin)}">${S.buyVitrin}</button>` : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download>${S.pdf}</a>` : ''}
+        <div class="acts">${x.asin ? `<button type="button" class="btn pri sm" data-buy="${esc(x.asin)}" aria-label="${esc(x.n + ' · ' + S.buyVitrin)}">${S.buyVitrin}</button>` : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download data-club="pdf">${S.pdf}</a>` : ''}
         ${(x.links || []).map(l => `<a class="btn ${x.pdf ? 'sec' : 'pri'} sm" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + l.label)}">${esc(l.label)}</a>`).join('')}
         ${x.sec !== 'sci' ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + '</ul>'; }).join('') || `<ul class="items"><li><div class="it"><p>${esc(S.emptySection)}</p></div></li></ul>`;
       el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => { pendingItem = SHOWCASE.find(it => it.asin === b.dataset.buy) || null; hideAll(); closeBook(); go('vitrin'); }));
@@ -1334,7 +1334,7 @@ function mediaUl(list) {
   return '<ul class="items">' + list.map(x => { const a = [];
     if (x.listen) a.push(`<a class="btn pri sm" href="${esc(x.listen)}"${x.same ? '' : ' target="_blank" rel="noopener"'} aria-label="${esc(x.n + ' · ' + S.listenBtn)}">${S.listenBtn}</a>`);
     if (x.read) a.push(`<a class="btn pri sm" href="${esc(x.read)}" aria-label="${esc(x.n + ' · ' + S.readBtn)}">${S.readBtn}</a>`);
-    if (x.pdf) a.push(`<a class="btn ${x.listen || x.read ? 'sec' : 'pri'} sm" href="${esc(x.pdf)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · PDF')}">📄 PDF</a>`);
+    if (x.pdf) a.push(`<a class="btn ${x.listen || x.read ? 'sec' : 'pri'} sm" href="${esc(x.pdf)}" target="_blank" rel="noopener" data-club="pdf" aria-label="${esc(x.n + ' · PDF')}">📄 PDF</a>`);
     if (!a.length) a.push(`<span class="tag paid">${esc(S.linkSoon)}</span>`);
     return `<li>${x.cover ? `<img class="tile" src="${esc(x.cover)}" alt="" style="object-fit:cover">` : `<span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>`}<div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}${x.src ? ' · ' + esc(x.src) : ''}</p><div class="acts">${a.join('')}</div></div></li>`; }).join('') + '</ul>';
 }

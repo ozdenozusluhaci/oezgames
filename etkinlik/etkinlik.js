@@ -84,6 +84,7 @@
   var FOOT = '<footer class="ppbrand"><span class="q"><img src="' + (L === 'tr' ? 'qr/yt-tr.svg' : 'qr/yt-en.svg') + '" alt="">YouTube</span>' +
     '<span class="m"><span class="script">Özden Studio <small>by</small> Özden Öz Uslu</span><br>info@ozdenozuslu.com · ozdenozuslu.com/etkinlik<br><small>© 2026 Özden Öz Uslu · ' + X.foot_free + '</small></span>' +
     '<span class="q"><img src="qr/ig.svg" alt="">Instagram</span></footer>';
+  function gate(src, fn) { if (window.OEZClub && window.OEZClub.require) window.OEZClub.require(src, fn); else fn(); }
   function printPages(ids) {
     var html = ids.map(function (id) {
       var a = A.filter(function (x) { return x.id === id; })[0];
@@ -109,7 +110,7 @@
       var nb = document.querySelector('[data-done="' + id + '"]'); if (nb) nb.focus();
       $('count').textContent = (done[id] ? X.marked : X.unmarked) + $('count').textContent;
     } else if (b.hasAttribute('data-sel')) { toggleSel(b.getAttribute('data-sel')); }
-    else if (b.hasAttribute('data-printone')) { printPages([b.getAttribute('data-printone')]); }
+    else if (b.hasAttribute('data-printone')) { var pid = b.getAttribute('data-printone'); gate('print:etkinlik', function () { printPages([pid]); }); }
     else if (b.parentNode && b.parentNode.hasAttribute('data-f')) {
       var fl = b.parentNode.getAttribute('data-f'); F[fl] = b.getAttribute('data-v');
       b.parentNode.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
@@ -117,7 +118,7 @@
     }
   });
   $('another').addEventListener('click', function () { todayIdx++; renderToday(); var h = $('today').querySelector('h3'); if (h) { h.tabIndex = -1; h.focus(); } });
-  $('print').addEventListener('click', function () { printPages(sel.slice()); });
+  $('print').addEventListener('click', function () { gate('print:etkinlik', function () { printPages(sel.slice()); }); });
   $('clear').addEventListener('click', function () { sel = []; save('oez.etk.sel', sel); tray(); });
   window.addEventListener('afterprint', function () { $('printarea').innerHTML = ''; });
   var j = function (u) { return fetch(u).then(function (r) { return r.json(); }); };
