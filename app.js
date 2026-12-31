@@ -215,6 +215,20 @@
     }
 
     var games = $('[data-games]');
+    if (games && !games._trailer) {
+      games._trailer = true;
+      games.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-trailer]'); if (!b) return;
+        var d = document.getElementById('trailerDlg');
+        if (!d) { d = document.createElement('dialog'); d.id = 'trailerDlg'; d.className = 'trailer-dlg'; document.body.appendChild(d);
+          d.addEventListener('close', function () { d.innerHTML = ''; });
+          d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); }); }
+        d.setAttribute('aria-label', b.getAttribute('data-name') + ' – ' + t('trailer'));
+        d.innerHTML = '<video controls autoplay playsinline preload="metadata" poster="' + esc(b.getAttribute('data-poster')) + '" src="' + esc(b.getAttribute('data-trailer')) + '"></video><button type="button" class="btn small" data-close>' + esc(t('closeVid')) + '</button>';
+        d.querySelector('[data-close]').onclick = function () { d.close(); };
+        d.showModal();
+      });
+    }
     if (games) {
       var cats = [['', 'catAll'], ['kids', 'catKids'], ['all', 'catEveryone'], ['teen', 'catTeen']];
       var bar = document.querySelector('[data-game-filter]');
@@ -234,6 +248,7 @@
         var badge = g.a11y ? '<span class="a11y-badge"><span aria-hidden="true">◉ </span>' + esc(t('a11yBadge')) + '</span>' : '';
         return '<article class="cabinet"><div class="screen' + (g.cover ? ' has-cover' : '') + '" style="background:' + esc(g.screen) + '">' + pic + '</div>' +
           '<div class="row"><div><h3>' + esc(g.name) + '</h3><small>' + esc(tx(g.tag)) + '</small>' + badge + '</div>' +
+          (g.trailer ? '<button type="button" class="btn small ghost trailer-btn" data-trailer="' + esc(lang === 'tr' ? g.trailer.tr : g.trailer.en) + '" data-poster="' + esc(g.trailer.poster || '') + '" data-name="' + esc(g.name) + '">▶ ' + esc(t('trailer')) + '</button>' : '') +
           '<a class="btn small alt jelly" href="games/' + esc(g.folder) + '/?lang=' + lang + '" aria-label="' + esc(g.name + ' ' + t('playLabel')) + '">' + t('play') + '</a></div></article>';
       }).join('');
     }
