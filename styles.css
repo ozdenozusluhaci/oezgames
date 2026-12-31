@@ -363,3 +363,8 @@ html.solo .yol{display:block}
 .doors3 .num{font-family:Georgia,'Times New Roman',serif;font-size:2.6rem;font-weight:800;line-height:1;color:#E8A33D}
 .doors3 a{align-items:stretch}
 .doors3 .go{align-self:flex-start}
+.vitrin-soon{display:flex;gap:14px;align-items:center;max-width:640px;margin:22px auto 0;padding:14px 18px;border:2px dashed #C9A227;border-radius:16px;background:rgba(201,162,39,.08);text-align:left;line-height:1.45}
+.vitrin-soon .vs-ic{font-size:2rem}
+.vitrin-soon strong{font-size:1.15rem}
+.vitrin-soon .vs-tag{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#14213D;color:#fff;font-size:.85rem;font-weight:700}
+.vitrin-soon .vs-d{font-size:.95rem}

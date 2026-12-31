@@ -280,3 +280,22 @@
   });
   host.appendChild(w);
 })();
+
+/* Vitrin: mağaza "çok yakında" duyurusu (kapılarin altında, paylaş düğmesinin üstünde). */
+(function () {
+  var host = document.querySelector('.hero-doors'); if (!host || document.querySelector('.vitrin-soon')) return;
+  var L = (document.documentElement.lang || 'tr').slice(0, 2);
+  var T = {
+    tr: ['Mağaza', 'Çok yakında', 'Kitaplardaki ve oyunlardaki karakterlerin peluş oyuncakları, tişörtler, kupalar ve hediyelik eşyalar.'],
+    en: ['Shop', 'Coming soon', 'Plush toys of the characters from the books and games, T-shirts, mugs and gifts.'],
+    de: ['Shop', 'Demnächst', 'Plüschtiere der Figuren aus den Büchern und Spielen, T-Shirts, Tassen und Geschenke.'],
+    es: ['Tienda', 'Muy pronto', 'Peluches de los personajes de los libros y juegos, camisetas, tazas y regalos.'],
+    fr: ['Boutique', 'Bientôt', 'Peluches des personnages des livres et des jeux, t-shirts, mugs et cadeaux.'],
+    it: ['Negozio', 'Prossimamente', 'Peluche dei personaggi dei libri e dei giochi, magliette, tazze e regali.'],
+    nl: ['Winkel', 'Binnenkort', 'Knuffels van de personages uit de boeken en spellen, T-shirts, mokken en cadeaus.']
+  }[L]; if (!T) return;
+  var w = document.createElement('div'); w.className = 'vitrin-soon';
+  w.innerHTML = '<span class="vs-ic" aria-hidden="true">🛍️</span><span class="vs-tx"><strong>' + T[0] + '</strong> <span class="vs-tag">' + T[1] + '</span><br><span class="vs-d">' + T[2] + '</span></span>';
+  var sh = host.querySelector('.share-site');
+  if (sh) host.insertBefore(w, sh); else host.appendChild(w);
+})();
