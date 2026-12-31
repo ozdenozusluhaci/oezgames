@@ -9,7 +9,9 @@
   "t_en": "Cat",
   "t_es": "Gato",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-03-y-es.png",
+  "k_es": "boyama/k/ha-03-y-es.jpg"
  },
  {
   "id": "ha04",
@@ -21,7 +23,9 @@
   "t_en": "Dog",
   "t_es": "Perro",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-04-y-es.png",
+  "k_es": "boyama/k/ha-04-y-es.jpg"
  },
  {
   "id": "ha05",
@@ -33,7 +37,9 @@
   "t_en": "Elephant",
   "t_es": "Elefante",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-05-y-es.png",
+  "k_es": "boyama/k/ha-05-y-es.jpg"
  },
  {
   "id": "ha06",
@@ -45,7 +51,9 @@
   "t_en": "Giraffe",
   "t_es": "Jirafa",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-06-y-es.png",
+  "k_es": "boyama/k/ha-06-y-es.jpg"
  },
  {
   "id": "ha07",
@@ -57,7 +65,9 @@
   "t_en": "Lion",
   "t_es": "León",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-07-y-es.png",
+  "k_es": "boyama/k/ha-07-y-es.jpg"
  },
  {
   "id": "ha08",
@@ -69,7 +79,9 @@
   "t_en": "Rabbit",
   "t_es": "Conejo",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-08-y-es.png",
+  "k_es": "boyama/k/ha-08-y-es.jpg"
  },
  {
   "id": "ha09",
@@ -81,7 +93,9 @@
   "t_en": "Fish",
   "t_es": "Pez",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-09-y-es.png",
+  "k_es": "boyama/k/ha-09-y-es.jpg"
  },
  {
   "id": "ha10",
@@ -93,7 +107,9 @@
   "t_en": "Octopus",
   "t_es": "Pulpo",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-10-y-es.png",
+  "k_es": "boyama/k/ha-10-y-es.jpg"
  },
  {
   "id": "ha11",
@@ -105,7 +121,9 @@
   "t_en": "Crab",
   "t_es": "Cangrejo",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-11-y-es.png",
+  "k_es": "boyama/k/ha-11-y-es.jpg"
  },
  {
   "id": "ha12",
@@ -117,7 +135,9 @@
   "t_en": "Whale",
   "t_es": "Ballena",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-12-y-es.png",
+  "k_es": "boyama/k/ha-12-y-es.jpg"
  },
  {
   "id": "ha13",
@@ -129,7 +149,9 @@
   "t_en": "Sea turtle",
   "t_es": "Tortuga marina",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-13-y-es.png",
+  "k_es": "boyama/k/ha-13-y-es.jpg"
  },
  {
   "id": "ha14",
@@ -141,7 +163,9 @@
   "t_en": "Starfish",
   "t_es": "Estrella de mar",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-14-y-es.png",
+  "k_es": "boyama/k/ha-14-y-es.jpg"
  },
  {
   "id": "ha15",
@@ -153,7 +177,9 @@
   "t_en": "Penguin",
   "t_es": "Pingüino",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-15-y-es.png",
+  "k_es": "boyama/k/ha-15-y-es.jpg"
  },
  {
   "id": "ha16",
@@ -165,7 +191,9 @@
   "t_en": "Owl",
   "t_es": "Búho",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-16-y-es.png",
+  "k_es": "boyama/k/ha-16-y-es.jpg"
  },
  {
   "id": "ha17",
@@ -177,7 +205,9 @@
   "t_en": "Duck",
   "t_es": "Pato",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-17-y-es.png",
+  "k_es": "boyama/k/ha-17-y-es.jpg"
  },
  {
   "id": "ha18",
@@ -189,7 +219,9 @@
   "t_en": "Hen",
   "t_es": "Gallina",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-18-y-es.png",
+  "k_es": "boyama/k/ha-18-y-es.jpg"
  },
  {
   "id": "ha19",
@@ -201,7 +233,9 @@
   "t_en": "Parrot",
   "t_es": "Loro",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-19-y-es.png",
+  "k_es": "boyama/k/ha-19-y-es.jpg"
  },
  {
   "id": "ha20",
@@ -213,7 +247,9 @@
   "t_en": "Flamingo",
   "t_es": "Flamenco",
   "book_en": "Animal Kingdom",
-  "book_es": "El reino animal"
+  "book_es": "El reino animal",
+  "img_es": "boyama/ha-20-y-es.png",
+  "k_es": "boyama/k/ha-20-y-es.jpg"
  },
  {
   "id": "sb03",
@@ -225,7 +261,9 @@
   "t_en": "House",
   "t_es": "Casa",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-03-y-es.png",
+  "k_es": "boyama/k/sb-03-y-es.jpg"
  },
  {
   "id": "sb04",
@@ -237,7 +275,9 @@
   "t_en": "Tree",
   "t_es": "Árbol",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-04-y-es.png",
+  "k_es": "boyama/k/sb-04-y-es.jpg"
  },
  {
   "id": "sb05",
@@ -249,7 +289,9 @@
   "t_en": "Dinosaur",
   "t_es": "Dinosaurio",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-05-y-es.png",
+  "k_es": "boyama/k/sb-05-y-es.jpg"
  },
  {
   "id": "sb06",
@@ -261,7 +303,9 @@
   "t_en": "Horse",
   "t_es": "Caballo",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-06-y-es.png",
+  "k_es": "boyama/k/sb-06-y-es.jpg"
  },
  {
   "id": "sb07",
@@ -273,7 +317,9 @@
   "t_en": "Bridge",
   "t_es": "Puente",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-07-y-es.png",
+  "k_es": "boyama/k/sb-07-y-es.jpg"
  },
  {
   "id": "sb08",
@@ -285,7 +331,9 @@
   "t_en": "Tortoise",
   "t_es": "Tortuga",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-08-y-es.png",
+  "k_es": "boyama/k/sb-08-y-es.jpg"
  },
  {
   "id": "sb09",
@@ -297,7 +345,9 @@
   "t_en": "Butterfly",
   "t_es": "Mariposa",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-09-y-es.png",
+  "k_es": "boyama/k/sb-09-y-es.jpg"
  },
  {
   "id": "sb10",
@@ -309,7 +359,9 @@
   "t_en": "Lighthouse",
   "t_es": "Faro",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-10-y-es.png",
+  "k_es": "boyama/k/sb-10-y-es.jpg"
  },
  {
   "id": "sb11",
@@ -321,7 +373,9 @@
   "t_en": "Castle",
   "t_es": "Castillo",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-11-y-es.png",
+  "k_es": "boyama/k/sb-11-y-es.jpg"
  },
  {
   "id": "sb12",
@@ -333,7 +387,9 @@
   "t_en": "Boat",
   "t_es": "Barco",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-12-y-es.png",
+  "k_es": "boyama/k/sb-12-y-es.jpg"
  },
  {
   "id": "sb13",
@@ -345,7 +401,9 @@
   "t_en": "Nest",
   "t_es": "Nido",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-13-y-es.png",
+  "k_es": "boyama/k/sb-13-y-es.jpg"
  },
  {
   "id": "sb14",
@@ -357,7 +415,9 @@
   "t_en": "Door",
   "t_es": "Puerta",
   "book_en": "Symbol Garden",
-  "book_es": "El jardín de los símbolos"
+  "book_es": "El jardín de los símbolos",
+  "img_es": "boyama/sb-14-y-es.png",
+  "k_es": "boyama/k/sb-14-y-es.jpg"
  },
  {
   "id": "p-46",
