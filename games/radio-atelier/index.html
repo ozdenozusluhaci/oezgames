@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="/games/lang-bridge.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radio Atelier</title>
+<meta name="claude:search" content="Radio Atelier is a cozy 3D radio repair game: ten vintage radios, each brought in by a customer with a letter and a fault. You rub grime off the cabinet, unscrew the back, test and repair the modules, then turn the dial to tune in a station. Warm walnut-and-brass workshop look, playable with touch, mouse or a screen reader, in English and Turkish.">
+<meta name="description" content="A cozy 3D radio restoration game. Clean, open, diagnose and repair ten vintage radios, then tune in a station.">
+<meta name="theme-color" content="#1b120d">
+<link rel="icon" href="assets/img/icon-192.png">
+<link rel="apple-touch-icon" href="assets/img/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:title" content="Radio Atelier">
+<meta property="og:description" content="Clean, repair and tune ten vintage radios in a cozy 3D workshop.">
+<meta property="og:image" content="assets/img/cover.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--walnut:#1b120d;--deep:#120c08;--panel:#2a1d15;--panel2:#3a281c;--brass:#e3a64b;--brass2:#f4c77a;--cream:#f5ead4;--ink:#2b1a10;--muted:#c9b79c;--good:#8fd08a;--bad:#ff8f73;--line:rgba(245,234,212,.12)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--walnut);color:var(--cream);font:16px/1.5 Figtree,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--brass2);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{min-height:44px;padding:10px 16px;border-radius:14px;background:var(--panel2);font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.primary{background:var(--brass);color:var(--ink)}
+.btn.ghost{background:rgba(245,234,212,.08)}
+.btn:disabled{opacity:.45;cursor:default}
+.glass{background:rgba(27,18,13,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line)}
+.coin{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--brass2);font-variant-numeric:tabular-nums;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.35)}
+.coin::before{content:"";width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe2a3,#c98a2f 60%,#8a5a1c);box-shadow:inset 0 0 0 2px rgba(0,0,0,.15)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script src="/badge-safe.js" defer></script>
+<script src="/club/club.js?v=4" defer data-game="radio-atelier"></script>
+<script src="/icons/set/home-link.js?v=2" defer></script>
+</head>
+<body>
+
+<style>
+#collection{position:fixed;inset:0;overflow-y:auto;background:radial-gradient(120% 70% at 50% -10%,#5a3820 0%,var(--walnut) 55%,var(--deep) 100%);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.wrap{max-width:1240px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top .grow{flex:1}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{width:52px;height:52px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.brand h1{font-size:clamp(30px,5vw,48px);color:var(--brass2)}
+.lead{font-size:clamp(17px,2.2vw,21px);color:var(--cream);max-width:60ch;margin:14px 0 22px;font-family:"Young Serif",Georgia,serif}
+.stats{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.card{text-align:left;background:var(--panel);border-radius:20px;padding:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card .pic{position:relative;aspect-ratio:7/5;border-radius:14px;overflow:hidden;background:#24170f}
+.card .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .badge{position:absolute;top:8px;right:8px;background:rgba(0,0,0,.55);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:800;color:var(--brass2)}
+.card h3{font-size:19px}
+.card .who{font-size:14px;color:var(--muted)}
+.card .state{font-size:13px;font-weight:800;color:var(--brass)}
+.card.done{border-color:rgba(227,166,75,.55)}
+footer{margin-top:28px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{color:var(--brass2)}
+</style>
+<section id="collection" aria-labelledby="ttl">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand grow"><img src="assets/img/icon-192.png" alt=""><h1 id="ttl">Radio Atelier</h1></div>
+      <button class="btn ghost" id="btnSettings0" data-t="settings">Settings</button>
+    </div>
+    <p class="lead" data-t="lead">Ten radios. Ten customers. Voices brought back to life.</p>
+    <div class="stats">
+      <span class="coin" id="coins0">120</span>
+      <span class="btn ghost" id="doneCount" style="pointer-events:none">0/10</span>
+      <button class="btn primary" id="btnShop0" data-t="shop">Workshop shop</button>
+    </div>
+    <div class="grid" id="grid"></div>
+    <footer>
+      <span>© Özden Öz Uslu</span>
+      <span><a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a></span>
+      <span data-t="footnote">Fictional radios with simplified electronics. Not a guide to repairing real devices. No ads, no tracking; progress stays in this browser.</span>
+    </footer>
+  </div>
+</section>
+
+<style>
+#workshop{position:fixed;inset:0;display:none}
+#workshop.on{display:block}
+#stage{position:absolute;inset:0;touch-action:none}
+#stage canvas{display:block;width:100%;height:100%}
+.hud{position:absolute;left:0;right:0;pointer-events:none;padding:0 12px}
+.hud>*{pointer-events:auto}
+#hudTop{top:0;padding-top:calc(10px + env(safe-area-inset-top));display:flex;gap:8px;align-items:center}
+.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;flex:none}
+#who{flex:1;border-radius:16px;padding:6px 12px;text-align:left;min-height:44px}
+#who b{display:block;font-family:"Young Serif",Georgia,serif;font-weight:400;font-size:17px;line-height:1.2}
+#who span{display:block;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#msg{top:calc(64px + env(safe-area-inset-top));max-width:660px}
+#msgBox{border-radius:16px;padding:10px 14px;font-size:15px;cursor:pointer}
+#msgBox .hint{color:var(--brass2);font-size:14px;font-weight:600;margin-top:4px}
+#msgBox.short p,#msgBox.short .hint{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#msgBox p{margin:0}
+#views{position:absolute;right:12px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+#views button{width:58px;min-height:40px;border-radius:12px;font-size:13px;font-weight:700}
+#actions{position:absolute;left:12px;bottom:calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;align-items:flex-start;max-width:calc(100% - 100px)}
+#tray{position:absolute;left:0;right:0;bottom:0;padding:8px 10px calc(8px + env(safe-area-inset-bottom));display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+#tray::-webkit-scrollbar{display:none}
+.tool{flex:none;width:74px;height:78px;border-radius:16px;background:rgba(245,234,212,.07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;border:2px solid transparent}
+.tool svg{width:28px;height:28px}
+.tool.on{background:var(--brass);color:var(--ink)}
+.tool.tip{border-color:var(--brass2);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{border-color:transparent}}
+#loading{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+#loading div{padding:12px 18px;border-radius:999px}
+</style>
+<section id="workshop" aria-label="Workshop">
+  <div id="stage" aria-hidden="true"></div>
+  <div id="loading"><div class="glass" id="loadingText">Opening the workshop…</div></div>
+  <div class="hud" id="hudTop">
+    <button class="round glass" id="btnBack" aria-label="Back to the collection">‹</button>
+    <button class="glass" id="who" aria-label="Customer letter"><b id="rTitle"></b><span id="rSym"></span></button>
+    <span class="coin" id="coins1">0</span>
+    <button class="round glass" id="btnLearn" aria-label="Learn">i</button>
+    <button class="round glass" id="btnMenu" aria-label="More">⋯</button>
+  </div>
+  <div class="hud" id="msg"><div class="glass short" id="msgBox" role="status" aria-live="polite"><p id="msgText"></p><div class="hint" id="hintText"></div></div></div>
+  <div id="actions"></div>
+  <div id="views" aria-label="Camera">
+    <button class="glass" data-view="front" data-t="front">Front</button>
+    <button class="glass" data-view="back" data-t="back">Back</button>
+    <button class="glass" data-view="top" data-t="top">Top</button>
+  </div>
+  <nav id="tray" class="glass" aria-label="Tools"></nav>
+</section>
+
+<style>
+.sheet{position:fixed;inset:0;display:none;align-items:flex-end;justify-content:center;background:rgba(10,6,4,.5);z-index:20;padding:0}
+.sheet.on{display:flex}
+.sheet .body{width:min(720px,100%);max-height:88vh;overflow-y:auto;background:var(--panel);border-radius:24px 24px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+.sheet.half{background:transparent;pointer-events:none}
+.sheet.half .body{pointer-events:auto;max-height:54vh}
+.sheet .head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sheet .head h2{flex:1;font-size:26px}
+.list{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:14px;background:rgba(245,234,212,.06);min-height:48px}
+.row small{display:block;color:var(--muted);font-size:13px}
+.row .grow{flex:1}
+.mark{color:var(--brass2);font-weight:800}
+.box{background:rgba(245,234,212,.06);border-radius:16px;padding:14px;margin:10px 0}
+.box h3{font-size:19px;margin-bottom:6px}
+.ok{color:var(--good)}.warn{color:var(--brass2)}
+.letter{background:var(--cream);color:var(--ink)}
+.letter .body{background:var(--cream);color:var(--ink)}
+.letter p{font-family:"Young Serif",Georgia,serif;font-size:20px;line-height:1.45}
+.sign{text-align:right;font-family:"Young Serif",Georgia,serif;font-style:italic;font-size:18px}
+label.set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+select,input[type=range]{font:inherit;font-size:16px}
+select{background:var(--panel2);color:var(--cream);border:1px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+input[type=range]{width:min(260px,50vw);accent-color:var(--brass)}
+.dialwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center}
+.scale{position:relative;height:46px;border-radius:10px;background:#efe0bf;color:var(--ink);overflow:hidden;margin-bottom:12px}
+.scale i{position:absolute;bottom:22px;width:2px;background:var(--ink)}
+.scale b{position:absolute;bottom:4px;font-size:11px;transform:translateX(-50%);font-weight:800}
+.needle{position:absolute;top:0;bottom:0;width:3px;background:#d52a1b;transition:left .05s}
+.eye{width:60px;height:60px;border-radius:50%;background:#000;position:relative;box-shadow:0 0 0 3px #3a2a1a}
+.eye::after{content:"";position:absolute;inset:6px;border-radius:50%;background:conic-gradient(rgba(90,255,140,.9) var(--sig,20%),transparent 0);transform:rotate(calc(180deg - var(--sig,20%)*1.8))}
+.knob{width:124px;height:124px;border-radius:50%;background:radial-gradient(circle at 30% 28%,#d8ab64,#8d5a26 55%,#4a2c12);position:relative;touch-action:none;box-shadow:0 10px 24px rgba(0,0,0,.45),inset 0 0 0 6px rgba(0,0,0,.15)}
+.knob::after{content:"";position:absolute;left:50%;top:10px;width:6px;height:30px;margin-left:-3px;border-radius:3px;background:var(--cream)}
+.freq{font:800 22px/1.1 ui-monospace,Menlo,monospace;color:var(--brass2)}
+.stars{color:var(--brass2);font-size:22px;letter-spacing:2px}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photos figure{margin:0}.photos img{width:100%;border-radius:12px;display:block;aspect-ratio:4/3;object-fit:cover;background:#24170f}
+.photos figcaption{font-size:13px;color:var(--muted);text-align:center}
+.intro{position:fixed;inset:0;z-index:30;display:none;background:radial-gradient(120% 80% at 50% 0%,#5a3820,var(--deep));align-items:center;justify-content:center;padding:24px}
+.intro.on{display:flex}
+.intro .card2{max-width:560px;text-align:center;display:flex;flex-direction:column;gap:16px;align-items:center}
+.intro .art{width:150px;height:150px;border-radius:50%;background:var(--panel);display:grid;place-items:center}
+.intro .art svg{width:84px;height:84px;color:var(--brass2)}
+.intro h2{font-size:clamp(28px,5vw,40px)}
+.intro p{font-size:19px;color:var(--cream);margin:0}
+.dots{display:flex;gap:8px}.dots i{width:9px;height:9px;border-radius:50%;background:rgba(245,234,212,.25)}.dots i.on{background:var(--brass2)}
+.seg{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.seg button{min-height:40px;padding:6px 12px;border-radius:999px;background:rgba(245,234,212,.08);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--brass);color:var(--ink)}
+.langsel{min-height:44px;padding:8px 14px;border-radius:12px;background:rgba(245,234,212,.1);color:inherit;border:1px solid rgba(245,234,212,.25);font:inherit;font-weight:700;width:100%;max-width:280px}
+.langsel option{color:#1b120d;background:#f5ead4}
+</style>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"><div class="body"><div class="head"><h2 id="sheetTitle"></h2><button class="round" id="sheetClose" aria-label="Close">✕</button></div><div id="sheetBody"></div></div></div>
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introTitle"><div class="card2" id="introCard"></div></div>
+<div class="sr" id="live" aria-live="assertive"></div>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/engine.js"></script>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

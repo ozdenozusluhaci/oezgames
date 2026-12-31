@@ -1,0 +1,299 @@
+{
+ "ivory": {
+  "color": [
+   0.8784,
+   0.8431,
+   0.7373
+  ],
+  "metal": 0,
+  "rough": 0.31,
+  "tex": "PBR_ivory_base",
+  "pbr": true
+ },
+ "brown": {
+  "color": [
+   0.2549,
+   0.1412,
+   0.0902
+  ],
+  "metal": 0,
+  "rough": 0.37,
+  "tex": "PBR_brown_base",
+  "pbr": true
+ },
+ "wood": {
+  "color": [
+   0.3961,
+   0.2235,
+   0.1137
+  ],
+  "metal": 0,
+  "rough": 0.43,
+  "tex": "PBR_wood_base",
+  "pbr": true
+ },
+ "felt": {
+  "color": [
+   0.1059,
+   0.2235,
+   0.1686
+  ],
+  "metal": 0,
+  "rough": 0.94,
+  "tex": "PBR_felt_base",
+  "pbr": true
+ },
+ "brass": {
+  "color": [
+   0.6863,
+   0.5216,
+   0.2353
+  ],
+  "metal": 0.85,
+  "rough": 0.26,
+  "tex": "PBR_brass_base",
+  "pbr": true
+ },
+ "steel": {
+  "color": [
+   0.6667,
+   0.702,
+   0.7373
+  ],
+  "metal": 0.92,
+  "rough": 0.24,
+  "tex": "PBR_steel_base",
+  "pbr": true
+ },
+ "dark": {
+  "color": [
+   0.025,
+   0.027,
+   0.024
+  ],
+  "metal": 0,
+  "rough": 0.8,
+  "tex": null,
+  "pbr": false
+ },
+ "paper": {
+  "color": [
+   0.08,
+   0.072,
+   0.05
+  ],
+  "metal": 0,
+  "rough": 0.94,
+  "tex": null,
+  "pbr": false
+ },
+ "green": {
+  "color": [
+   0.018,
+   0.19,
+   0.085
+  ],
+  "metal": 0,
+  "rough": 0.58,
+  "tex": null,
+  "pbr": false
+ },
+ "copper": {
+  "color": [
+   0.63,
+   0.19,
+   0.06
+  ],
+  "metal": 0.8,
+  "rough": 0.28,
+  "tex": null,
+  "pbr": false
+ },
+ "red": {
+  "color": [
+   0.5,
+   0.024,
+   0.012
+  ],
+  "metal": 0,
+  "rough": 0.43,
+  "tex": null,
+  "pbr": false
+ },
+ "blue": {
+  "color": [
+   0.025,
+   0.095,
+   0.3
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "tex": null,
+  "pbr": false
+ },
+ "tan": {
+  "color": [
+   0.5,
+   0.36,
+   0.16
+  ],
+  "metal": 0,
+  "rough": 0.62,
+  "tex": null,
+  "pbr": false
+ },
+ "dust": {
+  "color": [
+   0.34,
+   0.27,
+   0.16
+  ],
+  "metal": 0,
+  "rough": 0.96,
+  "tex": null,
+  "pbr": false
+ },
+ "dial": {
+  "color": [
+   0.02,
+   0.09,
+   0.075
+  ],
+  "metal": 0,
+  "rough": 0.3,
+  "tex": "Tuning",
+  "pbr": false
+ },
+ "white": {
+  "color": [
+   0.9,
+   0.8,
+   0.56
+  ],
+  "metal": 0,
+  "rough": 0.45,
+  "tex": null,
+  "pbr": false
+ },
+ "redcase": {
+  "color": [
+   0.549,
+   0.1059,
+   0.0941
+  ],
+  "metal": 0,
+  "rough": 0.29,
+  "tex": "PBR_redcase_base",
+  "pbr": true
+ },
+ "mint": {
+  "color": [
+   0.3961,
+   0.6196,
+   0.5529
+  ],
+  "metal": 0,
+  "rough": 0.37,
+  "tex": "PBR_mint_base",
+  "pbr": true
+ },
+ "leather": {
+  "color": [
+   0.2431,
+   0.1333,
+   0.0863
+  ],
+  "metal": 0,
+  "rough": 0.73,
+  "tex": "PBR_leather_base",
+  "pbr": true
+ },
+ "yellow": {
+  "color": [
+   0.8353,
+   0.651,
+   0.2314
+  ],
+  "metal": 0,
+  "rough": 0.35,
+  "tex": "PBR_yellow_base",
+  "pbr": true
+ },
+ "charcoal": {
+  "color": [
+   0.1216,
+   0.1451,
+   0.1569
+  ],
+  "metal": 0,
+  "rough": 0.38,
+  "tex": "PBR_charcoal_base",
+  "pbr": true
+ },
+ "bluecase": {
+  "color": [
+   0.1373,
+   0.2588,
+   0.3843
+  ],
+  "metal": 0,
+  "rough": 0.32,
+  "tex": "PBR_bluecase_base",
+  "pbr": true
+ },
+ "radialdial": {
+  "color": [
+   0.8,
+   0.75,
+   0.6
+  ],
+  "metal": 0,
+  "rough": 0.4,
+  "tex": "RadialDial",
+  "pbr": false
+ },
+ "microfiber": {
+  "color": [
+   0.2275,
+   0.6,
+   0.5922
+  ],
+  "metal": 0,
+  "rough": 0.92,
+  "tex": "microfiber",
+  "pbr": false
+ },
+ "dryfiber": {
+  "color": [
+   0.8588,
+   0.8,
+   0.6471
+  ],
+  "metal": 0,
+  "rough": 0.92,
+  "tex": "dryfiber",
+  "pbr": false
+ },
+ "cotton": {
+  "color": [
+   0.92,
+   0.9,
+   0.8
+  ],
+  "metal": 0,
+  "rough": 0.98,
+  "tex": null,
+  "pbr": false
+ },
+ "rubber": {
+  "color": [
+   0.08,
+   0.12,
+   0.14
+  ],
+  "metal": 0,
+  "rough": 0.94,
+  "tex": null,
+  "pbr": false
+ }
+}

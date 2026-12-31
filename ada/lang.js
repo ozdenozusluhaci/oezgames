@@ -752,6 +752,13 @@ export const GAME_TEXTS = {
   "it": "Dipingi con i numeri: uniformi dell’esercito britannico.",
   "nl": "Schilderen op nummer: uniformen van het Britse leger."
  },
+ "radio-atelier": {
+  "de": "Zehn alte Radios in einer gemütlichen Werkstatt säubern, reparieren und einen Sender finden.",
+  "es": "Limpia, repara y sintoniza diez radios antiguas en un taller acogedor.",
+  "fr": "Nettoie, répare et règle dix radios anciennes dans un atelier douillet.",
+  "it": "Pulisci, ripara e sintonizza dieci radio d’epoca in un laboratorio accogliente.",
+  "nl": "Maak tien oude radio’s schoon, repareer en stem ze af in een gezellige werkplaats."
+ },
  "turkish-battle-uniforms": {
   "de": "Malen nach Zahlen: Uniformen türkischer Soldaten von 1513 bis heute.",
   "es": "Pintar por números: uniformes de soldados turcos desde 1513 hasta hoy.",
