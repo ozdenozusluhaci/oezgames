@@ -437,7 +437,10 @@
   "t_es": "El joyero de la sirena",
   "book_en": "Clay plates from nature",
   "book_es": "Platos de arcilla de la naturaleza",
-  "tronly": true
+  "img_en": "boyama/ak-denizkizi-1-en.png",
+  "k_en": "boyama/k/ak-denizkizi-1-en.jpg",
+  "img_es": "boyama/ak-denizkizi-1-es.png",
+  "k_es": "boyama/k/ak-denizkizi-1-es.jpg"
  },
  {
   "id": "ak-dev-yapraklar-1",
@@ -450,7 +453,10 @@
   "t_es": "La huella de la naturaleza",
   "book_en": "Clay plates from nature",
   "book_es": "Platos de arcilla de la naturaleza",
-  "tronly": true
+  "img_en": "boyama/ak-dev-yapraklar-1-en.png",
+  "k_en": "boyama/k/ak-dev-yapraklar-1-en.jpg",
+  "img_es": "boyama/ak-dev-yapraklar-1-es.png",
+  "k_es": "boyama/k/ak-dev-yapraklar-1-es.jpg"
  },
  {
   "id": "ak-doganin-imzasi-1",
@@ -463,7 +469,10 @@
   "t_es": "La firma de la naturaleza",
   "book_en": "Clay plates from nature",
   "book_es": "Platos de arcilla de la naturaleza",
-  "tronly": true
+  "img_en": "boyama/ak-doganin-imzasi-1-en.png",
+  "k_en": "boyama/k/ak-doganin-imzasi-1-en.jpg",
+  "img_es": "boyama/ak-doganin-imzasi-1-es.png",
+  "k_es": "boyama/k/ak-doganin-imzasi-1-es.jpg"
  },
  {
   "id": "ak-doganin-imzasi-2",
@@ -476,7 +485,10 @@
   "t_es": "La firma de la naturaleza · hoja de trabajo",
   "book_en": "Clay plates from nature",
   "book_es": "Platos de arcilla de la naturaleza",
-  "tronly": true
+  "img_en": "boyama/ak-doganin-imzasi-2-en.png",
+  "k_en": "boyama/k/ak-doganin-imzasi-2-en.jpg",
+  "img_es": "boyama/ak-doganin-imzasi-2-es.png",
+  "k_es": "boyama/k/ak-doganin-imzasi-2-es.jpg"
  },
  {
   "id": "ak-orman-hazinesi-1",
@@ -489,7 +501,10 @@
   "t_es": "Tesoro del bosque",
   "book_en": "Clay plates from nature",
   "book_es": "Platos de arcilla de la naturaleza",
-  "tronly": true
+  "img_en": "boyama/ak-orman-hazinesi-1-en.png",
+  "k_en": "boyama/k/ak-orman-hazinesi-1-en.jpg",
+  "img_es": "boyama/ak-orman-hazinesi-1-es.png",
+  "k_es": "boyama/k/ak-orman-hazinesi-1-es.jpg"
  },
  {
   "id": "ak-taslarin-hikayesi-1",
@@ -502,6 +517,9 @@
   "t_es": "El plato que detiene el tiempo",
   "book_en": "Clay plates from nature",
   "book_es": "Platos de arcilla de la naturaleza",
-  "tronly": true
+  "img_en": "boyama/ak-taslarin-hikayesi-1-en.png",
+  "k_en": "boyama/k/ak-taslarin-hikayesi-1-en.jpg",
+  "img_es": "boyama/ak-taslarin-hikayesi-1-es.png",
+  "k_es": "boyama/k/ak-taslarin-hikayesi-1-es.jpg"
  }
 ]
