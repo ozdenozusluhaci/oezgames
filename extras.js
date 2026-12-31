@@ -56,7 +56,7 @@
         { url: '/bahce/muzik/' + q, t: S.musicT, d: S.musicD, e: '🎵', c: '#F6B26B' },
         { url: '/bahce/kum/' + q, t: S.sandT, d: S.sandD, e: '⏳', c: '#E9B65C' },
         { url: '/bahce/sonsuz/' + q, t: S.snailT, d: S.snailD, e: '🐌', c: '#9fd77a' },
-        ROOM && { url: '/etkinlik/?lang=' + (L === 'tr' || L === 'es' ? L : 'en'), t: ROOM[0], d: ROOM[1], cover: '/etkinlik/sablon/k-47.jpg' },
+        ROOM && { url: '/etkinlik/?lang=' + L, t: ROOM[0], d: ROOM[1], cover: '/etkinlik/sablon/k-47.jpg' },
         { url: '/bahce/aktivite/' + q, t: S.actT, d: S.actD, cover: '/bahce/aktivite/dev-yapraklar/kart.png' },
         { url: '/ogren/tahta/' + q, t: S.chalk, d: S.chalkD, e: '🖍', c: '#2f4b3f' }
       ].filter(function (x) { return x && x.t; });

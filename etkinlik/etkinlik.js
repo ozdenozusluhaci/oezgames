@@ -7,11 +7,13 @@
   var $ = function (id) { return document.getElementById(id); };
   var q = (location.search.match(/[?&]lang=([a-z]{2})/) || [])[1];
   if (!q) { try { q = localStorage.getItem('oez.etk.lang'); } catch (e) {} }
-  if (!q) { var nl = (navigator.language || 'tr').slice(0, 2); q = nl === 'tr' ? 'tr' : nl === 'es' ? 'es' : 'en'; }
-  if (q !== 'tr' && q !== 'es') q = q === 'en' ? 'en' : (['de', 'fr', 'it', 'nl'].indexOf(q) >= 0 ? 'en' : 'tr');
+  if (!q) { q = (navigator.language || 'tr').slice(0, 2); }
+  if (!window.ETK_T[q]) q = 'en';
   try { localStorage.setItem('oez.etk.lang', q); } catch (e) {}
-  var L = q, X = window.ETK_T[L], SUF = L === 'tr' ? '' : '-' + L;
-  var PDF = { tr: 'birlikte-oynayalim-120-etkinlik', en: 'lets-play-together-120-activities', es: 'juguemos-juntos-120-actividades' }[L];
+  var L = q, X = window.ETK_T[L];
+  var DL = (L === 'tr' || L === 'en' || L === 'es') ? L : 'en';   // language of the activity texts (de/fr/it/nl: English until translated)
+  var SUF = DL === 'tr' ? '' : '-' + DL;
+  var PDF = { tr: 'birlikte-oynayalim-120-etkinlik', en: 'lets-play-together-120-activities', es: 'juguemos-juntos-120-actividades' }[DL];
   document.documentElement.lang = L;
   document.title = X.title + ' | Özden Öz Uslu';
   var md = document.querySelector('meta[name=description]'); if (md) md.content = X.desc;
@@ -19,12 +21,14 @@
   $('homelink').href = X.home;
   document.querySelectorAll('.lsw a').forEach(function (a) { if (a.getAttribute('lang') === L) a.setAttribute('aria-current', 'page'); });
   $('dlpdf').href = PDF + '.pdf'; $('dltxt').href = PDF + '.txt';
+  if ($('langnote')) { $('langnote').textContent = X.langnote || ''; $('langnote').hidden = !X.langnote; }
   if ($('pbnlink')) $('pbnlink').href = 'sayilarla-boyama/' + (L === 'tr' ? '' : '?lang=' + L);
   var YT = X.yt; $('qryt').href = YT; $('qrytimg').src = L === 'tr' ? 'qr/yt-tr.svg' : 'qr/yt-en.svg';
   var CAT = X.cats;
   var cc = $('catchips'); Object.keys(CAT).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-v', k); b.setAttribute('aria-pressed', 'false'); b.textContent = CAT[k]; cc.appendChild(b); });
-  var GROUP = { gorme: { re: new RegExp(X.re_gorme, 'i'), cats: ['dokunma', 'ses'], label: X.g_gorme },
-    isitme: { re: new RegExp(X.re_isitme, 'i'), cats: ['dokunma', 'gorsel', 'el'], label: X.g_isitme } };
+  var XD = window.ETK_T[DL];
+  var GROUP = { gorme: { re: new RegExp(XD.re_gorme, 'i'), cats: ['dokunma', 'ses'], label: X.g_gorme },
+    isitme: { re: new RegExp(XD.re_isitme, 'i'), cats: ['dokunma', 'gorsel', 'el'], label: X.g_isitme } };
   var TPLN = { 'kabartmali-sekiller': '46', 'kalbim-ve-tasarimim': '47', 'kardan-adam-dunya': '48', 'etiketler': '49' };
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -41,7 +45,7 @@
   }
   function selHas(id) { return sel.indexOf(id) >= 0; }
   function toggleSel(id) { var i = sel.indexOf(id); if (i < 0) sel.push(id); else sel.splice(i, 1); save('oez.etk.sel', sel); tray(); }
-  function st(s, k) { return s[k + '_' + L] || s[k]; }   // sheet field in the current language
+  function st(s, k) { return s[k + '_' + L] || s[k + '_' + DL] || s[k]; }   // sheet field in the current language
 
   function actHTML(a, opts) {
     opts = opts || {};
