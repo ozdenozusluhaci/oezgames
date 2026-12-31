@@ -11,7 +11,7 @@
   if (q !== 'tr' && q !== 'es') q = q === 'en' ? 'en' : (['de', 'fr', 'it', 'nl'].indexOf(q) >= 0 ? 'en' : 'tr');
   try { localStorage.setItem('oez.etk.lang', q); } catch (e) {}
   var L = q, X = window.ETK_T[L], SUF = L === 'tr' ? '' : '-' + L;
-  var PDF = { tr: 'birlikte-oynayalim-40-etkinlik', en: 'lets-play-together-40-activities', es: 'juguemos-juntos-40-actividades' }[L];
+  var PDF = { tr: 'birlikte-oynayalim-120-etkinlik', en: 'lets-play-together-120-activities', es: 'juguemos-juntos-120-actividades' }[L];
   document.documentElement.lang = L;
   document.title = X.title + ' | Özden Öz Uslu';
   var md = document.querySelector('meta[name=description]'); if (md) md.content = X.desc;
@@ -24,7 +24,7 @@
   var cc = $('catchips'); Object.keys(CAT).forEach(function (k) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('data-v', k); b.setAttribute('aria-pressed', 'false'); b.textContent = CAT[k]; cc.appendChild(b); });
   var GROUP = { gorme: { re: new RegExp(X.re_gorme, 'i'), cats: ['dokunma', 'ses'], label: X.g_gorme },
     isitme: { re: new RegExp(X.re_isitme, 'i'), cats: ['dokunma', 'gorsel', 'el'], label: X.g_isitme } };
-  var TPLN = { 'kabartmali-sekiller': '46', 'kalbim-ve-tasarimim': '47', 'kardan-adam-dunya': '48' };
+  var TPLN = { 'kabartmali-sekiller': '46', 'kalbim-ve-tasarimim': '47', 'kardan-adam-dunya': '48', 'etiketler': '49' };
   function load(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function f(s, o) { return s.replace(/\{(\w+)\}/g, function (m, k) { return o[k]; }); }
@@ -33,14 +33,18 @@
   var A = [], P = [], todayIdx = 0;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function sentence(text, re) { return String(text).split(/(?<=[.;])\s+/).filter(function (p) { return re.test(p); }).join(' '); }
-  function fits(a, who) { if (who === 'all') return true; var g = GROUP[who]; return g.re.test(a.adapt) || g.cats.indexOf(a.cat) >= 0; }
+  function fits(a, who) {
+    if (who === 'all') return true; var g = GROUP[who];
+    if (a.cat === 'gk' || a.cat === 'ik') return a.cat === (who === 'gorme' ? 'gk' : 'ik');
+    return g.re.test(a.adapt) || g.cats.indexOf(a.cat) >= 0;
+  }
   function selHas(id) { return sel.indexOf(id) >= 0; }
   function toggleSel(id) { var i = sel.indexOf(id); if (i < 0) sel.push(id); else sel.splice(i, 1); save('oez.etk.sel', sel); tray(); }
   function st(s, k) { return s[k + '_' + L] || s[k]; }   // sheet field in the current language
 
   function actHTML(a, opts) {
     opts = opts || {};
-    var who = F.who !== 'all' ? GROUP[F.who] : null, hl = who ? sentence(a.adapt, who.re) : '', d = !!done[a.id], sfx = opts.today ? '-d' : '';
+    var who = F.who !== 'all' ? GROUP[F.who] : null, hl = who && a.cat !== 'gk' && a.cat !== 'ik' ? sentence(a.adapt, who.re) : '', d = !!done[a.id], sfx = opts.today ? '-d' : '';
     var tp = a.tpl ? 'p-' + TPLN[a.tpl] : '';
     return '<article class="act' + (d ? ' done' : '') + '" aria-labelledby="t-' + a.id + sfx + '">' +
       '<h3 id="t-' + a.id + sfx + '">' + a.n + '. ' + esc(a.t) + '</h3>' +

@@ -578,18 +578,18 @@
  {
   "n": 33,
   "cat": "gunluk",
-  "t": "Mini taller de diseño",
+  "t": "Mini taller de diseño: mosaico de otoño",
   "steps": [
-   "Pregunte: «¿Diseñamos hoy una casita o un camino?».",
-   "Coloque las piezas grandes según la idea del niño; propóngale tareas seguras.",
-   "Pongan nombre al diseño. Si el niño quiere un cambio, háganlo juntos."
+   "Recojan con un adulto distintas hojas caídas. El niño compara las diferencias de tamaño, forma, borde, nervios, textura y el color al que pueda acceder.",
+   "Si el adulto quiere, fotografía el anverso y el reverso de la hoja y el tronco del árbol y consulta una propuesta de especie con una herramienta como Pl@ntNet [26]. Hablen con el niño del nombre y las diferencias; la propuesta no es una identificación segura.",
+   "El niño elige y coloca hojas en el cartón para hacer un mosaico de otoño; cuando esté seco, le pone nombre y lo expone. Con el mismo método puede diseñar una casita, un camino o un animal."
   ],
-  "why": "Planificar, crear, elegir y resolver problemas.",
-  "need": "Cartones grandes, telas y cinta de papel que usa el adulto.",
+  "why": "Curiosidad por la naturaleza, descubrir cómo se diferencian los árboles, clasificar, diseño y habilidades manuales.",
+  "need": "Hojas limpias y secas recogidas en un jardín o parque seguro; cartón, pegamento blanco al agua; un teléfono si se quiere.",
   "dur": "5–10 minutos, más corto si hace falta.",
-  "adapt": "El niño puede ser el diseñador sin hacerlo con sus manos; use un plano táctil y explicación hablada.",
-  "note": "¿Cómo expresó su propia idea? ¿Qué quiso cambiar?",
-  "safety": "El niño nunca usa tijeras, cúteres ni pegamento caliente; retire las piezas pequeñas.",
+  "adapt": "Contornos táctiles, hojas grandes, contraste y descripción hablada; el niño puede dirigir el diseño. El nombre de la especie se indica por escrito o con una etiqueta en braille correcta.",
+  "note": "¿Qué textura, forma, nervios o color de hoja le interesó? ¿Cómo contó las diferencias entre los árboles?",
+  "safety": "Solo hojas caídas, limpias y que se sepa que son seguras; sin plantas venenosas, con espinas o con moho. No comparta al niño ni la ubicación en fotos; no se prueba nada.",
   "id": "b40-33",
   "src": "b40"
  },
@@ -661,7 +661,7 @@
   "dur": "5–10 minutos, más corto si hace falta.",
   "adapt": "Con discapacidad visual, presente antes el contorno ancho en relieve de la forma con cartón seguro y firme. El niño puede elegir la pintura y el adulto describirla; un niño que no puede sujetar el pincel puede dirigir la colocación o los colores.",
   "note": "¿Qué forma, textura, sonido o color eligió? ¿Reconoció el borde, diseñó su propio dibujo?",
-  "safety": "Nunca use cáscara cruda; la preparación la hace el adulto y se lavan manos y superficies. Si hay cáscaras afiladas o sueltas, riesgo de tragar, alergia al huevo o piel sensible, use papel o cartón grande en lugar de cáscara. Nunca haga que el niño aplaste cáscaras con las manos desnudas.",
+  "safety": "Nunca use cáscara cruda; la preparación la hace el adulto y se lavan manos y superficies [9]. Si hay cáscaras afiladas o sueltas, riesgo de tragar, alergia al huevo o piel sensible, use papel o cartón grande en lugar de cáscara. Nunca haga que el niño aplaste cáscaras con las manos desnudas.",
   "id": "b40-37",
   "src": "b40",
   "tpl": "kabartmali-sekiller"
@@ -721,5 +721,1449 @@
   "safety": "No use tarros de cristal, tapas sueltas ni granos pequeños a su alcance; los recipientes quedan bajo control del adulto. Si puede llevarse cosas a la boca o tragarlas, prefiera el ritmo con las manos. Evite sonidos fuertes y repentinos.",
   "id": "b40-40",
   "src": "b40"
+ },
+ {
+  "n": 41,
+  "t": "El día que recuerdo con el tacto",
+  "steps": [
+   "Elijan algo que vivieron juntos: por ejemplo un pícnic o cuidar las flores del balcón.",
+   "Para cada página, el niño elige una textura u objeto relacionado con el suceso. Decidan juntos el orden y añadan una frase corta.",
+   "El niño presenta el libro a la familia con el tacto, contándolo o con su propia forma de comunicarse."
+  ],
+  "why": "Crea un diario táctil para recordar vivencias reales, ordenar sucesos y usar el lenguaje [10, 11].",
+  "need": "Páginas de cartón grueso, un trozo de tela, objetos de muestra limpios y grandes, pegamento seguro.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño con baja visión, páginas sencillas y con contraste; para un niño que usa braille, se pueden añadir etiquetas en braille correctas que conozca. El paso del objeto real al símbolo va al ritmo de cada niño.",
+  "note": "¿Qué recuerdo le trajo una textura? ¿Qué parte de la historia añadió?",
+  "safety": "Elija muestras grandes y resistentes; quite las piezas que se suelten.",
+  "cat": "gk",
+  "id": "b120-041",
+  "src": "b120"
+ },
+ {
+  "n": 42,
+  "t": "Dominó táctil",
+  "steps": [
+   "Fije dos trozos anchos de textura en cada tarjeta; empiecen con tres tarjetas.",
+   "Formen una cadena poniendo la textura del extremo de una tarjeta junto a la textura igual de otra.",
+   "El niño elige una textura nueva y diseña su propia ficha de dominó; luego dirige los turnos."
+  ],
+  "why": "Distinguir texturas, encontrar parecidos y respetar turnos.",
+  "need": "Rectángulos grandes de cartón, dos o tres tipos de tela limpia.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si no quiere tocar, puede escuchar las descripciones y elegir la tarjeta; añada contraste visual para un niño con baja visión [10, 12].",
+  "note": "¿Cómo emparejó las texturas parecidas con su propia forma de explorar?",
+  "safety": "No use pelusa que se suelte, botones ni adornos pequeños.",
+  "cat": "gk",
+  "id": "b120-042",
+  "src": "b120"
+ },
+ {
+  "n": 43,
+  "t": "Mapa en 3D de los juguetes",
+  "steps": [
+   "Elijan tres objetos de una habitación que el niño conoce.",
+   "Coloque en la bandeja piezas grandes que representen esos objetos. Describa dónde está uno respecto al otro.",
+   "Pida al niño que añada al mapa un sillón o una puerta imaginarios y le diga dónde están."
+  ],
+  "why": "Ayuda a relacionar objetos con una representación del espacio, las direcciones y la planificación [11].",
+  "need": "Una bandeja, cajas de cartón grandes, muebles de juguete o bloques grandes y seguros.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Los objetos deben estar fijos, a su alcance y ser fáciles de distinguir. No convierta el mapa táctil en una prueba obligatoria de orientación separada de la habitación real.",
+  "note": "¿Qué relación de lugar usó: cerca, lejos, delante, detrás?",
+  "safety": "Es un juego de mesa; el trabajo real de orientación y movilidad necesita la guía de un especialista.",
+  "cat": "gk",
+  "id": "b120-043",
+  "src": "b120"
+ },
+ {
+  "n": 44,
+  "t": "La historia de los olores",
+  "steps": [
+   "Presente primero uno de los olores; no tiene que tocarlo.",
+   "Si quiere, lo huele desde lejos; hablen de qué lugar o suceso le recuerda.",
+   "El niño elige uno de los dos olores y empieza un cuento con él."
+  ],
+  "why": "Relacionar olores conocidos con su contexto y expresar recuerdos con palabras.",
+  "need": "Muestras, sostenidas por el adulto, de dos olores conocidos que el niño tolere, como piel de naranja, jabón limpio o café.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con sensibilidad a los olores, convierta la actividad en una sobre la textura o el sonido de los objetos.",
+  "note": "¿Qué olor eligió y con qué lo relacionó?",
+  "safety": "No la haga si hay alergias o sensibilidad respiratoria; no use aceites esenciales ni olores fuertes y no se lleven las muestras a la boca.",
+  "cat": "gk",
+  "id": "b120-044",
+  "src": "b120"
+ },
+ {
+  "n": 45,
+  "t": "El calendario sonoro de la cocina",
+  "steps": [
+   "Graben en la cocina un sonido conocido con supervisión de un adulto.",
+   "Haga escuchar el sonido al niño; descubran juntos a qué acción pertenece.",
+   "El niño elige tres sonidos del día y ordena su propio diario sonoro."
+  ],
+  "why": "Ayuda a ordenar en el tiempo los sucesos del día, reconocer sonidos y contar de forma independiente [10, 12].",
+  "need": "Grabaciones cortas de sonidos seguros de casa: verter agua, una cuchara, la puerta de un armario; un aparato para grabar.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si también hay una diferencia auditiva, use objetos reales o signos táctiles.",
+  "note": "¿Qué sucesos ordenó el niño o qué grabación eligió?",
+  "safety": "Manténganse lejos de utensilios calientes, afilados o eléctricos; use un volumen cómodo.",
+  "cat": "gk",
+  "id": "b120-045",
+  "src": "b120"
+ },
+ {
+  "n": 46,
+  "t": "Dos manos, un diseño",
+  "steps": [
+   "Dé tiempo al niño para explorar con las dos manos el contorno de una forma grande.",
+   "Unan dos formas grandes que elija el niño en la disposición que quiera.",
+   "Pone nombre a su obra y dirige dónde se coloca en el rincón de exposición de casa."
+  ],
+  "why": "Usar las dos manos juntas, la parte y el todo, formar figuras y confianza en sí mismo.",
+  "need": "Una base ancha de cartón, formas grandes y resistentes, una superficie adhesiva segura y reutilizable.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "El adulto ofrece apoyo mano bajo mano solo si se le invita; los detalles visuales no son obligatorios [10, 12].",
+  "note": "¿Qué forma o composición eligió por sí mismo?",
+  "safety": "Las piezas deben ser lo bastante grandes para no tragarlas, y resistentes.",
+  "cat": "gk",
+  "id": "b120-046",
+  "src": "b120"
+ },
+ {
+  "n": 47,
+  "t": "Bolos sonoros sobre la mesa",
+  "steps": [
+   "Coloque dos recipientes en la mesa en una línea fija al alcance del niño; exploren primero juntos dónde están.",
+   "Rueden la pelota suavemente y fíjense juntos en el sonido al tocar los recipientes.",
+   "El niño elige una nueva colocación de los objetivos y da turno a cada miembro de la familia."
+  ],
+  "why": "Turnarse, causa y efecto y apuntar a un objetivo.",
+  "need": "Una bandeja baja y plana, recipientes de plástico vacíos, grandes, ligeros y de base estable, una pelota grande y blanda.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño con baja visión, alto contraste entre la pelota y los recipientes; con una diferencia auditiva, comprobar con el tacto qué recipientes cayeron.",
+  "note": "¿Describió con sus palabras dónde estaba el objetivo?",
+  "safety": "No monte un recorrido para caminar en el suelo; los recipientes no deben ser rompibles ni pesados.",
+  "cat": "gk",
+  "id": "b120-047",
+  "src": "b120"
+ },
+ {
+  "n": 48,
+  "t": "Líneas de camino en relieve",
+  "steps": [
+   "El adulto fija bien en el cartón un camino recto y otro con curvas.",
+   "El niño explora el principio y el final del camino con un dedo, la mano que elija o una herramienta segura.",
+   "Diseña su propio camino y elige una señal táctil grande para el final."
+  ],
+  "why": "Ayuda a seguir con el tacto, entender líneas en 2D y la alfabetización temprana [11].",
+  "need": "Cartón grueso, una tira ancha de tela o cinta adhesiva en relieve plana.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño que aprende braille, use el formato y los materiales correctos que recomiende su especialista; esta actividad no es una clase de braille.",
+  "note": "¿Qué camino eligió o cómo lo siguió?",
+  "safety": "No use lazos de cuerda, extremos sueltos ni materiales en relieve afilados.",
+  "cat": "gk",
+  "id": "b120-048",
+  "src": "b120"
+ },
+ {
+  "n": 49,
+  "t": "¿Dónde vive cada cosa?",
+  "steps": [
+   "Elijan juntos un lugar accesible para cada cosa.",
+   "Fije en las cajas las señales táctiles que elija el niño; guarden juntos las cosas.",
+   "Más tarde, el niño decide qué cosa quiere sacar de qué caja."
+  ],
+  "why": "Aprender lugares fijos, ordenar, elegir con autonomía y habilidades de la vida diaria [12].",
+  "need": "Tres cosas conocidas del niño, tres cajas abiertas, etiquetas táctiles grandes y distintas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Nunca cambie los lugares fijos sin avisar. Para un niño con baja visión se puede añadir letra grande o contraste.",
+  "note": "¿Qué marca de lugar funcionó? ¿Propuso un lugar nuevo?",
+  "safety": "Las cajas deben ser ligeras, abiertas y estar fijas para que no se vuelquen.",
+  "cat": "gk",
+  "id": "b120-049",
+  "src": "b120"
+ },
+ {
+  "n": 50,
+  "t": "Mi exposición sonora",
+  "steps": [
+   "El niño elige la obra que quiere exponer y la explora de nuevo con el tacto.",
+   "Cuenta el nombre de la obra, de qué está hecha y su parte favorita con su forma de comunicarse.",
+   "Cada familiar hace una pregunta o da su opinión; si el niño quiere, graben esta presentación."
+  ],
+  "why": "Contar la propia obra, elegir, compartir con otros y organizar un relato.",
+  "need": "Una obra de actividades anteriores, una grabación de voz en el teléfono o una nota corta que pueda escribir el adulto.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Exponer, grabar y compartir son elecciones distintas. Use etiquetas táctiles o escritas.",
+  "note": "¿Cómo expresó el niño su propia aportación?",
+  "safety": "Para grabar y compartir en público, obtenga el acuerdo del niño y el permiso adulto necesario; la obra debe ser resistente.",
+  "cat": "gk",
+  "id": "b120-050",
+  "src": "b120"
+ },
+ {
+  "n": 51,
+  "t": "Una etiqueta en braille sobre mí",
+  "steps": [
+   "El niño elige una de sus cosas.",
+   "Presente su nombre en letra impresa y en braille; dé tiempo si le interesa leer con los dedos.",
+   "Coloquen juntos la etiqueta y úsenla para encontrar su cosa."
+  ],
+  "why": "Descubrir que la escritura tiene significado [19].",
+  "need": "El nombre del niño, una tarjeta gruesa, una etiqueta en braille correcta y letra grande.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Pida que un especialista en braille revise la etiqueta; si aún no lee, ofrézcala junto con una señal conocida.",
+  "note": "¿Para qué usó la etiqueta?",
+  "safety": "No use cuentas sueltas para imitar los puntos en relieve.",
+  "cat": "gk",
+  "id": "b120-051",
+  "src": "b120"
+ },
+ {
+  "n": 52,
+  "t": "De la cesta del tesoro a la lista",
+  "steps": [
+   "El niño elige tres cosas para una aventura.",
+   "Mete los objetos en la cesta en el orden que eligió y ‘lee’ la lista.",
+   "Usted ‘olvida’ una cosa de la lista; el niño nota lo que falta y le guía."
+  ],
+  "why": "La relación entre objeto, palabra y uso [19, 20].",
+  "need": "Tres cosas grandes y conocidas, una cesta y una lista táctil o legible.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Haga la lista en braille, en audio o con objetos reales.",
+  "note": "¿Qué cosa eligió y contó para qué sirve?",
+  "safety": "Use cosas de casa seguras y limpias.",
+  "cat": "gk",
+  "id": "b120-052",
+  "src": "b120"
+ },
+ {
+  "n": 53,
+  "t": "El tren de patrones táctiles",
+  "steps": [
+   "Formen una fila A-B-A-B con dos texturas.",
+   "El niño elige qué pieza debe ir después de la última.",
+   "Construye su propio patrón y la familia lo completa por turnos."
+  ],
+  "why": "Secuencias, predecir y matemáticas tempranas [19, 20].",
+  "need": "Formas grandes de goma espuma o tela, una mesa.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Use diferencias de forma o superficie en lugar del color, y una bandeja fija.",
+  "note": "¿Cómo cambió su propio patrón?",
+  "safety": "Las piezas deben ser grandes y resistentes.",
+  "cat": "gk",
+  "id": "b120-053",
+  "src": "b120"
+ },
+ {
+  "n": 54,
+  "t": "Tres mundos en una caja",
+  "steps": [
+   "Exploren juntos el peluche y los bordes de la caja.",
+   "El niño elige dónde va el peluche: dentro, fuera o al lado de la caja.",
+   "Dice a la familia dónde buscar el peluche."
+  ],
+  "why": "Las ideas dentro, fuera y encima [20].",
+  "need": "Una caja de cartón abierta y ancha, un peluche grande.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si el movimiento es limitado, el adulto lo coloca según indique el niño.",
+  "note": "¿Qué palabras de lugar usó?",
+  "safety": "El niño no se mete en la caja; los bordes deben ser firmes.",
+  "cat": "gk",
+  "id": "b120-054",
+  "src": "b120"
+ },
+ {
+  "n": 55,
+  "t": "Un nido para los vasos",
+  "steps": [
+   "Comparen con la mano el ancho de los recipientes.",
+   "El niño decide cómo encajarlos.",
+   "Construye una torre o una disposición nueva delante de la familia."
+  ],
+  "why": "Tamaño, orden y relación entre piezas.",
+  "need": "Tres recipientes grandes de plástico que encajan uno dentro de otro.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño con baja visión bastan colores contrastados y pocos objetos.",
+  "note": "¿Cómo encontró el recipiente más grande?",
+  "safety": "Recipientes irrompibles y limpios, sin riesgo de atrapar los dedos.",
+  "cat": "gk",
+  "id": "b120-055",
+  "src": "b120"
+ },
+ {
+  "n": 56,
+  "t": "Direcciones táctiles para los calcetines",
+  "steps": [
+   "El niño explora sus texturas o largos.",
+   "Pone cada tipo en el compartimento que elija.",
+   "Un adulto pone una cosa en el lugar equivocado y el niño dirige la corrección."
+  ],
+  "why": "Clasificar y ordenar materiales [20].",
+  "need": "Calcetines grandes variados, compartimentos con distintas texturas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Apoye con etiquetas y ejemplos reales.",
+  "note": "¿Qué regla de clasificación creó?",
+  "safety": "Quite los accesorios pequeños.",
+  "cat": "gk",
+  "id": "b120-056",
+  "src": "b120"
+ },
+ {
+  "n": 57,
+  "t": "Cazador de tapas",
+  "steps": [
+   "Exploren juntos cada recipiente y su tapa.",
+   "El niño prueba a poner una tapa en el recipiente adecuado.",
+   "Después da una función a los recipientes, como caja de pinceles o caja de telas."
+  ],
+  "why": "Habilidad manual, tamaño y resolver problemas.",
+  "need": "Recipientes anchos de plástico para guardar y sus tapas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "El adulto abre las tapas apretadas; el niño puede elegir y dirigir.",
+  "note": "¿Qué método de emparejar usó?",
+  "safety": "Evite las tapas que puedan atrapar los dedos.",
+  "cat": "gk",
+  "id": "b120-057",
+  "src": "b120"
+ },
+ {
+  "n": 58,
+  "t": "Medidas de cocina",
+  "steps": [
+   "Ponga distinto número de bolas de tela en dos recipientes.",
+   "El niño encuentra la diferencia tocando o contando.",
+   "Crea su propia medida y prueba a repartir las bolas por igual en los dos recipientes."
+  ],
+  "why": "Más y menos, lleno y vacío, y comparar.",
+  "need": "Recipientes de plástico abiertos, bolas grandes de tela, una cuchara grande.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Apoye con palabras, tacto o etiquetas con números.",
+  "note": "¿Qué idea de cantidad descubrió?",
+  "safety": "No use materiales pequeños ni agua caliente.",
+  "cat": "gk",
+  "id": "b120-058",
+  "src": "b120"
+ },
+ {
+  "n": 59,
+  "t": "La textura de las letras grandes",
+  "steps": [
+   "Elijan una letra de su nombre; explique que la letra en relieve y el braille son sistemas de escritura distintos.",
+   "El niño explora el contorno de la letra o examina la etiqueta en braille correcta.",
+   "Elige la tarjeta con su nombre y la coloca en su rincón de libros personal."
+  ],
+  "why": "Explorar la forma de las letras; acceso a una escritura con sentido [19].",
+  "need": "Letras en relieve anchas y firmes sobre cartón, etiquetas en braille que el niño conozca.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "La enseñanza del braille, con un especialista; una letra latina en relieve no es braille.",
+  "note": "¿Qué forma de leer le interesó?",
+  "safety": "Nada de texturas sueltas o afiladas.",
+  "cat": "gk",
+  "id": "b120-059",
+  "src": "b120"
+ },
+ {
+  "n": 60,
+  "t": "Conozcamos las huellas de los animales",
+  "steps": [
+   "Exploren las patas del animal de juguete.",
+   "Relacionen la huella con la pata; compárenla con otro tipo de animal.",
+   "El niño diseña su propio animal imaginario y sus huellas."
+  ],
+  "why": "El objeto real y su símbolo, y la formación de conceptos [21].",
+  "need": "Un animal de juguete grande, una huella de pata ancha y en relieve sobre cartón.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Mantenga las huellas sencillas; si hace falta, use solo el juguete.",
+  "note": "¿Qué característica distinguió?",
+  "safety": "Sin piezas pequeñas de juguete.",
+  "cat": "gk",
+  "id": "b120-060",
+  "src": "b120"
+ },
+ {
+  "n": 61,
+  "t": "Mapa de hojas: mosaico táctil de otoño",
+  "steps": [
+   "Elijan hojas caídas con el niño. Comparen con el tacto el borde de la hoja, el nervio central, los nervios que se ramifican, la superficie rugosa o lisa y el tamaño; con baja visión, exploren también los colores.",
+   "El adulto puede fotografiar cada hoja y, si es posible, el tronco, y consultar una propuesta de especie con Pl@ntNet [26]. Comenten juntos el resultado: por ejemplo, ¿en qué se diferencian las hojas de dos árboles distintos? Una suposición por foto nunca es segura.",
+   "El niño decide dónde van las hojas y se pegan al cartón con pegamento seguro. Presenta el mosaico seco en una exposición táctil; los nombres de los árboles se pueden añadir en braille correcto, letra grande o con voz."
+  ],
+  "why": "Distinguir con el tacto, conocer distintas hojas y árboles, clasificar, curiosidad por la naturaleza y diseño propio.",
+  "need": "Hojas grandes y limpias recogidas en un parque seguro, una bandeja de color contrastado, cartón grueso, pegamento blanco al agua, un teléfono si se quiere.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño ciego, comparación con los sentidos y marcas de lugar en relieve; con baja visión, contraste, luz y diferencias de color. Si quiere, dirige al adulto.",
+  "note": "¿Qué diferencia descubrió: nervios, bordes, tamaño o textura? ¿Qué diseño eligió?",
+  "safety": "Solo hojas caídas, limpias, sin filo y que se sepa que son seguras; sin moho, espinas, alérgenos ni probar nada. No comparta personas ni lugares en las fotos.",
+  "cat": "gk",
+  "id": "b120-061",
+  "src": "b120"
+ },
+ {
+  "n": 62,
+  "t": "El mundo que llega por la ventana",
+  "steps": [
+   "El adulto se sienta en una posición segura y accesible.",
+   "El niño describe un sonido que nota a su alrededor; por ejemplo un pájaro o el viento.",
+   "La familia inventa un breve relato del tiempo que hace."
+  ],
+  "why": "Situar en su contexto los sonidos del entorno.",
+  "need": "Un lugar para sentarse junto a una ventana cerrada y segura, una libreta.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con una diferencia auditiva, trabajen a través del tiempo, los objetos y los signos táctiles.",
+  "note": "¿Qué pensó sobre de dónde venía el sonido?",
+  "safety": "Nunca deje que el niño se apoye en la ventana ni se acerque a una ventana abierta.",
+  "cat": "gk",
+  "id": "b120-062",
+  "src": "b120"
+ },
+ {
+  "n": 63,
+  "t": "Mi oficina de mensajes de voz",
+  "steps": [
+   "El niño elige a quién quiere grabar un saludo.",
+   "Dele la oportunidad de decir un mensaje corto o crearlo con su forma de comunicarse.",
+   "Un familiar responde; el niño escucha la respuesta o recibe un texto accesible."
+  ],
+  "why": "Comunicación social, narración y acceso digital.",
+  "need": "Una aplicación para grabar voz, un pulsador accesible y conocido para el niño.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Se puede grabar con un lector de pantalla o con la guía del adulto.",
+  "note": "¿A quién envió el mensaje y qué quiso compartir?",
+  "safety": "Pida permiso antes de enviar; no comparta datos personales.",
+  "cat": "gk",
+  "id": "b120-063",
+  "src": "b120"
+ },
+ {
+  "n": 64,
+  "t": "Muñeco de nieve táctil de algodón",
+  "steps": [
+   "El adulto resalta con cinta en relieve el contorno de dos círculos grandes. El niño explora con la mano el contorno que quiera y elige dónde poner la cabeza y el cuerpo del muñeco.",
+   "El niño añade algodón o tela sobre el pegamento que extiende el adulto; decide él mismo dónde van la escoba de cartón segura y los copos de nieve.",
+   "Cuando la obra esté seca, la cuenta con el tacto y la pone en la exposición familiar. Si quiere, puede hacer del mismo modo una casa, un coche o su propia escultura imaginaria (actividad 39, plantilla)."
+  ],
+  "why": "La parte y el todo, notar diferencias de textura, crear con las dos manos e imaginación.",
+  "need": "Cartulina oscura, trozos grandes de algodón blanco o tela blanca limpia, contornos en relieve seguros, pegamento blanco al agua.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño con baja visión, fondo oscuro y material blanco; para un niño ciego, contornos en relieve fijos y texturas distintas.",
+  "note": "¿Qué detalle diseñó él mismo?",
+  "safety": "Si se lleva el algodón a la boca, use en su lugar un trozo grande y firme de tela; nada de cuerdas sueltas, adornos pequeños ni ramitas afiladas.",
+  "cat": "gk",
+  "id": "b120-064",
+  "src": "b120",
+  "tpl": "kardan-adam-dunya"
+ },
+ {
+  "n": 65,
+  "t": "Sonidos del pueblo",
+  "steps": [
+   "Conozcan juntos un vehículo de juguete.",
+   "Elijan un sonido cotidiano que vaya con él; hablen de lo que podría representar.",
+   "El niño monta la secuencia de sonidos de su propio pueblo imaginario."
+  ],
+  "why": "Ideas de lugar y relatos con sonidos.",
+  "need": "Grabaciones cortas hechas en casa, vehículos de juguete grandes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si hace falta, complete los sonidos con objetos y símbolos táctiles.",
+  "note": "¿Qué lugar o vehículo imaginó?",
+  "safety": "Jueguen a volumen bajo; no es una práctica para orientarse en el tráfico.",
+  "cat": "gk",
+  "id": "b120-065",
+  "src": "b120"
+ },
+ {
+  "n": 66,
+  "t": "Tres en raya táctil",
+  "steps": [
+   "Exploren las tres filas y las tres columnas del tablero.",
+   "Pongan una ficha por turnos; digan cada jugada en voz alta.",
+   "El niño propone su propia regla o símbolos nuevos."
+  ],
+  "why": "Estrategia, turnos y conciencia del espacio [22].",
+  "need": "Un tablero de cartón con nueve casillas anchas, dos tipos de fichas grandes con texturas distintas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño pequeño, un tablero de dos por dos; las fichas grandes se pueden fijar.",
+  "note": "¿Qué posición eligió?",
+  "safety": "Sin bordes afilados ni fichas pequeñas.",
+  "cat": "gk",
+  "id": "b120-066",
+  "src": "b120"
+ },
+ {
+  "n": 67,
+  "t": "Una tarjeta táctil en lugar de un dado",
+  "steps": [
+   "El niño explora las tarjetas con el tacto.",
+   "Elige una tarjeta y fija su propio número accesible de movimientos.",
+   "Dirige a los demás familiares para que jueguen con las mismas tarjetas."
+  ],
+  "why": "La idea de número y la igualdad en el juego [22].",
+  "need": "Tres tarjetas grandes con una, dos y tres formas en relieve firmes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño que aún no conoce los números, se pueden usar ideas como uno y muchos.",
+  "note": "¿Qué tarjeta relacionó con qué movimiento?",
+  "safety": "Los relieves deben estar bien fijos para que no se caigan.",
+  "cat": "gk",
+  "id": "b120-067",
+  "src": "b120"
+ },
+ {
+  "n": 68,
+  "t": "Reparador de juguetes",
+  "steps": [
+   "El niño explora qué piezas tiene un modelo.",
+   "Imaginen que falta una pieza; piensen juntos cómo completarlo.",
+   "El niño construye un diseño nuevo y se lo explica a la familia."
+  ],
+  "why": "La parte y el todo, la función y la resolución creativa de problemas.",
+  "need": "Piezas grandes de juguete que encajan o bloques de cartón.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "El adulto solo da la ayuda mecánica necesaria.",
+  "note": "¿Qué solución propuso?",
+  "safety": "Nada de herramientas, pilas, imanes ni piezas pequeñas.",
+  "cat": "gk",
+  "id": "b120-068",
+  "src": "b120"
+ },
+ {
+  "n": 69,
+  "t": "Detective de abrir y cerrar",
+  "steps": [
+   "Muestre cómo se abre y se cierra una solapa.",
+   "El niño mete una cosa grande y la saca.",
+   "Inventa un nuevo uso para la bolsa."
+  ],
+  "why": "Uso de las manos, causa y efecto y vida diaria.",
+  "need": "Una bolsa grande con cremallera fácil, una solapa de velcro suelta.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Todo el apoyo mano bajo mano que quiera; como alternativa, un recipiente abierto.",
+  "note": "¿Qué paso eligió hacer solo?",
+  "safety": "Sin mecanismos con cierre, cordones que pasen por el cuello ni cremalleras duras.",
+  "cat": "gk",
+  "id": "b120-069",
+  "src": "b120"
+ },
+ {
+  "n": 70,
+  "t": "Chef del mapa de la mesa",
+  "steps": [
+   "El niño elige un sitio en la mesa.",
+   "Coloquen el plato, la cuchara y la servilleta en posiciones fijas.",
+   "Describe a un familiar cómo está puesto su sitio."
+  ],
+  "why": "Ideas de lugar y aportar a la familia [20].",
+  "need": "Un mantel individual antideslizante, un plato resistente, una cuchara grande, una servilleta.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Use las palabras de lugar que conoce el niño en lugar de izquierda y derecha.",
+  "note": "¿Qué colocación dirigió?",
+  "safety": "No use cuchillos, vidrio rompible ni comida caliente.",
+  "cat": "gk",
+  "id": "b120-070",
+  "src": "b120"
+ },
+ {
+  "n": 71,
+  "t": "Diseñador de conjuntos",
+  "steps": [
+   "El niño explora las telas.",
+   "Elige la parte de arriba y de abajo que quiera; describa los colores si hace falta.",
+   "Dice o muestra para qué actividad quiere ponérselos."
+  ],
+  "why": "Texturas, preferencias personales y autonomía al vestirse.",
+  "need": "Dos conjuntos de ropa cómoda, marcas de textura claras.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Elegir por textura, modelo y uso, sin necesidad de ver los colores.",
+  "note": "¿Expresó su propia preferencia?",
+  "safety": "Nunca obligue a ponerse ropa incómoda.",
+  "cat": "gk",
+  "id": "b120-071",
+  "src": "b120"
+ },
+ {
+  "n": 72,
+  "t": "Mosaico táctil de lentejas",
+  "steps": [
+   "El adulto hace el contorno en relieve de un corazón grande u otra forma; el niño elige la textura que usará.",
+   "El adulto prepara la zona con pegamento; si es seguro, el niño vierte con una cuchara el material elegido y, si quiere, pone texturas distintas en zonas separadas.",
+   "Esperen a que se seque. El niño explora las zonas firmes en relieve y presenta su obra (actividad 38, plantilla)."
+  ],
+  "why": "Reconocer superficies distintas, formar figuras, elegir, habilidades manuales y esperar.",
+  "need": "Cartón grueso, lentejas secas, pasta, arroz o habas, pegamento blanco al agua lavable; trozos anchos de tela seguros.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si los granos pequeños son un riesgo, trozos grandes de tela o cartón en relieve; para un niño con baja visión, colores contrastados.",
+  "note": "¿Qué textura y forma eligió y cómo contó los detalles de su obra?",
+  "safety": "No use lentejas si tiende a tragar cosas, hay alergias o se sueltan piezas; quite el pegamento de la piel lavando según la etiqueta, no arrancándolo.",
+  "cat": "gk",
+  "id": "b120-072",
+  "src": "b120",
+  "tpl": "kalbim-ve-tasarimim"
+ },
+ {
+  "n": 73,
+  "t": "Dos sonidos, un personaje",
+  "steps": [
+   "El niño elige un sonido.",
+   "Piensen a qué héroe imaginario pertenece el sonido.",
+   "Representen una escena corta entre dos héroes dirigida por el niño."
+  ],
+  "why": "Imaginación, expresión y relacionar sonidos con sucesos.",
+  "need": "Dos fuentes de sonido seguras: el roce de una tela, un recipiente de plástico vacío.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con una diferencia auditiva, añada movimiento, objetos o signos táctiles.",
+  "note": "¿Qué personaje creó?",
+  "safety": "Sin sonidos repentinos, fuertes o que asusten.",
+  "cat": "gk",
+  "id": "b120-073",
+  "src": "b120"
+ },
+ {
+  "n": 74,
+  "t": "Formas en relieve con cáscara de huevo",
+  "steps": [
+   "El adulto desmenuza las cáscaras en un recipiente cerrado, comprueba que no tengan filo y marca el contorno de la forma con cinta en relieve.",
+   "Si el niño quiere, pone con una cuchara el material seguro sobre el pegamento que extiende el adulto; elige la forma y la pintura. En lugar de cáscara afilada se puede usar tela grande o cartón blando.",
+   "Una vez seco, exploren con el tacto las zonas seguras que no se rompen; diseñen con las formas un cuento o un dibujo propio (actividad 37, plantilla)."
+  ],
+  "why": "Las ideas de círculo, cuadrado, triángulo y rectángulo, percepción táctil y habilidades manuales.",
+  "need": "Cartón grueso, tiras en relieve seguras, cáscara limpia y seca de huevo cocido, pegamento blanco al agua y pintura lavable.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño ciego, contornos y texturas; con baja visión, contraste fuerte. Pintar o tocar no es obligatorio.",
+  "note": "¿Qué diferencia entre las formas descubrió a su manera?",
+  "safety": "Nunca use cáscara cruda; el niño no rompe directamente los trozos de cáscara; no le deje tocar cáscaras afiladas o sueltas y use una alternativa si hay alergia o riesgo de tragar.",
+  "cat": "gk",
+  "id": "b120-074",
+  "src": "b120",
+  "tpl": "kabartmali-sekiller"
+ },
+ {
+  "n": 75,
+  "t": "Pequeño bibliotecario sonoro",
+  "steps": [
+   "El niño elige uno de los dos libros.",
+   "Lean o escuchen juntos un fragmento corto; acuerden una señal para parar.",
+   "El niño cuenta a la familia un detalle del libro y lo devuelve al rincón de libros."
+  ],
+  "why": "Elegir libros, hábito de lectura y participación cultural accesible.",
+  "need": "Dos libros accesibles en audio, braille o táctiles.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Ofrezca opciones en braille, letra grande, audio y libros táctiles.",
+  "note": "¿Qué formato eligió?",
+  "safety": "No es obligatorio escuchar o leer mucho tiempo.",
+  "cat": "gk",
+  "id": "b120-075",
+  "src": "b120"
+ },
+ {
+  "n": 76,
+  "t": "El menú de olores y texturas de casa",
+  "steps": [
+   "Exploren juntos la textura de cada objeto y, si lo tiene, su olor suave y conocido.",
+   "El niño reúne en un grupo los que tienen la misma característica.",
+   "Pone nombre a cada grupo y se lo muestra a la familia."
+  ],
+  "why": "Clasificar y gestionar las propias preferencias.",
+  "need": "Telas limpias que no sean comida y objetos conocidos y seguros.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Debe haber la opción de solo tocar o de describir el objeto.",
+  "note": "¿Cuál fue su propio criterio para agrupar?",
+  "safety": "Sin alérgenos, olores fuertes ni probar nada.",
+  "cat": "gk",
+  "id": "b120-076",
+  "src": "b120"
+ },
+ {
+  "n": 77,
+  "t": "La línea táctil de un día",
+  "steps": [
+   "El niño elige tres pasos del día.",
+   "Coloquen los objetos en orden; hablen de cada suceso.",
+   "Si el niño quiere cambiar el plan, decide el nuevo orden."
+  ],
+  "why": "Las ideas antes, después y ahora, y la planificación [20].",
+  "need": "Una bandeja ancha y objetos reales como una toalla, un juguete, un libro.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Relacione primero los símbolos de objeto con actividades diarias significativas.",
+  "note": "¿Cómo planificó el orden?",
+  "safety": "El plan nunca debe servir para aplazar necesidades básicas.",
+  "cat": "gk",
+  "id": "b120-077",
+  "src": "b120"
+ },
+ {
+  "n": 78,
+  "t": "Observadores de la naturaleza juntos",
+  "steps": [
+   "Describa un detalle como el tronco de un árbol o la superficie de una piedra segura.",
+   "El niño examina el objeto seguro y elige una pregunta.",
+   "La familia prepara un breve diario sonoro o táctil de lo observado."
+  ],
+  "why": "Curiosidad, describir el entorno y observar juntos.",
+  "need": "La compañía de un adulto en un parque seguro, o muestras naturales grandes en casa.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Se mantienen las ayudas para desplazarse; si hace falta, las muestras se llevan a casa.",
+  "note": "¿Qué detalle le interesó?",
+  "safety": "Manténganse lejos de espinas, plantas venenosas, suelos resbaladizos y bordes de carretera.",
+  "cat": "gk",
+  "id": "b120-078",
+  "src": "b120"
+ },
+ {
+  "n": 79,
+  "t": "Diseñamos una regla de juego accesible",
+  "steps": [
+   "Pregunte al niño qué regla le pone difícil el juego.",
+   "Prueben juntos a cambiar una regla o añadir una marca táctil.",
+   "La familia juega con la regla nueva; el niño valora si funcionó."
+  ],
+  "why": "Defenderse a sí mismo y juego justo [22].",
+  "need": "Un juego de mesa que conozca la familia, marcas táctiles grandes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Elegir entre contraste, descripción hablada, braille y texturas distintas.",
+  "note": "¿Qué adaptación eligió?",
+  "safety": "No use piezas añadidas afiladas o pequeñas.",
+  "cat": "gk",
+  "id": "b120-079",
+  "src": "b120"
+ },
+ {
+  "n": 80,
+  "t": "Señales accesibles en casa",
+  "steps": [
+   "El niño elige una estantería o un cajón que usa a menudo.",
+   "Preparen juntos una etiqueta fija que señale el lugar.",
+   "En un juego, la familia usa la señal que eligió el niño para encontrar la cosa."
+  ],
+  "why": "Acceso autónomo y un entorno ordenado con sentido [19, 20].",
+  "need": "Etiquetas táctiles anchas, braille correcto, letra grande.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si lee braille, una etiqueta correcta; si no, un símbolo de objeto, sonido o contraste.",
+  "note": "¿Cuándo eligió el niño usar la señal?",
+  "safety": "Las etiquetas se ponen en lugares firmes y seguros; no haga tocar al niño los botones de aparatos eléctricos.",
+  "cat": "gk",
+  "id": "b120-080",
+  "src": "b120"
+ },
+ {
+  "n": 81,
+  "t": "En casa cada cosa tiene nombre",
+  "steps": [
+   "Elijan con el niño cosas conocidas, como la nevera, la lavadora, una silla, la mesa, la puerta y un libro.",
+   "Escriba las palabras en etiquetas con letras sencillas, grandes y legibles, y póngalas en un lugar visible y accesible de cada cosa. Comparta el significado de la palabra en lengua de signos, de palabra, con imágenes o en la lengua del niño.",
+   "El niño lleva una tarjeta de palabra junto a la cosa correcta y elige una etiqueta nueva propia."
+  ],
+  "why": "Descubrir antes de la escuela que la escritura tiene significado y relacionar palabras conocidas con su forma escrita [23, 24].",
+  "need": "Tarjetas blancas grandes, un rotulador oscuro, adhesivo seguro; fotos si se quiere.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si además hay una diferencia visual, añada braille revisado o un símbolo táctil de objeto. La lengua de signos y la lengua escrita se apoyan mutuamente; memorizar una etiqueta no enseña a leer por sí solo.",
+  "note": "¿Qué palabra reconoció el niño o qué cosa quiso etiquetar?",
+  "safety": "No tape los botones ni las rejillas de los aparatos eléctricos; no pida al niño que encienda un aparato.",
+  "cat": "ik",
+  "id": "b120-081",
+  "src": "b120",
+  "tpl": "etiketler"
+ },
+ {
+  "n": 82,
+  "t": "Semáforos silenciosos",
+  "steps": [
+   "Elijan juntos dos señales claras: sigue y para. El niño también puede proponer su propia señal.",
+   "Muestre las tarjetas por turnos mientras la familia se mueve despacio; todos juegan con la misma regla.",
+   "El niño es el director; si quiere, inventa una tarjeta y un movimiento nuevos."
+  ],
+  "why": "Seguir señales visuales, respetar turnos, empezar y detener el movimiento.",
+  "need": "Tarjetas grandes verdes y rojas; cada tarjeta tiene además una forma o palabra grande distinta.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "El color no debe ser la única pista; úselo junto con lengua de signos, gestos y escritura. Con una diferencia visual, elija una señal táctil acordada.",
+  "note": "¿Cuándo dio el niño una orden y cuándo quiso parar?",
+  "safety": "No use luces intermitentes; el espacio para moverse debe estar despejado y ser seguro.",
+  "cat": "ik",
+  "id": "b120-082",
+  "src": "b120"
+ },
+ {
+  "n": 83,
+  "t": "Un cuento con nuestras manos",
+  "steps": [
+   "Exploren primero juntos el contenido del libro o los objetos reales.",
+   "La familia representa la escena en la lengua que prefiera el niño (por ejemplo lengua de signos, palabra, escritura o CAA); mantengan la cara y las manos visibles al contar.",
+   "El niño cambia el final o añade un héroe nuevo; respete su elección de lengua."
+  ],
+  "why": "Apoya el lenguaje, la narración, la imaginación y la comunicación mutua [13, 14].",
+  "need": "Un cuento con imágenes u objetos que elija el niño, figuras grandes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "La lengua de signos es una lengua completa; aprenda la lengua de signos de su país en fuentes locales fiables y con personas sordas signantes. No dé por hecho que los signos de otro país son iguales.",
+  "note": "¿Qué personaje eligió el niño y qué cambió al final?",
+  "safety": "Nunca exija contacto visual ni repetir palabras en voz alta.",
+  "cat": "ik",
+  "id": "b120-083",
+  "src": "b120"
+ },
+ {
+  "n": 84,
+  "t": "Siguiendo la vibración",
+  "steps": [
+   "El adulto golpea suavemente la superficie y ofrece tres ritmos distintos; si el niño quiere, puede poner la mano sobre la superficie.",
+   "Para acompañar, muestre los golpes con tarjetas, movimientos de la mano o respuesta táctil.",
+   "El niño crea su propio ritmo y los familiares lo siguen [15]."
+  ],
+  "why": "Ritmo, turnos y notar el movimiento con la vista o el tacto.",
+  "need": "Una caja de cartón vacía y resistente o una mesa baja; tarjetas de ritmo visuales grandes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "No es necesario oír el sonido; basta la señal visual o táctil que elija el niño.",
+  "note": "¿Cómo siguió el ritmo y cómo empezó su turno?",
+  "safety": "Sin sonidos fuertes, vibraciones intensas ni golpes cerca del oído; paren si le molesta.",
+  "cat": "ik",
+  "id": "b120-084",
+  "src": "b120"
+ },
+ {
+  "n": 85,
+  "t": "¿Qué cambió?",
+  "steps": [
+   "Exploren los objetos junto con el niño y nómbrenlos o sígnenlos.",
+   "Cuando el niño esté listo, tape la bandeja un momento o que se dé la vuelta; cambie un objeto.",
+   "Ahora le toca al niño: cambia un objeto y pide a la familia que adivine."
+  ],
+  "why": "Atención visual, memoria, vocabulario de palabras y signos [16].",
+  "need": "Tres objetos de casa grandes y conocidos y una bandeja sencilla.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con una diferencia visual, emparejar con el tacto; reduzca el número de objetos según prefiera el niño.",
+  "note": "¿Qué diferencia vio el niño o propuso una regla nueva?",
+  "safety": "No es un examen de memoria; no imponga tiempos ni use piezas pequeñas.",
+  "cat": "ik",
+  "id": "b120-085",
+  "src": "b120"
+ },
+ {
+  "n": 86,
+  "t": "La historia de mi día en fotos",
+  "steps": [
+   "Elijan tres fotos u objetos de un suceso del día; preséntelos de forma que el niño pueda acceder.",
+   "Cuenten con su propia forma de comunicarse qué pasó primero, después y al final.",
+   "El niño hace a la familia una pregunta sobre su día y el adulto comparte un momento del suyo."
+  ],
+  "why": "Recordar y ordenar sucesos del día, conversación familiar accesible [14, 17].",
+  "need": "Tres fotos personales o cosas conocidas que elija el niño.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Al contar en lengua de signos, haga pausas para que mire la foto; no espere que mire la imagen y los signos a la vez.",
+  "note": "¿Qué suceso eligió o contó por sí mismo?",
+  "safety": "No publique fotos sin permiso; proteja la intimidad de la familia.",
+  "cat": "ik",
+  "id": "b120-086",
+  "src": "b120"
+ },
+ {
+  "n": 87,
+  "t": "El héroe gracioso del espejo",
+  "steps": [
+   "El adulto representa un animal con movimientos de la cara y el cuerpo.",
+   "Si el niño quiere, adivina o representa otro animal.",
+   "Elijan una cara graciosa e inventen una historia; hablen juntos de qué emoción muestra."
+  ],
+  "why": "Explorar gestos de la cara, comunicación mutua y humor.",
+  "need": "Un espejo seguro e irrompible o dos asientos frente a frente.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Recuerde que un gesto de la cara no tiene un único significado; deje que el niño diga cómo se siente a su manera [13, 16].",
+  "note": "¿Qué movimiento eligió el niño y qué quiso contar?",
+  "safety": "Imitar o mirar a los ojos no es obligatorio; el espejo debe ser irrompible y firme.",
+  "cat": "ik",
+  "id": "b120-087",
+  "src": "b120"
+ },
+ {
+  "n": 88,
+  "t": "El turno visual de la familia para hablar",
+  "steps": [
+   "Los familiares se sientan en semicírculo con la cara visible; muestren claramente a quién le toca.",
+   "El niño elige un juguete o el tema del día; cada uno comparte una idea corta.",
+   "Empiecen una ronda nueva con la pregunta del niño. También puede elegir mirar sin participar."
+  ],
+  "why": "Acceso igual a la conversación en grupo, turnos y compartir ideas [13, 16].",
+  "need": "Un ‘objeto para hablar’ blando y grande, tarjetas grandes si se quiere.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Deje espacio a los signos, la escritura, el habla o la CAA. Ayudan la buena luz, un fondo sencillo y que hable una persona a la vez.",
+  "note": "¿A quién siguió en su turno y cómo usó su propio turno?",
+  "safety": "No toque al niño sin avisar para llamar su atención; acuerden una señal que acepte.",
+  "cat": "ik",
+  "id": "b120-088",
+  "src": "b120"
+ },
+ {
+  "n": 89,
+  "t": "Una tiendecita en casa",
+  "steps": [
+   "El niño elige qué productos habrá en la tienda imaginaria.",
+   "Hagan pedidos como comprador y vendedor; usen una lengua a la que el niño pueda acceder.",
+   "El niño fija precios, el orden de los productos o una regla de la tienda; intercambien los papeles."
+  ],
+  "why": "Apoya la comunicación, el juego de roles, elegir y las ideas básicas de número [13, 14].",
+  "need": "Cajas vacías grandes y limpias, tarjetas de productos con imágenes o palabras, fichas grandes de dinero de cartón.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Se pueden usar tarjetas de productos, lengua de signos, escritura u objetos reales. Si signa, no exija hablar.",
+  "note": "¿Cómo expresó qué producto quería o qué regla puso?",
+  "safety": "No use monedas reales, trozos de envases ni cajas con bordes afilados.",
+  "cat": "ik",
+  "id": "b120-089",
+  "src": "b120"
+ },
+ {
+  "n": 90,
+  "t": "Teatro de títeres sin sombras",
+  "steps": [
+   "El niño elige un héroe. La familia representa un suceso corto, de uno en uno.",
+   "¿Qué quiere el héroe? El niño guía con el gesto, signo o tarjeta que elija.",
+   "Se vuelve a representar la escena con la idea del niño, creando un final distinto."
+  ],
+  "why": "Un juego que desarrolla la narración visual, el punto de vista de los personajes y el uso del lenguaje [14].",
+  "need": "Títeres de mano grandes y seguros o actores con la cara visible; un fondo sencillo.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Un lugar luminoso y sencillo; un actor cada vez y una narración accesible. Los diálogos pueden tener versión signada o escrita.",
+  "note": "¿Qué pregunta hizo el niño o qué final creó?",
+  "safety": "Los accesorios de los títeres no deben ser pequeños, sueltos ni tragables.",
+  "cat": "ik",
+  "id": "b120-090",
+  "src": "b120"
+ },
+ {
+  "n": 91,
+  "t": "Mi guía de comunicación",
+  "steps": [
+   "El niño elige cómo quiere que le llamen o cómo quiere que se llame su atención.",
+   "Preparen cuatro tarjetas una al lado de otra: comunícate conmigo así, no entendí, repítelo, quiero una pausa. El niño decide la lengua y los signos.",
+   "La familia juega un rato siguiendo esta guía; el niño corrige la regla que no funcione."
+  ],
+  "why": "Explicar las propias necesidades de comunicación, defenderse a sí mismo y ser comprendido en casa [13, 16].",
+  "need": "Tarjetas grandes, fotos, un rotulador grueso o la herramienta de comunicación del niño.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño que signa, se pueden usar vídeos signados, tarjetas escritas o con objetos; deben representar la decisión del niño.",
+  "note": "¿Al cambiar la familia qué comportamiento participó el niño más a gusto?",
+  "safety": "Nunca obligue a quitarse o ponerse el audífono o el implante ni a cambiar su volumen; los ajustes médicos son cosa del especialista.",
+  "cat": "ik",
+  "id": "b120-091",
+  "src": "b120"
+ },
+ {
+  "n": 92,
+  "t": "Mi nombre está en todas partes",
+  "steps": [
+   "Presente su nombre por escrito y en la lengua que usa.",
+   "Pongan la tarjeta del nombre en la mochila o el rincón de libros que elija.",
+   "El niño empareja las tarjetas con los nombres de la familia o diseña una tarjeta él mismo."
+  ],
+  "why": "Escritura con sentido, reconocer letras y pertenencia [23].",
+  "need": "Una tarjeta grande con el nombre del niño escrito, cosas personales seguras.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "También se puede añadir una imagen, su nombre en signos o braille.",
+  "note": "¿Qué nombre eligió buscar?",
+  "safety": "No ponga información privada en etiquetas visibles fuera de casa.",
+  "cat": "ik",
+  "id": "b120-092",
+  "src": "b120"
+ },
+ {
+  "n": 93,
+  "t": "Parejas de palabra e imagen",
+  "steps": [
+   "El niño elige tres objetos que conoce.",
+   "Emparejen cada objeto con la palabra escrita que significa lo mismo.",
+   "El niño dibuja una tarjeta nueva o pide al adulto que la escriba."
+  ],
+  "why": "Reconocer y dar sentido a palabras escritas.",
+  "need": "Tres tarjetas grandes de palabras y sus imágenes u objetos reales.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Presente el significado del objeto en lengua de signos junto con la palabra escrita.",
+  "note": "¿Qué emparejamiento le resultó más fácil?",
+  "safety": "Las tarjetas deben ser grandes y de esquinas redondeadas.",
+  "cat": "ik",
+  "id": "b120-093",
+  "src": "b120"
+ },
+ {
+  "n": 94,
+  "t": "La caza de letras en casa",
+  "steps": [
+   "Elijan juntos una letra.",
+   "Busquen la misma letra en etiquetas en lugares seguros de la casa.",
+   "El niño puede enseñar a la familia una palabra que encontró o elegir una letra nueva."
+  ],
+  "why": "Conciencia de las letras, observación y descubrimiento divertido [23, 24].",
+  "need": "Una letra del nombre del niño en una tarjeta grande; etiquetas legibles por la casa.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Solo letra grande y sencilla; una alternativa táctil.",
+  "note": "¿Qué letra le interesó?",
+  "safety": "El niño no debe trepar a estantes que no alcanza.",
+  "cat": "ik",
+  "id": "b120-094",
+  "src": "b120"
+ },
+ {
+  "n": 95,
+  "t": "El tren de palabras",
+  "steps": [
+   "El niño elige un héroe y una acción.",
+   "Formen una frase con sentido con las tarjetas; acepte que la estructura de la frase en lengua de signos es la de otra lengua.",
+   "El niño añade una palabra nueva; cambien la frase y represéntenla."
+  ],
+  "why": "Cómo se relacionan las palabras escritas en una frase.",
+  "need": "Tarjetas de palabras grandes y separadas, como Mira, lee, libro.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Para un niño que aún no lee, apoye con imágenes y signos.",
+  "note": "¿Qué frase nueva formó?",
+  "safety": "No lo convierta en un examen; no corrija la gramática de la lengua de signos como si fuera un error.",
+  "cat": "ik",
+  "id": "b120-095",
+  "src": "b120"
+ },
+ {
+  "n": 96,
+  "t": "Yo escribo la lista de la compra",
+  "steps": [
+   "El niño elige dos cosas que hacen falta en casa.",
+   "Escriban sus nombres y añadan sus imágenes o su versión en signos.",
+   "En una tienda imaginaria, usa la lista para reunir lo que eligió."
+  ],
+  "why": "La utilidad práctica de la escritura y la planificación [24].",
+  "need": "Papel, un rotulador grueso, imágenes grandes de productos.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si aún no escribe, dibuja, signa o pide al adulto que escriba.",
+  "note": "¿Cuándo quiso usar la lista?",
+  "safety": "No use monedas ni trozos de envases de comida.",
+  "cat": "ik",
+  "id": "b120-096",
+  "src": "b120"
+ },
+ {
+  "n": 97,
+  "t": "Tarjetas de acción en la cocina",
+  "steps": [
+   "Elijan dos acciones que conoce el niño.",
+   "Muestre cada acción y relaciónela con la palabra escrita y una lengua accesible.",
+   "El niño ordena las tarjetas de acción y da a la familia una receta para un juego."
+  ],
+  "why": "Verbos, procesos y desarrollo del lenguaje.",
+  "need": "Papel, una cuchara, un recipiente vacío y limpio y tarjetas que dicen remover, poner, coger, traer.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Puede dirigir con signos, escritura o CAA.",
+  "note": "¿Qué verbo usó por su cuenta?",
+  "safety": "Sin cocina encendida, ingredientes calientes ni utensilios afilados.",
+  "cat": "ik",
+  "id": "b120-097",
+  "src": "b120"
+ },
+ {
+  "n": 98,
+  "t": "La caja de las tarjetas de preguntas",
+  "steps": [
+   "Elijan una tarjeta e inventen una pregunta sobre el juguete.",
+   "Espere para que el niño piense su propia pregunta.",
+   "Alguien de la familia responde; el niño elige una nueva tarjeta de pregunta."
+  ],
+  "why": "Hacer preguntas, tomar la palabra y curiosidad.",
+  "need": "Tarjetas grandes de quién, qué, dónde; un juguete que el niño conoce.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "En lengua de signos las preguntas pueden tener otra estructura y otros gestos de la cara; use lo que corresponda a la lengua del niño.",
+  "note": "¿Qué tipo de pregunta le interesó?",
+  "safety": "Nunca haga obligatorio responder.",
+  "cat": "ik",
+  "id": "b120-098",
+  "src": "b120"
+ },
+ {
+  "n": 99,
+  "t": "Entrevista familiar divertida",
+  "steps": [
+   "El niño elige con quién hablará hoy.",
+   "Representen al entrevistador y al invitado; usen una señal de turno.",
+   "El niño crea su propia pregunta y su despedida."
+  ],
+  "why": "Comunicación mutua y construir relatos sociales.",
+  "need": "Un cartel grande y seguro de cartón en lugar de un micrófono de juguete, tarjetas de temas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "La entrevista puede hacerse en lengua de signos, por escrito, de palabra o con CAA; no hace falta grabarla.",
+  "note": "¿Qué pregunta inventó él mismo?",
+  "safety": "Pida un permiso aparte antes de compartir una grabación.",
+  "cat": "ik",
+  "id": "b120-099",
+  "src": "b120"
+ },
+ {
+  "n": 100,
+  "t": "Taller de juegos con los dedos",
+  "steps": [
+   "El adulto muestra un movimiento lento de la mano; si el niño quiere, responde.",
+   "Creen juntos una secuencia de movimientos; añadan la propuesta del niño.",
+   "La familia repite la secuencia con el niño como director."
+  ],
+  "why": "Movimientos de las manos, atención visual y crear por turnos [23, 25].",
+  "need": "Dos títeres de mano anchos y seguros, o solo las manos.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Este juego de movimientos no es una clase de lengua de signos; aprenda los signos con personas signantes competentes.",
+  "note": "¿Qué movimiento prefirió el niño?",
+  "safety": "Nunca mueva las manos o los dedos a la fuerza.",
+  "cat": "ik",
+  "id": "b120-100",
+  "src": "b120"
+ },
+ {
+  "n": 101,
+  "t": "Una partitura de ritmo visual",
+  "steps": [
+   "Elijan un movimiento para cada forma: saludar con la mano, dar un golpecito en la mesa o empezar-parar.",
+   "Pongan las tarjetas en fila y háganlas junto con el niño.",
+   "El niño cambia el orden de las tarjetas de ritmo y dirige a la familia."
+  ],
+  "why": "Patrones, contar y ritmo compartido [15].",
+  "need": "Tarjetas grandes de círculo, cuadrado y triángulo.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Se pueden añadir vibración y símbolos de objeto; el sonido no es necesario.",
+  "note": "¿Cómo surgió su propia secuencia de ritmo?",
+  "safety": "Sin sonidos fuertes ni repeticiones cansadas.",
+  "cat": "ik",
+  "id": "b120-101",
+  "src": "b120"
+ },
+ {
+  "n": 102,
+  "t": "El calendario de hoy y mañana",
+  "steps": [
+   "Elijan una imagen u objeto para hoy y otro para mañana.",
+   "El niño coloca una actividad que quiera en el día adecuado.",
+   "La familia repasa el plan junto con el niño, en su lengua."
+  ],
+  "why": "La idea del tiempo, la palabra escrita y la espera.",
+  "need": "Tarjetas grandes de días o un calendario sencillo.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Use letra grande, signos y objetos reales; el color no debe ser la única señal.",
+  "note": "¿Qué día y qué actividad relacionó?",
+  "safety": "Nunca ate las necesidades básicas al calendario ni las aplace.",
+  "cat": "ik",
+  "id": "b120-102",
+  "src": "b120"
+ },
+ {
+  "n": 103,
+  "t": "Una foto, dos maneras de contar",
+  "steps": [
+   "El niño elige la foto de un suceso.",
+   "Cuenta lo que pasó en su propia lengua; si el adulto quiere, escribe una frase.",
+   "El niño elige un título nuevo para la foto."
+  ],
+  "why": "Expresar sucesos con distintas lenguas y formas de contar [14, 17].",
+  "need": "Una foto familiar con permiso para usarla, papel y bolígrafo.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Pueden ir juntos un vídeo signado, la escritura o un relato con objetos.",
+  "note": "¿En qué detalle del suceso se fijó?",
+  "safety": "Comparta la foto solo con el permiso del niño.",
+  "cat": "ik",
+  "id": "b120-103",
+  "src": "b120"
+ },
+ {
+  "n": 104,
+  "t": "Bingo de palabras",
+  "steps": [
+   "Presente los objetos en la lengua del niño.",
+   "En cada ronda muestre una tarjeta; quien encuentre la pareja pone una marca grande encima.",
+   "El niño saca las tarjetas y dirige el juego."
+  ],
+  "why": "Escritura con sentido, emparejar, atención y turnos.",
+  "need": "Los nombres de seis objetos conocidos en una tarjeta grande, tarjetas de palabras o imágenes para emparejar.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Tarjetas visuales o táctiles; jueguen sin prisa.",
+  "note": "¿Con qué pistas emparejó las palabras?",
+  "safety": "Tarjetas grandes en lugar de botones o cuentas pequeñas.",
+  "cat": "ik",
+  "id": "b120-104",
+  "src": "b120"
+ },
+ {
+  "n": 105,
+  "t": "El muro de palabras de emociones",
+  "steps": [
+   "Relacione una emoción con un suceso real.",
+   "El niño elige qué tarjeta le describe o dice una palabra nueva.",
+   "La familia comparte también sus emociones; el niño diseña el muro."
+  ],
+  "why": "Expresar una emoción y relacionarla con una palabra escrita.",
+  "need": "Tarjetas con palabras como contento, triste, emocionado, enfadado; imágenes u objetos.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Los gestos de la cara por sí solos no tienen un significado seguro; añada lengua de signos o CAA.",
+  "note": "¿Cómo comunicó su propia emoción?",
+  "safety": "Nunca diga que una emoción está mal; no le obligue a explicarse.",
+  "cat": "ik",
+  "id": "b120-105",
+  "src": "b120"
+ },
+ {
+  "n": 106,
+  "t": "Diseñador de carteles",
+  "steps": [
+   "El niño elige un mensaje para el cartel de una actividad.",
+   "Creen juntos el título y la imagen; si hace falta, el adulto escribe las palabras.",
+   "Pongan el cartel en un rincón de exposición que elija el niño."
+  ],
+  "why": "Compartir información por escrito, creatividad y elegir.",
+  "need": "Papel grande, pinturas espesas y tarjetas de letras grandes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "También puede ser un vídeo en lengua de signos o un diseño táctil.",
+  "note": "¿Qué mensaje quiso compartir?",
+  "safety": "Use pinturas lavables y no tóxicas.",
+  "cat": "ik",
+  "id": "b120-106",
+  "src": "b120"
+ },
+ {
+  "n": 107,
+  "t": "La escena que falta en el cuento",
+  "steps": [
+   "Presente la primera y la última escena de forma que el niño pueda acceder.",
+   "El niño imagina y muestra lo que podría pasar en medio.",
+   "La familia representa la secuencia según la propuesta del niño."
+  ],
+  "why": "El orden de los sucesos, causa y efecto y pensamiento creativo.",
+  "need": "Una escena hecha con tres imágenes grandes o juguetes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si hace falta, use objetos o representación signada en lugar de imágenes.",
+  "note": "¿Qué solución creó?",
+  "safety": "Nunca imponga una única respuesta correcta.",
+  "cat": "ik",
+  "id": "b120-107",
+  "src": "b120"
+ },
+ {
+  "n": 108,
+  "t": "Un acertijo con el lenguaje del cuerpo",
+  "steps": [
+   "Una persona representa con movimientos la actividad que eligió.",
+   "Los demás adivinan o hacen una pregunta.",
+   "El niño dirige una escena nueva y elige su propia pista."
+  ],
+  "why": "Interpretar gestos y movimientos, distintos puntos de vista.",
+  "need": "Dos tarjetas de actividades conocidas; por ejemplo leer un libro, dibujar.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Aclare que la lengua de signos y la mímica son distintas; añada una lengua accesible.",
+  "note": "¿Qué pista funcionó?",
+  "safety": "No use movimientos que asusten o se burlen.",
+  "cat": "ik",
+  "id": "b120-108",
+  "src": "b120"
+ },
+ {
+  "n": 109,
+  "t": "No sombras, sino teatro de formas",
+  "steps": [
+   "El niño elige formas y las coloca en la escena de un cuento.",
+   "La familia representa los personajes por turnos y añade una explicación clara a cada escena.",
+   "El niño diseña un decorado o un final nuevos."
+  ],
+  "why": "Composición visual, narración y conceptos.",
+  "need": "Formas grandes de cartón recortadas por el adulto y un fondo mate sencillo.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Contraste, formas que se pueden tocar, narración signada o escrita.",
+  "note": "¿Qué decisión de diseño tomó?",
+  "safety": "El adulto recorta; sin destellos de luz.",
+  "cat": "ik",
+  "id": "b120-109",
+  "src": "b120"
+ },
+ {
+  "n": 110,
+  "t": "Un baile con signos, sin canción",
+  "steps": [
+   "Elijan las formas en que el niño puede moverse.",
+   "Muévanse sentados o de pie mientras muestra las tarjetas por turnos.",
+   "El niño decide su propia coreografía."
+  ],
+  "why": "Secuencias de movimiento, atención compartida y elegir.",
+  "need": "Tarjetas grandes de movimiento: derecha, izquierda, para, gira.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Movimientos de las manos, señales táctiles y un ritmo visual; no hace falta música.",
+  "note": "¿Qué movimiento quiso repetir?",
+  "safety": "Elijan movimientos accesibles y que no cansen.",
+  "cat": "ik",
+  "id": "b120-110",
+  "src": "b120"
+ },
+ {
+  "n": 111,
+  "t": "Un camino del tesoro visual en casa",
+  "steps": [
+   "El adulto elige una zona despejada y segura.",
+   "El niño busca el juguete siguiendo las señales, viendo una tarjeta nueva en cada giro.",
+   "El niño elige su propio escondite seguro y guía a la familia."
+  ],
+  "why": "Seguir instrucciones, planificar e ideas de lugar.",
+  "need": "Tarjetas grandes de dirección o señales de objeto, un juguete.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Con una diferencia visual, objetos reales y señales táctiles; se mantiene la ayuda para moverse.",
+  "note": "¿Qué pista de dirección usó?",
+  "safety": "Manténganse lejos de escaleras, balcones, aparatos de cocina y recorridos con obstáculos.",
+  "cat": "ik",
+  "id": "b120-111",
+  "src": "b120"
+ },
+ {
+  "n": 112,
+  "t": "Un libro de palabras de colores",
+  "steps": [
+   "El niño elige dos colores y exploran las telas.",
+   "Presente el nombre del color por escrito y en la lengua del niño.",
+   "El niño diseña y pone nombre a su propia combinación de colores."
+  ],
+  "why": "Variedad visual y vocabulario escrito.",
+  "need": "Telas grandes de distintos colores, nombres de colores escritos en tarjetas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si no distingue los colores, ofrezca opciones de textura y forma; el color no es la única pista.",
+  "note": "¿Qué combinación le gustó?",
+  "safety": "Sin pinturas ni productos químicos desconocidos.",
+  "cat": "ik",
+  "id": "b120-112",
+  "src": "b120"
+ },
+ {
+  "n": 113,
+  "t": "Adivina qué pasará",
+  "steps": [
+   "Muestre un resultado sencillo con un bloque, como dejarlo caer en la caja.",
+   "El niño predice, a su manera, el resultado del siguiente movimiento.",
+   "Monta su propio experimento de dejar caer, colocar o alinear."
+  ],
+  "why": "Causa y efecto, predecir y lenguaje.",
+  "need": "Tres bloques grandes y ligeros y una caja vacía.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Indique el resultado visual con palabras, signos, tacto u objetos.",
+  "note": "¿Qué predicción cambió?",
+  "safety": "Sin objetos pesados, lanzamientos ni ruidos fuertes.",
+  "cat": "ik",
+  "id": "b120-113",
+  "src": "b120"
+ },
+ {
+  "n": 114,
+  "t": "El tablón de noticias de la familia",
+  "steps": [
+   "La familia explica dos cosas que pasarán ese día de forma accesible para el niño.",
+   "El niño añade una noticia o un deseo al tablón.",
+   "Por la tarde, cada uno elige un tema del tablón y conversan."
+  ],
+  "why": "Acceso a la información diaria y derecho a la comunicación [13, 23].",
+  "need": "Un tablón grande, papel, tarjetas con imágenes o palabras.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Puede ser un vídeo en lengua de signos, escritura o símbolos de objeto; nunca se oculta la comunicación al niño.",
+  "note": "¿Qué información quiso saber?",
+  "safety": "No muestre información privada en un tablón compartido.",
+  "cat": "ik",
+  "id": "b120-114",
+  "src": "b120"
+ },
+ {
+  "n": 115,
+  "t": "Etiquetas de la pequeña biblioteca",
+  "steps": [
+   "El niño explica qué grupo de libros eligió.",
+   "Escriban la palabra correspondiente en el estante o la caja y coloquen juntos los libros.",
+   "Encuentra el libro que quiere y enseña a la familia cómo lo eligió."
+  ],
+  "why": "Elegir libros, para qué sirve la escritura y clasificar.",
+  "need": "Los libros del niño, etiquetas grandes: cuentos, animales, imágenes.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Añada etiquetas con imágenes, en lengua de signos y táctiles.",
+  "note": "¿Qué categoría funcionó?",
+  "safety": "Los estantes deben estar fijos para que no se vuelquen.",
+  "cat": "ik",
+  "id": "b120-115",
+  "src": "b120"
+ },
+ {
+  "n": 116,
+  "t": "Un juego nuevo a partir de una palabra",
+  "steps": [
+   "El niño elige una palabra y expresa su significado en su propia lengua.",
+   "La familia hace un dibujo o una representación con esa palabra.",
+   "El niño añade una segunda tarjeta y crea un cuento nuevo."
+  ],
+  "why": "Pasar de la palabra a la idea y expresión creativa.",
+  "need": "Tarjetas grandes: casa, camino, mar, pájaro, etc.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Si no lee, imágenes, objetos reales, signos y apoyo del adulto.",
+  "note": "¿Cómo unió las dos ideas?",
+  "safety": "La solución de cada uno puede ser distinta.",
+  "cat": "ik",
+  "id": "b120-116",
+  "src": "b120"
+ },
+ {
+  "n": 117,
+  "t": "Las distintas caras de una misma palabra",
+  "steps": [
+   "Elijan una palabra y presente sus dos significados en la lengua del niño.",
+   "El niño elige qué imagen va con qué significado.",
+   "Inventa una frase graciosa nueva o un relato signado."
+  ],
+  "why": "Cómo cambia el significado de una palabra según el contexto.",
+  "need": "Dos imágenes u objetos seguros para una palabra con dos significados, por ejemplo ‘banco’ (para sentarse y para guardar dinero).",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "La misma palabra escrita puede tener signos distintos en lengua de signos; descúbranlo juntos.",
+  "note": "¿Qué diferencia notó?",
+  "safety": "Para la forma correcta de un signo, pida ayuda a una persona signante competente.",
+  "cat": "ik",
+  "id": "b120-117",
+  "src": "b120"
+ },
+ {
+  "n": 118,
+  "t": "Primero mira, luego cuenta",
+  "steps": [
+   "Dé al niño tiempo para mirar con calma el objeto o la foto.",
+   "Cuando esté listo, comparte un detalle en su propia lengua; la familia escucha.",
+   "La familia hace una pregunta y añade un detalle nuevo según la respuesta del niño."
+  ],
+  "why": "Narración, expresarse y conversación accesible [14, 25].",
+  "need": "Una foto grande o un objeto conocido.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "No espere que mire la imagen y los signos a la vez.",
+  "note": "¿Qué detalle eligió primero?",
+  "safety": "No son obligatorios el contacto visual ni la pronunciación correcta.",
+  "cat": "ik",
+  "id": "b120-118",
+  "src": "b120"
+ },
+ {
+  "n": 119,
+  "t": "Mi regla, nuestro juego",
+  "steps": [
+   "Descubran juntos qué regla es difícil de seguir para el niño.",
+   "El niño cambia una señal sonora por una señal visual o de vibración.",
+   "La familia juega con la regla nueva y el niño da su opinión."
+  ],
+  "why": "Tomar decisiones, participar en grupo y derecho a la comunicación.",
+  "need": "Un juego que conozca la familia, tarjetas grandes de reglas.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "Lo esencial es que elija cambios que tengan sentido para él.",
+  "note": "¿Qué efecto tuvo la regla nueva en la familia?",
+  "safety": "Nunca obligue al niño a participar con una forma de comunicación que no quiere.",
+  "cat": "ik",
+  "id": "b120-119",
+  "src": "b120"
+ },
+ {
+  "n": 120,
+  "t": "Mi primer libro propio",
+  "steps": [
+   "El niño elige el título de su libro y tres sucesos.",
+   "En cada página añadan una imagen u objeto y una frase que el niño dijo o signó.",
+   "El niño presenta el libro a la familia en su propia lengua; si quiere, lo expone."
+  ],
+  "why": "Conciencia de la lengua escrita, narración y creación propia [14, 23].",
+  "need": "Papeles gruesos, letra grande, imágenes o materiales seguros.",
+  "dur": "5–10 minutos, más corto si hace falta.",
+  "adapt": "La lengua de signos y la lengua escrita, como lenguas distintas, pueden ofrecerse juntas de forma accesible.",
+  "note": "¿En qué página destacó la aportación propia del niño?",
+  "safety": "Compartir es voluntario; sin adornos pequeños ni materiales afilados.",
+  "cat": "ik",
+  "id": "b120-120",
+  "src": "b120"
  }
 ]

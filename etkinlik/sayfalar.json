@@ -411,6 +411,22 @@
   "k_es": "sablon/k-48-es.jpg"
  },
  {
+  "id": "p-49",
+  "t": "Eşyalarımızın kelime etiketleri",
+  "book": "Birlikte Oynayalım şablonları",
+  "img": "sablon/p-49.png",
+  "k": "sablon/k-49.jpg",
+  "g": "sablon",
+  "t_en": "Word labels for our things",
+  "t_es": "Etiquetas de palabras para nuestras cosas",
+  "book_en": "Let’s Play Together templates",
+  "book_es": "Plantillas de Juguemos juntos",
+  "img_en": "sablon/p-49-en.png",
+  "k_en": "sablon/k-49-en.jpg",
+  "img_es": "sablon/p-49-es.png",
+  "k_es": "sablon/k-49-es.jpg"
+ },
+ {
   "id": "ak-denizkizi-1",
   "t": "Denizkızının Mücevher Kutusu",
   "book": "Doğadan kil tabaklar",

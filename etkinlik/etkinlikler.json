@@ -1,1 +1,2169 @@
-[{"n": 1, "cat": "dokunma", "t": "Dokuların Dansı", "steps": ["İki dokuyu yan yana tanıtın; önce siz dokunun ve nasıl hissettiğinizi söyleyin.", "Çocuğa istediği dokuyu seçme fırsatı verin. İster eliyle, ister bir bezin üzerinden keşfetsin.", "Dokuyu “yumuşak”, “pütürlü”, “istemiyorum” gibi kendi sözcüklerinizle veya çocuğun iletişim aracıyla ifade edin."], "why": "Dokunarak benzerlik ve farklılıkları keşfetme; tercih bildirme.", "need": "Bir havlu, pamuklu bir bez, yumuşak bir fırça (sağlam, temiz).", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme yetersizliği olan çocuk için dokuların yerlerini önceden söyleyin; dokunmayı istemeyen çocuk yalnızca sizi izleyebilir veya seçebilir.", "note": "Hangi dokuya kendi isteğiyle yaklaştı? Hangi dokuyu istemedi?", "safety": "Cilde sürtünme veya kaşıntı oluşursa durun. Dokunmayı zorlamayın.", "id": "b40-01", "src": "b40"}, {"n": 2, "cat": "dokunma", "t": "Gizemli Nesne Masası", "steps": ["Nesneleri tepsiye aralıklı yerleştirin. Her birinin adını ve işlevini söyleyin.", "Çocuğun seçtiği nesneyi birlikte inceleyin. “Bununla ne yapabiliriz?” diye sorun.", "Nesneyi günlük işleviyle eşleştirin; örneğin kaşıkla boş bir kâseyi karıştırın."], "why": "Nesneleri dokunma, işlev ve sözcükler üzerinden tanıma.", "need": "Büyük bir plastik bardak, tahta kaşık, temiz katlı havlu, tepsi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Nesnenin gerçek örneğini, fotoğrafını ya da iki seçenekli sesli anlatımını kullanın. Çocuk elini uzatamıyorsa seçim yapması yeterli.", "note": "Nesneyi tanıdı mı, işlevini hatırladı mı, başka bir kullanım önerdi mi?", "safety": "Nesneler kırılmaz, temiz, büyük ve keskin kenarsız olsun.", "id": "b40-02", "src": "b40"}, {"n": 3, "cat": "dokunma", "t": "Sünger mi Bez mi?", "steps": ["Yetişkin bir bezi ve süngeri az suyla nemlendirsin; önce kuru olanı tanıtın.", "Hangisinin suyu daha çok tuttuğunu birlikte gözlemleyin. Çocuk isterse sıkmayı dener.", "“Kuru”, “nemli”, “damla” sözcüklerini durumla eşleştirin; sonucu birlikte anlatın."], "why": "Emme, kuru-ıslak farkı ve sebep-sonuç ilişkisi.", "need": "Temiz bez ve sağlam sünger; çok az ılık su ve boş tepsi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Suya dokunmak istemeyen çocuk yetişkine kuru/ıslak seçimini iletebilir; görmesi azsa farkı dokuyla veya anlatımla keşfetsin.", "note": "Hangi materyali seçti? Sonucun değiştiğini fark etti mi?", "safety": "Yetişkin suyun yanında kesintisiz kalsın; sünger parçalanıyorsa kullanmayın. İş bitince suyu boşaltın.", "id": "b40-03", "src": "b40"}, {"n": 4, "cat": "dokunma", "t": "Sıcak Değil, Serin", "steps": ["Yetişkin iki bezi kendi eliyle kontrol eder; buz, sıcak su veya çok soğuk malzeme kullanmaz.", "Çocuğa önce tanıdık bezi sunun. “Biraz serin mi, aynı mı?” diye sorup bekleyin.", "Çocuk isterse kendi seçtiği bezi tepsiye yerleştirsin. “Dur” dediğinde hemen bitirin."], "why": "Güvenli sıcaklık farklarını fark etme ve rahatsızlığını bildirme.", "need": "Oda sıcaklığında iki temiz bez; birini serin musluk suyuyla hafif nemlendirin.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Isı duyusu azalmışsa veya cilt hassasiyeti varsa sıcaklık karşılaştırması yapmayın; kuru bezlerin dokularını kıyaslayın.", "note": "Farkı sözcük, mimik, kart veya işaretle ifade etti mi?", "safety": "Sıcak/soğuk uçlardan kaçının; cilt duyusu ve dolaşım sorunlarında uzmana danışın.", "id": "b40-04", "src": "b40"}, {"n": 5, "cat": "dokunma", "t": "Kumaş Yolculuğu", "steps": ["Kumaşları tepside soldan sağa dizin. “Önce düz, sonra yumuşak, sonra kalın” diye tanıtın.", "Çocuk bir parça seçsin. İster parmakla, ister bütün eliyle kumaşları keşfetsin.", "Birlikte sırayı değiştirin ve yeni sıralamayı tarif edin."], "why": "Doku sırasını takip etme; yön ve mekân sözcükleri.", "need": "Üç büyük kumaş parçası, kaymaz tepsi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme yetersizliği için sabit konum ve sözlü tarif; motor kısıtlılık için tepsiyi yaklaştırın ya da siz yönlendirmesine göre yerleştirin.", "note": "Bir dokudan diğerine geçişi nasıl başlattı? Sırayı değiştirmeyi istedi mi?", "safety": "Kumaşı yüzüne örtmeyin; iplikleri ve gevşek parçaları ayıklayın.", "id": "b40-05", "src": "b40"}, {"n": 6, "cat": "dokunma", "t": "Sevdiğim Ses, Sevdiğim Doku", "steps": ["İki seçenek sunun ve her birini önceden tanıtın.", "Çocuk birini seçerse onu kısa süre deneyin. “Bir daha mı, başka mı, bitti mi?” diye sorun.", "Seçimleri birlikte hatırlayın; örneğin sevdiği duyusal etkinliklerin küçük listesini oluşturun."], "why": "Duyusal tercihleri ve kendini ifade etmeyi keşfetme.", "need": "Yumuşak bez, güvenli tanıdık oyuncak, hafif bir ses kaydı veya yetişkin sesi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Ses hassasiyetinde ses seçeneği yerine sessiz nesne; işitme yetersizliğinde doku, hareket veya görsel işaret kullanın.", "note": "Hangi uyarana yaklaşmayı, uzaklaşmayı veya ara vermeyi tercih etti?", "safety": "Rahatsızlık işaretinde durun; ses seviyesini düşük tutun.", "id": "b40-06", "src": "b40"}, {"n": 7, "cat": "ses", "t": "Evde Ses Avı", "steps": ["Bir sesi hafifçe çıkarıp nesneyi gösterin veya dokunarak tanıtın.", "İkinci sesi tanıtın; çocuğa hangi sesin tekrarını istediğini sorun.", "Çocuk isterse kendisi bir ses üretip sizin tahmin etmenizi istesin."], "why": "Tanıdık sesleri ayırt etme ve kaynakla eşleştirme.", "need": "Kırılmaz bardak, tahta kaşık ve kâğıt; yalnızca yetişkin kullanımı.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "İşitme yetersizliğinde nesnenin hareketini, hafif titreşimini veya görsel sinyali kullanın; görme yetersizliğinde kaynağın konumunu anlatın.", "note": "Ses, hareket veya titreşimlerden hangisi daha çok ilgisini çekti?", "safety": "Sesi kulağa yakın çıkarmayın; ani ve yüksek ses kullanmayın.", "id": "b40-07", "src": "b40"}, {"n": 8, "cat": "ses", "t": "Ritmi Bana Bırak", "steps": ["Bir kez hafifçe minderin üzerine vurun ve bekleyin.", "Çocuk sesle, hareketle, işaretle ya da iletişim aracıyla bir yanıt verir; siz de onu taklit edin.", "Çocuk başlatıcı olsun. Onun ritmini takip edin ve yeni bir ritim için izin isteyin."], "why": "Sıra alma, örüntü ve karşılıklı dikkat.", "need": "Kendi elleriniz veya yumuşak bir minder.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "El hareketi zor ise göz, baş, düğme ya da ses seçimi ile ritmi başlatabilir. Sağırlıkta görünür vuruş ya da hissedilen hafif titreşim kullanın.", "note": "Kim başlattı? Çocuk tekrar mı, değişim mi istedi?", "safety": "Hız veya ritim tutturma zorunlu değil; yorulunca durun.", "id": "b40-08", "src": "b40"}, {"n": 9, "cat": "ses", "t": "Sesin Nereden Geldiği", "steps": ["Çocuğu rahat konumda tutun. Önce “solundayım” diyerek hafif ses çıkarın.", "İkinci kez “sağındayım” diyerek konuşun. Her sesi önceden haber verin.", "Çocuk isterse hangi yandan ses duymak istediğini seçsin ve rol değiştirin."], "why": "Yön kavramlarına ve çevresel farkındalığa oyunla giriş.", "need": "Yetişkinin doğal sesi; güvenli sabit oturma alanı.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "İşitme yetersizliğinde el işareti veya görünür nesneyle yönleri tanıtın; görme yetersizliğinde sabit referans noktası ve sözcükler kullanın.", "note": "Bir yöne döndü mü, işaret etti mi, kaynağı tarif etti mi?", "safety": "Baş çevirmeyi, uzanmayı zorlamayın; hareketi sesle yönlendirmek için tek başına bırakmayın.", "id": "b40-09", "src": "b40"}, {"n": 10, "cat": "ses", "t": "Sessizliğin de Sesi Var", "steps": ["Birlikte kısa bir süre çevrenizdeki sesleri fark edin.", "Çocuğa hangi sesi sevdiğini veya hangisinin fazla geldiğini sorun; onun sessizlik isteğini dinleyin.", "Oyun bitişini “bitti” sözcüğü, işaret veya kartla belirginleştirin."], "why": "Farkındalık, seçme ve dinlenme aralarına alışma.", "need": "Rahat bir oturma alanı, isteğe bağlı tanıdık perde/oda sesi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "İşitme yetersizliğinde ortamın hareketini, ışığını ve dokusunu fark edin; görme yetersizliğinde gördüklerinizi zorunlu kılmadan anlatın.", "note": "Çocuk sesi fark etti mi? Dinlenmek için kendi işaretini kullandı mı?", "safety": "Sessizlik, ses kesme veya kulak kapatma ceza değildir; duyusal yükü azaltın.", "id": "b40-10", "src": "b40"}, {"n": 11, "cat": "ses", "t": "Devam mı Dur mu?", "steps": ["Çocuğun seçtiği ritmi başlatın. “Devam” ve “dur” işaretlerinizi örnekleyin.", "Çocuk dur dediğinde hemen durun; devam derse sürdürün.", "Birkaç tur sonra çocuğun başlatmasına izin verin; istediği an bitirin."], "why": "Durma-başlama ilişkisi, özdenetim ve iletişim.", "need": "Kendi sesiniz, basit bir işaret veya kart.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Konuşma gerekmiyor: düğme, mimik, göz bakışı, yazı, sembol veya işaret kullanılabilir. İşitme yetersizliğinde hareketli ve durgun görsel işaret seçin.", "note": "Kendi seçimini neyle bildirdi? Dur isteğine yanıtımız nasıl oldu?", "safety": "Ses ya da hareketi ödül olarak dayatmayın; durma talebine uyun.", "id": "b40-11", "src": "b40"}, {"n": 12, "cat": "ses", "t": "Bir Ses, Bir Öykü", "steps": ["Her sesi tanıtın ve bir olayla bağlayın: kâğıt yağmur, hafif tıklatma kapı olabilir.", "Çocuğa “Şimdi hangisi olsun?” diye sorun ve cevabına göre iki cümlelik hikâye uydurun.", "Öykünün sonunu çocuğun seçtiği sesle veya sözcükle oluşturun."], "why": "İşitsel dikkat, anlama, hayal kurma.", "need": "Üç tanıdık, yavaş ses; örneğin kâğıt, elle masa tıklatma ve yetişkin sesi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "İşitme yetersizliğinde yüz ifadesi, işaret, yazı ve nesneler; görme yetersizliğinde sesli betimleme ve dokunulabilir öğeler.", "note": "Öyküye katkısı bir ses, işaret, mimik ya da seçimle geldi mi?", "safety": "Sesler yumuşak ve beklenebilir olsun; kaydı aniden başlatmayın.", "id": "b40-12", "src": "b40"}, {"n": 13, "cat": "gorsel", "t": "Renk Değil, Fark", "steps": ["Nesneyi bir zemin üzerinde gösterin veya dokunarak tanıtın.", "Diğer zemine geçirin. “Hangisinde daha kolay fark ediyorsun?” diye sorun.", "Çocuk kendisine en uygun zemini seçsin ve nesneyi oraya koydursun."], "why": "Benzerlik-farklılık ve yüksek kontrastı keşfetme.", "need": "İki büyük karton, biri açık biri koyu; büyük tanıdık nesne.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Renk ayırımı zor ise biçim, doku, konum veya sesle eşleştirin; görme yetersizliğinde doku farkını kelimelerle tanıtın.", "note": "Çocuk hangi zeminde daha rahat keşfetti?", "safety": "Parlak, yanıp sönen ışık kullanmayın; ışık ve kontrast kişiye göre farklıdır.", "id": "b40-13", "src": "b40"}, {"n": 14, "cat": "gorsel", "t": "Büyük Şekillerin Evi", "steps": ["Her şeklin kenarlarını ve adını birlikte inceleyin.", "Her şeklin eşini arayın; gerekirse yalnız iki seçenek sunun.", "Çocuğun kendi seçtiği şekillerle bir gemi, ev veya başka bir tasarım hayal edin."], "why": "Şekil, yerleştirme ve problem çözme.", "need": "Yetişkinin hazırladığı üç büyük karton şekil, tepsi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Karton kenarları kabartma ile ayırt edilebilir; şekilleri sesli tarif edin. Motor kısıtlılıkta seçtiği şekli siz taşıyın.", "note": "Benzer şekli buldu mu? Kendi tasarımını seçti mi?", "safety": "Sert ve keskin kenar bırakmayın; küçük parçalar ve gevşek kabartmalar kullanmayın.", "id": "b40-14", "src": "b40"}, {"n": 15, "cat": "gorsel", "t": "Nerede Duruyor?", "steps": ["Oyuncağı kâsenin yanında gösterip “yanında” deyişinizi modelleyin.", "Sonra kâsenin içine koyun; çocuk kendi iletişim biçimiyle yerini seçsin.", "Çocuk size bir konum söylesin; siz yerleştirin ve birlikte kontrol edin."], "why": "Mekânsal kavramlar: içinde, yanında, üstünde.", "need": "Kırılmaz büyük bir kâse, büyük yumuşak oyuncak.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme yetersizliğinde tepsi ve nesne konumları sabit; işitme yetersizliğinde işaret/kart; uzanmayı mümkün kılmak için nesneyi yaklaştırın.", "note": "Yeni bir konum ifadesi kullandı mı? İstediği yere koydurdu mu?", "safety": "Kâse dengede ve kırılmaz olsun. Nesne yutulamayacak kadar büyük olsun.", "id": "b40-15", "src": "b40"}, {"n": 16, "cat": "gorsel", "t": "İki Nesne, Bir Benzerlik", "steps": ["Nesneleri görünüşü, dokusu veya işleviyle tanıtın.", "“Hangileri birlikte olabilir?” diye sorun. Çocuk kendi gerekçesini belirlesin.", "Farklı bir sınıflandırma yapın: kullanılan yer, biçim veya doku gibi."], "why": "Sınıflandırma ve özellikleri karşılaştırma.", "need": "İki büyük kumaş ve iki büyük kırılmaz bardak.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme yerine dokunma ve sesli açıklama; çocuk işaret edemiyorsa sırayla seçenek sunun.", "note": "Seçimlerini neye göre yaptı? Başka bir gruplama önerdi mi?", "safety": "Bütün gruplamalar tek doğru olmak zorunda değil; malzemeler güvenli olmalı.", "id": "b40-16", "src": "b40"}, {"n": 17, "cat": "gorsel", "t": "Benim Oda Haritam", "steps": ["Birlikte odanın güvenli, sabit yerlerini sayın: kapı, masa, sandalye.", "Çocuğun seçtiği iki nesneyi kâğıtta büyük simgelerle gösterin; her simgeyi anlatın.", "Çocuk kendi haritasında bir yer seçsin. Konumu sözle, dokuyla veya işaretle açıklayın."], "why": "Tanıdık mekânı kavrama ve çevreyi sözcüklerle anlatma.", "need": "Kâğıt, kalın kalem veya büyük kartlar; tanıdık oda.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Dokunsal harita için kenarları sağlam büyük kartlar; gözle aramayı şart koşmayın. Evde hareket planı için varsa uzmanın önerilerini izleyin.", "note": "Çocuk kendi referans noktasını seçti mi?", "safety": "Yolu engellerden arındırın; harita gerçek bir bağımsız yön bulma eğitiminin yerine geçmez.", "id": "b40-17", "src": "b40"}, {"n": 18, "cat": "gorsel", "t": "Işık, Gölge ve Perde", "steps": ["Yetişkin gün ışığının bulunduğu güvenli alanı tanıtsın. Perdede küçük bir değişiklik yapmadan önce haber versin.", "Çocuk değişimi fark ederse sözcük, işaret, mimik ya da seçimle anlatabilir.", "Çocuğa aydınlık veya daha gölgeli ortam arasında tercih hakkı verin."], "why": "Işık-gölge değişimini fark etme ve seçim yapma.", "need": "Gündüz aydınlığı, perde; mat karton.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme yetersizliği varsa ışığı algılama zorunlu değil; gölgeli ve aydınlık yerleri sözcüklerle tanıtın veya dokularla aynı karşılaştırmayı yapın.", "note": "Çocuk hangi aydınlatmada daha rahat? Gözlerini kısıyor mu?", "safety": "Doğrudan güneşe, lazerlere veya flaşa baktırmayın. Işığa duyarlılık varsa atlayın.", "id": "b40-18", "src": "b40"}, {"n": 19, "cat": "el", "t": "Topu Bana Yolla", "steps": ["Topu çocuğa tanıtın ve uygun mesafeye yerleştirin.", "Topu yavaşça ona doğru yuvarlayın; isterse durdursun veya size geri gönderme seçimini yapsın.", "Çocuğun yönlendirmesiyle mesafeyi ya da hızı değiştirin."], "why": "Uzanma, karşılıklı oyun ve hareket planlama.", "need": "Büyük, yumuşak top veya yuvarlanmış temiz havlu; kaymaz tepsi/masa.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Oturarak, yatar pozisyonda veya tekerlekli sandalye masasında yapılabilir; bir el/ayak/işaret ile başlatılabilir. Görme için güvenli sesli tarif.", "note": "Topla kendi isteğiyle hangi hareketi yaptı?", "safety": "Ağrı, yorgunluk veya denge kaybında bitirin; eklemleri zorlamayın.", "id": "b40-19", "src": "b40"}, {"n": 20, "cat": "el", "t": "Büyük Kaşık, Büyük İş", "steps": ["Kapları sabit tepsiye koyun. Kaşıkla bir bez parçasını bir kaptan diğerine taşıyın.", "Çocuğa ister kaşıkla ister elle deneme fırsatı verin.", "Çocuk kendi yöntemini keşfeder; siz sadece istediği desteği verin."], "why": "Kavrama, yer değiştirme ve günlük araç kullanımı.", "need": "Büyük tahta veya silikon kaşık, geniş kırılmaz iki kap, büyük temiz bez parçaları.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Kalın saplı kaşık, kaymaz tepsi ve uygun masa yüksekliği; el hareketi kısıtlıysa hangi kaba gideceğini çocuk seçebilir.", "note": "Yöntem değiştirdi mi? Hangi destek işe yaradı?", "safety": "Küçük taneler, boncuk, düğme kullanmayın. Zorla elini yönlendirmeyin.", "id": "b40-20", "src": "b40"}, {"n": 21, "cat": "el", "t": "Kâğıt Senfonisi", "steps": ["Bir kâğıdı yavaşça katlayın; ortaya çıkan sesi ve şekli anlatın.", "Çocuk isterse buruşturur, katlar, yırtar veya işlemi size yaptırır.", "Birlikte büyük bir kâğıt heykel oluşturun ve hayalî bir ad koyun."], "why": "Kavrama, el hareketleri, neden-sonuç ve yaratıcılık.", "need": "Büyük temiz kâğıt parçaları, çöp kutusu.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Doku ve ses üzerinden tam katılım; motor kısıtlılıkta çocuğun komutlarına göre yetişkin uygular.", "note": "Bir hareketi tekrar etmek istedi mi? Ürününe isim koydu mu?", "safety": "Kâğıdı ağzına götüren çocukla yırtma yapmayın; küçük parçaları hemen kaldırın.", "id": "b40-21", "src": "b40"}, {"n": 22, "cat": "el", "t": "Kutunun Kapağı", "steps": ["Kutuyu tanıtın. Kapak açıldığında oyuncağı gösterin veya sesli tarif edin.", "Çocuk açmayı deneyebilir veya “aç” işaretiyle sizden isteyebilir.", "Oyuncağı kutuya koyup kapatın. Görev sırasını kendi sözcüklerinizle anlatın."], "why": "İki adımlı görev, problem çözme ve tutma becerisi.", "need": "Geniş, kolay açılan kapaklı büyük plastik kutu; büyük yumuşak oyuncak.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Gevşek kapak, geniş sap veya sabitlenmiş kutu; işaret, düğme veya AAC ile seçilen eylem.", "note": "Çocuk yardım istedi mi? Kutunun açılıp kapanmasını bekledi mi?", "safety": "Menteşeli, sıkıştıran veya ağır kapak kullanmayın. Kilitli kutu ve küçük nesne yok.", "id": "b40-22", "src": "b40"}, {"n": 23, "cat": "el", "t": "Benim Kumaş Heykelim", "steps": ["Çocuk renk veya doku tercih etsin. Kumaşı düz, yuvarlak veya katlı biçimde yerleştirin.", "“Bir dağ mı, yol mu, yastık mı?” gibi seçenekler sunun; başka fikir kabul edin.", "Çocuk eserin düzenini ve adını seçsin."], "why": "İki elle işbirliği, düzenleme ve yaratıcı düşünme.", "need": "Üç büyük kumaş, geniş karton yüzey.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Tek elle yapmaya uygun yüzey; görme için dokunsal sanat; çocuk yalnızca açıklama yoluyla da yönetecek.", "note": "Çocuğun özgün bir fikri veya düzenleme tercihi oldu mu?", "safety": "Kumaşları boyna, yüze dolamayın; ip, iğne ve küçük süs kullanmayın.", "id": "b40-23", "src": "b40"}, {"n": 24, "cat": "el", "t": "Hareketimi Sen Takip Et", "steps": ["Çocuğun kendiliğinden yaptığı güvenli bir hareketi nazikçe taklit edin.", "“Şimdi senin hareketin!” diyerek bekleyin; hareket, yüz ifadesi ya da ses de olabilir.", "Kendi hareketinizi sunun; çocuğun bunu yapması zorunlu değildir."], "why": "Beden farkındalığı, girişim ve ortak eğlence.", "need": "Malzeme gerekmez; rahat, sağlam oturma alanı.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Sadece göz, kaş, baş, parmak, ses ve iletişim cihazı ile oynanabilir. Güvendiği oturma pozisyonu değişmesin.", "note": "Çocuk bir hareket başlattı mı? Rol değiştirmek istedi mi?", "safety": "Zorlayıcı esneme, zıplama, denge egzersizi veya destek cihazını çıkarma yok.", "id": "b40-24", "src": "b40"}, {"n": 25, "cat": "iletisim", "t": "Bugün Ben Seçiyorum", "steps": ["İki seçeneği sırayla tanıtın; “hangisini istersin?” deyip bekleyin.", "Çocuk kendi tercih biçimiyle seçsin. Emin değilseniz nazikçe doğrulayın.", "Seçilen oyunu gerçekten oynayın. Hiçbirini istemezse bunu da saygıyla kabul edin."], "why": "Tercih, özerklik ve alternatif iletişim.", "need": "İki büyük tanıdık oyun nesnesi veya anlamlı kart.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Göz bakışı, beden hareketi, yazı, işaret, nesne, resim, Braille veya AAC; en uygun biçim kişiye göre değişir.", "note": "Seçimine saygı gösterildi mi? İletişim yolu kolay mıydı?", "safety": "Yiyecek, su, tuvalet ve temel ihtiyaçlar seçim egzersizinin ödülü yapılmaz.", "id": "b40-25", "src": "b40"}, {"n": 26, "cat": "iletisim", "t": "Duygu Kartları", "steps": ["Her duyguyu kısa bir günlük örnekle tanıtın; duygu yüzü yapmak zorunlu değil.", "“Bugün hangisi sana yakın?” diye sorun. Çocuk birden fazla kartı seçebilir.", "Kendi duygunuzu da paylaşın. “Üzgünken yanında ne olsun?” gibi destek sorusu sorun."], "why": "Duyguları fark etme; kendi duygusunu ifade etme.", "need": "Büyük kartlar; örneğin mutlu, üzgün, kızgın, sakin, bilmiyorum/başka.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme gerektirmeyen sesli seçenek, dokunsal simge, Braille, işaret veya yazı. Çocuk ifade etmek istemezse geçilebilir.", "note": "Bir duygu ya da ihtiyaç sözcüğü ifade etti mi?", "safety": "Duygu tahmini çocuğun gerçeğinin yerine geçmez; duyguyu doğru/yanlış saymayın.", "id": "b40-26", "src": "b40"}, {"n": 27, "cat": "iletisim", "t": "Söz Sende", "steps": ["Nesneyi kullanarak bir yorum yapın: “Bu havlu çok yumuşak.”", "Soru yağmuruna tutmadan bir süre bekleyin. Hareket, ses veya mimikle gelen cevabı kabul edin.", "Cevapla ilgili kısa bir yanıt verin; çocuğun yeni konusunu izleyin."], "why": "Sıra alma, iletişim fırsatları ve karşılıklı sohbet.", "need": "Çocuğun sevdiği gerçek nesne veya konu.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Sözlü yanıt gerekmez; aynı AAC sistemini modelleyin, ancak çocuğun elini/cihazını onun yerine kullanmayın.", "note": "Çocuk kendisi bir konu başlattı mı? Yetişkin yeterince bekledi mi?", "safety": "Cevap vermek zorunlu değil; iletişim cihazı her zaman erişilebilir olsun.", "id": "b40-27", "src": "b40"}, {"n": 28, "cat": "iletisim", "t": "Yardım mı, Biraz Zaman mı?", "steps": ["Bir görev sunup ne kadar destek istediğini sorun.", "Çocuğun tercihine göre bekleyin, sözlü ipucu verin veya istenen kısmı yapın.", "“Teşekkür ederim, nasıl yardımcı olmamı istediğini söyledin” gibi gerçek geri bildirim verin."], "why": "Yardım isteme, bağımsız deneme ve sınır koyma.", "need": "Çocuğun zaten tanıdığı güvenli bir oyun veya günlük iş.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Yardım, bekle ve bitti seçenekleri dokunsal/işitsel/işaretli şekilde erişilebilir olsun.", "note": "Hangi yardım biçimini seçti? Yardımı azaltmak isteyip istemedi?", "safety": "Güvenlik ve temel ihtiyaçlarda yardım esirgenmez; zorla bağımsızlık beklenmez.", "id": "b40-28", "src": "b40"}, {"n": 29, "cat": "iletisim", "t": "Küçük Bir Hikâye, Büyük Bir Duygu", "steps": ["Bir karakterin kalemi bulamadığını, buna üzüldüğünü anlatan kısa olay kurun.", "Çocuğa “Ne hissediyor olabilir?” diye sorun; farklı cevapları kabul edin.", "Karaktere yardım etmek, beklemek veya başka çözüm bulmak gibi seçenekler geliştirin."], "why": "Empati, anlatı ve farklı çözüm üretme.", "need": "Kırılmaz büyük oyuncaklar veya iki günlük nesne.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme için nesneleri dokunarak tanıtın; işitme için yazı/işaret; konuşma yerine seçim de hikâyeyi ilerletir.", "note": "Çocuğun kendine özgü çözümü ne oldu?", "safety": "Duyguları konuşmak istemediğinde konuyu değiştirin; kişisel deneyim açıklamaya zorlamayın.", "id": "b40-29", "src": "b40"}, {"n": 30, "cat": "iletisim", "t": "Mola Köşemi Tasarlıyorum", "steps": ["Çocuğa mola alanı için iki güvenli seçenek verin. O seçsin.", "Gürültü veya ışık rahatsız ediyorsa azaltın; rahat olup olmadığını sorun.", "Mola sonrası devam, başka etkinlik veya tamamen bitirme seçimi sunun."], "why": "Kendi rahatlama ve yeniden katılma tercihlerini belirleme.", "need": "Sevdiği minder, temiz bez veya tanıdık güvenli nesne; sakin alan.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Bir köşeye gitmesi gerekmiyor; oturduğu ortamın sesini, ışığını veya materyalini değiştirmek de mola olabilir.", "note": "Mola isteğini hangi işaretle anlattı? Hangi düzenleme rahat geldi?", "safety": "Mola ceza, yalnız bırakma veya ödül değildir. Ağır örtü, basınç veya zorla tutma kullanmayın.", "id": "b40-30", "src": "b40"}, {"n": 31, "cat": "gunluk", "t": "Sofrayı Birlikte Hazırlayalım", "steps": ["Sofraya konacak iki eşyayı tanıtın. Çocuk istediği görevi seçsin.", "Nesnenin yerini bir kez gösterin veya tarif edin; çocuk yapar ya da sizi yönlendirir.", "“Bugün sofrada bu işi sen seçtin” diyerek katkısına dikkat çekin."], "why": "Günlük hayata katılım, görev sırası ve mekânsal kavram.", "need": "Kırılmaz tabak, bardak, büyük bez peçete.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Yatay tekdüze zemin, yüksek kontrast veya dokunsal işaret; oturarak ya da sözlü yönlendirerek katılabilir.", "note": "Çocuk hangi görevi seçti? Gereken destek azaldı mı?", "safety": "Sıcak, keskin, kırılabilir araçlar yetişkine ait; yeme/yutma güçlüğünde beslenme oyunu yapmayın.", "id": "b40-31", "src": "b40"}, {"n": 32, "cat": "gunluk", "t": "Çorap Eşleştirme", "steps": ["İki çorabı dokunarak, renkle veya desenle tanıtın.", "Çocuk benzerini bulup eşleştirebilir ya da size seçimini söyleyebilir.", "Yeni bir çift oluşturun veya çoraplarla komik hayalî karakterler uydurun."], "why": "Sınıflandırma, iki öğeyi tanıma ve ortak görev.", "need": "Dört temiz büyük çorap; iki birbirine benzeyen çift.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Renk yerine doku ve uzunluk kullanın; motor kısıtlılıkta sırayla seçenek sunun.", "note": "Eşini nasıl fark etti? Yeni sınıflandırma düşündü mü?", "safety": "Çorabı yüze geçirmeyin; iplikleri ve küçük süsleri kontrol edin.", "id": "b40-32", "src": "b40"}, {"n": 33, "cat": "gunluk", "t": "Mini Tasarım Atölyesi", "steps": ["“Bugün bir oyuncak evi mi, yol mu tasarlayalım?” diye sorun.", "Çocuğun fikrine göre büyük parçaları yerleştirin; kendisine güvenli görevler önerin.", "Tasarıma bir isim verin. Çocuk bir değişiklik isterse birlikte uygulayın."], "why": "Planlama, yaratıcılık, tercih ve problem çözme.", "need": "Büyük kartonlar, kumaşlar ve yetişkinin kullanacağı kâğıt bant.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Çocuk yapmayıp tasarımcı olabilir; dokunsal şema ve sesli açıklama kullanın.", "note": "Kendi fikrini nasıl ifade etti? Neyi değiştirmek istedi?", "safety": "Makas, kesici ve sıcak yapıştırıcı çocuk tarafından kullanılmaz; küçük parçaları kaldırın.", "id": "b40-33", "src": "b40"}, {"n": 34, "cat": "gunluk", "t": "Bir Bitkinin Günlüğü", "steps": ["Birlikte bitkiyi tanıyın; yaprak ve saksının biçimini anlatın.", "Yetişkin gerektiğinde sulasın. Çocuk zamanı hatırlatabilir, günlüğe işaret koyabilir veya gözlem paylaşabilir.", "Birkaç gün sonra değişimleri karşılaştırın. Her gün büyüme görmek zorunlu değil."], "why": "Doğal değişimi fark etme, bakım sorumluluğu ve süreklilik.", "need": "Güvenli, toksik olmadığı bilinen bir iç mekân bitkisi; yetişkin denetimi.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme için kokusuz/güvenli doku ve sözlü betimleme; işitme için fotoğraf/kart; dokunmak istemezse yalnızca yönetsin.", "note": "Hangi değişikliği fark etti? Görev üstlenmek istedi mi?", "safety": "Bitki zehirli, dikenli veya alerjen ise kullanmayın; toprak, su ve bitkiyi ağza götürmemesine dikkat edin.", "id": "b40-34", "src": "b40"}, {"n": 35, "cat": "gunluk", "t": "Benim Günümün Sırası", "steps": ["Çocuğun tanıdığı üç eylemi birlikte seçin; kart/nesne ile tanıtın.", "“Önce, sonra, bitti” şeklinde bir sıra kurun.", "Çocuk sırada güvenli bir değişiklik yapmak isterse birlikte düzenleyin."], "why": "Rutin, zaman kavramı ve öngörülebilirlik.", "need": "Üç büyük kart veya gerçek nesne: havlu, kitap, oyuncak.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Sözlü, dokunsal, görsel veya AAC plan; değişiklikten önce haber verin. Çocuk anlamadığı simgeler yerine gerçek nesneler kullanılabilir.", "note": "Çocuk bir adımı önceden fark etti mi? Değişiklik istedi mi?", "safety": "Plan esnek olmalı; ihtiyaç ve dinlenme rutine uymak için geciktirilmez.", "id": "b40-35", "src": "b40"}, {"n": 36, "cat": "gunluk", "t": "Evde Bir Sergi", "steps": ["Çocuk sergide nelerin olacağına karar versin.", "Eserleri birlikte yerleştirin ve her eseri kendi yöntemiyle tanıtsın. İsterse siz adına açıklama yapın, önce onayını alın.", "Bir aile üyesi ziyaretçi olabilir; teşekkür edin ve çocuğun seçtiği şekilde bitirin."], "why": "İletişim, özgüven, ortak üretim ve paylaşım.", "need": "Daha önce yaptığı veya seçtiği iki güvenli eser/nesne; masa.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme için sesli ve dokunsal sergi; işitme için yazı ve işaret. Eserler onun onayı olmadan paylaşılmaz.", "note": "Çocuk neyi sergilemek istedi? Kendini nasıl ifade etti?", "safety": "Fotoğraf/video paylaşımı için çocuğun uygun biçimde rızasını ve gerekli ebeveyn iznini gözetin; istemezse paylaşmayın.", "id": "b40-36", "src": "b40"}, {"n": 37, "cat": "gunluk", "t": "Kabartmalı Şekiller Atölyesi", "steps": ["Yetişkin haşlanmış yumurta kabuklarını kendisi kapalı, sağlam bir kapta ufalasın; çocuk sesi dinleyebilir veya bir bezin üzerinde büyük kâğıt parçalarını buruşturabilir. Çocuk daireyi ya da diğer bir şekli seçsin.", "Yetişkin seçilen şeklin içine tutkal sürsün. Güvenliyse çocuk bir büyük kaşıkla kabukları serpebilir; yetişkin keskin ya da gevşek parçaları giderir. Alternatifte büyük kâğıt parçalarını yapıştırsın.", "Tamamen kuruyunca çocuk istediği renklerle fırçayla boyasın. Kurumuş, pürüzsüz ve güvenli yüzeyi dokunarak keşfetsin; diğer şekilleri de deneyin."], "why": "Daire, kare, üçgen ve dikdörtgeni dokunsal olarak keşfetme; yaratıcılık, el becerisi ve renk seçimi.", "need": "Kalın kâğıt, büyük şekil şablonu, çocuklara uygun su bazlı yapıştırıcı ve boya; tercihen büyük buruşturulmuş kâğıt parçaları. Uygun çocuklar için yetişkinin hazırladığı haşlanmış yumurtadan kalan temiz, kuru kabuk.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme yetersizliğinde şeklin geniş kabartmalı sınırlarını güvenli, sağlam kartonla önceden tanıtın. Boyayı çocuk seçebilir, yetişkin açıklayabilir; fırçayı tutamayan çocuk yerleştirmeyi veya renkleri yönetebilir.", "note": "Hangi şekli, dokuyu, sesi veya rengi seçti? Kenarı tanıdı mı, kendi desenini tasarladı mı?", "safety": "Çiğ kabuk kullanmayın; hazırlığı yetişkin yapsın, eller ve yüzeyler yıkansın. Keskin/gevşek kabuk, yutma riski, yumurta alerjisi veya cilt hassasiyetinde kabuk yerine büyük kâğıt/karton kullanın. Kabukları çıplak elle ezdirmeyin.", "id": "b40-37", "src": "b40", "tpl": "kabartmali-sekiller"}, {"n": 38, "cat": "gunluk", "t": "Kalpten Mozaiğe", "steps": ["Yazdırılabilir kalp şablonunu tanıtın. Yetişkin kalbin içine ince bir tutkal tabakası sürsün; çocuk isterse fırçayla sürsün. Öğeleri kendi seçtiği şekilde düzenlesin; küçük malzemeler yalnızca güvenli olduğu durumda kullanılsın.", "Çocuk ister bir bütün kalp, ister farklı bölümlerde doku ve renk örüntüsü oluştursun. Yetişkin sadece çocuğun istediği yardımı versin. Kalpten sonra onun seçtiği çiçek, ağaç, ev veya hayalî figürü tasarlayın.", "Resmi düz bir yerde kurumaya bırakın. Çocukla “Şimdi bekliyoruz; kuruduktan sonra döneceğiz” diye konuşun. Kuruyunca sağlamlığı yetişkin kontrol eder; çocuk dokunsal farklılıkları keşfeder. İsterse boyayabilir, kompozisyonuna isim verebilir."], "why": "Doku ve biçim farklarını ayırt etme; seçme, ince el becerileri, tasarım, sıra takip etme, bekleme ve sabretme fırsatı.", "need": "Kalın kâğıt, beyaz su bazlı yıkanabilir çocuk tutkalı, büyük kaşık, kuru makarna, mercimek, bakla veya pirinç; bunlar uygun değilse büyük ve sağlam kâğıt/karton parçaları. Masayı geniş yıkanabilir örtüyle koruyun.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Görme yetersizliğinde kalbin kenarını önceden sağlam kabartmayla belirginleştirin. Doku farklarını sözle anlatın; motor kısıtlılıkta kaşık veya fırçayı yetişkin çocuğun tercihlerine göre kullanabilir. Görsel estetiği şart koşmayın.", "note": "Çocuk hangi dokuyu seçti, kendi tasarımını geliştirdi mi? Kuruma süresi için birlikte bir sonraki adımı planladı mı?", "safety": "Küçük taneler boğulma, yutma veya aspirasyon riski oluşturur; ağza götürme olasılığında sadece büyük kâğıt ve karton kullanın. Alerjileri gözetin; malzemeleri yemeyin. Parmakla sürme yerine fırça tercih edin; cilde bulaşan tutkalı etikete göre sabunlu suyla çıkarın, zorla soymayın.", "id": "b40-38", "src": "b40", "tpl": "kalbim-ve-tasarimim"}, {"n": 39, "cat": "gunluk", "t": "Pamuktan Bir Kış Masalı", "steps": ["Koyu karton üzerinde iki ya da üç büyük daire belirleyin. Çocuk pamuğu koparabilir, bir parçayı size verebilir, istediği yere yerleştirebilir veya seçim yapabilir. İstenen yerlerde yetişkin tutkal sürerek destek olur.", "Kardan adamın başını ve bedenini oluşturun. Çocuk kar yağışı veya süpürge gibi ayrıntılar seçsin; yetişkin temiz dalı veya karton şeridi güvenle yerleştirsin. “Şunu uzatır mısın?”, “Bir parça daha koparalım mı?” gibi kısa ifadelerle işbirliği kurun.", "Aynı yöntemle bir ev, araba, ağaç, bulut ya da tamamen hayalî bir şekil tasarlayın. Çocuk eserin adını seçsin. Kuruduktan sonra kendi seçtiği aile sergisi köşesine koyun."], "why": "Kontrast ve doku keşfi, el becerisi, mekânsal düzenleme, yaratıcı düşünme ve ortak üretim.", "need": "Koyu renk karton, büyük pamuk parçaları veya beyaz yumuşak bez, çocuklara uygun beyaz su bazlı tutkal. Yetişkinin hazırlayacağı geniş karton şeritler; uygunsa temiz, sivri uçsuz ince dal yalnızca yetişkin tarafından sabitlenir.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "Az gören çocuk için koyu-açık zemin kontrastı; göremeyen çocuk için güvenli kabartmalı kenar, geniş doku ve sözlü betimleme. Çocuk hareketi yapamıyorsa yerini, boyutunu ve malzemeyi belirleyen tasarımcı olabilir.", "note": "Çocuk hangi ayrıntıyı kendi seçti? Hangi adımda destek istedi? Kendi tasarımını anlatmak veya sergilemek istedi mi?", "safety": "Gevşek pamuk lifleri ve küçük parçalar ağza götürülüyorsa büyük tek parça bez/karton kullanın. Dalları çocuk kesmesin; kıymık ve keskin uç riski varsa dal yerine karton kullanın. Eser kuruyup sağlamlaşana kadar yetişkin gözetiminde tutun.", "id": "b40-39", "src": "b40", "tpl": "kardan-adam-dunya"}, {"n": 40, "cat": "gunluk", "t": "Evimizin Ritim Orkestrası", "steps": ["Yetişkin kapakları sağlamlaştırıp kontrol eder. Kapları sırayla düşük sesle sallasın; çocuk fasulyenin ve mercimeğin farklı seslerini dinleyebilir veya el hareketini gözleyebilir. Hangisinin çalınacağını çocuk seçsin.", "Anne, baba ve varsa diğer aile üyeleri birer ses seçsin. Basit bir vuruş sırası kurun: bir vuruş, kısa ara, iki vuruş. Çocuk ses, işaret, beden hareketi veya iletişim aracıyla yavaşla, hızlan, dur diyebilir.", "Çocuğun liderliğinde herkes sırayla ritim başlatıp diğerini taklit etsin. Dilerse aile orkestrasına kendi adını versin. Çocuğun tercih ettiği biçimde evdeki sergiye orkestra anısını da ekleyin."], "why": "Ses farklılıklarını ayırt etme, ritim ve örüntü keşfi, karşılıklı dikkat, sıra alma ve ailece ortak üretim.", "need": "Yetişkinin hazırladığı iki sağlam, kırılmaz, sıkı kapaklı, kalıcı biçimde kapatılabilen kap; birinde biraz kuru fasulye, diğerinde mercimek. Alternatif: yetişkinin sesi ve elleri veya güvenli ticari ritim oyuncakları.", "dur": "5–10 dakika, gerekirse daha kısa.", "adapt": "İşitme yetersizliğinde görülebilir kol hareketleri, ritim kartları ya da rahatsız etmeyen hafif titreşim. Görme yetersizliğinde konuşarak kimin sırada olduğunu belirtin. Kap tutamayan çocuk yönetici olabilir.", "note": "Çocuk bir sesi ayırt etti mi, sırasını veya durma isteğini bildirdi mi, yeni bir ritim önerdi mi?", "safety": "Cam kavanoz, gevşek kapak veya ulaşılabilir küçük taneleri kullanmayın; kaplar yetişkin kontrolünde kalsın. Ağza götürme/yutma olasılığında doğal el ritmi tercih edin. Yüksek ve ani seslerden kaçının.", "id": "b40-40", "src": "b40"}]
+[
+ {
+  "n": 1,
+  "cat": "dokunma",
+  "t": "Dokuların Dansı",
+  "steps": [
+   "İki dokuyu yan yana tanıtın; önce siz dokunun ve nasıl hissettiğinizi söyleyin.",
+   "Çocuğa istediği dokuyu seçme fırsatı verin. İster eliyle, ister bir bezin üzerinden keşfetsin.",
+   "Dokuyu “yumuşak”, “pütürlü”, “istemiyorum” gibi kendi sözcüklerinizle veya çocuğun iletişim aracıyla ifade edin."
+  ],
+  "why": "Dokunarak benzerlik ve farklılıkları keşfetme; tercih bildirme.",
+  "need": "Bir havlu, pamuklu bir bez, yumuşak bir fırça (sağlam, temiz).",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme yetersizliği olan çocuk için dokuların yerlerini önceden söyleyin; dokunmayı istemeyen çocuk yalnızca sizi izleyebilir veya seçebilir.",
+  "note": "Hangi dokuya kendi isteğiyle yaklaştı? Hangi dokuyu istemedi?",
+  "safety": "Cilde sürtünme veya kaşıntı oluşursa durun. Dokunmayı zorlamayın.",
+  "id": "b40-01",
+  "src": "b40"
+ },
+ {
+  "n": 2,
+  "cat": "dokunma",
+  "t": "Gizemli Nesne Masası",
+  "steps": [
+   "Nesneleri tepsiye aralıklı yerleştirin. Her birinin adını ve işlevini söyleyin.",
+   "Çocuğun seçtiği nesneyi birlikte inceleyin. “Bununla ne yapabiliriz?” diye sorun.",
+   "Nesneyi günlük işleviyle eşleştirin; örneğin kaşıkla boş bir kâseyi karıştırın."
+  ],
+  "why": "Nesneleri dokunma, işlev ve sözcükler üzerinden tanıma.",
+  "need": "Büyük bir plastik bardak, tahta kaşık, temiz katlı havlu, tepsi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Nesnenin gerçek örneğini, fotoğrafını ya da iki seçenekli sesli anlatımını kullanın. Çocuk elini uzatamıyorsa seçim yapması yeterli.",
+  "note": "Nesneyi tanıdı mı, işlevini hatırladı mı, başka bir kullanım önerdi mi?",
+  "safety": "Nesneler kırılmaz, temiz, büyük ve keskin kenarsız olsun.",
+  "id": "b40-02",
+  "src": "b40"
+ },
+ {
+  "n": 3,
+  "cat": "dokunma",
+  "t": "Sünger mi Bez mi?",
+  "steps": [
+   "Yetişkin bir bezi ve süngeri az suyla nemlendirsin; önce kuru olanı tanıtın.",
+   "Hangisinin suyu daha çok tuttuğunu birlikte gözlemleyin. Çocuk isterse sıkmayı dener.",
+   "“Kuru”, “nemli”, “damla” sözcüklerini durumla eşleştirin; sonucu birlikte anlatın."
+  ],
+  "why": "Emme, kuru-ıslak farkı ve sebep-sonuç ilişkisi.",
+  "need": "Temiz bez ve sağlam sünger; çok az ılık su ve boş tepsi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Suya dokunmak istemeyen çocuk yetişkine kuru/ıslak seçimini iletebilir; görmesi azsa farkı dokuyla veya anlatımla keşfetsin.",
+  "note": "Hangi materyali seçti? Sonucun değiştiğini fark etti mi?",
+  "safety": "Yetişkin suyun yanında kesintisiz kalsın; sünger parçalanıyorsa kullanmayın. İş bitince suyu boşaltın.",
+  "id": "b40-03",
+  "src": "b40"
+ },
+ {
+  "n": 4,
+  "cat": "dokunma",
+  "t": "Sıcak Değil, Serin",
+  "steps": [
+   "Yetişkin iki bezi kendi eliyle kontrol eder; buz, sıcak su veya çok soğuk malzeme kullanmaz.",
+   "Çocuğa önce tanıdık bezi sunun. “Biraz serin mi, aynı mı?” diye sorup bekleyin.",
+   "Çocuk isterse kendi seçtiği bezi tepsiye yerleştirsin. “Dur” dediğinde hemen bitirin."
+  ],
+  "why": "Güvenli sıcaklık farklarını fark etme ve rahatsızlığını bildirme.",
+  "need": "Oda sıcaklığında iki temiz bez; birini serin musluk suyuyla hafif nemlendirin.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Isı duyusu azalmışsa veya cilt hassasiyeti varsa sıcaklık karşılaştırması yapmayın; kuru bezlerin dokularını kıyaslayın.",
+  "note": "Farkı sözcük, mimik, kart veya işaretle ifade etti mi?",
+  "safety": "Sıcak/soğuk uçlardan kaçının; cilt duyusu ve dolaşım sorunlarında uzmana danışın.",
+  "id": "b40-04",
+  "src": "b40"
+ },
+ {
+  "n": 5,
+  "cat": "dokunma",
+  "t": "Kumaş Yolculuğu",
+  "steps": [
+   "Kumaşları tepside soldan sağa dizin. “Önce düz, sonra yumuşak, sonra kalın” diye tanıtın.",
+   "Çocuk bir parça seçsin. İster parmakla, ister bütün eliyle kumaşları keşfetsin.",
+   "Birlikte sırayı değiştirin ve yeni sıralamayı tarif edin."
+  ],
+  "why": "Doku sırasını takip etme; yön ve mekân sözcükleri.",
+  "need": "Üç büyük kumaş parçası, kaymaz tepsi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme yetersizliği için sabit konum ve sözlü tarif; motor kısıtlılık için tepsiyi yaklaştırın ya da siz yönlendirmesine göre yerleştirin.",
+  "note": "Bir dokudan diğerine geçişi nasıl başlattı? Sırayı değiştirmeyi istedi mi?",
+  "safety": "Kumaşı yüzüne örtmeyin; iplikleri ve gevşek parçaları ayıklayın.",
+  "id": "b40-05",
+  "src": "b40"
+ },
+ {
+  "n": 6,
+  "cat": "dokunma",
+  "t": "Sevdiğim Ses, Sevdiğim Doku",
+  "steps": [
+   "İki seçenek sunun ve her birini önceden tanıtın.",
+   "Çocuk birini seçerse onu kısa süre deneyin. “Bir daha mı, başka mı, bitti mi?” diye sorun.",
+   "Seçimleri birlikte hatırlayın; örneğin sevdiği duyusal etkinliklerin küçük listesini oluşturun."
+  ],
+  "why": "Duyusal tercihleri ve kendini ifade etmeyi keşfetme.",
+  "need": "Yumuşak bez, güvenli tanıdık oyuncak, hafif bir ses kaydı veya yetişkin sesi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Ses hassasiyetinde ses seçeneği yerine sessiz nesne; işitme yetersizliğinde doku, hareket veya görsel işaret kullanın.",
+  "note": "Hangi uyarana yaklaşmayı, uzaklaşmayı veya ara vermeyi tercih etti?",
+  "safety": "Rahatsızlık işaretinde durun; ses seviyesini düşük tutun.",
+  "id": "b40-06",
+  "src": "b40"
+ },
+ {
+  "n": 7,
+  "cat": "ses",
+  "t": "Evde Ses Avı",
+  "steps": [
+   "Bir sesi hafifçe çıkarıp nesneyi gösterin veya dokunarak tanıtın.",
+   "İkinci sesi tanıtın; çocuğa hangi sesin tekrarını istediğini sorun.",
+   "Çocuk isterse kendisi bir ses üretip sizin tahmin etmenizi istesin."
+  ],
+  "why": "Tanıdık sesleri ayırt etme ve kaynakla eşleştirme.",
+  "need": "Kırılmaz bardak, tahta kaşık ve kâğıt; yalnızca yetişkin kullanımı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme yetersizliğinde nesnenin hareketini, hafif titreşimini veya görsel sinyali kullanın; görme yetersizliğinde kaynağın konumunu anlatın.",
+  "note": "Ses, hareket veya titreşimlerden hangisi daha çok ilgisini çekti?",
+  "safety": "Sesi kulağa yakın çıkarmayın; ani ve yüksek ses kullanmayın.",
+  "id": "b40-07",
+  "src": "b40"
+ },
+ {
+  "n": 8,
+  "cat": "ses",
+  "t": "Ritmi Bana Bırak",
+  "steps": [
+   "Bir kez hafifçe minderin üzerine vurun ve bekleyin.",
+   "Çocuk sesle, hareketle, işaretle ya da iletişim aracıyla bir yanıt verir; siz de onu taklit edin.",
+   "Çocuk başlatıcı olsun. Onun ritmini takip edin ve yeni bir ritim için izin isteyin."
+  ],
+  "why": "Sıra alma, örüntü ve karşılıklı dikkat.",
+  "need": "Kendi elleriniz veya yumuşak bir minder.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "El hareketi zor ise göz, baş, düğme ya da ses seçimi ile ritmi başlatabilir. Sağırlıkta görünür vuruş ya da hissedilen hafif titreşim kullanın.",
+  "note": "Kim başlattı? Çocuk tekrar mı, değişim mi istedi?",
+  "safety": "Hız veya ritim tutturma zorunlu değil; yorulunca durun.",
+  "id": "b40-08",
+  "src": "b40"
+ },
+ {
+  "n": 9,
+  "cat": "ses",
+  "t": "Sesin Nereden Geldiği",
+  "steps": [
+   "Çocuğu rahat konumda tutun. Önce “solundayım” diyerek hafif ses çıkarın.",
+   "İkinci kez “sağındayım” diyerek konuşun. Her sesi önceden haber verin.",
+   "Çocuk isterse hangi yandan ses duymak istediğini seçsin ve rol değiştirin."
+  ],
+  "why": "Yön kavramlarına ve çevresel farkındalığa oyunla giriş.",
+  "need": "Yetişkinin doğal sesi; güvenli sabit oturma alanı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme yetersizliğinde el işareti veya görünür nesneyle yönleri tanıtın; görme yetersizliğinde sabit referans noktası ve sözcükler kullanın.",
+  "note": "Bir yöne döndü mü, işaret etti mi, kaynağı tarif etti mi?",
+  "safety": "Baş çevirmeyi, uzanmayı zorlamayın; hareketi sesle yönlendirmek için tek başına bırakmayın.",
+  "id": "b40-09",
+  "src": "b40"
+ },
+ {
+  "n": 10,
+  "cat": "ses",
+  "t": "Sessizliğin de Sesi Var",
+  "steps": [
+   "Birlikte kısa bir süre çevrenizdeki sesleri fark edin.",
+   "Çocuğa hangi sesi sevdiğini veya hangisinin fazla geldiğini sorun; onun sessizlik isteğini dinleyin.",
+   "Oyun bitişini “bitti” sözcüğü, işaret veya kartla belirginleştirin."
+  ],
+  "why": "Farkındalık, seçme ve dinlenme aralarına alışma.",
+  "need": "Rahat bir oturma alanı, isteğe bağlı tanıdık perde/oda sesi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme yetersizliğinde ortamın hareketini, ışığını ve dokusunu fark edin; görme yetersizliğinde gördüklerinizi zorunlu kılmadan anlatın.",
+  "note": "Çocuk sesi fark etti mi? Dinlenmek için kendi işaretini kullandı mı?",
+  "safety": "Sessizlik, ses kesme veya kulak kapatma ceza değildir; duyusal yükü azaltın.",
+  "id": "b40-10",
+  "src": "b40"
+ },
+ {
+  "n": 11,
+  "cat": "ses",
+  "t": "Devam mı Dur mu?",
+  "steps": [
+   "Çocuğun seçtiği ritmi başlatın. “Devam” ve “dur” işaretlerinizi örnekleyin.",
+   "Çocuk dur dediğinde hemen durun; devam derse sürdürün.",
+   "Birkaç tur sonra çocuğun başlatmasına izin verin; istediği an bitirin."
+  ],
+  "why": "Durma-başlama ilişkisi, özdenetim ve iletişim.",
+  "need": "Kendi sesiniz, basit bir işaret veya kart.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Konuşma gerekmiyor: düğme, mimik, göz bakışı, yazı, sembol veya işaret kullanılabilir. İşitme yetersizliğinde hareketli ve durgun görsel işaret seçin.",
+  "note": "Kendi seçimini neyle bildirdi? Dur isteğine yanıtımız nasıl oldu?",
+  "safety": "Ses ya da hareketi ödül olarak dayatmayın; durma talebine uyun.",
+  "id": "b40-11",
+  "src": "b40"
+ },
+ {
+  "n": 12,
+  "cat": "ses",
+  "t": "Bir Ses, Bir Öykü",
+  "steps": [
+   "Her sesi tanıtın ve bir olayla bağlayın: kâğıt yağmur, hafif tıklatma kapı olabilir.",
+   "Çocuğa “Şimdi hangisi olsun?” diye sorun ve cevabına göre iki cümlelik hikâye uydurun.",
+   "Öykünün sonunu çocuğun seçtiği sesle veya sözcükle oluşturun."
+  ],
+  "why": "İşitsel dikkat, anlama, hayal kurma.",
+  "need": "Üç tanıdık, yavaş ses; örneğin kâğıt, elle masa tıklatma ve yetişkin sesi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme yetersizliğinde yüz ifadesi, işaret, yazı ve nesneler; görme yetersizliğinde sesli betimleme ve dokunulabilir öğeler.",
+  "note": "Öyküye katkısı bir ses, işaret, mimik ya da seçimle geldi mi?",
+  "safety": "Sesler yumuşak ve beklenebilir olsun; kaydı aniden başlatmayın.",
+  "id": "b40-12",
+  "src": "b40"
+ },
+ {
+  "n": 13,
+  "cat": "gorsel",
+  "t": "Renk Değil, Fark",
+  "steps": [
+   "Nesneyi bir zemin üzerinde gösterin veya dokunarak tanıtın.",
+   "Diğer zemine geçirin. “Hangisinde daha kolay fark ediyorsun?” diye sorun.",
+   "Çocuk kendisine en uygun zemini seçsin ve nesneyi oraya koydursun."
+  ],
+  "why": "Benzerlik-farklılık ve yüksek kontrastı keşfetme.",
+  "need": "İki büyük karton, biri açık biri koyu; büyük tanıdık nesne.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Renk ayırımı zor ise biçim, doku, konum veya sesle eşleştirin; görme yetersizliğinde doku farkını kelimelerle tanıtın.",
+  "note": "Çocuk hangi zeminde daha rahat keşfetti?",
+  "safety": "Parlak, yanıp sönen ışık kullanmayın; ışık ve kontrast kişiye göre farklıdır.",
+  "id": "b40-13",
+  "src": "b40"
+ },
+ {
+  "n": 14,
+  "cat": "gorsel",
+  "t": "Büyük Şekillerin Evi",
+  "steps": [
+   "Her şeklin kenarlarını ve adını birlikte inceleyin.",
+   "Her şeklin eşini arayın; gerekirse yalnız iki seçenek sunun.",
+   "Çocuğun kendi seçtiği şekillerle bir gemi, ev veya başka bir tasarım hayal edin."
+  ],
+  "why": "Şekil, yerleştirme ve problem çözme.",
+  "need": "Yetişkinin hazırladığı üç büyük karton şekil, tepsi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Karton kenarları kabartma ile ayırt edilebilir; şekilleri sesli tarif edin. Motor kısıtlılıkta seçtiği şekli siz taşıyın.",
+  "note": "Benzer şekli buldu mu? Kendi tasarımını seçti mi?",
+  "safety": "Sert ve keskin kenar bırakmayın; küçük parçalar ve gevşek kabartmalar kullanmayın.",
+  "id": "b40-14",
+  "src": "b40"
+ },
+ {
+  "n": 15,
+  "cat": "gorsel",
+  "t": "Nerede Duruyor?",
+  "steps": [
+   "Oyuncağı kâsenin yanında gösterip “yanında” deyişinizi modelleyin.",
+   "Sonra kâsenin içine koyun; çocuk kendi iletişim biçimiyle yerini seçsin.",
+   "Çocuk size bir konum söylesin; siz yerleştirin ve birlikte kontrol edin."
+  ],
+  "why": "Mekânsal kavramlar: içinde, yanında, üstünde.",
+  "need": "Kırılmaz büyük bir kâse, büyük yumuşak oyuncak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme yetersizliğinde tepsi ve nesne konumları sabit; işitme yetersizliğinde işaret/kart; uzanmayı mümkün kılmak için nesneyi yaklaştırın.",
+  "note": "Yeni bir konum ifadesi kullandı mı? İstediği yere koydurdu mu?",
+  "safety": "Kâse dengede ve kırılmaz olsun. Nesne yutulamayacak kadar büyük olsun.",
+  "id": "b40-15",
+  "src": "b40"
+ },
+ {
+  "n": 16,
+  "cat": "gorsel",
+  "t": "İki Nesne, Bir Benzerlik",
+  "steps": [
+   "Nesneleri görünüşü, dokusu veya işleviyle tanıtın.",
+   "“Hangileri birlikte olabilir?” diye sorun. Çocuk kendi gerekçesini belirlesin.",
+   "Farklı bir sınıflandırma yapın: kullanılan yer, biçim veya doku gibi."
+  ],
+  "why": "Sınıflandırma ve özellikleri karşılaştırma.",
+  "need": "İki büyük kumaş ve iki büyük kırılmaz bardak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme yerine dokunma ve sesli açıklama; çocuk işaret edemiyorsa sırayla seçenek sunun.",
+  "note": "Seçimlerini neye göre yaptı? Başka bir gruplama önerdi mi?",
+  "safety": "Bütün gruplamalar tek doğru olmak zorunda değil; malzemeler güvenli olmalı.",
+  "id": "b40-16",
+  "src": "b40"
+ },
+ {
+  "n": 17,
+  "cat": "gorsel",
+  "t": "Benim Oda Haritam",
+  "steps": [
+   "Birlikte odanın güvenli, sabit yerlerini sayın: kapı, masa, sandalye.",
+   "Çocuğun seçtiği iki nesneyi kâğıtta büyük simgelerle gösterin; her simgeyi anlatın.",
+   "Çocuk kendi haritasında bir yer seçsin. Konumu sözle, dokuyla veya işaretle açıklayın."
+  ],
+  "why": "Tanıdık mekânı kavrama ve çevreyi sözcüklerle anlatma.",
+  "need": "Kâğıt, kalın kalem veya büyük kartlar; tanıdık oda.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Dokunsal harita için kenarları sağlam büyük kartlar; gözle aramayı şart koşmayın. Evde hareket planı için varsa uzmanın önerilerini izleyin.",
+  "note": "Çocuk kendi referans noktasını seçti mi?",
+  "safety": "Yolu engellerden arındırın; harita gerçek bir bağımsız yön bulma eğitiminin yerine geçmez.",
+  "id": "b40-17",
+  "src": "b40"
+ },
+ {
+  "n": 18,
+  "cat": "gorsel",
+  "t": "Işık, Gölge ve Perde",
+  "steps": [
+   "Yetişkin gün ışığının bulunduğu güvenli alanı tanıtsın. Perdede küçük bir değişiklik yapmadan önce haber versin.",
+   "Çocuk değişimi fark ederse sözcük, işaret, mimik ya da seçimle anlatabilir.",
+   "Çocuğa aydınlık veya daha gölgeli ortam arasında tercih hakkı verin."
+  ],
+  "why": "Işık-gölge değişimini fark etme ve seçim yapma.",
+  "need": "Gündüz aydınlığı, perde; mat karton.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme yetersizliği varsa ışığı algılama zorunlu değil; gölgeli ve aydınlık yerleri sözcüklerle tanıtın veya dokularla aynı karşılaştırmayı yapın.",
+  "note": "Çocuk hangi aydınlatmada daha rahat? Gözlerini kısıyor mu?",
+  "safety": "Doğrudan güneşe, lazerlere veya flaşa baktırmayın. Işığa duyarlılık varsa atlayın.",
+  "id": "b40-18",
+  "src": "b40"
+ },
+ {
+  "n": 19,
+  "cat": "el",
+  "t": "Topu Bana Yolla",
+  "steps": [
+   "Topu çocuğa tanıtın ve uygun mesafeye yerleştirin.",
+   "Topu yavaşça ona doğru yuvarlayın; isterse durdursun veya size geri gönderme seçimini yapsın.",
+   "Çocuğun yönlendirmesiyle mesafeyi ya da hızı değiştirin."
+  ],
+  "why": "Uzanma, karşılıklı oyun ve hareket planlama.",
+  "need": "Büyük, yumuşak top veya yuvarlanmış temiz havlu; kaymaz tepsi/masa.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Oturarak, yatar pozisyonda veya tekerlekli sandalye masasında yapılabilir; bir el/ayak/işaret ile başlatılabilir. Görme için güvenli sesli tarif.",
+  "note": "Topla kendi isteğiyle hangi hareketi yaptı?",
+  "safety": "Ağrı, yorgunluk veya denge kaybında bitirin; eklemleri zorlamayın.",
+  "id": "b40-19",
+  "src": "b40"
+ },
+ {
+  "n": 20,
+  "cat": "el",
+  "t": "Büyük Kaşık, Büyük İş",
+  "steps": [
+   "Kapları sabit tepsiye koyun. Kaşıkla bir bez parçasını bir kaptan diğerine taşıyın.",
+   "Çocuğa ister kaşıkla ister elle deneme fırsatı verin.",
+   "Çocuk kendi yöntemini keşfeder; siz sadece istediği desteği verin."
+  ],
+  "why": "Kavrama, yer değiştirme ve günlük araç kullanımı.",
+  "need": "Büyük tahta veya silikon kaşık, geniş kırılmaz iki kap, büyük temiz bez parçaları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Kalın saplı kaşık, kaymaz tepsi ve uygun masa yüksekliği; el hareketi kısıtlıysa hangi kaba gideceğini çocuk seçebilir.",
+  "note": "Yöntem değiştirdi mi? Hangi destek işe yaradı?",
+  "safety": "Küçük taneler, boncuk, düğme kullanmayın. Zorla elini yönlendirmeyin.",
+  "id": "b40-20",
+  "src": "b40"
+ },
+ {
+  "n": 21,
+  "cat": "el",
+  "t": "Kâğıt Senfonisi",
+  "steps": [
+   "Bir kâğıdı yavaşça katlayın; ortaya çıkan sesi ve şekli anlatın.",
+   "Çocuk isterse buruşturur, katlar, yırtar veya işlemi size yaptırır.",
+   "Birlikte büyük bir kâğıt heykel oluşturun ve hayalî bir ad koyun."
+  ],
+  "why": "Kavrama, el hareketleri, neden-sonuç ve yaratıcılık.",
+  "need": "Büyük temiz kâğıt parçaları, çöp kutusu.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Doku ve ses üzerinden tam katılım; motor kısıtlılıkta çocuğun komutlarına göre yetişkin uygular.",
+  "note": "Bir hareketi tekrar etmek istedi mi? Ürününe isim koydu mu?",
+  "safety": "Kâğıdı ağzına götüren çocukla yırtma yapmayın; küçük parçaları hemen kaldırın.",
+  "id": "b40-21",
+  "src": "b40"
+ },
+ {
+  "n": 22,
+  "cat": "el",
+  "t": "Kutunun Kapağı",
+  "steps": [
+   "Kutuyu tanıtın. Kapak açıldığında oyuncağı gösterin veya sesli tarif edin.",
+   "Çocuk açmayı deneyebilir veya “aç” işaretiyle sizden isteyebilir.",
+   "Oyuncağı kutuya koyup kapatın. Görev sırasını kendi sözcüklerinizle anlatın."
+  ],
+  "why": "İki adımlı görev, problem çözme ve tutma becerisi.",
+  "need": "Geniş, kolay açılan kapaklı büyük plastik kutu; büyük yumuşak oyuncak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Gevşek kapak, geniş sap veya sabitlenmiş kutu; işaret, düğme veya AAC ile seçilen eylem.",
+  "note": "Çocuk yardım istedi mi? Kutunun açılıp kapanmasını bekledi mi?",
+  "safety": "Menteşeli, sıkıştıran veya ağır kapak kullanmayın. Kilitli kutu ve küçük nesne yok.",
+  "id": "b40-22",
+  "src": "b40"
+ },
+ {
+  "n": 23,
+  "cat": "el",
+  "t": "Benim Kumaş Heykelim",
+  "steps": [
+   "Çocuk renk veya doku tercih etsin. Kumaşı düz, yuvarlak veya katlı biçimde yerleştirin.",
+   "“Bir dağ mı, yol mu, yastık mı?” gibi seçenekler sunun; başka fikir kabul edin.",
+   "Çocuk eserin düzenini ve adını seçsin."
+  ],
+  "why": "İki elle işbirliği, düzenleme ve yaratıcı düşünme.",
+  "need": "Üç büyük kumaş, geniş karton yüzey.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Tek elle yapmaya uygun yüzey; görme için dokunsal sanat; çocuk yalnızca açıklama yoluyla da yönetecek.",
+  "note": "Çocuğun özgün bir fikri veya düzenleme tercihi oldu mu?",
+  "safety": "Kumaşları boyna, yüze dolamayın; ip, iğne ve küçük süs kullanmayın.",
+  "id": "b40-23",
+  "src": "b40"
+ },
+ {
+  "n": 24,
+  "cat": "el",
+  "t": "Hareketimi Sen Takip Et",
+  "steps": [
+   "Çocuğun kendiliğinden yaptığı güvenli bir hareketi nazikçe taklit edin.",
+   "“Şimdi senin hareketin!” diyerek bekleyin; hareket, yüz ifadesi ya da ses de olabilir.",
+   "Kendi hareketinizi sunun; çocuğun bunu yapması zorunlu değildir."
+  ],
+  "why": "Beden farkındalığı, girişim ve ortak eğlence.",
+  "need": "Malzeme gerekmez; rahat, sağlam oturma alanı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sadece göz, kaş, baş, parmak, ses ve iletişim cihazı ile oynanabilir. Güvendiği oturma pozisyonu değişmesin.",
+  "note": "Çocuk bir hareket başlattı mı? Rol değiştirmek istedi mi?",
+  "safety": "Zorlayıcı esneme, zıplama, denge egzersizi veya destek cihazını çıkarma yok.",
+  "id": "b40-24",
+  "src": "b40"
+ },
+ {
+  "n": 25,
+  "cat": "iletisim",
+  "t": "Bugün Ben Seçiyorum",
+  "steps": [
+   "İki seçeneği sırayla tanıtın; “hangisini istersin?” deyip bekleyin.",
+   "Çocuk kendi tercih biçimiyle seçsin. Emin değilseniz nazikçe doğrulayın.",
+   "Seçilen oyunu gerçekten oynayın. Hiçbirini istemezse bunu da saygıyla kabul edin."
+  ],
+  "why": "Tercih, özerklik ve alternatif iletişim.",
+  "need": "İki büyük tanıdık oyun nesnesi veya anlamlı kart.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Göz bakışı, beden hareketi, yazı, işaret, nesne, resim, Braille veya AAC; en uygun biçim kişiye göre değişir.",
+  "note": "Seçimine saygı gösterildi mi? İletişim yolu kolay mıydı?",
+  "safety": "Yiyecek, su, tuvalet ve temel ihtiyaçlar seçim egzersizinin ödülü yapılmaz.",
+  "id": "b40-25",
+  "src": "b40"
+ },
+ {
+  "n": 26,
+  "cat": "iletisim",
+  "t": "Duygu Kartları",
+  "steps": [
+   "Her duyguyu kısa bir günlük örnekle tanıtın; duygu yüzü yapmak zorunlu değil.",
+   "“Bugün hangisi sana yakın?” diye sorun. Çocuk birden fazla kartı seçebilir.",
+   "Kendi duygunuzu da paylaşın. “Üzgünken yanında ne olsun?” gibi destek sorusu sorun."
+  ],
+  "why": "Duyguları fark etme; kendi duygusunu ifade etme.",
+  "need": "Büyük kartlar; örneğin mutlu, üzgün, kızgın, sakin, bilmiyorum/başka.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme gerektirmeyen sesli seçenek, dokunsal simge, Braille, işaret veya yazı. Çocuk ifade etmek istemezse geçilebilir.",
+  "note": "Bir duygu ya da ihtiyaç sözcüğü ifade etti mi?",
+  "safety": "Duygu tahmini çocuğun gerçeğinin yerine geçmez; duyguyu doğru/yanlış saymayın.",
+  "id": "b40-26",
+  "src": "b40"
+ },
+ {
+  "n": 27,
+  "cat": "iletisim",
+  "t": "Söz Sende",
+  "steps": [
+   "Nesneyi kullanarak bir yorum yapın: “Bu havlu çok yumuşak.”",
+   "Soru yağmuruna tutmadan bir süre bekleyin. Hareket, ses veya mimikle gelen cevabı kabul edin.",
+   "Cevapla ilgili kısa bir yanıt verin; çocuğun yeni konusunu izleyin."
+  ],
+  "why": "Sıra alma, iletişim fırsatları ve karşılıklı sohbet.",
+  "need": "Çocuğun sevdiği gerçek nesne veya konu.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sözlü yanıt gerekmez; aynı AAC sistemini modelleyin, ancak çocuğun elini/cihazını onun yerine kullanmayın.",
+  "note": "Çocuk kendisi bir konu başlattı mı? Yetişkin yeterince bekledi mi?",
+  "safety": "Cevap vermek zorunlu değil; iletişim cihazı her zaman erişilebilir olsun.",
+  "id": "b40-27",
+  "src": "b40"
+ },
+ {
+  "n": 28,
+  "cat": "iletisim",
+  "t": "Yardım mı, Biraz Zaman mı?",
+  "steps": [
+   "Bir görev sunup ne kadar destek istediğini sorun.",
+   "Çocuğun tercihine göre bekleyin, sözlü ipucu verin veya istenen kısmı yapın.",
+   "“Teşekkür ederim, nasıl yardımcı olmamı istediğini söyledin” gibi gerçek geri bildirim verin."
+  ],
+  "why": "Yardım isteme, bağımsız deneme ve sınır koyma.",
+  "need": "Çocuğun zaten tanıdığı güvenli bir oyun veya günlük iş.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yardım, bekle ve bitti seçenekleri dokunsal/işitsel/işaretli şekilde erişilebilir olsun.",
+  "note": "Hangi yardım biçimini seçti? Yardımı azaltmak isteyip istemedi?",
+  "safety": "Güvenlik ve temel ihtiyaçlarda yardım esirgenmez; zorla bağımsızlık beklenmez.",
+  "id": "b40-28",
+  "src": "b40"
+ },
+ {
+  "n": 29,
+  "cat": "iletisim",
+  "t": "Küçük Bir Hikâye, Büyük Bir Duygu",
+  "steps": [
+   "Bir karakterin kalemi bulamadığını, buna üzüldüğünü anlatan kısa olay kurun.",
+   "Çocuğa “Ne hissediyor olabilir?” diye sorun; farklı cevapları kabul edin.",
+   "Karaktere yardım etmek, beklemek veya başka çözüm bulmak gibi seçenekler geliştirin."
+  ],
+  "why": "Empati, anlatı ve farklı çözüm üretme.",
+  "need": "Kırılmaz büyük oyuncaklar veya iki günlük nesne.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme için nesneleri dokunarak tanıtın; işitme için yazı/işaret; konuşma yerine seçim de hikâyeyi ilerletir.",
+  "note": "Çocuğun kendine özgü çözümü ne oldu?",
+  "safety": "Duyguları konuşmak istemediğinde konuyu değiştirin; kişisel deneyim açıklamaya zorlamayın.",
+  "id": "b40-29",
+  "src": "b40"
+ },
+ {
+  "n": 30,
+  "cat": "iletisim",
+  "t": "Mola Köşemi Tasarlıyorum",
+  "steps": [
+   "Çocuğa mola alanı için iki güvenli seçenek verin. O seçsin.",
+   "Gürültü veya ışık rahatsız ediyorsa azaltın; rahat olup olmadığını sorun.",
+   "Mola sonrası devam, başka etkinlik veya tamamen bitirme seçimi sunun."
+  ],
+  "why": "Kendi rahatlama ve yeniden katılma tercihlerini belirleme.",
+  "need": "Sevdiği minder, temiz bez veya tanıdık güvenli nesne; sakin alan.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Bir köşeye gitmesi gerekmiyor; oturduğu ortamın sesini, ışığını veya materyalini değiştirmek de mola olabilir.",
+  "note": "Mola isteğini hangi işaretle anlattı? Hangi düzenleme rahat geldi?",
+  "safety": "Mola ceza, yalnız bırakma veya ödül değildir. Ağır örtü, basınç veya zorla tutma kullanmayın.",
+  "id": "b40-30",
+  "src": "b40"
+ },
+ {
+  "n": 31,
+  "cat": "gunluk",
+  "t": "Sofrayı Birlikte Hazırlayalım",
+  "steps": [
+   "Sofraya konacak iki eşyayı tanıtın. Çocuk istediği görevi seçsin.",
+   "Nesnenin yerini bir kez gösterin veya tarif edin; çocuk yapar ya da sizi yönlendirir.",
+   "“Bugün sofrada bu işi sen seçtin” diyerek katkısına dikkat çekin."
+  ],
+  "why": "Günlük hayata katılım, görev sırası ve mekânsal kavram.",
+  "need": "Kırılmaz tabak, bardak, büyük bez peçete.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yatay tekdüze zemin, yüksek kontrast veya dokunsal işaret; oturarak ya da sözlü yönlendirerek katılabilir.",
+  "note": "Çocuk hangi görevi seçti? Gereken destek azaldı mı?",
+  "safety": "Sıcak, keskin, kırılabilir araçlar yetişkine ait; yeme/yutma güçlüğünde beslenme oyunu yapmayın.",
+  "id": "b40-31",
+  "src": "b40"
+ },
+ {
+  "n": 32,
+  "cat": "gunluk",
+  "t": "Çorap Eşleştirme",
+  "steps": [
+   "İki çorabı dokunarak, renkle veya desenle tanıtın.",
+   "Çocuk benzerini bulup eşleştirebilir ya da size seçimini söyleyebilir.",
+   "Yeni bir çift oluşturun veya çoraplarla komik hayalî karakterler uydurun."
+  ],
+  "why": "Sınıflandırma, iki öğeyi tanıma ve ortak görev.",
+  "need": "Dört temiz büyük çorap; iki birbirine benzeyen çift.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Renk yerine doku ve uzunluk kullanın; motor kısıtlılıkta sırayla seçenek sunun.",
+  "note": "Eşini nasıl fark etti? Yeni sınıflandırma düşündü mü?",
+  "safety": "Çorabı yüze geçirmeyin; iplikleri ve küçük süsleri kontrol edin.",
+  "id": "b40-32",
+  "src": "b40"
+ },
+ {
+  "n": 33,
+  "cat": "gunluk",
+  "t": "Mini Tasarım Atölyesi: Sonbahar Mozaiği",
+  "steps": [
+   "Yetişkinle yere düşmüş farklı yaprakları toplayın. Çocuk büyüklük, biçim, kenar, damar, doku ve erişebildiği renk farklarını karşılaştırsın.",
+   "Yetişkin isterse yaprağın önünü, arkasını ve ağacın gövdesini fotoğraflayıp Pl@ntNet gibi bir araçtan tür önerisi alsın [26]. Çocukla adı ve farkları konuşun; öneri kesin teşhis değildir.",
+   "Çocuk kartonda yaprakları seçip yerleştirerek sonbahar mozaiği yapsın; kuruyunca isim verip sergilesin. Aynı yöntemle oyuncak ev, yol veya hayvan tasarlayabilir."
+  ],
+  "why": "Doğaya merak, ağaçların farklı özelliklerini keşfetme, sınıflandırma, tasarım ve el becerileri.",
+  "need": "Güvenli bir bahçe veya parkta toplanmış temiz, kuru yapraklar; karton, beyaz su bazlı tutkal; isteğe bağlı telefon.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Dokunsal sınır, büyük yapraklar, kontrast ve sözlü betimleme; çocuk tasarımı yönlendirebilir. Tür adı yazılı veya doğru Braille etiketle belirtilir.",
+  "note": "Hangi yaprağın dokusu, biçimi, damarı veya rengi ilgisini çekti? Ağaçların farkını nasıl anlattı?",
+  "safety": "Yalnız güvenli olduğu bilinen, temiz düşmüş yapraklar; zehirli, dikenli, küflü bitki yok. Fotoğrafta çocuk ve konum bilgisi paylaşmayın; tadım yok.",
+  "id": "b40-33",
+  "src": "b40"
+ },
+ {
+  "n": 34,
+  "cat": "gunluk",
+  "t": "Bir Bitkinin Günlüğü",
+  "steps": [
+   "Birlikte bitkiyi tanıyın; yaprak ve saksının biçimini anlatın.",
+   "Yetişkin gerektiğinde sulasın. Çocuk zamanı hatırlatabilir, günlüğe işaret koyabilir veya gözlem paylaşabilir.",
+   "Birkaç gün sonra değişimleri karşılaştırın. Her gün büyüme görmek zorunlu değil."
+  ],
+  "why": "Doğal değişimi fark etme, bakım sorumluluğu ve süreklilik.",
+  "need": "Güvenli, toksik olmadığı bilinen bir iç mekân bitkisi; yetişkin denetimi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme için kokusuz/güvenli doku ve sözlü betimleme; işitme için fotoğraf/kart; dokunmak istemezse yalnızca yönetsin.",
+  "note": "Hangi değişikliği fark etti? Görev üstlenmek istedi mi?",
+  "safety": "Bitki zehirli, dikenli veya alerjen ise kullanmayın; toprak, su ve bitkiyi ağza götürmemesine dikkat edin.",
+  "id": "b40-34",
+  "src": "b40"
+ },
+ {
+  "n": 35,
+  "cat": "gunluk",
+  "t": "Benim Günümün Sırası",
+  "steps": [
+   "Çocuğun tanıdığı üç eylemi birlikte seçin; kart/nesne ile tanıtın.",
+   "“Önce, sonra, bitti” şeklinde bir sıra kurun.",
+   "Çocuk sırada güvenli bir değişiklik yapmak isterse birlikte düzenleyin."
+  ],
+  "why": "Rutin, zaman kavramı ve öngörülebilirlik.",
+  "need": "Üç büyük kart veya gerçek nesne: havlu, kitap, oyuncak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sözlü, dokunsal, görsel veya AAC plan; değişiklikten önce haber verin. Çocuk anlamadığı simgeler yerine gerçek nesneler kullanılabilir.",
+  "note": "Çocuk bir adımı önceden fark etti mi? Değişiklik istedi mi?",
+  "safety": "Plan esnek olmalı; ihtiyaç ve dinlenme rutine uymak için geciktirilmez.",
+  "id": "b40-35",
+  "src": "b40"
+ },
+ {
+  "n": 36,
+  "cat": "gunluk",
+  "t": "Evde Bir Sergi",
+  "steps": [
+   "Çocuk sergide nelerin olacağına karar versin.",
+   "Eserleri birlikte yerleştirin ve her eseri kendi yöntemiyle tanıtsın. İsterse siz adına açıklama yapın, önce onayını alın.",
+   "Bir aile üyesi ziyaretçi olabilir; teşekkür edin ve çocuğun seçtiği şekilde bitirin."
+  ],
+  "why": "İletişim, özgüven, ortak üretim ve paylaşım.",
+  "need": "Daha önce yaptığı veya seçtiği iki güvenli eser/nesne; masa.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme için sesli ve dokunsal sergi; işitme için yazı ve işaret. Eserler onun onayı olmadan paylaşılmaz.",
+  "note": "Çocuk neyi sergilemek istedi? Kendini nasıl ifade etti?",
+  "safety": "Fotoğraf/video paylaşımı için çocuğun uygun biçimde rızasını ve gerekli ebeveyn iznini gözetin; istemezse paylaşmayın.",
+  "id": "b40-36",
+  "src": "b40"
+ },
+ {
+  "n": 37,
+  "cat": "gunluk",
+  "t": "Kabartmalı Şekiller Atölyesi",
+  "steps": [
+   "Yetişkin haşlanmış yumurta kabuklarını kendisi kapalı, sağlam bir kapta ufalasın; çocuk sesi dinleyebilir veya bir bezin üzerinde büyük kâğıt parçalarını buruşturabilir. Çocuk daireyi ya da diğer bir şekli seçsin.",
+   "Yetişkin seçilen şeklin içine tutkal sürsün. Güvenliyse çocuk bir büyük kaşıkla kabukları serpebilir; yetişkin keskin ya da gevşek parçaları giderir. Alternatifte büyük kâğıt parçalarını yapıştırsın.",
+   "Tamamen kuruyunca çocuk istediği renklerle fırçayla boyasın. Kurumuş, pürüzsüz ve güvenli yüzeyi dokunarak keşfetsin; diğer şekilleri de deneyin."
+  ],
+  "why": "Daire, kare, üçgen ve dikdörtgeni dokunsal olarak keşfetme; yaratıcılık, el becerisi ve renk seçimi.",
+  "need": "Kalın kâğıt, büyük şekil şablonu, çocuklara uygun su bazlı yapıştırıcı ve boya; tercihen büyük buruşturulmuş kâğıt parçaları. Uygun çocuklar için yetişkinin hazırladığı haşlanmış yumurtadan kalan temiz, kuru kabuk.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme yetersizliğinde şeklin geniş kabartmalı sınırlarını güvenli, sağlam kartonla önceden tanıtın. Boyayı çocuk seçebilir, yetişkin açıklayabilir; fırçayı tutamayan çocuk yerleştirmeyi veya renkleri yönetebilir.",
+  "note": "Hangi şekli, dokuyu, sesi veya rengi seçti? Kenarı tanıdı mı, kendi desenini tasarladı mı?",
+  "safety": "Çiğ kabuk kullanmayın; hazırlığı yetişkin yapsın, eller ve yüzeyler yıkansın [9]. Keskin/gevşek kabuk, yutma riski, yumurta alerjisi veya cilt hassasiyetinde kabuk yerine büyük kâğıt/karton kullanın. Kabukları çıplak elle ezdirmeyin.",
+  "id": "b40-37",
+  "src": "b40",
+  "tpl": "kabartmali-sekiller"
+ },
+ {
+  "n": 38,
+  "cat": "gunluk",
+  "t": "Kalpten Mozaiğe",
+  "steps": [
+   "Yazdırılabilir kalp şablonunu tanıtın. Yetişkin kalbin içine ince bir tutkal tabakası sürsün; çocuk isterse fırçayla sürsün. Öğeleri kendi seçtiği şekilde düzenlesin; küçük malzemeler yalnızca güvenli olduğu durumda kullanılsın.",
+   "Çocuk ister bir bütün kalp, ister farklı bölümlerde doku ve renk örüntüsü oluştursun. Yetişkin sadece çocuğun istediği yardımı versin. Kalpten sonra onun seçtiği çiçek, ağaç, ev veya hayalî figürü tasarlayın.",
+   "Resmi düz bir yerde kurumaya bırakın. Çocukla “Şimdi bekliyoruz; kuruduktan sonra döneceğiz” diye konuşun. Kuruyunca sağlamlığı yetişkin kontrol eder; çocuk dokunsal farklılıkları keşfeder. İsterse boyayabilir, kompozisyonuna isim verebilir."
+  ],
+  "why": "Doku ve biçim farklarını ayırt etme; seçme, ince el becerileri, tasarım, sıra takip etme, bekleme ve sabretme fırsatı.",
+  "need": "Kalın kâğıt, beyaz su bazlı yıkanabilir çocuk tutkalı, büyük kaşık, kuru makarna, mercimek, bakla veya pirinç; bunlar uygun değilse büyük ve sağlam kâğıt/karton parçaları. Masayı geniş yıkanabilir örtüyle koruyun.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme yetersizliğinde kalbin kenarını önceden sağlam kabartmayla belirginleştirin. Doku farklarını sözle anlatın; motor kısıtlılıkta kaşık veya fırçayı yetişkin çocuğun tercihlerine göre kullanabilir. Görsel estetiği şart koşmayın.",
+  "note": "Çocuk hangi dokuyu seçti, kendi tasarımını geliştirdi mi? Kuruma süresi için birlikte bir sonraki adımı planladı mı?",
+  "safety": "Küçük taneler boğulma, yutma veya aspirasyon riski oluşturur; ağza götürme olasılığında sadece büyük kâğıt ve karton kullanın. Alerjileri gözetin; malzemeleri yemeyin. Parmakla sürme yerine fırça tercih edin; cilde bulaşan tutkalı etikete göre sabunlu suyla çıkarın, zorla soymayın.",
+  "id": "b40-38",
+  "src": "b40",
+  "tpl": "kalbim-ve-tasarimim"
+ },
+ {
+  "n": 39,
+  "cat": "gunluk",
+  "t": "Pamuktan Bir Kış Masalı",
+  "steps": [
+   "Koyu karton üzerinde iki ya da üç büyük daire belirleyin. Çocuk pamuğu koparabilir, bir parçayı size verebilir, istediği yere yerleştirebilir veya seçim yapabilir. İstenen yerlerde yetişkin tutkal sürerek destek olur.",
+   "Kardan adamın başını ve bedenini oluşturun. Çocuk kar yağışı veya süpürge gibi ayrıntılar seçsin; yetişkin temiz dalı veya karton şeridi güvenle yerleştirsin. “Şunu uzatır mısın?”, “Bir parça daha koparalım mı?” gibi kısa ifadelerle işbirliği kurun.",
+   "Aynı yöntemle bir ev, araba, ağaç, bulut ya da tamamen hayalî bir şekil tasarlayın. Çocuk eserin adını seçsin. Kuruduktan sonra kendi seçtiği aile sergisi köşesine koyun."
+  ],
+  "why": "Kontrast ve doku keşfi, el becerisi, mekânsal düzenleme, yaratıcı düşünme ve ortak üretim.",
+  "need": "Koyu renk karton, büyük pamuk parçaları veya beyaz yumuşak bez, çocuklara uygun beyaz su bazlı tutkal. Yetişkinin hazırlayacağı geniş karton şeritler; uygunsa temiz, sivri uçsuz ince dal yalnızca yetişkin tarafından sabitlenir.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Az gören çocuk için koyu-açık zemin kontrastı; göremeyen çocuk için güvenli kabartmalı kenar, geniş doku ve sözlü betimleme. Çocuk hareketi yapamıyorsa yerini, boyutunu ve malzemeyi belirleyen tasarımcı olabilir.",
+  "note": "Çocuk hangi ayrıntıyı kendi seçti? Hangi adımda destek istedi? Kendi tasarımını anlatmak veya sergilemek istedi mi?",
+  "safety": "Gevşek pamuk lifleri ve küçük parçalar ağza götürülüyorsa büyük tek parça bez/karton kullanın. Dalları çocuk kesmesin; kıymık ve keskin uç riski varsa dal yerine karton kullanın. Eser kuruyup sağlamlaşana kadar yetişkin gözetiminde tutun.",
+  "id": "b40-39",
+  "src": "b40",
+  "tpl": "kardan-adam-dunya"
+ },
+ {
+  "n": 40,
+  "cat": "gunluk",
+  "t": "Evimizin Ritim Orkestrası",
+  "steps": [
+   "Yetişkin kapakları sağlamlaştırıp kontrol eder. Kapları sırayla düşük sesle sallasın; çocuk fasulyenin ve mercimeğin farklı seslerini dinleyebilir veya el hareketini gözleyebilir. Hangisinin çalınacağını çocuk seçsin.",
+   "Anne, baba ve varsa diğer aile üyeleri birer ses seçsin. Basit bir vuruş sırası kurun: bir vuruş, kısa ara, iki vuruş. Çocuk ses, işaret, beden hareketi veya iletişim aracıyla yavaşla, hızlan, dur diyebilir.",
+   "Çocuğun liderliğinde herkes sırayla ritim başlatıp diğerini taklit etsin. Dilerse aile orkestrasına kendi adını versin. Çocuğun tercih ettiği biçimde evdeki sergiye orkestra anısını da ekleyin."
+  ],
+  "why": "Ses farklılıklarını ayırt etme, ritim ve örüntü keşfi, karşılıklı dikkat, sıra alma ve ailece ortak üretim.",
+  "need": "Yetişkinin hazırladığı iki sağlam, kırılmaz, sıkı kapaklı, kalıcı biçimde kapatılabilen kap; birinde biraz kuru fasulye, diğerinde mercimek. Alternatif: yetişkinin sesi ve elleri veya güvenli ticari ritim oyuncakları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme yetersizliğinde görülebilir kol hareketleri, ritim kartları ya da rahatsız etmeyen hafif titreşim. Görme yetersizliğinde konuşarak kimin sırada olduğunu belirtin. Kap tutamayan çocuk yönetici olabilir.",
+  "note": "Çocuk bir sesi ayırt etti mi, sırasını veya durma isteğini bildirdi mi, yeni bir ritim önerdi mi?",
+  "safety": "Cam kavanoz, gevşek kapak veya ulaşılabilir küçük taneleri kullanmayın; kaplar yetişkin kontrolünde kalsın. Ağza götürme/yutma olasılığında doğal el ritmi tercih edin. Yüksek ve ani seslerden kaçının.",
+  "id": "b40-40",
+  "src": "b40"
+ },
+ {
+  "n": 41,
+  "t": "Dokunarak Hatırladığım Gün",
+  "steps": [
+   "Birlikte yaşadığınız bir olayı seçin: örneğin piknik veya balkonda çiçek bakımı.",
+   "Her sayfaya olayla ilişkili bir dokuyu veya nesneyi çocuk seçsin. Sırasını birlikte belirleyin ve kısa bir cümle ekleyin.",
+   "Çocuk kitabı ailesine dokunarak, anlatarak veya kendi iletişim yoluyla sunsun."
+  ],
+  "why": "Gerçek yaşantıları hatırlama, olayları sıralama ve dil kullanımı için dokunsal bir günlük oluşturur [10, 11].",
+  "need": "Kalın karton sayfalar, kumaş parçası, temiz ve büyük nesne örnekleri, güvenli yapıştırıcı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Az gören çocuk için sade, kontrastlı sayfa; Braille kullanan çocuk için bildiği doğru Braille etiketleri eklenebilir. Gerçek nesneden temsile geçiş kişiye göre ilerler.",
+  "note": "Bir dokudan hangi anıyı hatırladı, hikâyenin hangi bölümünü ekledi?",
+  "safety": "Büyük ve sağlam örnekler seçin; gevşeyen parçaları çıkarın.",
+  "cat": "gk",
+  "id": "b120-041",
+  "src": "b120"
+ },
+ {
+  "n": 42,
+  "t": "Dokunsal Domino",
+  "steps": [
+   "Her karta iki geniş doku parçası sabitleyin; önce üç kartla başlayın.",
+   "Bir kartın ucundaki dokuyu diğer kartın eş doku ucuyla yan yana getirerek zincir kurun.",
+   "Çocuk yeni bir doku seçip kendi domino kartını tasarlasın, ardından sırayı o yönetsin."
+  ],
+  "why": "Dokuları ayırt etme, benzerlik kurma ve sırayla oynama.",
+  "need": "Büyük karton dikdörtgenler, iki veya üç farklı temiz kumaş türü.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Dokunmak istemiyorsa tarifleri dinleyip kartın seçimini yapabilir; az gören çocuk için görsel kontrast ekleyin [10, 12].",
+  "note": "Benzer dokuları kendi keşif yöntemiyle nasıl eşleştirdi?",
+  "safety": "Gevşeyen tüyleri, düğmeleri ve küçük süsleri kullanmayın.",
+  "cat": "gk",
+  "id": "b120-042",
+  "src": "b120"
+ },
+ {
+  "n": 43,
+  "t": "Oyuncakların Üç Boyutlu Haritası",
+  "steps": [
+   "Çocukla tanıdığı bir odadaki üç nesneyi belirleyin.",
+   "Tepsiye bu nesneleri temsil eden büyük parçaları yerleştirin. Birinin diğerine göre yerini tarif edin.",
+   "Çocuktan haritaya hayalî bir koltuk ya da kapı eklemesini ve size yerini anlatmasını isteyin."
+  ],
+  "why": "Nesne ile mekânsal temsil arasında bağlantı kurmayı, yön kavramlarını ve planlamayı destekler [11].",
+  "need": "Tepsi, büyük karton kutular, oyuncak ev eşyaları veya güvenli büyük bloklar.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Nesneler sabit, erişilebilir ve kolay ayırt edilebilir olsun. Dokunsal haritayı gerçek odadan kopuk, zorunlu bir yön bulma testi yapmayın.",
+  "note": "Hangi konum ilişkisini kullandı: yakın, uzak, ön, arka?",
+  "safety": "Bu bir masa oyunu; gerçek yönelim ve hareket çalışması için uzman rehberliği gerekir.",
+  "cat": "gk",
+  "id": "b120-043",
+  "src": "b120"
+ },
+ {
+  "n": 44,
+  "t": "Kokuların Hikâyesi",
+  "steps": [
+   "Kokulardan birini çocuğa önce tanıtın; temas etmek zorunda değil.",
+   "Tercih ederse uzaktan koklasın, hangi yeri veya olayı hatırlattığını konuşun.",
+   "Çocuk iki kokudan birini seçip bir hikâyeye başlangıç yapsın."
+  ],
+  "why": "Tanıdık kokuları bağlamla ilişkilendirme ve anılarını sözcüklerle ifade etme.",
+  "need": "Çocuğun tolere ettiği portakal kabuğu, temiz sabun, kahve gibi iki tanıdık kokunun yetişkin kontrolündeki örnekleri.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Koku hassasiyetinde etkinliği nesnelerin dokusu veya sesine dönüştürün.",
+  "note": "Hangi kokuyu seçti ve neyle ilişkilendirdi?",
+  "safety": "Alerji veya solunum hassasiyetinde uygulamayın; uçucu yağ ve yoğun koku kullanmayın, örnekleri ağza götürmeyin.",
+  "cat": "gk",
+  "id": "b120-044",
+  "src": "b120"
+ },
+ {
+  "n": 45,
+  "t": "Sesli Mutfak Takvimi",
+  "steps": [
+   "Mutfakta yetişkin gözetiminde alışıldık bir ses kaydedin.",
+   "Çocuğa sesi dinletin; birlikte sesin hangi eyleme ait olduğunu keşfedin.",
+   "Çocuk günün üç sesini seçsin ve kendi sesli günlüğünün sırasını kursun."
+  ],
+  "why": "Günlük olayları zaman sırasına koyma, işitsel tanıma ve bağımsız anlatımı destekler [10, 12].",
+  "need": "Güvenli ev seslerinin kısa kayıtları: su dökme, kaşık, dolap kapağı; bir ses kayıt aygıtı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme farklılığı da varsa gerçek nesne ya da dokunsal işaretleri kullanın.",
+  "note": "Çocuk hangi olayları sıraladı veya hangi kaydı seçti?",
+  "safety": "Sıcak, keskin, elektrikli araçlardan uzak durun; rahat ses düzeyi kullanın.",
+  "cat": "gk",
+  "id": "b120-045",
+  "src": "b120"
+ },
+ {
+  "n": 46,
+  "t": "İki El, Bir Tasarım",
+  "steps": [
+   "Bir büyük şeklin sınırını iki elle keşfetmesine zaman tanıyın.",
+   "Çocuğun seçtiği iki büyük şekli istediği düzenle birleştirin.",
+   "Eserine isim versin ve evdeki sergi köşesine yerleştirmeyi yönetsin."
+  ],
+  "why": "İki elin birlikte kullanımı, parça-bütün ilişkisi, şekil oluşturma ve öz güven.",
+  "need": "Geniş karton zemin, büyük ve sağlam şekiller, güvenli tekrar kullanılabilir yapışkan yüzey.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yetişkin yalnızca davet edilirse el-altı destek sunar; görsel ayrıntılar bağlayıcı değildir [10, 12].",
+  "note": "Hangi şekli veya kompozisyonu kendisi seçti?",
+  "safety": "Parçalar yutulamayacak kadar büyük ve sağlam olmalı.",
+  "cat": "gk",
+  "id": "b120-046",
+  "src": "b120"
+ },
+ {
+  "n": 47,
+  "t": "Masa Üstünde Sesli Bowling",
+  "steps": [
+   "İki kabı masada çocuğun elinin erişebileceği sabit bir çizgide yerleştirin; önce yerlerini birlikte keşfedin.",
+   "Topu hafifçe yuvarlarken kapların temas sesini birlikte fark edin.",
+   "Çocuk yeni hedef yerleşimi seçsin ve ailenin her üyesine sıra versin."
+  ],
+  "why": "Sıra alma, neden-sonuç ve hedefe yön verme.",
+  "need": "Alçak düz tepsi, büyük hafif devrilmeyen tabanlı boş plastik kaplar, yumuşak iri top.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Az gören çocuk için toplarla kaplar arasında yüksek kontrast; işitme farkında dokunarak devrilen kapların durumunu kontrol etme.",
+  "note": "Hedefin konumunu kendi ifadesiyle tarif etti mi?",
+  "safety": "Yerde yürüyüş parkuru kurmayın; kaplar kırılabilir veya ağır olmasın.",
+  "cat": "gk",
+  "id": "b120-047",
+  "src": "b120"
+ },
+ {
+  "n": 48,
+  "t": "Kabartma Yol Çizgileri",
+  "steps": [
+   "Bir düz, bir kıvrımlı yolu karton üzerinde yetişkin sağlamca sabitlesin.",
+   "Çocuk parmağıyla, seçtiği el veya güvenli araçla yolun başlangıcını ve sonunu keşfetsin.",
+   "Kendi yolunu tasarlasın; sonuna büyük dokunsal bir işaret seçsin."
+  ],
+  "why": "Dokunsal takip, iki boyutlu çizgileri anlamlandırma ve erken okuryazarlığı destekler [11].",
+  "need": "Kalın karton, geniş kumaş şerit veya düz kabartmalı kendinden yapışkan bant.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Braille öğrenen çocuk için uzmanının önerdiği doğru biçim ve materyalleri kullanın; bu etkinlik Braille dersi değildir.",
+  "note": "Hangi yolu seçti veya yolu nasıl takip etti?",
+  "safety": "İp halkaları, gevşek uçlar ve keskin kabartma malzemeleri kullanmayın.",
+  "cat": "gk",
+  "id": "b120-048",
+  "src": "b120"
+ },
+ {
+  "n": 49,
+  "t": "Nesnenin Evi Nerede?",
+  "steps": [
+   "Çocukla her eşyaya erişilebilir bir yer seçin.",
+   "Kutulara onun seçtiği dokunsal işaretleri sabitleyin; birlikte eşyaları yerleştirin.",
+   "Daha sonra çocuk hangi kutudan hangi eşyayı almak istediğini kendisi belirlesin."
+  ],
+  "why": "Sabit konumları öğrenme, düzen kurma, bağımsız seçim ve günlük yaşam becerileri [12].",
+  "need": "Çocuğa ait üç tanıdık eşya, üç açık kutu, farklı dokunsal büyük etiketler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sabit yerleri habersiz değiştirmeyin. Az gören çocuk için büyük yazı veya kontrast eklenebilir.",
+  "note": "Hangi yer işareti işe yaradı? Çocuk yeni yer önerdi mi?",
+  "safety": "Kutular hafif, açık ve devrilmeyecek şekilde sabit olsun.",
+  "cat": "gk",
+  "id": "b120-049",
+  "src": "b120"
+ },
+ {
+  "n": 50,
+  "t": "Benim Sesli Sergim",
+  "steps": [
+   "Çocuk sergilemek istediği eseri seçsin ve dokunarak tekrar incelesin.",
+   "Eserin adını, hangi malzemelerden yapıldığını ve en sevdiği bölümünü kendi iletişim yoluyla anlatsın.",
+   "Aile üyeleri birer soru sorsun veya geri bildirim versin; çocuk isterse bu anlatımı kaydedin."
+  ],
+  "why": "Kendi üretimini anlatma, seçim yapma, sosyal paylaşım ve anlatı düzenleme.",
+  "need": "Önceki etkinliklerden bir eser, telefonun ses kaydı veya yetişkinin yazabileceği kısa bir not.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sergileme, kayıt ve paylaşım ayrı seçimlerdir. Dokunsal veya yazılı etiketler kullanın.",
+  "note": "Çocuk kendi katkısını nasıl ifade etti?",
+  "safety": "Kayıt ve herkese açık paylaşım için çocuğun onayı ve gerekli yetişkin izni alın; eser sağlam olmalı.",
+  "cat": "gk",
+  "id": "b120-050",
+  "src": "b120"
+ },
+ {
+  "n": 51,
+  "t": "Beni Anlatan Braille Etiketi",
+  "steps": [
+   "Çocuk kendi eşyasını seçsin.",
+   "Adının yazılı ve Braille karşılığını tanıtın; parmakla okuma ilgisine zaman verin.",
+   "Etiketi beraber yerine yerleştirin ve kendi eşyasını bulması için kullanın."
+  ],
+  "why": "Yazının anlam taşıdığını fark etme [19].",
+  "need": "Çocuğun adı, kalın kart, doğru Türkçe Braille etiketi ve büyük yazı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Braille uzmanından doğrulanmış etiket alın; henüz okuyamıyorsa tanıdık işaretle birlikte sunun.",
+  "note": "Etiketi hangi amaçla kullandı?",
+  "safety": "Kabartma noktaları taklit etmek için gevşek boncuk kullanmayın.",
+  "cat": "gk",
+  "id": "b120-051",
+  "src": "b120"
+ },
+ {
+  "n": 52,
+  "t": "Hazine Sepetinden Listeye",
+  "steps": [
+   "Çocuk bir macera için üç eşya seçsin.",
+   "Nesneleri seçtiği sırayla sepete koysun ve listeyi yorumlasın.",
+   "Listedeki bir eşyayı siz unutun; çocuk eksik olanı fark edip yönlendirsin."
+  ],
+  "why": "Nesne, sözcük ve işlev ilişkisi [19, 20].",
+  "need": "Üç tanıdık büyük eşya, sepet ve dokunsal/okunabilir liste.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Listeyi Braille, ses veya gerçek nesneyle oluşturun.",
+  "note": "Çocuk hangi eşyayı seçti ve ne işe yaradığını anlattı mı?",
+  "safety": "Güvenli ve temiz ev eşyaları kullanın.",
+  "cat": "gk",
+  "id": "b120-052",
+  "src": "b120"
+ },
+ {
+  "n": 53,
+  "t": "Dokunsal Örüntü Treni",
+  "steps": [
+   "İki dokudan A-B-A-B dizisi kurun.",
+   "Çocuk son parçanın ardından hangisinin gelmesini istediğini seçsin.",
+   "Kendi örüntüsünü kursun, aile sırayı tamamlasın."
+  ],
+  "why": "Dizilim, tahmin, erken matematik [19, 20].",
+  "need": "Büyük köpük veya kumaş şekiller, masa.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Renk yerine şekil veya yüzey farkı, sabit tepsi kullanın.",
+  "note": "Kendi örüntüsü nasıl değişti?",
+  "safety": "Parçalar büyük ve sağlam olmalı.",
+  "cat": "gk",
+  "id": "b120-053",
+  "src": "b120"
+ },
+ {
+  "n": 54,
+  "t": "Bir Kutuda Üç Dünya",
+  "steps": [
+   "Oyuncağı ve kutunun sınırlarını beraber keşfedin.",
+   "Çocuk oyuncağın yerini seçsin: kutunun içinde, dışında, yanında.",
+   "Aileye oyuncağı nerede aramaları gerektiğini tarif etsin."
+  ],
+  "why": "İçinde, dışında, üstünde kavramları [20].",
+  "need": "Geniş açık karton kutu, büyük pelüş oyuncak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Hareket sınırlıysa yetişkin onun yönlendirmesiyle yerleştirir.",
+  "note": "Hangi mekân ifadesini kullandı?",
+  "safety": "Kutuya çocuk girmesin; kenarlar sağlam olsun.",
+  "cat": "gk",
+  "id": "b120-054",
+  "src": "b120"
+ },
+ {
+  "n": 55,
+  "t": "Bardakların Yuvası",
+  "steps": [
+   "Kapların genişliğini el ile karşılaştırın.",
+   "Çocuk nasıl iç içe geçirileceğine karar versin.",
+   "Aile karşısında yeni bir kule veya düzen oluştursun."
+  ],
+  "why": "Boyut, sıralama, parça ilişkisi.",
+  "need": "Üç büyük iç içe geçebilen plastik kap.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Az gören çocuk için zıt renkler ve birkaç nesne yeterli.",
+  "note": "Çocuk en büyük kabı nasıl buldu?",
+  "safety": "Kırılmaz, temiz, sıkışma riski olmayan kaplar.",
+  "cat": "gk",
+  "id": "b120-055",
+  "src": "b120"
+ },
+ {
+  "n": 56,
+  "t": "Çorapların Dokunsal Adresleri",
+  "steps": [
+   "Çocuk dokularını veya uzunluklarını keşfetsin.",
+   "Her türü kendi seçtiği bölmeye koysun.",
+   "Bir yetişkin bir nesneyi yanlış yere koysun, çocuk düzeltmeyi yönetsin."
+  ],
+  "why": "Materyal sınıflandırma ve düzenleme [20].",
+  "need": "Çeşitli büyük çoraplar, dokulu bölmeler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Etiket ve gerçek örnekle destekleyin.",
+  "note": "Hangi sınıflandırma kuralını oluşturdu?",
+  "safety": "Küçük aksesuarları çıkarın.",
+  "cat": "gk",
+  "id": "b120-056",
+  "src": "b120"
+ },
+ {
+  "n": 57,
+  "t": "Kapak Avcısı",
+  "steps": [
+   "Her kabı ve kapağı birlikte inceleyin.",
+   "Çocuk bir kapağı uygun kaba yerleştirmeyi denesin.",
+   "Sonra kaplara bir işlev belirlesin: fırça kutusu, kumaş kutusu gibi."
+  ],
+  "why": "El becerisi, boyut ve problem çözme.",
+  "need": "Geniş plastik saklama kapları ve kapakları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yetişkin sıkı kapakları açar; çocuk seçim ve yönlendirme yapabilir.",
+  "note": "Hangi eşleştirme yöntemini kullandı?",
+  "safety": "Parmak sıkıştırabilecek kapaklardan kaçının.",
+  "cat": "gk",
+  "id": "b120-057",
+  "src": "b120"
+ },
+ {
+  "n": 58,
+  "t": "Mutfak Ölçüleri",
+  "steps": [
+   "İki kaba farklı sayıda kumaş top koyun.",
+   "Çocuk dokunarak veya sayarak farkı bulsun.",
+   "Kendi ölçüsünü oluştursun; iki kaba eşit dağıtmayı denesin."
+  ],
+  "why": "Az-çok, dolu-boş ve karşılaştırma.",
+  "need": "Açık plastik kap, büyük kumaş toplar, iri kaşık.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sözlü, dokunsal veya sayı etiketleriyle destekleyin.",
+  "note": "Hangi miktar kavramını keşfetti?",
+  "safety": "Küçük malzeme ve sıcak su kullanmayın.",
+  "cat": "gk",
+  "id": "b120-058",
+  "src": "b120"
+ },
+ {
+  "n": 59,
+  "t": "Büyük Harflerin Dokusu",
+  "steps": [
+   "Çocuğun adından bir harf seçin; kabartmalı baskı ile Braille'in farklı yazı sistemleri olduğunu anlatın.",
+   "Çocuk harfin sınırını keşfetsin veya doğru Braille etiketini incelesin.",
+   "Adının bulunduğu kartı seçip kişisel kitap köşesine yerleştirsin."
+  ],
+  "why": "Harf biçimini keşfetme; anlamlı yazıya erişim [19].",
+  "need": "Karton üzerinde sağlam geniş kabartmalı harfler, bilinen Braille etiketleri.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Braille öğretimini uzmanından alın; kabartmalı Latin harfi Braille değildir.",
+  "note": "Hangi okuma biçimi ilgisini çekti?",
+  "safety": "Gevşek veya keskin dokular yok.",
+  "cat": "gk",
+  "id": "b120-059",
+  "src": "b120"
+ },
+ {
+  "n": 60,
+  "t": "Hayvanların İzlerini Tanıyalım",
+  "steps": [
+   "Oyuncak hayvanın ayaklarını keşfedin.",
+   "İz ile ayağı ilişkilendirin; diğer bir türle karşılaştırın.",
+   "Çocuk kendi hayalî hayvanını ve izini tasarlasın."
+  ],
+  "why": "Gerçek nesne ile temsil ve kavram geliştirme [21].",
+  "need": "Büyük oyuncak hayvan, kartonda geniş kabartmalı pati izi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İzleri basit tutun; gerekirse yalnız oyuncak kullanın.",
+  "note": "Hangi özelliği ayırt etti?",
+  "safety": "Küçük oyuncak parçaları yok.",
+  "cat": "gk",
+  "id": "b120-060",
+  "src": "b120"
+ },
+ {
+  "n": 61,
+  "t": "Yaprakların Haritası: Dokunsal Sonbahar Mozaiği",
+  "steps": [
+   "Çocukla düşmüş yaprakları seçin. Yaprak kenarını, orta damarını, dallanan damarları, pürüzlü veya düz yüzeyi ve büyüklüğü dokunarak kıyaslayın; az gören çocuk için renkleri de keşfedin.",
+   "Yetişkin her yaprağın ve mümkünse gövdenin fotoğrafını çekip Pl@ntNet ile tür önerisine bakabilir [26]. Sonucu birlikte konuşun; örneğin iki farklı ağacın yaprağı hangi açılardan farklı? Fotoğraflı tahmin kesin değildir.",
+   "Çocuk yaprakların yerini belirlesin, güvenli tutkalla kartona yapıştırılsın. Kuruyan mozaiği dokunsal sergide tanıtsın; ağaç adları doğru Braille, büyük yazı veya sesle eklenebilir."
+  ],
+  "why": "Dokunsal ayırt etme, yaprak ve ağaç çeşitliliğini tanıma, sınıflandırma, doğa merakı ve özgün tasarım.",
+  "need": "Güvenli parkta toplanmış büyük temiz yapraklar, zıt renkli tepsi, kalın karton, beyaz su bazlı tutkal, isteğe bağlı telefon.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme olmayan çocuk için duyusal karşılaştırma ve kabartmalı yer işaretleri; az görende kontrast, ışık ve renk farkı. İsterse yetişkini yönlendirsin.",
+  "note": "Damar, kenar, boyut ve doku farklarından hangisini keşfetti? Hangi tasarımı seçti?",
+  "safety": "Yalnız güvenli bilinen, temiz, keskin olmayan düşmüş yapraklar; küf, diken, alerjen ve tadım yok. Fotoğrafta kişi veya konum paylaşmayın.",
+  "cat": "gk",
+  "id": "b120-061",
+  "src": "b120"
+ },
+ {
+  "n": 62,
+  "t": "Pencereden Gelen Dünya",
+  "steps": [
+   "Yetişkin erişilebilir güvenli konuma otursun.",
+   "Çocuk çevrede fark ettiği sesi tarif etsin; örneğin kuş veya rüzgâr.",
+   "Aile kısa bir hava durumu anlatısı oluştursun."
+  ],
+  "why": "Çevresel sesleri bağlama yerleştirme.",
+  "need": "Güvenli kapalı pencereye yakın oturma yeri, kayıt defteri.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme farkında hava, nesne ve dokunsal işaretler üzerinden ilerleyin.",
+  "note": "Sesin kaynağı hakkında ne düşündü?",
+  "safety": "Çocuğu pencereye yaslamayın veya açık pencereye yaklaştırmayın.",
+  "cat": "gk",
+  "id": "b120-062",
+  "src": "b120"
+ },
+ {
+  "n": 63,
+  "t": "Sesli Mesaj Postanem",
+  "steps": [
+   "Çocuk kime bir selam kaydetmek istediğini seçsin.",
+   "Kısa bir mesaj söyleme ya da kendi iletişim yoluyla oluşturma fırsatı verin.",
+   "Bir aile üyesi yanıtlasın; çocuk yanıtı dinlesin veya erişilebilir metni alsın."
+  ],
+  "why": "Sosyal iletişim, anlatı ve dijital erişim.",
+  "need": "Ses kayıt uygulaması, çocuk için tanıdık erişilebilir kumanda.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Ekran okuyucu veya yetişkinin yönlendirmesiyle kayıt yapılabilir.",
+  "note": "Mesajı kime gönderdi, ne paylaşmak istedi?",
+  "safety": "Göndermeden önce izin alın; kişisel verileri paylaşmayın.",
+  "cat": "gk",
+  "id": "b120-063",
+  "src": "b120"
+ },
+ {
+  "n": 64,
+  "t": "Pamuktan Dokunsal Kardan Adam",
+  "steps": [
+   "Yetişkin iki geniş dairenin sınırını kabartmalı bantla belirginleştirsin. Çocuk dilediği sınırı elle keşfedip kardan adamın başını ve gövdesini yerleştirmeyi seçsin.",
+   "Çocuk yetişkinin sürdüğü tutkala pamuk veya bez eklesin; güvenli karton süpürgesini ve kar tanelerinin yerini kendisi belirlesin.",
+   "Eser kuruduğunda dokunarak anlatıp aile sergisine koysun. İsterse aynı yöntemle ev, araba veya kendi hayalî heykelini yapabilir (etkinlik 39, şablon s.130)."
+  ],
+  "why": "Parça-bütün ilişkisi, doku farkını algılama, iki elle üretim ve hayal gücü.",
+  "need": "Koyu karton, büyük beyaz pamuk parçaları veya temiz beyaz bez, güvenli kabartmalı sınırlar, beyaz su bazlı tutkal.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Az gören çocuk için koyu zemin ve beyaz malzeme; görmeyen çocuk için sabit kabartmalı sınırlar ve farklı dokular.",
+  "note": "Hangi ayrıntıyı kendisi tasarladı?",
+  "safety": "Pamuk ağza götürülüyorsa onun yerine büyük ve sağlam kumaş kullanın; gevşek ip, küçük süs veya keskin dal kullanılmasın.",
+  "cat": "gk",
+  "id": "b120-064",
+  "src": "b120",
+  "tpl": "kardan-adam-dunya"
+ },
+ {
+  "n": 65,
+  "t": "Kasaba Sesleri",
+  "steps": [
+   "Bir araç nesnesini birlikte tanıyın.",
+   "İlgili bir günlük sesi seçin; neyi temsil edebileceğini konuşun.",
+   "Çocuk kendi hayalî kasabasındaki ses dizisini kursun."
+  ],
+  "why": "Yer kavramları ve işitsel anlatı.",
+  "need": "Evde hazırlanmış kısa ses kayıtları, büyük oyuncak araçlar.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Gerekiyorsa nesneler ve dokunsal sembollerle sesleri tamamlayın.",
+  "note": "Hangi yeri veya aracı hayal etti?",
+  "safety": "Hafif ses düzeyinde oynayın; trafikte yön bulma alıştırması değildir.",
+  "cat": "gk",
+  "id": "b120-065",
+  "src": "b120"
+ },
+ {
+  "n": 66,
+  "t": "Dokunsal Tic-Tac-Toe",
+  "steps": [
+   "Tablanın üç satırını ve üç sütununu keşfedin.",
+   "Sırayla bir taş yerleştirin; her hamleyi bildirin.",
+   "Çocuk kendi oyun kuralı veya yeni simgeler önersin."
+  ],
+  "why": "Strateji, sıra alma ve mekânsal farkındalık [22].",
+  "need": "Dokuz geniş bölmeli karton tabla, iki tür büyük farklı dokulu taş.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Küçük çocuk için ikiye iki tabla; büyük parçalar sabitlenebilir.",
+  "note": "Hangi konumu seçti?",
+  "safety": "Keskin kenar ve küçük taş yok.",
+  "cat": "gk",
+  "id": "b120-066",
+  "src": "b120"
+ },
+ {
+  "n": 67,
+  "t": "Zar Yerine Dokunsal Kart",
+  "steps": [
+   "Çocuk kartları dokunarak keşfetsin.",
+   "Bir kart seçip kendi erişilebilir hareket sayısını belirlesin.",
+   "Ailenin diğer üyelerinin de aynı kartlarla oynamasını yönetsin."
+  ],
+  "why": "Sayı kavramı ve oyun eşitliği [22].",
+  "need": "Üç büyük kartta sağlam bir, iki ve üç kabartmalı şekil.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sayı bilmeyen çocuk için bir, çok gibi kavramlar kullanılabilir.",
+  "note": "Hangi kartı hangi hareketle eşleştirdi?",
+  "safety": "Kabartmalar düşmeyecek şekilde sabit olmalı.",
+  "cat": "gk",
+  "id": "b120-067",
+  "src": "b120"
+ },
+ {
+  "n": 68,
+  "t": "Oyuncak Tamircisi",
+  "steps": [
+   "Çocuk bir modelin hangi parçaları olduğunu keşfetsin.",
+   "Bir parçanın eksik olduğunu hayal edin; nasıl tamamlanacağını birlikte düşünün.",
+   "Çocuk yeni bir tasarım kurup aileye açıklasın."
+  ],
+  "why": "Parça-bütün, işlev ve yaratıcı sorun çözme.",
+  "need": "Büyük geçmeli oyuncak parçaları veya karton bloklar.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yetişkin sadece gerekli mekanik yardım sunar.",
+  "note": "Hangi çözümü önerdi?",
+  "safety": "Alet, pil, mıknatıs veya küçük parça kullanılmasın.",
+  "cat": "gk",
+  "id": "b120-068",
+  "src": "b120"
+ },
+ {
+  "n": 69,
+  "t": "Aç-Kapa Dedektifi",
+  "steps": [
+   "Bir kapağın nasıl açılıp kapandığını gösterin.",
+   "Çocuk içine büyük bir eşya koyup çıkarsın.",
+   "Çanta için yeni bir kullanım fikri üretsin."
+  ],
+  "why": "Ellerin kullanımı, neden-sonuç ve günlük yaşam.",
+  "need": "Kolay açılan fermuarlı büyük çanta, gevşek cırt cırtlı kapak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İstediği kadar el-altı destek; alternatif açık kap.",
+  "note": "Kendi başına hangi adımı seçti?",
+  "safety": "Kilitli mekanizma, boyna geçen ip ve sıkı fermuar yok.",
+  "cat": "gk",
+  "id": "b120-069",
+  "src": "b120"
+ },
+ {
+  "n": 70,
+  "t": "Sofra Haritasının Şefi",
+  "steps": [
+   "Çocuk masanın bir yerini seçsin.",
+   "Tabak, kaşık ve peçeteyi sabit konumlarla yerleştirin.",
+   "Bir aile üyesine sofradaki yeri tarif etsin."
+  ],
+  "why": "Mekânsal kavram, aileye katkı [20].",
+  "need": "Kaymaz altlık, sağlam tabak, büyük kaşık, peçete.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Sağ-sol yerine çocuğun bildiği konum ifadeleri.",
+  "note": "Hangi yerleştirmeyi yönetti?",
+  "safety": "Bıçak, kırılabilir cam ve sıcak yiyecek kullanmayın.",
+  "cat": "gk",
+  "id": "b120-070",
+  "src": "b120"
+ },
+ {
+  "n": 71,
+  "t": "Giysi Kombini Tasarımcısı",
+  "steps": [
+   "Çocuk kumaşları keşfetsin.",
+   "İstediği üst ve altı seçsin; renkleri gerekiyorsa sözlü açıklayın.",
+   "Hangi etkinlikte giymek istediğini açıklasın veya gösterir."
+  ],
+  "why": "Dokular, kişisel tercih, giyinme bağımsızlığı.",
+  "need": "İki takım rahat giysi, belirgin dokusal işaret.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Renkleri görme şartı olmadan doku, model, işlevle seçim.",
+  "note": "Kendi tercihini ifade etti mi?",
+  "safety": "Rahatsız edici giysi zorlanmasın.",
+  "cat": "gk",
+  "id": "b120-071",
+  "src": "b120"
+ },
+ {
+  "n": 72,
+  "t": "Mercimekten Dokunsal Mozaik",
+  "steps": [
+   "Yetişkin büyük kalp veya başka şeklin kabartmalı sınırını oluştursun; çocuk kullanacağı dokuyu seçsin.",
+   "Yetişkin tutkallı alanı hazırlasın; güvenli ise çocuk bir kaşıkla seçtiği malzemeyi döksün, isterse farklı dokuları ayrı bölgelere yerleştirsin.",
+   "Kurumasını bekleyin. Çocuk sağlam kabartmalı alanları keşfedip eserini tanıtsın (etkinlik 38, şablon s.129)."
+  ],
+  "why": "Farklı yüzeyleri tanıma, şekil kurma, seçim, el becerileri ve bekleme.",
+  "need": "Kalın karton, kuru mercimek, makarna, pirinç veya bakla, yıkanabilir beyaz su bazlı tutkal; güvenli geniş bez parçaları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Küçük taneler riskliyse büyük kumaş veya kabartmalı karton parçaları; az gören çocuk için zıt renkler.",
+  "note": "Hangi doku ve şekli seçti, eserin ayrıntısını nasıl anlattı?",
+  "safety": "Yutma eğilimi, alerji ve gevşeyen parçalar için mercimek kullanmayın; tutkalı deriden soymak yerine etiket talimatına göre yıkayın.",
+  "cat": "gk",
+  "id": "b120-072",
+  "src": "b120",
+  "tpl": "kalbim-ve-tasarimim"
+ },
+ {
+  "n": 73,
+  "t": "İki Ses, Bir Karakter",
+  "steps": [
+   "Çocuk bir ses seçsin.",
+   "Sesin hangi hayalî kahramana ait olduğunu düşünün.",
+   "İki kahraman arasında çocuğun yönettiği kısa sahne oynayın."
+  ],
+  "why": "Hayal gücü, ifade, sesleri olaylara bağlama.",
+  "need": "İki güvenli ses kaynağı: kumaş hışırtısı, boş plastik kap.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşitme farkında hareket, nesne veya dokunsal işaret ekleyin.",
+  "note": "Hangi karakteri yarattı?",
+  "safety": "Ani, yüksek veya ürkütücü ses yok.",
+  "cat": "gk",
+  "id": "b120-073",
+  "src": "b120"
+ },
+ {
+  "n": 74,
+  "t": "Yumurta Kabuğundan Kabartmalı Şekiller",
+  "steps": [
+   "Yetişkin kabukları kapalı bir kapta ufalayıp keskinlik açısından kontrol etsin ve şeklin sınırını kabartmalı bantla işaretlesin.",
+   "Çocuk isterse yetişkinin sürdüğü tutkala güvenli malzemeyi kaşıkla koysun; şekli ve boyayı seçsin. Keskin kabuk yerine büyük bez veya yumuşak karton kullanılabilir.",
+   "Kuruyunca kırılmayan güvenli alanları dokunarak keşfedin; şekillerle özgün bir öykü ya da resim tasarlayın (etkinlik 37, şablon s.128)."
+  ],
+  "why": "Daire, kare, üçgen ve dikdörtgen kavramları, dokunsal algı ve el becerileri.",
+  "need": "Kalın karton, güvenli kabartmalı şeritler, temiz kurutulmuş haşlanmış yumurta kabuğu, beyaz su bazlı tutkal ve yıkanabilir boya.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görmeyen çocuk için sınır ve dokular; az gören çocuk için güçlü kontrast. Boyama veya dokunma zorunlu değildir.",
+  "note": "Şekiller arasındaki hangi farkı kendi yoluyla keşfetti?",
+  "safety": "Çiğ kabuk kullanmayın; kabuk parçalarını çocuk doğrudan kırmasın; keskin, gevşek kabukları dokundurmayın, alerjide ve yutma riskinde alternatif kullanın.",
+  "cat": "gk",
+  "id": "b120-074",
+  "src": "b120",
+  "tpl": "kabartmali-sekiller"
+ },
+ {
+  "n": 75,
+  "t": "Minik Sesli Kütüphaneci",
+  "steps": [
+   "Çocuk iki kitaptan birini seçsin.",
+   "Birlikte kısa bir bölümü okuyun veya dinleyin; durmak için işaret belirleyin.",
+   "Çocuk kitabın bir ayrıntısını aileye anlatsın ve kitap köşesine geri koysun."
+  ],
+  "why": "Kitap seçme, okuma alışkanlığı ve erişilebilir kültürel katılım.",
+  "need": "İki erişilebilir sesli, Braille veya dokunsal kitap.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Braille, büyük baskı, ses ve dokunsal kitap seçenekleri sunun.",
+  "note": "Hangi formatı seçti?",
+  "safety": "Uzun süre dinlemek ya da okumak zorunlu değil.",
+  "cat": "gk",
+  "id": "b120-075",
+  "src": "b120"
+ },
+ {
+  "n": 76,
+  "t": "Evimizin Koku-Doku Menüsü",
+  "steps": [
+   "Her nesnenin dokusunu ve varsa hafif tanıdık kokusunu birlikte keşfedin.",
+   "Çocuk aynı özellikte olanları bir grupta toplasın.",
+   "Her gruba isim verip aileye göstersin."
+  ],
+  "why": "Sınıflandırma ve kendi tercihlerini yönetme.",
+  "need": "Gıda dışı temiz kumaşlar ve güvenli tanıdık nesneler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yalnız dokunma ya da nesneyi tarif etme seçeneği olsun.",
+  "note": "Kendi gruplandırma ölçütü neydi?",
+  "safety": "Alerjen, yoğun koku ve tadım yok.",
+  "cat": "gk",
+  "id": "b120-076",
+  "src": "b120"
+ },
+ {
+  "n": 77,
+  "t": "Bir Günün Dokunsal Çizgisi",
+  "steps": [
+   "Çocuk günün üç basamağını seçsin.",
+   "Nesneleri sıra halinde koyun; her olayı konuşun.",
+   "Çocuk planı değiştirmek isterse yeni sırayı belirlesin."
+  ],
+  "why": "Önce, sonra, şimdi kavramları ve planlama [20].",
+  "need": "Geniş tepsi, havlu, oyun nesnesi, kitap gibi gerçek nesneler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Nesne sembollerini önce anlamlı günlük etkinliklerle ilişkilendirin.",
+  "note": "Sırayı nasıl planladı?",
+  "safety": "Plan temel ihtiyaçları erteleme aracı olmasın.",
+  "cat": "gk",
+  "id": "b120-077",
+  "src": "b120"
+ },
+ {
+  "n": 78,
+  "t": "Birlikte Doğa Gözlemcisi",
+  "steps": [
+   "Bir ağacın gövdesi veya güvenli taşın yüzeyi gibi bir ayrıntıyı betimleyin.",
+   "Çocuk güvenli nesneyi incelesin, bir soru seçsin.",
+   "Aile gözlemden kısa bir sesli veya dokunsal günlük hazırlasın."
+  ],
+  "why": "Merak, çevreyi betimleme ve ortak gözlem.",
+  "need": "Güvenli parkta yetişkin eşliği veya evde büyük doğal örnekler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Seyahat destekleri korunur; gerekirse örnekler eve getirilir.",
+  "note": "Hangi ayrıntı ilgisini çekti?",
+  "safety": "Diken, zehirli bitki, kaygan zemin ve yol kenarından uzak durun.",
+  "cat": "gk",
+  "id": "b120-078",
+  "src": "b120"
+ },
+ {
+  "n": 79,
+  "t": "Erişilebilir Oyun Kuralı Tasarlıyoruz",
+  "steps": [
+   "Çocuğa hangi kuralın oyunu zorlaştırdığını sorun.",
+   "Bir kuralı değiştirmeyi veya dokunsal işaret eklemeyi birlikte deneyin.",
+   "Aile yeni kuralla oynasın; çocuk işe yarayıp yaramadığını değerlendirir."
+  ],
+  "why": "Öz savunuculuk ve adil oyun [22].",
+  "need": "Ailenin bildiği tek bir masa oyunu, büyük dokunsal işaretler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Kontrast, sesli açıklama, Braille ve farklı dokular arasından seçim.",
+  "note": "Hangi uyarlamayı seçti?",
+  "safety": "Keskin veya küçük ek parçalar kullanılmasın.",
+  "cat": "gk",
+  "id": "b120-079",
+  "src": "b120"
+ },
+ {
+  "n": 80,
+  "t": "Evde Erişilebilir İşaretler",
+  "steps": [
+   "Çocuk sık kullandığı raf veya çekmeceyi seçsin.",
+   "Yeri tanıtan sabit etiketi birlikte hazırlayın.",
+   "Aile oyunda onun seçtiği işaretten yararlanıp eşyayı bulsun."
+  ],
+  "why": "Bağımsız erişim ve anlamlı çevre düzeni [19, 20].",
+  "need": "Geniş dokunsal etiketler, doğru Braille, büyük yazı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Braille okuyorsa doğru etiket; değilse nesne sembolü, ses veya kontrast.",
+  "note": "Çocuk işareti ne zaman kullanmayı seçti?",
+  "safety": "Etiketler sağlam ve güvenli yere konur; elektrikli aletlerin düğmelerine dokundurmayın.",
+  "cat": "gk",
+  "id": "b120-080",
+  "src": "b120"
+ },
+ {
+  "n": 81,
+  "t": "Evimizde Her Eşyanın Adı Var",
+  "steps": [
+   "Çocukla buzdolabı, çamaşır makinesi, sandalye, masa, kapı ve kitap gibi tanıdık eşyaları seçin.",
+   "Etiketlere sözcükleri sade, büyük ve okunabilir Türkçe harflerle yazıp eşyanın görünür, erişilebilir yerine koyun. Sözcüğün anlamını TİD, konuşma, resim veya çocuğun dilinde paylaşın.",
+   "Çocuk bir kelime kartını uygun eşyanın yanına götürsün ve kendi yeni etiketini seçsin."
+  ],
+  "why": "Okul öncesinde yazının anlam taşıdığını fark etme, tanıdık kelimeleri yazılı biçimleriyle ilişkilendirme [23, 24].",
+  "need": "Büyük beyaz kartlar, koyu kalem, güvenli yapışkan; isteğe bağlı fotoğraf.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme farkı varsa doğrulanmış Türkçe Braille veya dokunsal nesne işareti ekleyin. İşaret dili ile yazılı Türkçe birbirini destekler; etiketi ezberlemek tek başına okumayı öğretmez.",
+  "note": "Çocuk hangi sözcüğü tanıdı veya hangi eşyayı etiketlemek istedi?",
+  "safety": "Elektrikli cihazların düğme ve havalandırmalarını kapatmayın; çocuğun cihazı çalıştırmasını istemeyin.",
+  "cat": "ik",
+  "id": "b120-081",
+  "src": "b120",
+  "tpl": "etiketler"
+ },
+ {
+  "n": 82,
+  "t": "Sessiz Trafik Işıkları",
+  "steps": [
+   "Birlikte iki anlaşılır işaret seçin: devam ve dur. Çocuk kendi işaretini de önerebilir.",
+   "Aile yavaş hareket ederken kartları sırayla gösterin; herkes aynı kurala göre oynasın.",
+   "Yönetmen çocuk olsun; dilerse yeni bir kart ve hareket icat etsin."
+  ],
+  "why": "Görsel işaretleri izleme, sıra alma, hareketi başlatma ve durdurma.",
+  "need": "Büyük yeşil ve kırmızı kartlar; her kartta ayrıca farklı büyük bir şekil veya yazı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Renk tek ipucu olmasın; Türk İşaret Dili (TİD), jest ve yazı ile birlikte kullanın. Görme farkında anlaşılmış dokunsal işaret seçin.",
+  "note": "Çocuk ne zaman komut verdi, ne zaman durmak istedi?",
+  "safety": "Yanıp sönen ışık kullanmayın; hareket alanı açık ve güvenli olsun.",
+  "cat": "ik",
+  "id": "b120-082",
+  "src": "b120"
+ },
+ {
+  "n": 83,
+  "t": "Ellerimizle Hikâye",
+  "steps": [
+   "Kitabın veya gerçek nesnenin içeriğini önce birlikte keşfedin.",
+   "Aile çocuğun tercih ettiği dilde (örneğin TİD, konuşma, yazı veya AAC) sahneyi canlandırsın; anlatım sırasında yüzü ve elleri ulaşılabilir olsun.",
+   "Çocuk sonu değiştirsin veya yeni bir kahraman eklesin; dil tercihini izleyin."
+  ],
+  "why": "Dil, anlatı, hayal gücü ve karşılıklı iletişimi destekler [13, 14].",
+  "need": "Çocuğun seçtiği resimli veya nesneli hikâye, büyük figürler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşaret dili tam bir dildir; TİD'i Türkçeye özgü güvenilir kaynaklarla ve sağır işaret dili kullanıcılarıyla öğrenin. ASL işaretlerini otomatik olarak TİD saymayın.",
+  "note": "Çocuk hangi karakteri seçti, olayın sonunda ne değiştirdi?",
+  "safety": "Zorunlu göz teması veya konuşma tekrarı yaptırmayın.",
+  "cat": "ik",
+  "id": "b120-083",
+  "src": "b120"
+ },
+ {
+  "n": 84,
+  "t": "Titreşimin İzinde",
+  "steps": [
+   "Yetişkin yüzeye hafifçe dokunup üç farklı vuruş örneği sunsun; çocuk isterse yüzeye elini koyabilir.",
+   "Eşlik etmek için vuruşları kart, el hareketi veya dokunsal geri bildirimle gösterin.",
+   "Çocuk kendi ritmini oluştursun ve aile üyeleri onu takip etsin [15]."
+  ],
+  "why": "Ritm, sıra alma, hareketi görsel veya dokunsal yollarla fark etme.",
+  "need": "Boş sağlam karton kutu veya alçak masa; büyük görsel ritim kartları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Ses duyma şart değildir; çocuğun seçtiği görsel ya da dokunsal işaret yeterlidir.",
+  "note": "Ritmi nasıl izledi ve kendi sırasını nasıl başlattı?",
+  "safety": "Yüksek ses, güçlü titreşim veya kulağa yakın vurma yok; rahatsız olursa durun.",
+  "cat": "ik",
+  "id": "b120-084",
+  "src": "b120"
+ },
+ {
+  "n": 85,
+  "t": "Hangisi Değişti?",
+  "steps": [
+   "Nesneleri çocukla birlikte inceleyin, adlandırın veya işaretleyin.",
+   "Çocuk hazır olduğunda kısa süre tepsiyi örtün veya arkasını dönsün; bir nesneyi değiştirin.",
+   "Sıra çocukta: bir nesneyi değiştirsin ve ailenin tahmin etmesini istesin."
+  ],
+  "why": "Görsel dikkat, hatırlama, sözcük ve işaret dağarcığı [16].",
+  "need": "Üç büyük tanıdık ev nesnesi ve sade bir tepsi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme farkında dokunsal eşleştirme; çocuğun tercihine göre nesne sayısını azaltın.",
+  "note": "Çocuk hangi farkı gördü veya yeni kural önerdi?",
+  "safety": "Bir hafıza sınavı değil; süre dayatmayın ve küçük parçaları kullanmayın.",
+  "cat": "ik",
+  "id": "b120-085",
+  "src": "b120"
+ },
+ {
+  "n": 86,
+  "t": "Fotoğraflı Gün Hikâyem",
+  "steps": [
+   "Günün bir olayı için üç fotoğraf ya da nesne seçin; çocuğun erişebileceği biçimde sunun.",
+   "Önce-sonra-sonunda sırasıyla hangi olayların olduğunu kendi iletişim biçimiyle anlatın.",
+   "Çocuk aileye kendi gününden bir soru sorsun, yetişkin de gününden bir an paylaşsın."
+  ],
+  "why": "Günlük olayları hatırlama ve sıralama, erişilebilir aile sohbeti [14, 17].",
+  "need": "Çocuğun seçtiği üç kişisel fotoğraf veya tanıdık eşya.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşaret dilinde anlatım yaparken fotoğrafa bakmak için durak verin; aynı anda hem resim hem anlatımı izlemeyi beklemeyin.",
+  "note": "Hangi olayı kendi başına seçti veya anlattı?",
+  "safety": "Fotoğrafları izin almadan yayımlamayın; aile mahremiyetini koruyun.",
+  "cat": "ik",
+  "id": "b120-086",
+  "src": "b120"
+ },
+ {
+  "n": 87,
+  "t": "Aynadaki Komik Kahraman",
+  "steps": [
+   "Yetişkin bir hayvanı yüz ve beden hareketleriyle canlandırsın.",
+   "Çocuk isterse tahmin etsin veya farklı bir hayvanı canlandırsın.",
+   "Komik bir yüz ifadesi seçip ona bir hikâye uydurun; duygu anlamını birlikte konuşun."
+  ],
+  "why": "Mimikleri keşfetme, karşılıklı iletişim ve mizah.",
+  "need": "Güvenli kırılmaz ayna veya birbirine dönük iki oturma yeri.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Bir yüz ifadesinin tek anlamı olmadığını unutmayın; hislerini çocuk kendi iletişim biçimiyle söylesin [13, 16].",
+  "note": "Çocuk hangi hareketi seçti ve ne anlatmak istedi?",
+  "safety": "Taklit veya göz teması zorunlu değil; ayna kırılmaz ve sağlam olmalı.",
+  "cat": "ik",
+  "id": "b120-087",
+  "src": "b120"
+ },
+ {
+  "n": 88,
+  "t": "Ailenin Görsel Konuşma Sırası",
+  "steps": [
+   "Aile üyeleri yüzleri görünür bir yarım dairede otursun; sıranın kimde olduğunu açıkça gösterin.",
+   "Çocuk bir oyuncak veya günün konusu seçsin; herkes birer kısa düşünce paylaşsın.",
+   "Çocuğun sorusuyla yeni tur başlatın. Katılmadan izlemeyi de seçebilir."
+  ],
+  "why": "Grup sohbetine eşit erişim, sıra alma ve fikir paylaşma [13, 16].",
+  "need": "Yumuşak iri bir konuşma nesnesi, isteğe bağlı büyük kartlar.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşaret, yazı, konuşma veya AAC yollarına yer açın. İyi aydınlatma, sade fon ve tek konuşmacı yardımcıdır.",
+  "note": "Kimin sırasını takip etti ve kendi sırasını nasıl kullandı?",
+  "safety": "Dikkat çekmek için habersiz dokunmayın; kabul ettiği işareti kararlaştırın.",
+  "cat": "ik",
+  "id": "b120-088",
+  "src": "b120"
+ },
+ {
+  "n": 89,
+  "t": "Evde Minik Market",
+  "steps": [
+   "Çocuk hangi ürünlerin hayalî markette bulunacağını seçsin.",
+   "Alıcı ve satıcı rolleriyle sipariş verin; kullanılan dil çocuğun erişimine uygun olsun.",
+   "Çocuk fiyat, ürün sırası veya market kuralı belirlesin; rolleri değiştirin."
+  ],
+  "why": "İletişim, rol yapma, seçim yapma ve temel sayı kavramlarını destekler [13, 14].",
+  "need": "Büyük temiz boş kutular, resimli veya yazılı ürün kartları, büyük karton para işaretleri.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görsel ürün kartları, TİD, yazı veya gerçek nesneler kullanılabilir. İşaret dili kullanıyorsa konuşmayı şart koşmayın.",
+  "note": "Hangi ürünü istediğini veya hangi kuralı belirlediğini nasıl ifade etti?",
+  "safety": "Gerçek küçük para, ambalaj parçaları ve keskin kenarlı kutu kullanmayın.",
+  "cat": "ik",
+  "id": "b120-089",
+  "src": "b120"
+ },
+ {
+  "n": 90,
+  "t": "Gölgesiz Kukla Sahnesi",
+  "steps": [
+   "Çocuk bir kahraman seçsin. Aile tek tek kısa bir olay canlandırsın.",
+   "Kahraman ne istiyor? Çocuk seçtiği ifadeyi, işareti veya kartı kullanarak yön versin.",
+   "Sahne çocuğun fikriyle bir kez daha oynansın, farklı bir son yaratsın."
+  ],
+  "why": "Görsel anlatı, karakterlerin bakış açıları ve dil kullanımını geliştirici oyun [14].",
+  "need": "Büyük, güvenli el kuklaları veya yüzü görünür oyuncular; sade fon.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Aydınlık ve sade ortam; aynı anda bir oyuncu, erişilebilir anlatım. Konuşmaların işaretli veya yazılı karşılığı bulunabilir.",
+  "note": "Çocuk hangi soruyu sordu veya hangi sonu yarattı?",
+  "safety": "Kukla aksesuarları küçük, gevşek ve yutulabilir olmamalı.",
+  "cat": "ik",
+  "id": "b120-090",
+  "src": "b120"
+ },
+ {
+  "n": 91,
+  "t": "Benim İletişim Rehberim",
+  "steps": [
+   "Çocuk kendisine nasıl seslenilmesini veya dikkatinin nasıl çekilmesini istediğini seçsin.",
+   "Yan yana dört kart hazırlayın: benimle şöyle iletişim kur, anlamadım, tekrar et, mola istiyorum. Çocuk dili ve işaretleri belirlesin.",
+   "Aile bu rehbere göre kısa bir oyun oynasın; çocuk işe yaramayan kuralı düzeltsin."
+  ],
+  "why": "Kendi iletişim ihtiyaçlarını açıklama, öz savunuculuk, ailede anlaşılma [13, 16].",
+  "need": "Büyük kartlar, fotoğraflar, kalın kalem veya çocuğun iletişim aracı.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "TİD kullanan çocuk için uygun işaretli videolar, yazılı veya nesneli kartlar kullanılabilir; bunlar çocuğun kararını temsil etsin.",
+  "note": "Aile hangi davranışını değiştirdiğinde çocuk daha rahat katıldı?",
+  "safety": "İşitme cihazını veya implantı çıkarmaya, takmaya ya da sesini değiştirmeye zorlamayın; tıbbi ayarlar uzman işidir.",
+  "cat": "ik",
+  "id": "b120-091",
+  "src": "b120"
+ },
+ {
+  "n": 92,
+  "t": "Benim Adım Her Yerde",
+  "steps": [
+   "Adını yazılı ve kullandığı dilde tanıtın.",
+   "Ad kartını çocuğun seçtiği çanta veya kitap köşesine koyun.",
+   "Çocuk aile üyelerinin isim kartlarını eşleştirsin veya kendisi bir kart tasarlasın."
+  ],
+  "why": "Anlamlı yazı, harf tanıma, aidiyet [23].",
+  "need": "Çocuğun adının yazılı olduğu büyük kart, güvenli kişisel eşyalar.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Resim, TİD adı veya Braille de eklenebilir.",
+  "note": "Hangi ismi bulmayı seçti?",
+  "safety": "Özel bilgileri dışarıda görünür etiketlemeyin.",
+  "cat": "ik",
+  "id": "b120-092",
+  "src": "b120"
+ },
+ {
+  "n": 93,
+  "t": "Kelime ve Resim İkilisi",
+  "steps": [
+   "Çocuk tanıdığı üç nesneyi seçsin.",
+   "Nesne ile aynı anlamı taşıyan yazıyı eşleştirin.",
+   "Çocuk yeni bir kart çizer ya da yetişkine yazdırır."
+  ],
+  "why": "Görsel sözcük tanıma ve anlamlandırma.",
+  "need": "Üç büyük kelime kartı ve bunların resimleri veya gerçek nesneleri.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşaret dilinde nesnenin anlamı ve yazılı Türkçe birlikte sunulsun.",
+  "note": "Hangi eşleştirme daha kolay geldi?",
+  "safety": "Kartlar büyük ve kenarları yuvarlak olsun.",
+  "cat": "ik",
+  "id": "b120-093",
+  "src": "b120"
+ },
+ {
+  "n": 94,
+  "t": "Evin Harf Avı",
+  "steps": [
+   "Bir harfi birlikte seçin.",
+   "Evde güvenli yerlerde aynı harfi etiketlerde arayın.",
+   "Çocuk bulduğu bir kelimeyi aileye gösterebilir veya yeni harf seçebilir."
+  ],
+  "why": "Harf farkındalığı, gözlem ve eğlenceli keşif [23, 24].",
+  "need": "Büyük kartta çocuğun adından bir harf; evdeki okunabilir etiketler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yalnız büyük ve sade baskı; dokunsal alternatif.",
+  "note": "Hangi harfe ilgi gösterdi?",
+  "safety": "Erişemediği raflara tırmanmasın.",
+  "cat": "ik",
+  "id": "b120-094",
+  "src": "b120"
+ },
+ {
+  "n": 95,
+  "t": "Kelime Treni",
+  "steps": [
+   "Çocuk bir kahraman ve eylem seçsin.",
+   "Kartlarla anlamlı bir Türkçe cümle kurun; işaret dilindeki cümle yapısını ayrı bir dil olarak kabul edin.",
+   "Çocuk yeni bir kelime eklesin, cümleyi değiştirip canlandırın."
+  ],
+  "why": "Yazılı sözcüklerin cümledeki ilişkisi.",
+  "need": "Büyük, ayrı kelime kartları: Mira, kitap, okur gibi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Okumayan çocuk için resim ve işaretlerle destekleyin.",
+  "note": "Yeni hangi cümleyi oluşturdu?",
+  "safety": "Sınav gibi yapmayın; işaret dili sözdizimini yanlış diye düzeltmeyin.",
+  "cat": "ik",
+  "id": "b120-095",
+  "src": "b120"
+ },
+ {
+  "n": 96,
+  "t": "Alışveriş Listesini Ben Yazarım",
+  "steps": [
+   "Çocuk evde gereken iki ürünü seçsin.",
+   "Adlarını yazın, resimlerini veya işaretli karşılığını ekleyin.",
+   "Hayalî markette listeyi kullanarak seçtiklerini toplasın."
+  ],
+  "why": "Yazının pratik işlevi ve planlama [24].",
+  "need": "Kâğıt, kalın kalem, büyük ürün görselleri.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yazı henüz edinilmediyse çocuk çizer, işaretler veya yetişkine yazdırır.",
+  "note": "Listeyi ne zaman kullanmak istedi?",
+  "safety": "Küçük para ve gıda ambalajı parçalarını kullanmayın.",
+  "cat": "ik",
+  "id": "b120-096",
+  "src": "b120"
+ },
+ {
+  "n": 97,
+  "t": "Mutfakta Eylem Kartları",
+  "steps": [
+   "Çocuğun bildiği iki eylemi seçin.",
+   "Her eylemi gösterip yazılı sözcük ve erişilebilir dil ile ilişkilendirin.",
+   "Çocuk eylem kartlarını sıralayıp aileye bir oyun tarifi versin."
+  ],
+  "why": "Fiiller, süreç ve dil gelişimi.",
+  "need": "Kâğıt, kaşık, temiz boş kap ve kartlarda karıştır, koy, al, getir.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşaret, yazı veya AAC ile yönetebilir.",
+  "note": "Hangi fiili kendiliğinden kullandı?",
+  "safety": "Ocak, sıcak malzeme ve keskin araç yok.",
+  "cat": "ik",
+  "id": "b120-097",
+  "src": "b120"
+ },
+ {
+  "n": 98,
+  "t": "Soru Kartlarının Kutusu",
+  "steps": [
+   "Bir kart seçip oyuncakla ilgili soru oluşturun.",
+   "Çocuğa kendi sorusunu düşünmesi için bekleyin.",
+   "Aileden biri yanıtlasın; çocuk yeni soru kartı seçsin."
+  ],
+  "why": "Soru sorma, söz alma ve merak.",
+  "need": "Büyük kim, ne, nerede kartları; bildiği bir oyuncak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "TİD'de soruların yapı ve mimikleri farklı olabilir, çocuğun diline uygun kullanın.",
+  "note": "Hangi soru türü ilgisini çekti?",
+  "safety": "Yanıt vermeyi zorunlu kılmayın.",
+  "cat": "ik",
+  "id": "b120-098",
+  "src": "b120"
+ },
+ {
+  "n": 99,
+  "t": "Komik Aile Röportajı",
+  "steps": [
+   "Çocuk bugün kiminle konuşacağını seçsin.",
+   "Görüşmeci ve konuğu canlandırın; sıra işareti kullanın.",
+   "Çocuk kendi sorusu ve kapanışını oluştursun."
+  ],
+  "why": "Karşılıklı iletişim ve sosyal öykü kurma.",
+  "need": "Oyuncak mikrofon yerine büyük güvenli karton işaret, konu kartları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Röportaj TİD, yazı, konuşma veya AAC ile yapılabilir; kayıt şart değil.",
+  "note": "Hangi soruyu kendisi üretmiş oldu?",
+  "safety": "Kayıt paylaşımı için ayrı izin alın.",
+  "cat": "ik",
+  "id": "b120-099",
+  "src": "b120"
+ },
+ {
+  "n": 100,
+  "t": "Parmak Oyunları Atölyesi",
+  "steps": [
+   "Yetişkin yavaş bir el hareketi gösterir, çocuk isterse karşılık verir.",
+   "Birlikte bir hareket dizisi oluşturun; çocuğun önerisini ekleyin.",
+   "Aile diziyi yeniden oynasın, yönetici çocuk olsun."
+  ],
+  "why": "El hareketleri, görsel dikkat, sırayla üretme [23, 25].",
+  "need": "İki güvenli geniş el kuklası veya yalnız eller.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Bu hareket oyunu TİD öğretimi değildir; TİD işaretlerini yetkin kişilerden öğrenin.",
+  "note": "Çocuk hangi hareketi tercih etti?",
+  "safety": "El veya parmakları zorla hareket ettirmeyin.",
+  "cat": "ik",
+  "id": "b120-100",
+  "src": "b120"
+ },
+ {
+  "n": 101,
+  "t": "Görsel Ritim Partitürü",
+  "steps": [
+   "Her şekle bir hareket seçin: el sallama, masaya hafif vurma veya başla-dur.",
+   "Kartları sıraya koyup çocukla beraber uygulayın.",
+   "Çocuk ritim kartlarının sırasını değiştirip aileyi yönetir."
+  ],
+  "why": "Örüntü, sayma ve ortak ritim [15].",
+  "need": "Büyük daire, kare, üçgen kartları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Titreşim ve nesne sembolü eklenebilir; ses şart değil.",
+  "note": "Kendi ritim dizisi nasıl oluştu?",
+  "safety": "Yüksek ses ve yorucu tekrar yok.",
+  "cat": "ik",
+  "id": "b120-101",
+  "src": "b120"
+ },
+ {
+  "n": 102,
+  "t": "Bugünün ve Yarının Takvimi",
+  "steps": [
+   "Bugün ve yarın için bir resim veya nesne seçin.",
+   "Çocuk istediği bir etkinliği uygun güne yerleştirir.",
+   "Aile planı çocuğun diliyle birlikte gözden geçirir."
+  ],
+  "why": "Zaman kavramı, yazılı kelime ve beklenti.",
+  "need": "Büyük gün kartları veya sade takvim.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Büyük yazı, işaret ve gerçek nesne kullanın; renk tek işaret olmasın.",
+  "note": "Hangi günü ve etkinliği bağladı?",
+  "safety": "Temel ihtiyaçları takvime bağlamayın veya ertelemeyin.",
+  "cat": "ik",
+  "id": "b120-102",
+  "src": "b120"
+ },
+ {
+  "n": 103,
+  "t": "Bir Fotoğraf, İki Anlatım",
+  "steps": [
+   "Çocuk bir olay fotoğrafını seçsin.",
+   "Olanı kendi diliyle anlatsın; yetişkin isterse Türkçe bir cümle yazsın.",
+   "Çocuk fotoğraf için yeni bir başlık seçsin."
+  ],
+  "why": "Olayları farklı dil ve anlatım biçimleriyle ifade etme [14, 17].",
+  "need": "İzinli aile fotoğrafı, kâğıt ve kalem.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşaretli video, yazı veya nesne anlatısı birlikte olabilir.",
+  "note": "Olayın hangi ayrıntısına odaklandı?",
+  "safety": "Fotoğrafın paylaşımı çocuktan izin alınarak yapılmalı.",
+  "cat": "ik",
+  "id": "b120-103",
+  "src": "b120"
+ },
+ {
+  "n": 104,
+  "t": "Kelime Tombalası",
+  "steps": [
+   "Nesneleri çocuğun diliyle tanıtın.",
+   "Her turda bir kart gösterin; eşini bulan kartın üzerine büyük işaret koysun.",
+   "Çocuk kartları çekip oyunu yönetir."
+  ],
+  "why": "Anlamlı yazı, eşleme, dikkat ve sıra alma.",
+  "need": "Büyük kartta altı tanıdık nesne adı, eş kelime/resim kartları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görsel veya dokunsal kartlar; hız baskısı olmadan oynayın.",
+  "note": "Kelimeleri hangi ipuçlarıyla eşleştirdi?",
+  "safety": "Küçük düğme veya boncuk yerine büyük kartlar.",
+  "cat": "ik",
+  "id": "b120-104",
+  "src": "b120"
+ },
+ {
+  "n": 105,
+  "t": "Duygu Kelimeleri Duvarı",
+  "steps": [
+   "Bir duyguyu gerçek bir olayla ilişkilendirin.",
+   "Çocuk hangi kartın kendisini anlattığını seçsin veya yeni kelime söylesin.",
+   "Aile kendi duygularını da paylaşsın; duvarı çocuk tasarlasın."
+  ],
+  "why": "Duyguyu ifade etme ve yazılı kavrama bağlama.",
+  "need": "Mutlu, üzgün, heyecanlı, kızgın gibi kelime kartları; resim veya nesneler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Duygu mimikleri tek başına kesin anlam taşımaz; TİD veya AAC ekleyin.",
+  "note": "Kendi duygusunu nasıl iletti?",
+  "safety": "Hiçbir duyguya yanlış demeyin; açıklamaya zorlamayın.",
+  "cat": "ik",
+  "id": "b120-105",
+  "src": "b120"
+ },
+ {
+  "n": 106,
+  "t": "Afiş Tasarımcısı",
+  "steps": [
+   "Çocuk bir etkinlik afişi için mesaj seçsin.",
+   "Başlık ve görseli birlikte oluşturun; yetişkin gerekirse kelimeleri yazsın.",
+   "Afişi çocuğun seçtiği bir sergi köşesine koyun."
+  ],
+  "why": "Yazıyla bilgi paylaşma, yaratıcılık ve seçim.",
+  "need": "Büyük kâğıt, kalın boyalar ve büyük yazı kartları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "TİD videosu veya dokunsal tasarım da olabilir.",
+  "note": "Hangi mesajı paylaşmak istedi?",
+  "safety": "Yıkanabilir toksik olmayan boyalar kullanın.",
+  "cat": "ik",
+  "id": "b120-106",
+  "src": "b120"
+ },
+ {
+  "n": 107,
+  "t": "Hikâyenin Eksik Sahnesi",
+  "steps": [
+   "İlk ve son sahneyi çocuğun erişebileceği biçimde sunun.",
+   "Çocuk arada ne olabileceğini hayal edip gösterir.",
+   "Aile sırayı çocuğun önerisine göre canlandırsın."
+  ],
+  "why": "Olay sırası, neden-sonuç, yaratıcı düşünme.",
+  "need": "Üç büyük resim veya oyuncakla oluşturulmuş sahne.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Gerekirse resim yerine nesne veya işaretli canlandırma kullanın.",
+  "note": "Hangi çözümü oluşturdu?",
+  "safety": "Tek doğru yanıt dayatmayın.",
+  "cat": "ik",
+  "id": "b120-107",
+  "src": "b120"
+ },
+ {
+  "n": 108,
+  "t": "Beden Dili ile Bulmaca",
+  "steps": [
+   "Bir kişi seçtiği etkinliği hareketlerle canlandırır.",
+   "Diğerleri tahmin eder veya bir soru sorar.",
+   "Çocuk yeni bir sahneyi yönetir ve kendi ipucunu seçer."
+  ],
+  "why": "Mimik ve hareket yorumlama, farklı bakış açıları.",
+  "need": "Tanıdık iki etkinlik kartı; örneğin kitap okuma, resim çizme.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "İşaret dili ile pantomimin farklı olduğunu belirtin; erişilebilir dil ekleyin.",
+  "note": "Hangi ipucu işe yaradı?",
+  "safety": "Korkutucu veya küçümseyici hareketler kullanmayın.",
+  "cat": "ik",
+  "id": "b120-108",
+  "src": "b120"
+ },
+ {
+  "n": 109,
+  "t": "Gölge değil, Şekil Tiyatrosu",
+  "steps": [
+   "Çocuk şekilleri seçip hikâye sahnesine yerleştirsin.",
+   "Aile karakterleri sırayla canlandırır; her sahneye anlaşılır açıklama ekler.",
+   "Çocuk yeni bir dekor veya final tasarlar."
+  ],
+  "why": "Görsel kompozisyon, anlatı ve kavramlar.",
+  "need": "Büyük kesilmiş karton şekiller ve sade mat zemin.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Kontrast, dokunulabilir şekiller, işaretli/yazılı anlatım.",
+  "note": "Hangi tasarım seçimini yaptı?",
+  "safety": "Kesimi yetişkin yapar; ışık çakması yok.",
+  "cat": "ik",
+  "id": "b120-109",
+  "src": "b120"
+ },
+ {
+  "n": 110,
+  "t": "İşaretli Şarkısız Dans",
+  "steps": [
+   "Çocuğun hareket edebildiği yöntemleri seçin.",
+   "Kartları sırayla göstererek oturarak veya ayakta hareket edin.",
+   "Çocuk kendi koreografisini belirler."
+  ],
+  "why": "Hareket dizisi, ortak dikkat ve seçim.",
+  "need": "Büyük hareket kartları: sağa, sola, dur, dön.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "El hareketleri, dokunsal işaret ve görsel tempo; müzik gerekmez.",
+  "note": "Hangi hareketi tekrar istedi?",
+  "safety": "Hareketler erişilebilir ve yorucu olmayan biçimde seçilsin.",
+  "cat": "ik",
+  "id": "b120-110",
+  "src": "b120"
+ },
+ {
+  "n": 111,
+  "t": "Evde Görsel Hazine Yolu",
+  "steps": [
+   "Yetişkin açık ve güvenli alanı seçsin.",
+   "Çocuk işaretleri izleyerek oyuncağı arasın; her dönüşte başka bir kart görsün.",
+   "Çocuk kendi güvenli hazine yerini belirleyip aileyi yönlendirir."
+  ],
+  "why": "Yönerge, planlama ve mekânsal kavramlar.",
+  "need": "Büyük yön kartları veya nesne işaretleri, bir oyuncak.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görme farkında gerçek nesne ve dokunsal işaretler; hareket desteği korunur.",
+  "note": "Hangi yön ipucunu kullandı?",
+  "safety": "Merdiven, balkon, mutfak cihazları ve engelli güzergâhlardan uzak durun.",
+  "cat": "ik",
+  "id": "b120-111",
+  "src": "b120"
+ },
+ {
+  "n": 112,
+  "t": "Renklerin Kelime Kitabı",
+  "steps": [
+   "Çocuk iki rengi seçip kumaşları inceleyin.",
+   "Renk adını yazıyla ve çocuğun diliyle tanıtın.",
+   "Çocuk kendi renk kombinini tasarlayıp adlandırır."
+  ],
+  "why": "Görsel çeşitlilik ve yazılı kelime dağarcığı.",
+  "need": "Büyük farklı renkte kumaşlar, renk isimleri yazılı kartlarda.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Renkleri ayırt edemiyorsa doku ve biçim seçeneği; renk tek ipucu değil.",
+  "note": "Hangi kombinasyonu sevdi?",
+  "safety": "Bilinmeyen boya/kimyasallar yok.",
+  "cat": "ik",
+  "id": "b120-112",
+  "src": "b120"
+ },
+ {
+  "n": 113,
+  "t": "Ne Olacağını Tahmin Et",
+  "steps": [
+   "Bir blokla basit sonuç gösterin; kutuya bırakmak gibi.",
+   "Çocuk sonraki hareketin sonucunu seçtiği biçimde tahmin etsin.",
+   "Bırakma, yerleştirme veya dizme için kendi deneyini kursun."
+  ],
+  "why": "Neden-sonuç, tahmin ve dil.",
+  "need": "Üç büyük hafif blok ve bir boş kutu.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görsel sonucu sözlü, işaretli, dokunsal veya nesneli biçimde belirtin.",
+  "note": "Hangi tahmini değişti?",
+  "safety": "Ağır nesne, fırlatma ve yüksek ses yok.",
+  "cat": "ik",
+  "id": "b120-113",
+  "src": "b120"
+ },
+ {
+  "n": 114,
+  "t": "Ailenin Haber Panosu",
+  "steps": [
+   "Aile o gün yapılacak iki işi çocuğa erişilebilir biçimde açıklasın.",
+   "Çocuk panoya bir haber veya istek eklesin.",
+   "Akşam herkes panodan bir konu seçip sohbet etsin."
+  ],
+  "why": "Gündelik bilgiye erişim ve iletişim hakları [13, 23].",
+  "need": "Büyük pano, kâğıt, görsel/kelime kartları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "TİD videosu, yazı veya nesne sembolleri olabilir; iletişim çocuktan saklanmaz.",
+  "note": "Hangi bilgiyi bilmek istedi?",
+  "safety": "Mahrem bilgileri ortak panoda göstermeyin.",
+  "cat": "ik",
+  "id": "b120-114",
+  "src": "b120"
+ },
+ {
+  "n": 115,
+  "t": "Minik Kütüphane Etiketleri",
+  "steps": [
+   "Çocuk hangi kitap grubunu seçtiğini açıklasın.",
+   "Raf veya kutuya ilgili kelimeyi yazın ve birlikte yerleştirin.",
+   "İstediği kitabı bulup aileye nasıl seçtiğini göstersin."
+  ],
+  "why": "Kitap seçimi, yazının işlevi ve sınıflandırma.",
+  "need": "Çocuğun kitapları, büyük etiketler: masal, hayvanlar, resimler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Görsel, TİD ve dokunsal etiketler ekleyin.",
+  "note": "Hangi kategori işe yaradı?",
+  "safety": "Raflar devrilmeyecek şekilde sabit olmalı.",
+  "cat": "ik",
+  "id": "b120-115",
+  "src": "b120"
+ },
+ {
+  "n": 116,
+  "t": "Bir Kelimeyle Yeni Oyun",
+  "steps": [
+   "Çocuk bir kelime seçsin ve anlamını kendi diliyle ifade etsin.",
+   "Aile o kelimeyle çizim ya da canlandırma oluştursun.",
+   "Çocuk ikinci bir kart ekleyip yeni bir öykü kursun."
+  ],
+  "why": "Sözcükten kavrama geçme ve yaratıcı ifade.",
+  "need": "Büyük kartlar: ev, yol, deniz, kuş gibi.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Okuyamıyorsa resim, gerçek nesne, işaret ve yetişkin desteği.",
+  "note": "İki kavramı nasıl birleştirdi?",
+  "safety": "Herkesin çözümü farklı olabilir.",
+  "cat": "ik",
+  "id": "b120-116",
+  "src": "b120"
+ },
+ {
+  "n": 117,
+  "t": "Aynı Kelimenin Farklı Halleri",
+  "steps": [
+   "Bir kelime seçin ve iki anlamı çocuğun dilinde tanıtın.",
+   "Çocuk hangi resmin hangi anlamda kullanıldığını seçsin.",
+   "Yeni bir komik cümle veya işaretli anlatı oluştursun."
+  ],
+  "why": "Sözcük anlamının bağlama göre değişimi.",
+  "need": "İki güvenli resim veya nesne, örneğin yüz (yüzümüz, yüz sayısı).",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Yazılı Türkçede aynı sözcük, TİD'de farklı işaretler olabilir; bunu karşılıklı keşfedin.",
+  "note": "Hangi farklılığı fark etti?",
+  "safety": "İşaretin doğru biçimi için yetkin TİD kullanıcısından yararlanın.",
+  "cat": "ik",
+  "id": "b120-117",
+  "src": "b120"
+ },
+ {
+  "n": 118,
+  "t": "Önce Gör, Sonra Anlat",
+  "steps": [
+   "Çocuğa nesneyi veya fotoğrafı rahatça inceleme zamanı verin.",
+   "Çocuk kavrayınca kendi dilinde bir ayrıntı paylaşsın; aile dinlesin.",
+   "Aile bir soru sorup çocuğun yanıtına göre yeni ayrıntı eklesin."
+  ],
+  "why": "Anlatı, kendini ifade ve erişilebilir sohbet [14, 25].",
+  "need": "Büyük fotoğraf veya tanıdık nesne.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Aynı anda hem resme hem işaretlere bakmasını beklemeyin.",
+  "note": "Hangi ayrıntıyı ilk seçti?",
+  "safety": "Göz teması ve doğru telaffuz şart değil.",
+  "cat": "ik",
+  "id": "b120-118",
+  "src": "b120"
+ },
+ {
+  "n": 119,
+  "t": "Benim Kuralım, Bizim Oyunum",
+  "steps": [
+   "Hangi kurala erişmek zor geliyor, birlikte belirleyin.",
+   "Çocuk sesli bir işareti görsel veya titreşimli işaretle değiştirsin.",
+   "Aile yeni kuralla oynasın, çocuk geri bildirim versin."
+  ],
+  "why": "Karar verme, grup katılımı ve iletişim hakları.",
+  "need": "Ailenin tanıdığı bir oyun, büyük kural kartları.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "Kendisi için anlamlı değişiklikleri seçmesi esastır.",
+  "note": "Yeni kuralın aileye etkisi ne oldu?",
+  "safety": "Çocuğun istemediği iletişim yoluyla katılmasını zorlamayın.",
+  "cat": "ik",
+  "id": "b120-119",
+  "src": "b120"
+ },
+ {
+  "n": 120,
+  "t": "Benim İlk Kendi Kitabım",
+  "steps": [
+   "Çocuk kitabının adını ve üç olayı seçsin.",
+   "Her sayfaya bir resim veya nesne ve çocuğun söylediği/işaretlediği bir cümle ekleyin.",
+   "Çocuk kitabı kendi diliyle ailesine sunsun; isterse sergilesin."
+  ],
+  "why": "Yazılı Türkçe farkındalığı, anlatım ve özgün üretim [14, 23].",
+  "need": "Kalın kâğıtlar, büyük yazı, resim veya güvenli malzemeler.",
+  "dur": "5–10 dakika, gerekirse daha kısa.",
+  "adapt": "TİD ve yazılı Türkçe farklı diller olarak erişilebilir biçimde birlikte sunulabilir.",
+  "note": "Çocuğun özgün katkısı hangi sayfada belirginleşti?",
+  "safety": "Paylaşım gönüllü; küçük süsler ve keskin malzeme yok.",
+  "cat": "ik",
+  "id": "b120-120",
+  "src": "b120"
+ }
+]
