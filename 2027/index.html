@@ -1,0 +1,76 @@
+<!doctype html><html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#142846">
+<title>Özden Studio • Mutlu Yıllar 2027</title>
+<meta name="description" content="Özden Studio'nun bütün kahramanlarından müzikli yeni yıl kutlaması.">
+<meta property="og:title" content="Özden Studio • Mutlu Yıllar 2027"><meta property="og:description" content="Hepimizden sevgilerle · Happy New Year!">
+<meta property="og:url" content="https://ozdenozuslu.com/2027/"><meta property="og:type" content="website">
+<meta property="og:image" content="https://ozdenozuslu.com/2027/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Özden Studio 2027 yeni yıl kartı: Özden ve Dünya, Curio ve Lamu, Ollie ve Benny, Mira ve Bloo">
+<meta name="twitter:card" content="summary_large_image"><link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#293c5d,#0c1932);color:#fff8e8;font-family:Georgia,serif;display:grid;place-items:center;min-height:100dvh;padding:12px}
+main{width:100%;max-width:480px;text-align:center}
+.stage{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 12px 50px #0007;background:#142846}
+.stage video{display:block;width:100%;aspect-ratio:4/5;background:#142846}
+.sound{display:block;width:100%;margin:.7rem 0 0;border:2px solid #e4bd6a;background:#162746;color:#fff8e8;border-radius:999px;padding:.75rem 1.2rem;font:600 1rem system-ui;cursor:pointer;min-height:48px;box-shadow:0 5px 14px #0006}
+.sound[hidden]{display:none}
+.wish{font:1.02rem/1.55 system-ui;margin:1rem .4rem .4rem}
+.sig{font-style:italic;color:#f6db9e;font-size:1.08rem;margin:.2rem 0 1rem}
+.btn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;min-height:52px;margin:.55rem 0;border-radius:12px;font:700 1.02rem system-ui;text-decoration:none;cursor:pointer;border:0}
+.visit{background:#f3dba0;color:#132542}
+.share{background:transparent;color:#fff8e8;border:2px solid #e4bd6a}
+.lang{display:flex;justify-content:center;gap:8px;align-items:center;margin:14px 0 6px;font:.9rem system-ui}
+.lang select{font:inherit;background:#fff8e8;color:#142846;border:1px solid #c6a45d;border-radius:8px;padding:8px;min-height:44px}
+details{font:.9rem/1.45 system-ui;text-align:left;margin:10px 0 0;color:#eddbb6}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.small{font-size:.8rem;opacity:.85}.small a{color:#f6db9e}
+:focus-visible{outline:3px solid #f5cc72;outline-offset:3px}
+.status{min-height:1.2rem;font:.9rem system-ui;color:#f7dc9c}
+</style></head>
+<body><main>
+<div class="stage">
+  <video id="show" playsinline muted autoplay loop preload="auto" poster="poster.jpg" aria-describedby="description"><source src="mutlu-yillar.mp4" type="video/mp4"></video>
+</div>
+<button type="button" class="sound" id="sound">🔊 <span id="soundT">Müziği açmak için dokunun</span></button>
+<p class="wish" id="wish">Yeni yıl hepimize sağlık, neşe, umut ve güzel başlangıçlar getirsin.</p>
+<p class="sig" id="signature">Sevgiyle, Özden Öz Uslu ve tüm dostları</p>
+<a class="btn visit" id="visit" href="https://ozdenozuslu.com/tanitim/">ozdenozuslu.com</a>
+<button type="button" class="btn share" id="share">📤 <span id="shareT">Kartı paylaş</span></button>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<div class="lang"><label for="language" id="languageLabel">Dil</label><select id="language"><option value="tr" lang="tr">Türkçe</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="es" lang="es">Español</option><option value="nl" lang="nl">Nederlands</option></select></div>
+<details><summary id="descriptionTitle">Kartın açıklaması</summary><p id="description"></p>
+<p class="small">Jingle Bells (James Lord Pierpont, 1857) · kamu malı melodi; Henry Randall Waite (ed.), Carmina Collegensia, 1876, s. 18 · <a href="https://archive.org/details/carminacollegens00wait">archive.org</a> · Çan sesleriyle yeni düzenleme: Özden Studio · © 2026 Özden Öz Uslu</p></details>
+</main><script>
+const T={
+tr:{t:'Mutlu Yıllar 2027!',s:'Müziği açmak için dokunun',w:'Yeni yıl hepimize sağlık, neşe, umut ve güzel başlangıçlar getirsin.',g:'Sevgiyle, Özden Öz Uslu ve tüm dostları',v:'ozdenozuslu.com',sh:'Kartı paylaş',l:'Dil',dt:'Kartın açıklaması',copied:'Bağlantı kopyalandı',msg:'Mutlu yıllar! Özden Studio’dan sevgilerle 🎄',d:'Lacivert perde açılır, altın yazıyla 2027 belirir. Konfetiler altında sırayla Özden ve Dünya, Curio ile Lamu, Ollie ile Benny, Mira ile Bloo görünür; her biri başka bir dilde “Mutlu yıllar” der. Finalde dört kare bir araya gelir: “Hepimizden sevgilerle, Mutlu yıllar!”. Arkada çan sesleriyle neşeli bir Jingle Bells çalar. Altta ozdenozuslu.com yazar.'},
+en:{t:'Happy New Year 2027!',s:'Tap to turn on the music',w:'May the new year bring us all health, joy, hope and wonderful new beginnings.',g:'With love, Özden Öz Uslu and all her friends',v:'ozdenozuslu.com',sh:'Share the card',l:'Language',dt:'Card description',copied:'Link copied',msg:'Happy New Year! With love from Özden Studio 🎄',d:'A navy curtain opens and 2027 appears in gold. Under falling confetti, Özden and World, Curio and Lamu, Ollie and Benny, Mira and Bloo appear in turn, each saying “Happy New Year” in a different language. In the finale all four pictures come together: “With love from all of us, Happy New Year!”. A cheerful Jingle Bells plays on bells. At the bottom: ozdenozuslu.com.'},
+de:{t:'Frohes neues Jahr 2027!',s:'Tippen, um die Musik einzuschalten',w:'Möge das neue Jahr uns allen Gesundheit, Freude, Hoffnung und wunderschöne Neuanfänge bringen.',g:'Herzlich, Özden Öz Uslu und all ihre Freunde',v:'ozdenozuslu.com',sh:'Karte teilen',l:'Sprache',dt:'Beschreibung der Karte',copied:'Link kopiert',msg:'Frohes neues Jahr! Herzlich, Özden Studio 🎄',d:'Ein dunkelblauer Vorhang öffnet sich, 2027 erscheint in Gold. Unter Konfetti erscheinen nacheinander Özden und die Welt, Curio und Lamu, Ollie und Benny, Mira und Bloo und wünschen in verschiedenen Sprachen ein frohes neues Jahr. Im Finale kommen alle vier Bilder zusammen. Dazu spielt ein fröhliches Jingle Bells mit Glocken. Unten steht ozdenozuslu.com.'},
+fr:{t:'Bonne année 2027 !',s:'Touchez pour lancer la musique',w:'Que la nouvelle année nous apporte à tous santé, joie, espoir et de merveilleux nouveaux départs.',g:'Avec affection, Özden Öz Uslu et tous ses amis',v:'ozdenozuslu.com',sh:'Partager la carte',l:'Langue',dt:'Description de la carte',copied:'Lien copié',msg:'Bonne année ! Avec affection, Özden Studio 🎄',d:'Un rideau bleu marine s’ouvre et 2027 apparaît en or. Sous les confettis, Özden et le Monde, Curio et Lamu, Ollie et Benny, Mira et Bloo apparaissent tour à tour et souhaitent la bonne année dans différentes langues. Au final, les quatre images se réunissent. Un Jingle Bells joyeux joue sur des clochettes. En bas : ozdenozuslu.com.'},
+it:{t:'Buon anno 2027!',s:'Tocca per accendere la musica',w:'Che il nuovo anno porti a tutti salute, gioia, speranza e nuovi inizi meravigliosi.',g:'Con affetto, Özden Öz Uslu e tutti i suoi amici',v:'ozdenozuslu.com',sh:'Condividi il biglietto',l:'Lingua',dt:'Descrizione del biglietto',copied:'Link copiato',msg:'Buon anno! Con affetto, Özden Studio 🎄',d:'Si apre un sipario blu e appare 2027 in oro. Sotto i coriandoli compaiono a turno Özden e il Mondo, Curio e Lamu, Ollie e Benny, Mira e Bloo, che augurano buon anno in lingue diverse. Nel finale le quattro immagini si riuniscono. Suona un allegro Jingle Bells con le campanelle. In basso: ozdenozuslu.com.'},
+es:{t:'¡Feliz año nuevo 2027!',s:'Toca para activar la música',w:'Que el nuevo año nos traiga a todos salud, alegría, esperanza y maravillosos nuevos comienzos.',g:'Con cariño, Özden Öz Uslu y todos sus amigos',v:'ozdenozuslu.com',sh:'Compartir la tarjeta',l:'Idioma',dt:'Descripción de la tarjeta',copied:'Enlace copiado',msg:'¡Feliz año nuevo! Con cariño, Özden Studio 🎄',d:'Se abre un telón azul marino y aparece 2027 en dorado. Bajo el confeti aparecen por turnos Özden y el Mundo, Curio y Lamu, Ollie y Benny, Mira y Bloo, que desean feliz año en distintos idiomas. En el final se juntan las cuatro imágenes. Suena un alegre Jingle Bells con campanas. Abajo: ozdenozuslu.com.'},
+nl:{t:'Gelukkig nieuwjaar 2027!',s:'Tik om de muziek aan te zetten',w:'Moge het nieuwe jaar ons allemaal gezondheid, vreugde, hoop en mooie nieuwe beginnen brengen.',g:'Met liefde, Özden Öz Uslu en al haar vrienden',v:'ozdenozuslu.com',sh:'Kaart delen',l:'Taal',dt:'Beschrijving van de kaart',copied:'Link gekopieerd',msg:'Gelukkig nieuwjaar! Met liefde, Özden Studio 🎄',d:'Een donkerblauw gordijn gaat open en 2027 verschijnt in goud. Onder confetti verschijnen om de beurt Özden en de Wereld, Curio en Lamu, Ollie en Benny, Mira en Bloo, die in verschillende talen gelukkig nieuwjaar wensen. In de finale komen de vier beelden samen. Een vrolijk Jingle Bells klinkt op belletjes. Onderaan: ozdenozuslu.com.'}};
+const $=id=>document.getElementById(id), v=$('show'), snd=$('sound'), sel=$('language');
+const SITE={tr:'/tanitim/',en:'/tanitim/?lang=en',de:'/tanitim/?lang=de',fr:'/tanitim/?lang=fr',it:'/tanitim/?lang=it',es:'/tanitim/?lang=es',nl:'/tanitim/?lang=nl'};
+let L='tr';
+function pick(list){for(const x of list){const c=String(x||'').toLowerCase().split('-')[0];if(T[c])return c}return 'en'}
+function setLang(l){L=T[l]?l:'en';const p=T[L];document.documentElement.lang=L;sel.value=L;document.title='Özden Studio • '+p.t;
+ $('soundT').textContent=p.s;$('wish').textContent=p.w;$('signature').textContent=p.g;$('visit').textContent=p.v;$('shareT').textContent=p.sh;
+ $('languageLabel').textContent=p.l;$('descriptionTitle').textContent=p.dt;$('description').textContent=p.d;$('visit').href='https://ozdenozuslu.com'+SITE[L];
+ v.setAttribute('aria-label',p.t)}
+sel.addEventListener('change',()=>setLang(sel.value));
+const q=new URLSearchParams(location.search).get('lang');setLang(pick(q?[q]:(navigator.languages||[navigator.language])));
+// Plays silently straight away (phones block sound until a tap); one tap anywhere on the card turns the music on.
+function unmute(){v.muted=false;v.currentTime=0;v.play().catch(()=>{});snd.hidden=true}
+snd.addEventListener('click',unmute);
+v.addEventListener('click',()=>{if(v.muted)unmute()});
+v.play().catch(()=>{});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.pause();v.loop=false}
+$('share').addEventListener('click',async()=>{
+ const p=T[L], url='https://ozdenozuslu.com/2027/'+(L==='tr'?'':'?lang='+L), text=p.msg+'\n'+url;
+ try{
+  const blob=await (await fetch('mutlu-yillar.mp4')).blob(), file=new File([blob],'Ozden-Studio-Mutlu-Yillar-2027.mp4',{type:'video/mp4'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text});return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ if(navigator.share){navigator.share({title:p.t,text:p.msg,url}).catch(()=>{});return}
+ try{await navigator.clipboard.writeText(text);$('status').textContent=p.copied}catch(e){prompt('',url)}
+});
+</script></body></html>
