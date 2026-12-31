@@ -752,6 +752,13 @@ export const GAME_TEXTS = {
   "it": "Dipingi con i numeri: uniformi dell’esercito britannico.",
   "nl": "Schilderen op nummer: uniformen van het Britse leger."
  },
+ "turkish-battle-uniforms": {
+  "de": "Malen nach Zahlen: Uniformen türkischer Soldaten von 1513 bis heute.",
+  "es": "Pintar por números: uniformes de soldados turcos desde 1513 hasta hoy.",
+  "fr": "Peinture par numéros : uniformes des soldats turcs de 1513 à nos jours.",
+  "it": "Dipingi con i numeri: uniformi dei soldati turchi dal 1513 a oggi.",
+  "nl": "Schilderen op nummer: uniformen van Turkse soldaten van 1513 tot nu."
+ },
  "night-express": {
   "de": "Detektivarbeit in einem Zug, der niemals hält.",
   "es": "Trabajo de detective en un tren que nunca se detiene.",
