@@ -11,7 +11,7 @@ if (OK.includes(urlLang)) { try { localStorage.setItem('oez.lang', urlLang); } c
 const LANG = OK.includes(urlLang) ? urlLang : OK.includes(savedLang) ? savedLang : (navL || 'en');
 document.documentElement.lang = LANG;
 import { MORE_TEXTS, GAME_TEXTS } from './lang.js';
-import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, AUDIO_SHELVES, FREE_READS, SONGS } from './site.config.js';
+import { BRAND, TEXTS, GAMES, BOOKS, SHOWCASE, GAMES_ADDRESS, AMAZON_AUTHOR, EDU_APPS, SOCIAL, NEWS, SHOWS, YT, AMAZON_STORES, AUDIOBOOKS, AUDIO_SHELVES, FREE_READS, SONGS, GAME_CATS } from './site.config.js';
 const fillBrand = (o) => { for (const k in o) { if (typeof o[k] === 'string') o[k] = o[k].replace(/\{brand\}/g, BRAND.name); else if (o[k] && typeof o[k] === 'object') fillBrand(o[k]); } return o; };
 const deep = (b, o) => { const r = { ...b }; for (const k in (o || {})) r[k] = (o[k] && typeof o[k] === 'object' && !Array.isArray(o[k])) ? deep(b[k] || {}, o[k]) : o[k]; return r; };
 const S = fillBrand(deep(TEXTS.en, TEXTS[LANG] || MORE_TEXTS[LANG]));
@@ -296,30 +296,48 @@ const park = {};
 }
 // game boards on both sides of the ticket booth: every game is a tile you can tap
 const BW = 3.6, BH = 3.1, BHEAD = 0.14; // header share of the board height
-const CAT_ORDER = ['art', 'sim', 'adv', 'puzzle'];
-const CAT_E = { art: '🎨', sim: '🏡', adv: '🧭', puzzle: '🧩' };
-const BT = ({ tr: ['⟵ Kategoriler', 'Devamı ▶', '◀ Önceki', 'Sayfa'], en: ['⟵ Categories', 'More ▶', '◀ Back', 'Page'], de: ['⟵ Kategorien', 'Weiter ▶', '◀ Zurück', 'Seite'], es: ['⟵ Categorías', 'Más ▶', '◀ Atrás', 'Página'], fr: ['⟵ Catégories', 'Suite ▶', '◀ Retour', 'Page'], it: ['⟵ Categorie', 'Altri ▶', '◀ Indietro', 'Pagina'], nl: ['⟵ Categorieën', 'Meer ▶', '◀ Terug', 'Pagina'] })[LANG] || ['⟵ Categories', 'More ▶', '◀ Back', 'Page'];
-const catName = (c) => (S.cats && S.cats[c]) || c;
-// every board keeps its own place: the category list, or one category and a page of its games
+// category tree: GAME_CATS in site.config.js (a category may have parent: '<id>' to split it into sub-categories)
+const CATS = (GAME_CATS || []).slice();
+const catOf = (id) => CATS.find(c => c.id === id) || { id, e: '🎮', tr: 'Diğer', en: 'More games' };
+const catName = (id) => { const c = catOf(id); return c[LANG] || c.en || id; };
+const CAT_E = new Proxy({}, { get: (_, id) => catOf(id).e });
+const BT = ({ tr: ['⟵ Geri', 'Devamı ▶', '◀ Önceki', 'Sayfa'], en: ['⟵ Back', 'More ▶', '◀ Previous', 'Page'], de: ['⟵ Zurück', 'Weiter ▶', '◀ Vorige', 'Seite'], es: ['⟵ Atrás', 'Más ▶', '◀ Anterior', 'Página'], fr: ['⟵ Retour', 'Suite ▶', '◀ Précédent', 'Page'], it: ['⟵ Indietro', 'Altri ▶', '◀ Precedente', 'Pagina'], nl: ['⟵ Terug', 'Meer ▶', '◀ Vorige', 'Pagina'] })[LANG] || ['⟵ Back', 'More ▶', '◀ Previous', 'Page'];
 function boardGames(k) { return GAMES.filter(x => (x.board || 'L') === k); }
-function boardCats(k) { const gs = boardGames(k); const cs = [...new Set(gs.map(g => g.cat || 'other'))]; return cs.sort((p, q) => (CAT_ORDER.indexOf(p) + 99 * (CAT_ORDER.indexOf(p) < 0)) - (CAT_ORDER.indexOf(q) + 99 * (CAT_ORDER.indexOf(q) < 0))); }
+const topOf = (id) => { let c = catOf(id), guard = 0; while (c.parent && guard++ < 9) c = catOf(c.parent); return c.id; };
+const under = (gcat, id) => { let c = catOf(gcat), guard = 0; while (c && guard++ < 9) { if (c.id === id) return true; c = c.parent ? catOf(c.parent) : null; } return false; };
+const catOrder = (id) => { const i = CATS.findIndex(c => c.id === id); return i < 0 ? 999 : i; };
+// the categories shown one level below `node` (null = the board's first level) that hold games of this board
+function childCats(k, node) {
+  const gs = boardGames(k), ids = new Set();
+  gs.forEach(g => { // walk up from the game's category until the parent is `node`
+    let c = catOf(g.cat || 'other'), guard = 0, chain = [c.id];
+    while (c.parent && guard++ < 9) { c = catOf(c.parent); chain.unshift(c.id); }
+    if (!node) ids.add(chain[0]); else { const i = chain.indexOf(node); if (i >= 0 && i < chain.length - 1) ids.add(chain[i + 1]); }
+  });
+  return [...ids].sort((p, q) => catOrder(p) - catOrder(q));
+}
 function boardCells(b) {
-  // returns { title, cols, rows, cells:[{kind:'cat'|'game'|'up'|'next'|'prev', ...}] }
-  const cats = boardCats(b.k);
-  if (!b.cat && cats.length > 1) {
-    const cols = cats.length <= 4 ? 2 : cats.length <= 6 ? 3 : 4, rows = Math.ceil(cats.length / cols);
-    return { title: b.title, cols, rows, cells: cats.map(c => { const gs = boardGames(b.k).filter(g => (g.cat || 'other') === c); return { kind: 'cat', cat: c, n: gs.length, covers: gs.slice(0, 4), label: catName(c) }; }) };
+  // returns { title, cols, rows, cells:[{kind:'cat'|'game'|'up'|'next'|'prev'|'none', ...}] }
+  b.path = b.path || [];
+  let node = b.path[b.path.length - 1] || null, kids = childCats(b.k, node);
+  while (kids.length === 1 && catOf(kids[0]) && childCats(b.k, kids[0]).length) { node = kids[0]; kids = childCats(b.k, node); } // skip levels with a single choice
+  if (kids.length === 1 && !childCats(b.k, kids[0]).length) { node = kids[0]; kids = []; }
+  const up = b.path.length > 0;
+  if (kids.length) {
+    const n = kids.length + (up ? 1 : 0), cols = n <= 4 ? 2 : n <= 6 ? 3 : 4, rows = Math.ceil(n / cols);
+    const cells = []; if (up) cells.push({ kind: 'up', label: BT[0] });
+    kids.forEach(c => { const gs = boardGames(b.k).filter(g => under(g.cat || 'other', c)); cells.push({ kind: 'cat', cat: c, n: gs.length, covers: gs.slice(0, 4), label: catName(c) }); });
+    return { title: node ? CAT_E[node] + ' ' + catName(node) : b.title, cols, rows, cells };
   }
-  const cat = b.cat || cats[0];
-  const gs = boardGames(b.k).filter(g => (g.cat || 'other') === cat);
-  const up = cats.length > 1, cols = 4, rows = 3, per = cols * rows - (up ? 1 : 0);
+  const gs = boardGames(b.k).filter(g => (g.cat || 'other') === node);
+  const cols = 4, rows = 3, per = cols * rows - (up ? 1 : 0);
   let pages = 1, cap = per; if (gs.length > per) { cap = per - 2; pages = Math.ceil(gs.length / cap); }
   const page = Math.min(b.page || 0, pages - 1); b.page = page;
   const cells = []; if (up) cells.push({ kind: 'up', label: BT[0] });
   if (pages > 1) cells.push({ kind: 'prev', label: BT[2], off: page === 0 });
   gs.slice(page * cap, page * cap + cap).forEach(g => cells.push({ kind: 'game', g }));
   if (pages > 1) { while (cells.length < cols * rows - 1) cells.push({ kind: 'none' }); cells.push({ kind: 'next', label: BT[1], off: page === pages - 1 }); }
-  return { title: (CAT_E[cat] ? CAT_E[cat] + ' ' : '') + catName(cat) + (pages > 1 ? ` · ${BT[3]} ${page + 1}/${pages}` : ''), cols, rows, cells };
+  return { title: CAT_E[node] + ' ' + catName(node) + (pages > 1 ? ` · ${BT[3]} ${page + 1}/${pages}` : ''), cols, rows, cells };
 }
 const coverImg = {}; // one Image per cover, shared by both boards
 function boardDraw(b) {
@@ -343,7 +361,7 @@ function boardDraw(b) {
     else if (c.kind === 'cat') {
       const iw = cw - 20, ih = ch - 10 - 62, n = Math.min(4, c.covers.length), gw = n > 1 ? iw / 2 : iw, gh = n > 2 ? ih / 2 : ih;
       c.covers.slice(0, 4).forEach((g, j) => pic(g, cx + 10 + (j % 2) * gw + (j % 2 ? 2 : 0), cy + 10 + Math.floor(j / 2) * gh + (j > 1 ? 2 : 0), gw - 2, gh - 2));
-      x.fillStyle = '#2b2018'; x.font = '800 30px system-ui, sans-serif'; x.fillText((CAT_E[c.cat] || '🎮') + ' ' + c.label, cx + cw / 2, cy + ch - 42, cw - 24);
+      x.fillStyle = '#2b2018'; x.font = '800 38px system-ui, sans-serif'; x.fillText(CAT_E[c.cat] + ' ' + c.label, cx + cw / 2, cy + ch - 44, cw - 24);
       x.font = '600 20px system-ui, sans-serif'; x.fillStyle = '#7a6552'; x.fillText(fmt(S.gamesCount, { n: c.n }), cx + cw / 2, cy + ch - 18);
     } else { x.fillStyle = '#fff'; x.font = '800 30px system-ui, sans-serif'; x.fillText(c.label, cx + cw / 2, cy + ch / 2, cw - 24); }
     x.globalAlpha = 1;
@@ -355,7 +373,7 @@ park.boards = []; park.boardHits = []; park.boardList = [];
   const g = new THREE.Group(); g.position.copy(PP(6.4, sg * 3.35));
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * BH / BW);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
-  const b = { k, col, title: k === 'L' ? S.boardL : S.boardR, cat: null, page: 0, ctx: cv.getContext('2d'), tex };
+  const b = { k, col, title: k === 'L' ? S.boardL : S.boardR, path: [], page: 0, ctx: cv.getContext('2d'), tex };
   const pan = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, 0.1), [mat(col), mat(col), mat(col), mat(col), new THREE.MeshBasicMaterial({ map: tex }), mat(col)]);
   pan.position.y = 0.9 + BH / 2; g.add(pan);
   for (const xx of [-BW / 2 + 0.15, BW / 2 - 0.15]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.95, 6), mat('#7a4b2a')); leg.position.set(xx, 0.47, 0); g.add(leg); }
@@ -1263,8 +1281,9 @@ function openPark(tab = 0) {
   show('strip'); $('strip').classList.add('sr');
 }
 function boardStep(b, c) {
-  if (c.kind === 'cat') { b.cat = c.cat; b.page = 0; }
-  else if (c.kind === 'up') { b.cat = null; b.page = 0; }
+  b.path = b.path || [];
+  if (c.kind === 'cat') { b.path.push(c.cat); b.page = 0; }
+  else if (c.kind === 'up') { b.path.pop(); b.page = 0; }
   else if (c.kind === 'next' && !c.off) b.page++;
   else if (c.kind === 'prev' && !c.off) b.page--;
   else return false;
@@ -1721,7 +1740,7 @@ addEventListener('popstate', () => {
   const stay = () => { try { history.pushState({ oez: state }, ''); } catch (e) { /* ignore */ } };
   if (vis('card')) { show('card', false); if (state === 'village') openPark(parkTab); else if (vis('strip') === false && state === 'library') show('strip'); stay(); return; }
   if (vis('panel')) { closePanelStay(); stay(); return; }
-  if (state === 'village' && park.lastBoard && (park.lastBoard.cat || park.lastBoard.page)) { const b = park.lastBoard; if (b.page) b.page--; else b.cat = null; boardDraw(b); openPark(park.boardList.indexOf(b)); stay(); return; }
+  if (state === 'village' && park.lastBoard && ((park.lastBoard.path || []).length || park.lastBoard.page)) { const b = park.lastBoard; if (b.page) b.page--; else b.path.pop(); boardDraw(b); openPark(park.boardList.indexOf(b)); stay(); return; }
   if (state !== 'station' && state !== 'intro') { goHome(); return; }
   history.back(); // already at the station: leave the island as usual
 });

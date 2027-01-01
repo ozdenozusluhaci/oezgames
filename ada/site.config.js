@@ -111,48 +111,59 @@ export const TEXTS = {
 
 // ---- 3. OYUNLAR, KİTAPLAR, VİTRİN ----
 // Oyunlarda board: 'L' sol pano (Çocuk & Aile), 'R' sağ pano (Gençler & Yetişkinler);
-// cat: 'art' Sanat & Boyama, 'sim' Simülasyon & Bakım, 'adv' Macera & Gizem, 'puzzle' Bulmaca & Beceri; age: '16+' gibi yaş etiketi
+// cat: GAME_CATS içindeki kategori kimliği (color, hands, pets, time, discover, brain, mystery); age: '16+' gibi yaş etiketi
 // Kitaplarda price: 'free' = ücretsiz, 'paid' = ücretli, 'soon' = yakında
 // links: satış bağlantıları; pdf: ücretsiz PDF dosyasının adresi
 export const GAMES = [
-  { f: 'shelter-knight', board: 'L', cat: 'sim',  n: 'Shelter Knight', c: '#e98a4a', roof: '#a8502a', cover: 'covers/shelter-knight.jpg', a11y: true, e: '🐶',
+  { f: 'shelter-knight', board: 'L', cat: 'pets',  n: 'Shelter Knight', c: '#e98a4a', roof: '#a8502a', cover: 'covers/shelter-knight.jpg', a11y: true, e: '🐶',
     tr: 'Barınaktan bir köpek sahiplen: besle, yıka, eğit, parkta oyna.', en: 'Adopt a shelter dog: feed, bathe, train and play in the park.' },
-  { f: 'bao', board: 'L', cat: 'puzzle',  n: 'BAO’s Ice Cream Sort', c: '#ff9fc4', roof: '#e0608f', cover: 'covers/bao.jpg', a11y: true, e: '🍦',
+  { f: 'bao', board: 'L', cat: 'brain',  n: 'BAO’s Ice Cream Sort', c: '#ff9fc4', roof: '#e0608f', cover: 'covers/bao.jpg', a11y: true, e: '🍦',
     tr: 'Dondurma toplarını doğru külahlara diz; tatlı bir bulmaca.', en: 'Sort the scoops into the right cones — a sweet puzzle.' },
-  { f: 'little-skipper', board: 'L', cat: 'sim', age: '6+', n: 'Little Skipper', c: '#7fd3ef', roof: '#2f7fa8', a11y: true, e: '⛵',
+  { f: 'little-skipper', board: 'L', cat: 'discover', age: '6+', n: 'Little Skipper', c: '#7fd3ef', roof: '#2f7fa8', a11y: true, e: '⛵',
     tr: 'Optimist teknesiyle yelken açmayı, rüzgârı okumayı ve kıyıları tanımayı öğren; rozetleri topla.', en: 'Learn to sail an Optimist, read the wind and get to know coastlines; collect badges.' },
-  { f: 'magic-fingers', board: 'L', cat: 'sim', age: '2+', n: 'Curio and Magic Fingers', c: '#e9d7a8', roof: '#1f3a6b', cover: 'covers/magic-fingers.jpg', e: '🌸',
+  { f: 'magic-fingers', board: 'L', cat: 'discover', age: '2+', n: 'Curio and Magic Fingers', c: '#e9d7a8', roof: '#1f3a6b', cover: 'covers/magic-fingers.jpg', e: '🌸',
     tr: 'Beyaz kedi Curio ile çiçek bahçesinde parmakla iz sür, dokun, nefes al ve keşfet. 21 sayfa.', en: 'Trace, tap, breathe and discover in the flower garden with Curio the white kitten. 21 pages.' },
-  { f: 'nail-spa-salon', board: 'L', cat: 'sim', age: '6+', n: 'Glory Nail & Spa Salon', c: '#f2a7c3', roof: '#c9567f', cover: 'covers/nail-spa-salon.jpg', e: '💅',
+  { f: 'nail-spa-salon', board: 'L', cat: 'hands', age: '6+', n: 'Glory Nail & Spa Salon', c: '#f2a7c3', roof: '#c9567f', cover: 'covers/nail-spa-salon.jpg', e: '💅',
     tr: 'Üç boyutlu salonunda müşterilerine manikür, pedikür ve jakuzi keyfi sun.', en: 'Treat your customers to manicures, pedicures and a jacuzzi in your 3D salon.' },
-  { f: 'chiki', board: 'L', cat: 'sim',  n: 'Chiki – My Talking Parrot', c: '#5fc46a', roof: '#2f8f45', cover: 'covers/chiki.jpg', a11y: true, e: '🦜',
+  { f: 'chiki', board: 'L', cat: 'pets',  n: 'Chiki – My Talking Parrot', c: '#5fc46a', roof: '#2f8f45', cover: 'covers/chiki.jpg', a11y: true, e: '🦜',
     tr: 'Papağanını besle, onunla oyna ve ona konuşmayı öğret.', en: 'Feed your parrot, play with it and teach it to talk.' },
-  { f: 'wipe-and-wander', board: 'L', cat: 'sim',  n: 'Wipe & Wander', c: '#4a6fa5', roof: '#2e4a75', cover: 'covers/wipe-and-wander.jpg', a11y: true, e: '🧽',
+  { f: 'wipe-and-wander', board: 'L', cat: 'hands',  n: 'Wipe & Wander', c: '#4a6fa5', roof: '#2e4a75', cover: 'covers/wipe-and-wander.jpg', a11y: true, e: '🧽',
     tr: 'Dünyanın şirin odaları: temizlik oyunu.', en: 'Cozy rooms of the world: a cleaning game.' },
-  { f: 'mend-and-wander', board: 'L', cat: 'sim',  n: 'Mend & Wander', c: '#c4643a', roof: '#8a3f20', cover: 'covers/mend-and-wander.jpg', a11y: true, e: '🔨',
+  { f: 'mend-and-wander', board: 'L', cat: 'hands',  n: 'Mend & Wander', c: '#c4643a', roof: '#8a3f20', cover: 'covers/mend-and-wander.jpg', a11y: true, e: '🔨',
     tr: 'Dünya evleri: küçük tamirlerle odaları canlandır.', en: 'World homes: bring rooms back to life with small repairs.' },
-  { f: 'arkeon', board: 'R', cat: 'adv', age: '12+',  n: 'ARKEON', c: '#c9a46a', roof: '#8a6a3a', e: '🏺',
+  { f: 'arkeon', board: 'R', cat: 'mystery', age: '12+',  n: 'ARKEON', c: '#c9a46a', roof: '#8a6a3a', e: '🏺',
     tr: 'Kazı yap, eserleri onar, kayıp yazıları çöz: sekiz bölüm.', en: 'Dig, restore and decipher lost scripts: eight chapters.' },
-  { f: 'misket-mahallesi', board: 'L', cat: 'puzzle',  n: 'Marble Lane', c: '#8fb8e8', roof: '#4f7fbf', e: '🔵',
+  { f: 'misket-mahallesi', board: 'L', cat: 'brain',  n: 'Marble Lane', c: '#8fb8e8', roof: '#4f7fbf', e: '🔵',
     tr: 'Mahallede misket oyunu: nişan al, vur, kazan.', en: 'Marbles in the neighbourhood: aim, flick, win.' },
-  { f: 'american-uniforms', board: 'L', cat: 'art',  n: 'American Battle Uniforms', c: '#6c84b8', roof: '#3f5a8a', e: '🎨',
+  { f: 'american-uniforms', board: 'L', cat: 'time',  n: 'American Battle Uniforms', c: '#6c84b8', roof: '#3f5a8a', e: '🎨',
     tr: 'Sayılarla boyama: tarih boyunca Amerikan üniformaları.', en: 'Paint by numbers: American uniforms through history.' },
-  { f: 'british-uniforms', board: 'L', cat: 'art',  n: 'British Battle Uniforms', c: '#c0392b', roof: '#7d241b', e: '💂',
+  { f: 'british-uniforms', board: 'L', cat: 'time',  n: 'British Battle Uniforms', c: '#c0392b', roof: '#7d241b', e: '💂',
     tr: 'Sayılarla boyama: İngiliz ordusu üniformaları.', en: 'Paint by numbers: British Army uniforms.' },
-  { f: 'radio-atelier', board: 'L', cat: 'art',  n: 'Radio Atelier', c: '#7a4a2a', roof: '#3a2414', e: '📻',
+  { f: 'radio-atelier', board: 'L', cat: 'hands',  n: 'Radio Atelier', c: '#7a4a2a', roof: '#3a2414', e: '📻',
     tr: 'Atölyede on eski radyoyu temizle, onar ve bir istasyon yakala.', en: 'Clean, repair and tune ten vintage radios in a cozy workshop.' },
-  { f: 'turkish-battle-uniforms', board: 'L', cat: 'art',  n: 'Turkish Battle Uniforms', c: '#2f6f8f', roof: '#1d4a60', e: '🎖️',
+  { f: 'turkish-battle-uniforms', board: 'L', cat: 'time',  n: 'Turkish Battle Uniforms', c: '#2f6f8f', roof: '#1d4a60', e: '🎖️',
     tr: 'Sayılarla boyama: 1513’ten bugüne Türk askerlerinin üniformaları.', en: 'Paint by numbers: Turkish soldiers’ uniforms from 1513 to today.' },
-  { f: 'night-express', board: 'R', cat: 'adv', age: '16+',  n: 'Night Express', c: '#5b6b8c', roof: '#323d57', e: '🚆',
+  { f: 'night-express', board: 'R', cat: 'mystery', age: '16+',  n: 'Night Express', c: '#5b6b8c', roof: '#323d57', e: '🚆',
     tr: 'Durmayan bir trende dedektiflik.', en: 'Detective work on a train that never stops.' },
-  { f: 'jury-room', board: 'R', cat: 'adv', age: '16+',  n: 'Jury Room', c: '#b08a5a', roof: '#6e5232', e: '⚖️',
+  { f: 'jury-room', board: 'R', cat: 'mystery', age: '16+',  n: 'Jury Room', c: '#b08a5a', roof: '#6e5232', e: '⚖️',
     tr: 'Jüriyi delillerle ikna et.', en: 'Win over the jury with evidence.' },
-  { f: 'flow-atelier', board: 'L', cat: 'art',  n: 'Flow Atelier', c: '#7fb3d5', roof: '#3f7aa1', e: '🎨',
+  { f: 'flow-atelier', board: 'L', cat: 'color',  n: 'Flow Atelier', c: '#7fb3d5', roof: '#3f7aa1', e: '🎨',
     tr: 'Boyayı akıt, kendi tablonu yap.', en: 'Pour paint and make your own painting.' },
-  { f: 'sevimli-balikci', board: 'L', cat: 'puzzle',  n: 'Tiny Fisher', c: '#6fbfb0', roof: '#2f8577', e: '🎣',
+  { f: 'sevimli-balikci', board: 'L', cat: 'brain',  n: 'Tiny Fisher', c: '#6fbfb0', roof: '#2f8577', e: '🎣',
     tr: 'Huzurlu bir balık tutma oyunu.', en: 'A cozy fishing game (in Turkish).' },
-  { f: 'prenses-giydir', board: 'L', cat: 'art',  n: 'Princess Dress-Up', c: '#f2a7c3', roof: '#c25b85', e: '👑',
+  { f: 'prenses-giydir', board: 'L', cat: 'color',  n: 'Princess Dress-Up', c: '#f2a7c3', roof: '#c25b85', e: '👑',
     tr: 'Prensesi giydir, kendi tarzını yarat.', en: 'Dress up the princess in your own style.' }
+];
+// Game categories for the two boards. To split a crowded category later, add child categories with parent: '<id>'
+// and move games to the children; the boards show the new level by themselves.
+export const GAME_CATS = [
+  { id: 'color',    e: '🎨', tr: 'Renk Atölyesi',      en: 'Colour Studio',      de: 'Farbatelier',         es: 'Taller de color',        fr: 'Atelier des couleurs', it: 'Atelier dei colori',    nl: 'Kleurenatelier' },
+  { id: 'hands',    e: '🔧', tr: 'Usta Eller',         en: 'Skilled Hands',      de: 'Geschickte Hände',    es: 'Manos expertas',         fr: 'Mains habiles',        it: 'Mani esperte',          nl: 'Handige handen' },
+  { id: 'pets',     e: '🐾', tr: 'Sevimli Dostlar',    en: 'Furry & Feathered Friends', de: 'Tierfreunde', es: 'Amigos peludos',         fr: 'Amis à poils et à plumes', it: 'Amici pelosi',      nl: 'Dierenvrienden' },
+  { id: 'time',     e: '⏳', tr: 'Zaman Yolculuğu',    en: 'Time Travel',        de: 'Zeitreise',           es: 'Viaje en el tiempo',     fr: 'Voyage dans le temps', it: 'Viaggio nel tempo',     nl: 'Tijdreis' },
+  { id: 'discover', e: '🔭', tr: 'Keşfet ve Öğren',    en: 'Discover & Learn',   de: 'Entdecken & Lernen',  es: 'Descubre y aprende',     fr: 'Découvrir et apprendre', it: 'Scopri e impara',     nl: 'Ontdek & leer' },
+  { id: 'brain',    e: '🧩', tr: 'Akıl ve Beceri',     en: 'Brain & Skill',      de: 'Köpfchen & Geschick', es: 'Ingenio y habilidad',    fr: 'Astuce et adresse',    it: 'Ingegno e abilità',     nl: 'Slim & handig' },
+  { id: 'mystery',  e: '🕵️', tr: 'Gizem ve Macera',    en: 'Mystery & Adventure', de: 'Rätsel & Abenteuer', es: 'Misterio y aventura',    fr: 'Mystère et aventure',  it: 'Mistero e avventura',   nl: 'Mysterie & avontuur' },
 ];
 export const GAMES_ADDRESS = '/games/';
 export const AMAZON_AUTHOR = 'https://www.amazon.com/Ozden-Oz-Uslu/e/B0H3249H7G';
