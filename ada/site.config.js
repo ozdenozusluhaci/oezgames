@@ -170,8 +170,8 @@ export const AMAZON_AUTHOR = 'https://www.amazon.com/Ozden-Oz-Uslu/e/B0H3249H7G'
 // Amazon mağazaları (ülke kodu, alan adı). Yeni ülke eklemek için bir satır yeter.
 export const AMAZON_STORES = [['US','amazon.com'],['GB','amazon.co.uk'],['DE','amazon.de'],['FR','amazon.fr'],['ES','amazon.es'],['IT','amazon.it'],['NL','amazon.nl'],['CA','amazon.ca'],['AU','amazon.com.au'],['JP','amazon.co.jp']];
 // SESLİ KÜTÜPHANE (dijital dinleme köşesi): listen = sesli kitap bağlantısı, pdf = PDF bağlantısı.
-// b: 'en' = İngilizce kitaplar rafı, 'tr' = Türkçe kitaplar rafı. Yeni İngilizce sesli kitaplar 'en' ile eklenir.
-export const AUDIO_SHELVES = { tr: ['İngilizce kitaplar', 'Türkçe kitaplar'], en: ['Books in English', 'Books in Turkish'], de: ['Englische Bücher', 'Türkische Bücher'], es: ['Libros en inglés', 'Libros en turco'], fr: ['Livres en anglais', 'Livres en turc'], it: ['Libri in inglese', 'Libri in turco'], nl: ['Engelse boeken', 'Turkse boeken'] };
+// b: 'en' = İngilizce kitaplar rafı, 'tr' = Türkçe kitaplar rafı, 'es' = İspanyolca kitaplar rafı. Yeni İngilizce sesli kitaplar 'en' ile eklenir.
+export const AUDIO_SHELVES = { tr: ['İngilizce kitaplar', 'Türkçe kitaplar', 'İspanyolca kitaplar'], en: ['Books in English', 'Books in Turkish', 'Books in Spanish'], de: ['Englische Bücher', 'Türkische Bücher', 'Spanische Bücher'], es: ['Libros en inglés', 'Libros en turco', 'Libros en español'], fr: ['Livres en anglais', 'Livres en turc', 'Livres en espagnol'], it: ['Libri in inglese', 'Libri in turco', 'Libri in spagnolo'], nl: ['Engelse boeken', 'Turkse boeken', 'Spaanse boeken'] };
 export const AUDIOBOOKS = [
   { n: 'The Secret of Luma Reef', b: 'en', e: '🎧', c: '#0f7c86', cover: 'covers/the-secret-of-luma-reef-audiobook.jpg',
     listen: '/kitaplik/the-secret-of-luma-reef-audiobook/', same: true,
@@ -226,6 +226,11 @@ export const FREE_READS = [
     read: '/kitaplik/the-wonder-shard/',
     tr: 'The Tideglow Chronicles, Üçüncü Kitap (İngilizce). Mira, Bloo, Otti ve Sefi haritaların ötesinden gelen bir çağrının peşinde: merak ve henüz cevabı olmayan sorular. Aile için, 17 bölüm. Online okunur; PDF ve EPUB olarak indirilebilir.',
     en: 'The Tideglow Chronicles, Book Three. Mira, Bloo, Otti and Sefi follow a call beyond the maps, toward wonder and questions that do not have an answer yet. For families, 17 chapters. Read online, or download the PDF and EPUB.' },
+  { n: 'El cristal del asombro', b: 'es', e: '🐠', c: '#3b3a8f', cover: 'covers/el-cristal-del-asombro.jpg',
+    read: '/kitaplik/el-cristal-del-asombro/',
+    tr: 'Işıldayan Deniz Günlükleri, Üçüncü Kitap (İspanyolca: Harikalar Kristali). Aile için, 17 bölüm. Online okunur; PDF ve EPUB olarak indirilebilir.',
+    en: 'The Tideglow Chronicles, Book Three, in Spanish (The Wonder Shard). For families, 17 chapters. Read online, or download the PDF and EPUB.',
+    es: 'Crónicas del mar resplandeciente, libro tercero. Mira, Bloo, Otti y Sefi siguen una llamada más allá de los mapas, hacia el asombro y las preguntas que aún no tienen respuesta. Para toda la familia, 17 capítulos. Se lee en línea; también en PDF y EPUB.' },
   { n: 'THINK', b: 'en', e: '💭', c: '#0d1a33', cover: 'covers/think.jpg',
     read: '/kitaplik/think/',
     tr: 'Uyanık Yaşam Üçlemesi’nin ikinci kitabı (İngilizce): zihninin emin olduğu şeyleri sorgulamak. 20 bölüm, Think Lab çalışmaları ve pratikler. Online okunur, PDF olarak indirilebilir.',
@@ -342,6 +347,7 @@ export const SOCIAL = [
 
 // ---- 6. DUYURULAR (Studio · mantar pano) — en yeni en üstte; panoda ilk 4'ü görünür ----
 export const NEWS = [
+  { date: '1 Ocak 2027', tr: 'Yeni kitap: El cristal del asombro, Işıldayan Deniz Günlükleri’nin üçüncü kitabı İspanyolca. Üç dilde de yeni gözden geçirilmiş baskı.', en: 'New book: El cristal del asombro, the Spanish edition of The Wonder Shard. Revised editions in all three languages.', de: 'Neues Buch: El cristal del asombro, die spanische Ausgabe von The Wonder Shard.', es: 'Nuevo libro: El cristal del asombro, el tercer libro de Crónicas del mar resplandeciente, ya en español.', fr: 'Nouveau livre : El cristal del asombro, l’édition espagnole de The Wonder Shard.', it: 'Nuovo libro: El cristal del asombro, l’edizione spagnola di The Wonder Shard.', nl: 'Nieuw boek: El cristal del asombro, de Spaanse uitgave van The Wonder Shard.' },
   { date: '28 Aralık 2026', tr: 'Öğrenme Köyü’nde sinema açıldı: çizgi filmlerimiz.', en: 'A cinema opened in the Learning Village: our cartoons.', de: 'Im Lerndorf hat ein Kino eröffnet: unsere Zeichentrickfilme.', es: 'Abrió un cine en la Aldea del Saber: nuestros dibujos.', fr: 'Un cinéma a ouvert au Village du Savoir : nos dessins animés.', it: 'Al Villaggio del Sapere ha aperto un cinema: i nostri cartoni.', nl: 'In het Leerdorp is een bioscoop geopend: onze tekenfilms.' },
   { date: '28 Aralık 2026', tr: 'Yeni sesli kitaplar: Luma Resifi’nin Sırrı ve The Vanishing Painter.', en: 'New audiobooks: The Secret of Luma Reef and The Vanishing Painter.', de: 'Neue Hörbücher: Luma Reef und The Vanishing Painter.', es: 'Nuevos audiolibros: Luma Reef y The Vanishing Painter.', fr: 'Nouveaux livres audio : Luma Reef et The Vanishing Painter.', it: 'Nuovi audiolibri: Luma Reef e The Vanishing Painter.', nl: 'Nieuwe luisterboeken: Luma Reef en The Vanishing Painter.' },
   { date: 'Aralık 2026', tr: 'Öz Club açıldı: e-postanla ücretsiz üye ol.', en: 'Öz Club is open: join free with your email.', de: 'Der Öz Club ist offen: kostenlos per E-Mail beitreten.', es: 'Öz Club abrió: únete gratis con tu correo.', fr: 'L’Öz Club est ouvert : inscription gratuite par e-mail.', it: 'L’Öz Club è aperto: iscriviti gratis con l’e-mail.', nl: 'Öz Club is open: word gratis lid met je e-mail.' },

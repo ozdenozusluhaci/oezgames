@@ -1386,7 +1386,8 @@ const buyMenu = (x) => `<details class="buy"><summary class="btn pri sm" aria-la
   <div class="stores" role="group" aria-label="${esc(S.chooseStore)}"><p>${esc(S.chooseStore)}</p>${AMAZON_STORES.map(([cc, d]) => `<a class="btn sec sm" href="https://www.${d}/dp/${encodeURIComponent(x.asin)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · Amazon ' + (regionNames ? regionNames.of(cc) : cc))}"><span aria-hidden="true">${flag(cc)}</span> ${esc(regionNames ? regionNames.of(cc) : cc)}</a>`).join('')}</div></details>`;
 // language shelves: the visitor's language first (Turkish visitors see Turkish books first, everyone else English first)
 const SHELF_L = AUDIO_SHELVES[LANG] || AUDIO_SHELVES.en; // [English, Turkish]
-const SHELF_ORDER = LANG === 'tr' ? [['tr', SHELF_L[1]], ['en', SHELF_L[0]]] : [['en', SHELF_L[0]], ['tr', SHELF_L[1]]];
+const SHELF_ES = ['es', SHELF_L[2] || 'Libros en español'];
+const SHELF_ORDER = LANG === 'tr' ? [['tr', SHELF_L[1]], ['en', SHELF_L[0]], SHELF_ES] : LANG === 'es' ? [SHELF_ES, ['en', SHELF_L[0]], ['tr', SHELF_L[1]]] : [['en', SHELF_L[0]], ['tr', SHELF_L[1]], SHELF_ES];
 function byLang(list, def) {
   const g = SHELF_ORDER.map(([k, label]) => ({ k, label, items: list.filter(x => (x.b || def) === k) })).filter(x => x.items.length);
   const rest = list.filter(x => !SHELF_ORDER.some(([k]) => (x.b || def) === k));
@@ -1440,7 +1441,7 @@ function mediaUl(list) {
 }
 function openAudio() {
   chime();
-  openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), tabs: SHELF_ORDER.map(x => x[1]), render: (i, el) => { el.innerHTML = mediaUl(AUDIOBOOKS.filter(x => (x.b || 'tr') === SHELF_ORDER[i][0])); } });
+  const AS = SHELF_ORDER.filter(s => AUDIOBOOKS.some(x => (x.b || 'tr') === s[0])); openPanel({ title: '🎧 ' + S.audio, hint: S.audioHint, back: backToVillageBtn(), tabs: AS.map(x => x[1]), render: (i, el) => { el.innerHTML = mediaUl(AUDIOBOOKS.filter(x => (x.b || 'tr') === AS[i][0])); } });
 }
 function openCinema() {
   openPanel({ title: '🎬 ' + (S.cinT || 'Sinema'), back: backToVillageBtn(), render: (i, el) => { el.innerHTML = `<p class="prose">${esc(S.cinD || '')}</p><ul class="items">
