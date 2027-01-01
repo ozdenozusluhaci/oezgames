@@ -181,6 +181,10 @@ export const AUDIOBOOKS = [
     listen: '/kitaplik/the-courage-shard-audiobook/', same: true,
     tr: 'The Tideglow Chronicles, İkinci Kitap. Cesaret Kristali’nin İngilizce sesli kitabı: 16 bölüm, yaklaşık 4 saat, serinin yumuşak deniz müziği eşliğinde. İlk bölümler herkese açık.',
     en: 'The Tideglow Chronicles, Book Two. A family audiobook: 16 chapters, about 4 hours, with the series’ soft sea music. The first chapters are open to everyone.' },
+  { n: 'The Wonder Shard', b: 'en', e: '🎧', c: '#3b3a8f', cover: 'covers/the-wonder-shard-audiobook.jpg',
+    listen: '/kitaplik/the-wonder-shard-audiobook/', same: true,
+    tr: 'The Tideglow Chronicles, Üçüncü Kitap. Harikalar Kristali’nin İngilizce sesli kitabı: 17 bölüm, yaklaşık 3 saat 40 dakika, tek anlatıcı, müziksiz. İlk bölümler herkese açık.',
+    en: 'The Tideglow Chronicles, Book Three. A family audiobook: 17 chapters, about 3 hours 40 minutes, one narrator, no music. The first chapters are open to everyone.' },
   { n: 'There’s No Need to Be Stupid · Audiobook', b: 'en', e: '🎧', c: '#b0392b', cover: 'covers/there-is-no-need-to-be-stupid-audiobook.jpg', listen: '/kitaplik/there-is-no-need-to-be-stupid-audiobook/',
     tr: 'Aptallığın Lüzumu Yok’un İngilizce sesli kitabı: 22 kısa bölüm, arkada dalga, rüzgâr ve kuş sesli sakin bir sahil fonu.',
     en: 'The English audiobook: 22 short chapters with a calm seaside soundscape of waves, wind and birds.' },
@@ -199,6 +203,10 @@ export const AUDIOBOOKS = [
     listen: '/kitaplik/luma-resifinin-sirri-sesli-kitap/', same: true,
     tr: 'Işıldayan Deniz Günlükleri, Birinci Kitap. Türkçe sesli kitap: 19 bölüm, yaklaşık 5 saat, çizgi filmin deniz müziği eşliğinde. Birinci bölüm herkese açık.',
     en: 'Tideglow Book One in Turkish. A family audiobook: 19 chapters, about 5 hours 20 minutes, with the cartoon’s sea music. The first chapter is open to everyone.' },
+  { n: 'Harikalar Kristali', b: 'tr', e: '🎧', c: '#3b3a8f', cover: 'covers/harikalar-kristali-sesli-kitap.jpg',
+    listen: '/kitaplik/harikalar-kristali-sesli-kitap/', same: true,
+    tr: 'Işıldayan Deniz Günlükleri, Üçüncü Kitap. Türkçe aile sesli kitabı: 17 bölüm, yaklaşık 4 saat, tek anlatıcı, müziksiz. İlk bölümler herkese açık.',
+    en: 'The Tideglow Chronicles, Book Three, in Turkish (The Wonder Shard). A family audiobook: 17 chapters, about 4 hours, one narrator, no music.' },
 ];
 // ÜCRETSİZ OKU (kütüphane): pdf = okunacak dosya ya da bağlantı (ör. 'books/kitap.pdf').
 export const FREE_READS = [
@@ -347,6 +355,7 @@ export const SOCIAL = [
 
 // ---- 6. DUYURULAR (Studio · mantar pano) — en yeni en üstte; panoda ilk 4'ü görünür ----
 export const NEWS = [
+  { date: '1 Ocak 2027', tr: 'Yeni sesli kitaplar: Harikalar Kristali (Türkçe) ve The Wonder Shard (İngilizce).', en: 'New audiobooks: The Wonder Shard (English) and Harikalar Kristali (Turkish).', de: 'Neue Hörbücher: The Wonder Shard (Englisch) und Harikalar Kristali (Türkisch).', es: 'Nuevos audiolibros: The Wonder Shard (inglés) y Harikalar Kristali (turco).', fr: 'Nouveaux livres audio : The Wonder Shard (anglais) et Harikalar Kristali (turc).', it: 'Nuovi audiolibri: The Wonder Shard (inglese) e Harikalar Kristali (turco).', nl: 'Nieuwe luisterboeken: The Wonder Shard (Engels) en Harikalar Kristali (Turks).' },
   { date: '1 Ocak 2027', tr: 'Yeni kitap: El cristal del asombro, Işıldayan Deniz Günlükleri’nin üçüncü kitabı İspanyolca. Üç dilde de yeni gözden geçirilmiş baskı.', en: 'New book: El cristal del asombro, the Spanish edition of The Wonder Shard. Revised editions in all three languages.', de: 'Neues Buch: El cristal del asombro, die spanische Ausgabe von The Wonder Shard.', es: 'Nuevo libro: El cristal del asombro, el tercer libro de Crónicas del mar resplandeciente, ya en español.', fr: 'Nouveau livre : El cristal del asombro, l’édition espagnole de The Wonder Shard.', it: 'Nuovo libro: El cristal del asombro, l’edizione spagnola di The Wonder Shard.', nl: 'Nieuw boek: El cristal del asombro, de Spaanse uitgave van The Wonder Shard.' },
   { date: '28 Aralık 2026', tr: 'Öğrenme Köyü’nde sinema açıldı: çizgi filmlerimiz.', en: 'A cinema opened in the Learning Village: our cartoons.', de: 'Im Lerndorf hat ein Kino eröffnet: unsere Zeichentrickfilme.', es: 'Abrió un cine en la Aldea del Saber: nuestros dibujos.', fr: 'Un cinéma a ouvert au Village du Savoir : nos dessins animés.', it: 'Al Villaggio del Sapere ha aperto un cinema: i nostri cartoni.', nl: 'In het Leerdorp is een bioscoop geopend: onze tekenfilms.' },
   { date: '28 Aralık 2026', tr: 'Yeni sesli kitaplar: Luma Resifi’nin Sırrı ve The Vanishing Painter.', en: 'New audiobooks: The Secret of Luma Reef and The Vanishing Painter.', de: 'Neue Hörbücher: Luma Reef und The Vanishing Painter.', es: 'Nuevos audiolibros: Luma Reef y The Vanishing Painter.', fr: 'Nouveaux livres audio : Luma Reef et The Vanishing Painter.', it: 'Nuovi audiolibri: Luma Reef e The Vanishing Painter.', nl: 'Nieuwe luisterboeken: Luma Reef en The Vanishing Painter.' },
