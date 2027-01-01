@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Çocuk Sergisi | Özden Studio</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+:root{--navy:#1b2a4a;--gold:#c99a2e;--wall:#f3eee4}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--wall);color:var(--navy);line-height:1.55}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 48px}
+h1{font:800 clamp(1.8rem,5vw,2.6rem) Georgia,serif;margin:.2em 0}.lead{font-size:1.1rem;max-width:44rem}
+.lang{float:right;display:flex;gap:6px}.lang a{min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid var(--navy);color:var(--navy);text-decoration:none;font-weight:700;padding:0 10px}.lang a[aria-current]{background:var(--navy);color:#fff}
+.wall{list-style:none;padding:0;margin:28px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:28px}
+.work{background:transparent}
+.frame{background:#fff;padding:14px;border:10px solid #5b3a1e;box-shadow:0 10px 24px rgba(0,0,0,.18),inset 0 0 0 2px #e9d9b8}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:contain;display:block;background:#faf7f0}
+.label{background:#fffdf6;border:1px solid #d9ccb0;margin:12px auto 0;width:88%;padding:10px 12px;font-size:.92rem;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.label h2{font:700 1.05rem Georgia,serif;margin:0 0 4px}.label p{margin:0}
+.empty{background:#fff;border-radius:18px;padding:24px;text-align:center;font-size:1.1rem}
+section.how{background:#fff;border-radius:18px;padding:20px 22px;margin-top:28px}section.how h2{margin-top:0}
+.btn{display:inline-block;min-height:48px;padding:12px 20px;border-radius:999px;background:var(--gold);color:var(--navy);font-weight:800;text-decoration:none}
+.btn:focus-visible,.lang a:focus-visible{outline:3px solid #0f7c86;outline-offset:3px}
+.small{font-size:.9rem;color:#5b4c38}
+footer{text-align:center;margin-top:36px;font-size:.95rem}
+</style></head><body>
+<main>
+<nav class="lang" aria-label="Dil / Language"><a href="?lang=tr" data-l="tr">TR</a><a href="?lang=en" data-l="en">EN</a></nav>
+<p class="small" id="kicker"></p>
+<h1 id="h"></h1>
+<p class="lead" id="lead"></p>
+<ul class="wall" id="wall"></ul>
+<p class="empty" id="empty" hidden></p>
+<section class="how" aria-labelledby="howh"><h2 id="howh"></h2><ol id="steps"></ol><p id="consent" class="small"></p><p><a class="btn" id="send" href="#"></a></p><p class="small" id="privacy"></p></section>
+<footer><p style="font-family:Georgia,serif;font-style:italic;font-size:1.2rem;margin:0">Özden Studio <small>by</small> Özden Öz Uslu</p><p>© 2027 Özden Öz Uslu · <a href="mailto:info@ozdenozuslu.com">info@ozdenozuslu.com</a> · <a href="/" id="home"></a></p></footer>
+</main>
+<script src="eserler.js"></script>
+<script>
+(function(){
+var L=((new URLSearchParams(location.search)).get('lang')||localStorage.getItem('oez.lang')||navigator.language||'tr').slice(0,2);
+if(L!=='tr')L='en';document.documentElement.lang=L;
+var T={tr:{kicker:'Özden Studio · Çocuk Sergisi',h:'Dünyanın dört bir yanından küçük sanatçılar',lead:'Oyunlarımızda boyadıkları, kâğıda çizdikleri, kendi yaptıkları resimler burada sergileniyor. Her eser, yapan çocuğun adı, yaşı ve ülkesiyle birlikte duruyor. Sergi ücretsizdir ve yalnızca göstermek içindir.',empty:'Sergi çok yakında açılıyor. İlk eserler geldiğinde burada olacak.',howh:'Eserini sergiye nasıl gönderirsin?',steps:['Resmin fotoğrafını çek ya da oyundaki “Galerim”den indir. En az 1200 piksel genişlikte JPG, PNG veya PDF olsun.','E-postaya eserin adını, çocuğun yalnızca ilk adını, yaşını ve ülkesini yaz.','Veli olarak aşağıdaki izin cümlesini e-postaya ekle.','Her eseri gözden geçiriyoruz. Uygun olanları sergiye ekleyip sana haber veriyoruz.'],consent:'İzin cümlesi: “Velisi olduğum çocuğun bu eserinin; eserin adı, çocuğun ilk adı, yaşı ve ülkesiyle birlikte ozdenozuslu.com Çocuk Sergisi’nde ücretsiz olarak sergilenmesine izin veriyorum. İznimi istediğim zaman info@ozdenozuslu.com adresine yazarak geri alabilirim.”',send:'✉ Eserini e-postayla gönder',privacy:'Soyadı, okul, adres ya da çocuğun yüzünün göründüğü fotoğraflar yayınlanmaz. İzin geri alınırsa eser hemen kaldırılır.',home:'Ana sayfa',age:'{n} yaşında',subject:'Çocuk Sergisi: yeni eser',body:'Eserin adı:\nÇocuğun ilk adı:\nYaşı:\nÜlkesi:\n\nİzin: Velisi olduğum çocuğun bu eserinin; eserin adı, çocuğun ilk adı, yaşı ve ülkesiyle birlikte ozdenozuslu.com Çocuk Sergisi’nde ücretsiz olarak sergilenmesine izin veriyorum. İznimi istediğim zaman geri alabilirim.\nVelinin adı soyadı:\n'},
+en:{kicker:'Özden Studio · Children’s Gallery',h:'Little artists from all around the world',lead:'Pictures that children painted in our games, drew on paper or made themselves are shown here, each with the child’s first name, age and country. The gallery is free and only for showing.',empty:'The gallery opens very soon. The first works will appear here.',howh:'How to send a work to the gallery',steps:['Take a photo of the picture, or download it from “My gallery” in the game. JPG, PNG or PDF, at least 1200 pixels wide.','In your email, write the title, the child’s first name only, age and country.','As the parent or guardian, add the permission sentence below.','We look at every work, add the suitable ones to the gallery and let you know.'],consent:'Permission sentence: “I am the parent or guardian of this child and I allow this work to be shown free of charge in the ozdenozuslu.com Children’s Gallery, with its title and the child’s first name, age and country. I can withdraw this permission at any time by writing to info@ozdenozuslu.com.”',send:'✉ Send a work by email',privacy:'Surnames, schools, addresses or photos showing the child’s face are never published. If permission is withdrawn, the work is removed at once.',home:'Home',age:'age {n}',subject:'Children’s Gallery: new work',body:'Title:\nChild’s first name:\nAge:\nCountry:\n\nPermission: I am the parent or guardian of this child and I allow this work to be shown free of charge in the ozdenozuslu.com Children’s Gallery, with its title and the child’s first name, age and country. I can withdraw this permission at any time.\nParent’s full name:\n'}}[L];
+var $=function(i){return document.getElementById(i)};
+['kicker','h','lead','empty','howh','consent','send','privacy','home'].forEach(function(k){$(k).textContent=T[k]});
+$('steps').innerHTML=T.steps.map(function(s){return '<li>'+s+'</li>'}).join('');
+$('send').href='mailto:info@ozdenozuslu.com?subject='+encodeURIComponent(T.subject)+'&body='+encodeURIComponent(T.body);
+$('home').href=L==='tr'?'/':'/en/';
+document.querySelectorAll('.lang a').forEach(function(a){if(a.dataset.l===L)a.setAttribute('aria-current','true')});
+var dn;try{dn=new Intl.DisplayNames([L],{type:'region'})}catch(e){}
+var flag=function(c){return c.toUpperCase().replace(/./g,function(ch){return String.fromCodePoint(127397+ch.charCodeAt(0))})};
+var esc=function(s){return String(s||'').replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+var list=(window.SERGI||[]).slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+if(!list.length){$('empty').hidden=false;return}
+$('wall').innerHTML=list.map(function(w){var cn=dn?dn.of(w.country):w.country,dt=new Date(w.date).toLocaleDateString(L);return '<li class="work"><figure style="margin:0"><div class="frame"><img loading="lazy" src="'+esc(w.img)+'" alt="'+esc(w.alt||w.title)+'"></div><figcaption class="label"><h2>“'+esc(w.title)+'”</h2><p>'+esc(w.name)+', '+esc(T.age.replace('{n}',w.age))+'</p><p><span aria-hidden="true">'+flag(w.country)+'</span> '+esc(cn)+' · '+esc(dt)+'</p></figcaption></figure></li>'}).join('');
+})();
+</script>
+</body></html>
