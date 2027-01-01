@@ -92,7 +92,13 @@
   #tourBar { left:50%; bottom:max(16px, env(safe-area-inset-bottom)); transform:translateX(-50%); display:flex; gap:10px; }
 
   /* panel */
-  #panel { left:50%; bottom:max(12px, env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(94vw, 520px); max-height:62vh; overflow:auto; background:rgba(255,248,238,.97); border-radius:22px; padding:14px 16px 12px; box-shadow:0 20px 60px rgba(30,15,5,.4); }
+  #panel.mini #panelBody, #panel.mini #panelHint, #panel.mini #panelNote { display:none; }
+  #panel.mini { max-height:none; }
+  #reopen { left:50%; bottom:max(14px, env(safe-area-inset-bottom)); transform:translateX(-50%); font-weight:800; padding:12px 20px; min-height:44px; }
+  #stripTabs { display:flex; gap:6px; margin:0 6px 8px; }
+  #stripTabs .tab[aria-pressed="true"] { background:var(--navy); color:#fff; }
+  #strip a.gbtn { text-decoration:none; }
+  #panel { left:50%; bottom:max(12px, env(safe-area-inset-bottom)); transform:translateX(-50%); width:min(94vw, 520px); max-height:40vh; overflow:auto; background:rgba(255,248,238,.97); border-radius:22px; padding:14px 16px 12px; box-shadow:0 20px 60px rgba(30,15,5,.4); }
   .ph { display:flex; justify-content:space-between; align-items:center; gap:10px; }
   .ph h2 { margin:0; font-size:21px; } .ph h2:focus { outline:none; }
   #tabs { display:flex; gap:6px; margin:10px 0 4px; overflow-x:auto; }
@@ -192,8 +198,9 @@ figure.me{margin:.2rem auto 1rem;width:min(200px,60%);padding:6px;background:#FB
     </div>
   </section>
 
+  <button id="reopen" class="ui chip hidden" type="button"></button>
   <section id="panel" class="ui hidden" role="dialog" aria-labelledby="panelTitle">
-    <div class="ph"><h2 id="panelTitle" tabindex="-1"></h2><button id="panelBack" class="btn sec sm hidden" type="button"></button><button id="panelClose" class="btn sec sm" type="button" aria-label="İstasyon">🏠</button></div>
+    <div class="ph"><h2 id="panelTitle" tabindex="-1"></h2><button id="panelBack" class="btn sec sm hidden" type="button"></button><button id="panelMini" class="btn sec sm" type="button" aria-expanded="true">▾</button><button id="panelClose" class="btn sec sm" type="button" aria-label="Kapat">✕</button></div>
     <div id="tabs" role="tablist"></div>
     <p id="panelHint" class="hint"></p>
     <div id="panelBody"></div>

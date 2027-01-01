@@ -1131,7 +1131,7 @@ function buildStrip() {
 
 // ---------- flow ----------
 let state = 'intro', busy = false, tourActive = false, tourResolve = null;
-function hideAll() { ['board', 'strip', 'card', 'tourBar', 'panel'].forEach(id => show(id, false)); }
+function hideAll() { ['board', 'strip', 'card', 'tourBar', 'panel', 'reopen'].forEach(id => show(id, false)); const p = document.getElementById('panel'); if (p) p.classList.remove('mini'); }
 
 async function rideTo(k, { express = true } = {}) {
   const target = stopBy(k).t;
@@ -1181,21 +1181,24 @@ async function enterVillage() {
   openPark(parkTab);
 }
 function openPark(tab = 0) {
-  parkTab = tab;
+  // compact strip at the bottom: the village stays in view, each game opens in its own tab and the island stays where it was
+  parkTab = tab; hideAll();
+  const side = tab === 0 ? 'L' : 'R';
   const order = ['art', 'sim', 'adv', 'puzzle'];
-  openPanel({ title: '🎡 ' + S.village, hint: S.carHint, tabs: [S.boardL, S.boardR], active: tab,
-    render: (i, el) => {
-      parkTab = i; const side = i === 0 ? 'L' : 'R';
-      const list = GAMES.filter(g => (g.board || 'L') === side);
-      el.innerHTML = order.filter(c => list.some(g => g.cat === c)).map(c => {
-        const gs = list.filter(g => g.cat === c);
-        return `<h3 class="cathead">${esc(S.cats[c])} <small>· ${fmt(S.gamesCount, { n: gs.length })}</small></h3><ul class="gl">` +
-          gs.map(g => `<li><button type="button" class="gb" data-f="${g.f}" aria-label="${esc(g.n + (g.age ? ', ' + fmt(S.ageTag, { a: g.age }) : '') + (g.a11y ? ', ' + S.badge.replace(/^◉\s*/, '') : ''))}">
-            <span class="th" aria-hidden="true" style="background-color:${g.c};${g.cover ? `background-image:url(${g.cover})` : ''}">${g.cover ? '' : g.e}</span>
-            <span class="nm" aria-hidden="true">${esc(g.n)}${g.age ? ` <em class="age">${g.age}</em>` : ''}${g.a11y ? ' <em class="a11">◉</em>' : ''}</span></button></li>`).join('') + '</ul>';
-      }).join('');
-      el.querySelectorAll('.gb').forEach(b => b.addEventListener('click', () => openGame(GAMES.find(g => g.f === b.dataset.f))));
-    } });
+  const list = GAMES.filter(g => (g.board || 'L') === side).sort((x, y) => order.indexOf(x.cat) - order.indexOf(y.cat));
+  $('stripTitle').textContent = '🎡 ' + S.village;
+  let tabsEl = $('stripTabs');
+  if (!tabsEl) { tabsEl = document.createElement('div'); tabsEl.id = 'stripTabs'; tabsEl.setAttribute('role', 'group'); $('strip').insertBefore(tabsEl, $('stripList')); }
+  tabsEl.hidden = false;
+  tabsEl.innerHTML = [S.boardL, S.boardR].map((t, i) => `<button type="button" class="tab" aria-pressed="${i === tab}" data-t="${i}">${esc(t)}</button>`).join('');
+  tabsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { openPark(+b.dataset.t); tabsEl.querySelector(`[data-t="${b.dataset.t}"]`)?.focus(); }));
+  const ul = $('stripList'); ul.innerHTML = '';
+  list.forEach(g => {
+    const li = document.createElement('li');
+    li.innerHTML = `<a class="gbtn" href="${GAMES_ADDRESS + g.f}/?lang=${LANG}" target="_blank" rel="noopener" aria-label="${esc(g.n + ' · ' + L(g) + (g.age ? ', ' + fmt(S.ageTag, { a: g.age }) : '') + (g.a11y ? ', ' + S.badge.replace(/^◉\s*/, '') : ''))}"><span class="dot" aria-hidden="true" style="background-color:${g.c};${g.cover ? `background-image:url(${g.cover})` : ''}">${g.cover ? '' : g.e}</span><span class="nm" aria-hidden="true">${esc(g.n)}${g.a11y ? ' ◉' : ''}</span></a>`;
+    ul.appendChild(li);
+  });
+  show('strip');
 }
 async function driveTo(i) {
   if (busy) return; busy = true; show('card', false);
@@ -1261,10 +1264,18 @@ function openPanel({ title, hint = '', tabs = null, active = 0, render, note = '
   draw(active);
   setTimeout(() => $('panelTitle').focus({ preventScroll: true }), 80);
 }
-$('panelClose').addEventListener('click', goHome);
+function closePanelStay() {
+  document.querySelectorAll('#panel video, #panel audio').forEach(m => m.pause());
+  show('panel', false); show('reopen'); setTimeout(() => $('reopen').focus({ preventScroll: true }), 60);
+}
+$('panelClose').addEventListener('click', closePanelStay);
+$('reopen').addEventListener('click', () => { show('reopen', false); $('panel').classList.remove('mini'); show('panel'); setTimeout(() => $('panelTitle').focus({ preventScroll: true }), 60); });
+$('panelMini').addEventListener('click', () => { const m = $('panel').classList.toggle('mini'); $('panelMini').setAttribute('aria-expanded', String(!m)); $('panelMini').textContent = m ? '▴' : '▾'; });
 { const PC = { tr: ['✕ Kapat', 'Pencereyi kapat'], en: ['✕ Close', 'Close this window'], de: ['✕ Schließen', 'Fenster schließen'], es: ['✕ Cerrar', 'Cerrar esta ventana'], fr: ['✕ Fermer', 'Fermer cette fenêtre'], it: ['✕ Chiudi', 'Chiudi questa finestra'], nl: ['✕ Sluiten', 'Dit venster sluiten'] }[LANG] || ['✕ Close', 'Close this window'];
   $('panelClose').textContent = PC[0]; $('panelClose').setAttribute('aria-label', PC[1]);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('panel').classList.contains('hidden')) { document.querySelectorAll('#panel video, #panel audio').forEach(m => m.pause()); goHome(); } }); }
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('panel').classList.contains('hidden')) closePanelStay(); });
+  const RO = { tr: ['☰ Menü', 'Menüyü küçült', 'Menüyü aç'], en: ['☰ Menu', 'Fold the menu', 'Open the menu'], de: ['☰ Menü', 'Menü einklappen', 'Menü öffnen'], es: ['☰ Menú', 'Plegar el menú', 'Abrir el menú'], fr: ['☰ Menu', 'Replier le menu', 'Ouvrir le menu'], it: ['☰ Menu', 'Riduci il menu', 'Apri il menu'], nl: ['☰ Menu', 'Menu inklappen', 'Menu openen'] }[LANG] || ['☰ Menu', 'Fold the menu', 'Open the menu'];
+  $('reopen').textContent = RO[0]; $('reopen').setAttribute('aria-label', RO[2]); $('panelMini').setAttribute('aria-label', RO[1]); }
 
 // library
 function openBook() { const b = window.__book; if (!b) return; run(1.3, (p) => { b.pops.scale.y = 0.02 + 0.98 * ease(p); }); }
@@ -1276,7 +1287,7 @@ function enterSchool() {
   camMode = 'free'; schoolOverview();
   openCar.visible = true; carT = 0.25; placeCar(carT);
   setTimeout(() => { announce(S.schoolHint, 4200); }, 400);
-  show('strip'); $('stripTitle').textContent = S.stripSchool; buildStrip();
+  show('strip'); if ($('stripTabs')) $('stripTabs').hidden = true; $('stripTitle').textContent = S.stripSchool; buildStrip();
   setTimeout(() => $('stripTitle').setAttribute('tabindex', '-1') || $('stripTitle').focus({ preventScroll: true }), 100);
 }
 function backToVillageBtn() { return { label: S.backVillage, fn: () => { hideAll(); closeBook(); schoolOverview(); show('strip'); $('stripList').querySelector('button')?.focus(); } }; }
@@ -1584,6 +1595,34 @@ camGoalPos.copy(sv.pos); camGoalLook.copy(sv.look);
 requestAnimationFrame(tick);
 
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+// ---------- look around freely (drag, pinch, wheel, arrow keys) ----------
+{
+  const ptr = new Map(); let lastPinch = 0, moved = 0;
+  const canLook = () => introDone && camMode === 'free' && !anim;
+  const turn = (a) => { const v = camGoalPos.clone().sub(camGoalLook); v.applyAxisAngle(UP, a); camGoalPos.copy(camGoalLook).add(v); };
+  const lift = (d) => { camGoalPos.y = Math.max(camGoalLook.y + 0.6, Math.min(camGoalLook.y + 40, camGoalPos.y + d)); };
+  const dolly = (f) => { const v = camGoalPos.clone().sub(camGoalLook); const l = v.length(); const nl = Math.max(2.5, Math.min(90, l * f)); camGoalPos.copy(camGoalLook).add(v.multiplyScalar(nl / l)); };
+  const walk = (d) => { const v = camGoalLook.clone().sub(camGoalPos); v.y = 0; v.normalize().multiplyScalar(d); camGoalPos.add(v); camGoalLook.add(v); };
+  canvas.addEventListener('pointerdown', (e) => { ptr.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; if (ptr.size === 2) { const [p1, p2] = [...ptr.values()]; lastPinch = Math.hypot(p1.x - p2.x, p1.y - p2.y); } });
+  canvas.addEventListener('pointermove', (e) => {
+    const p = ptr.get(e.pointerId); if (!p || !canLook()) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy);
+    if (ptr.size === 2) { p.x = e.clientX; p.y = e.clientY; const [p1, p2] = [...ptr.values()]; const d = Math.hypot(p1.x - p2.x, p1.y - p2.y); if (lastPinch) dolly(lastPinch / d); lastPinch = d; return; }
+    p.x = e.clientX; p.y = e.clientY; turn(-dx * 0.006); lift(dy * 0.04);
+  });
+  const up = (e) => { ptr.delete(e.pointerId); if (ptr.size < 2) lastPinch = 0; };
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', up);
+  canvas.style.touchAction = 'none';
+  canvas.addEventListener('wheel', (e) => { if (!canLook()) return; e.preventDefault(); dolly(1 + Math.max(-0.3, Math.min(0.3, e.deltaY * 0.0015))); }, { passive: false });
+  addEventListener('keydown', (e) => {
+    if (!canLook() || e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target; if (t && (t.closest('input,textarea,select,[role="tab"],#panel,#strip,#board,#card') )) return;
+    if (e.key === 'ArrowLeft') turn(0.09); else if (e.key === 'ArrowRight') turn(-0.09);
+    else if (e.key === 'ArrowUp') walk(1.2); else if (e.key === 'ArrowDown') walk(-1.2);
+    else if (e.key === '+' || e.key === '=') dolly(0.85); else if (e.key === '-') dolly(1.18); else return;
+    e.preventDefault();
+  });
+}
 window.__oez = { go, goHome, driveTo, state: () => state };
 
 window.__oezReady = true;
