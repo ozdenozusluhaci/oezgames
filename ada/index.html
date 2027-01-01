@@ -95,6 +95,8 @@
   #panel.mini #panelBody, #panel.mini #panelHint, #panel.mini #panelNote { display:none; }
   #panel.mini { max-height:none; }
   #reopen { left:50%; bottom:max(14px, env(safe-area-inset-bottom)); transform:translateX(-50%); font-weight:800; padding:12px 20px; min-height:44px; }
+  #strip.sr { position:absolute !important; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; padding:0; }
+  #strip.sr:focus-within { position:fixed !important; width:auto; height:auto; clip:auto; clip-path:none; overflow:visible; white-space:normal; padding:0 12px; }
   #stripTabs { display:flex; gap:6px; margin:0 6px 8px; }
   #stripTabs .tab[aria-pressed="true"] { background:var(--navy); color:#fff; }
   #strip a.gbtn { text-decoration:none; }

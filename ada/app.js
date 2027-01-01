@@ -279,7 +279,7 @@ const park = {};
   for (const sg of [-1, 1]) { const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.26, 3.6, 10), mat(sg < 0 ? '#ff9fc4' : '#7fd3ef')); pil.position.copy(gp).addScaledVector(pS, sg * 2.1).setY(TOP + 1.8); add(pil);
     const ball = new THREE.Mesh(new THREE.SphereGeometry(0.38, 12, 8), mat('#ffd25e', { flatShading: false, emissive: '#ffb02e', emissiveIntensity: 0.4 })); ball.position.copy(pil.position).setY(TOP + 3.8); add(ball); }
   const beam = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.5, 0.3), mat('#d8402f')); beam.position.copy(gp).setY(TOP + 3.5); faceOut(beam); add(beam);
-  const lab = labelSprite('🎡 GAMES', { bg: '#d8402f', fg: '#fff', size: 64, scale: 0.95 }); lab.position.copy(gp).setY(TOP + 4.6); scene.add(lab);
+  const lab = labelSprite('🎡 GAMES', { bg: '#d8402f', fg: '#fff', size: 64, scale: 0.95 }); lab.position.copy(gp).setY(TOP + 4.6); scene.add(lab); park.gateLab = lab;
 }
 { // ticket booth
   const g = new THREE.Group(); g.position.copy(PP(6.5, 0));
@@ -292,24 +292,47 @@ const park = {};
   const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.24, 0.16, 10), mat('#d8402f')); hat.position.y = 1.75; seller.add(hat);
   seller.position.set(0, 0, 0.35); g.add(seller);
   faceOut(g); add(g); park.booth = g;
-  const lab = labelSprite('🎟 ' + S.ticket, { size: 50, scale: 0.75 }); lab.position.copy(g.position).setY(TOP + 3.5); scene.add(lab);
+  const lab = labelSprite('🎟 ' + S.ticket, { size: 50, scale: 0.75 }); lab.position.copy(g.position).setY(TOP + 3.5); scene.add(lab); park.ticketLab = lab; park.ticketLab = lab;
 }
-function boardTex(title, names, color) {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 384; const x = c.getContext('2d');
-  x.fillStyle = color; x.fillRect(0, 0, 512, 384); x.fillStyle = '#fff8ee'; x.fillRect(14, 74, 484, 296);
-  x.fillStyle = '#fff'; x.font = '800 40px system-ui, sans-serif'; x.textAlign = 'center'; x.fillText(title, 256, 52);
-  x.fillStyle = '#2b2018'; x.font = '600 24px system-ui, sans-serif'; x.textAlign = 'left';
-  names.slice(0, 16).forEach((n, i) => { x.fillText('• ' + n, 30 + (i % 2) * 240, 110 + Math.floor(i / 2) * 32, 225); });
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+// game boards on both sides of the ticket booth: every game is a tile you can tap
+const BCOLS = 4, BW = 3.6, BH = 3.1, BHEAD = 0.14; // header share of the board height
+const BROWS = Math.max(1, ...['L', 'R'].map(k => Math.ceil(GAMES.filter(x => (x.board || 'L') === k).length / BCOLS)));
+function boardLayout() { return { rows: BROWS }; }
+function boardTex(title, list, color) {
+  const W = 1024, H = Math.round(W * BH / BW), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+  const { rows } = boardLayout(list.length), head = H * BHEAD, pad = 14, cw = (W - pad * 2) / BCOLS, ch = (H - head - pad) / rows;
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const imgs = list.map(g => { if (!g.cover) return null; const im = new Image(); im.onload = () => draw(); im.src = g.cover; return im; });
+  function draw() {
+    x.fillStyle = color; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#fff'; x.font = '800 ' + Math.round(head * 0.55) + 'px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(title, W / 2, head / 2, W - 40);
+    list.forEach((g, i) => {
+      const cx = pad + (i % BCOLS) * cw, cy = head + Math.floor(i / BCOLS) * ch;
+      x.fillStyle = '#fff8ee'; x.beginPath(); x.roundRect(cx + 5, cy + 5, cw - 10, ch - 10, 14); x.fill();
+      const ih = ch - 10 - 34, iw = cw - 20;
+      const im = imgs[i];
+      if (im && im.complete && im.naturalWidth) {
+        const r = Math.max(iw / im.naturalWidth, ih / im.naturalHeight), sw = iw / r, sh = ih / r;
+        x.save(); x.beginPath(); x.roundRect(cx + 10, cy + 10, iw, ih - 4, 10); x.clip();
+        x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, cx + 10, cy + 10, iw, ih - 4); x.restore();
+      } else { x.fillStyle = g.c || '#ccc'; x.beginPath(); x.roundRect(cx + 10, cy + 10, iw, ih - 4, 10); x.fill(); x.font = Math.round(ih * 0.5) + 'px system-ui'; x.fillStyle = '#fff'; x.fillText(g.e || '🎮', cx + cw / 2, cy + 10 + ih / 2); }
+      x.fillStyle = '#2b2018'; x.font = '700 21px system-ui, sans-serif'; x.fillText(g.n, cx + cw / 2, cy + ch - 24, cw - 18);
+    });
+    t.needsUpdate = true;
+  }
+  draw(); return t;
 }
-park.boards = [];
+park.boards = []; park.boardHits = [];
 [['L', -1, '#ff7aa8'], ['R', 1, '#4a6fa5']].forEach(([k, sg, col]) => {
-  const g = new THREE.Group(); g.position.copy(PP(6.7, sg * 2.75));
-  const names = GAMES.filter(x => x.board === k).map(x => x.n);
-  const pan = new THREE.Mesh(new THREE.BoxGeometry(2.5, 1.9, 0.1), [mat(col), mat(col), mat(col), mat(col), new THREE.MeshBasicMaterial({ map: boardTex(k === 'L' ? S.boardL : S.boardR, names, col) }), mat(col)]);
-  pan.position.y = 2.0; g.add(pan);
-  for (const x of [-1.05, 1.05]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 1.1, 6), mat('#7a4b2a')); leg.position.set(x, 0.55, 0); g.add(leg); }
-  faceOut(g); g.rotateY(-sg * 0.25); add(g); park.boards.push(g);
+  const g = new THREE.Group(); g.position.copy(PP(6.4, sg * 3.35));
+  const order = ['art', 'sim', 'adv', 'puzzle'];
+  const list = GAMES.filter(x => (x.board || 'L') === k).sort((p, q) => order.indexOf(p.cat) - order.indexOf(q.cat));
+  const front = new THREE.MeshBasicMaterial({ map: boardTex(k === 'L' ? S.boardL : S.boardR, list, col) });
+  const pan = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, 0.1), [mat(col), mat(col), mat(col), mat(col), front, mat(col)]);
+  pan.position.y = 0.9 + BH / 2; g.add(pan);
+  for (const xx of [-BW / 2 + 0.15, BW / 2 - 0.15]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.95, 6), mat('#7a4b2a')); leg.position.set(xx, 0.47, 0); g.add(leg); }
+  faceOut(g); g.rotateY(-sg * 0.35); add(g); park.boards.push(g);
+  pan.userData.games = list; park.boardHits.push(pan);
 });
 { // ferris wheel  (Art & Painting)
   const g = new THREE.Group(); g.position.copy(PP(-2.6, -4.0)); faceOut(g);
@@ -1008,8 +1031,10 @@ function chaseCapsule() {
 }
 function villageView() {
   // standing outside the gate, slightly to the side, looking at the ticket booth and the two boards
-  camGoalPos.copy(PP(PARK_R + 10.5, 4.2, 8.5));
-  camGoalLook.copy(PP(2.5, 0.5, 1.2));
+  if (park.gateLab) park.gateLab.visible = park.ticketLab.visible = false;
+  noZoom = true; const asp = camera.aspect, d = asp < 0.62 ? 22 : asp < 1 ? 17 : 13.5;
+  camGoalPos.copy(PP(6.4 + d * 0.55, 0, 2.3 + d * 0.8));
+  camGoalLook.copy(PP(6.4, 0, 2.3));
 }
 function houseView(h) {
   const toRoad = new THREE.Vector3(h.rp.x - h.hp.x, 0, h.rp.z - h.hp.z).normalize();
@@ -1131,7 +1156,7 @@ function buildStrip() {
 
 // ---------- flow ----------
 let state = 'intro', busy = false, tourActive = false, tourResolve = null;
-function hideAll() { ['board', 'strip', 'card', 'tourBar', 'panel', 'reopen'].forEach(id => show(id, false)); const p = document.getElementById('panel'); if (p) p.classList.remove('mini'); }
+function hideAll() { { const st = document.getElementById('strip'); if (st) st.classList.remove('sr'); } ['board', 'strip', 'card', 'tourBar', 'panel', 'reopen'].forEach(id => show(id, false)); const p = document.getElementById('panel'); if (p) p.classList.remove('mini'); }
 
 async function rideTo(k, { express = true } = {}) {
   const target = stopBy(k).t;
@@ -1148,7 +1173,7 @@ async function rideTo(k, { express = true } = {}) {
 }
 
 async function go(k) {
-  if (busy) return; busy = true; hideAll(); studioIn(false);
+  if (busy) return; busy = true; if (park.gateLab) park.gateLab.visible = park.ticketLab.visible = true; hideAll(); studioIn(false);
   if (k === 'tour') { await tour(); busy = false; return; }
   await rideTo(k);
   busy = false;
@@ -1157,6 +1182,7 @@ async function go(k) {
 
 function arrive(k) {
   state = k;
+  if (k !== 'station') { try { if (!history.state || history.state.oez !== k) history.pushState({ oez: k }, ''); } catch (e) { /* ignore */ } }
   if (k === 'station') { atStation(); return; }
   if (k === 'village') { enterVillage(); return; }
   if (k === 'library') { enterSchool(); return; }
@@ -1198,7 +1224,7 @@ function openPark(tab = 0) {
     li.innerHTML = `<a class="gbtn" href="${GAMES_ADDRESS + g.f}/?lang=${LANG}" target="_blank" rel="noopener" aria-label="${esc(g.n + ' · ' + L(g) + (g.age ? ', ' + fmt(S.ageTag, { a: g.age }) : '') + (g.a11y ? ', ' + S.badge.replace(/^◉\s*/, '') : ''))}"><span class="dot" aria-hidden="true" style="background-color:${g.c};${g.cover ? `background-image:url(${g.cover})` : ''}">${g.cover ? '' : g.e}</span><span class="nm" aria-hidden="true">${esc(g.n)}${g.a11y ? ' ◉' : ''}</span></a>`;
     ul.appendChild(li);
   });
-  show('strip');
+  show('strip'); $('strip').classList.add('sr');
 }
 async function driveTo(i) {
   if (busy) return; busy = true; show('card', false);
@@ -1501,6 +1527,7 @@ $('tourOff').addEventListener('click', () => tourResolve && tourResolve('off'));
 $('tourOn').addEventListener('click', () => tourResolve && tourResolve('on'));
 
 async function goHome() {
+  if (park.gateLab) park.gateLab.visible = park.ticketLab.visible = true;
   if (busy && !tourActive) return;
   tourActive = false; if (tourResolve) tourResolve('stop');
   hideAll(); openCar.visible = false; capsule.visible = false; closeBook(); studioIn(false); noZoom = false;
@@ -1608,7 +1635,7 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
     const p = ptr.get(e.pointerId); if (!p || !canLook()) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; moved += Math.abs(dx) + Math.abs(dy);
     if (ptr.size === 2) { p.x = e.clientX; p.y = e.clientY; const [p1, p2] = [...ptr.values()]; const d = Math.hypot(p1.x - p2.x, p1.y - p2.y); if (lastPinch) dolly(lastPinch / d); lastPinch = d; return; }
-    p.x = e.clientX; p.y = e.clientY; turn(-dx * 0.006); lift(dy * 0.04);
+    p.x = e.clientX; p.y = e.clientY; turn(-dx * 0.006); walk(dy * 0.03);
   });
   const up = (e) => { ptr.delete(e.pointerId); if (ptr.size < 2) lastPinch = 0; };
   canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('pointerleave', up);
@@ -1623,7 +1650,36 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
     e.preventDefault();
   });
 }
-window.__oez = { go, goHome, driveTo, state: () => state };
+// ---------- tap a game tile on the boards ----------
+{
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
+  const hitGame = (e) => {
+    const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(park.boardHits, false)[0];
+    if (!h || !h.uv || h.face.materialIndex !== 4) return null;
+    const list = h.object.userData.games, { rows } = boardLayout(list.length);
+    const v = 1 - h.uv.y; if (v < BHEAD) return null;
+    const col = Math.min(BCOLS - 1, Math.floor(h.uv.x * BCOLS)), row = Math.floor((v - BHEAD) / (1 - BHEAD) * rows);
+    return list[row * BCOLS + col] || null;
+  };
+  canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('click', (e) => {
+    if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8 || state !== 'village' || !introDone) return;
+    const g = hitGame(e); if (!g) return;
+    window.open(GAMES_ADDRESS + g.f + '/?lang=' + LANG, '_blank', 'noopener');
+  });
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || state !== 'village') return; canvas.style.cursor = hitGame(e) ? 'pointer' : ''; });
+}
+// ---------- phone / browser back button: always one step back inside the island ----------
+addEventListener('popstate', () => {
+  const vis = (id) => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); };
+  const stay = () => { try { history.pushState({ oez: state }, ''); } catch (e) { /* ignore */ } };
+  if (vis('card')) { show('card', false); if (state === 'village') openPark(parkTab); else if (vis('strip') === false && state === 'library') show('strip'); stay(); return; }
+  if (vis('panel')) { closePanelStay(); stay(); return; }
+  if (state !== 'station' && state !== 'intro') { goHome(); return; }
+  history.back(); // already at the station: leave the island as usual
+});
+window.__oez = { go, goHome, driveTo, state: () => state, dbg: () => ({ cp: camera.position.toArray().map(v => +v.toFixed(1)), gp: camGoalPos.toArray().map(v => +v.toFixed(1)), gl: camGoalLook.toArray().map(v => +v.toFixed(1)), vc: VC.toArray().map(v => +v.toFixed(1)), TOP, mode: camMode, noZoom }) };
 
 window.__oezReady = true;
 { const bt = document.getElementById('boot'); if (bt) requestAnimationFrame(() => requestAnimationFrame(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 700); })); }
