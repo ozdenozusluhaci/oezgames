@@ -295,44 +295,72 @@ const park = {};
   const lab = labelSprite('🎟 ' + S.ticket, { size: 50, scale: 0.75 }); lab.position.copy(g.position).setY(TOP + 3.5); scene.add(lab); park.ticketLab = lab; park.ticketLab = lab;
 }
 // game boards on both sides of the ticket booth: every game is a tile you can tap
-const BCOLS = 4, BW = 3.6, BH = 3.1, BHEAD = 0.14; // header share of the board height
-const BROWS = Math.max(1, ...['L', 'R'].map(k => Math.ceil(GAMES.filter(x => (x.board || 'L') === k).length / BCOLS)));
-function boardLayout() { return { rows: BROWS }; }
-function boardTex(title, list, color) {
-  const W = 1024, H = Math.round(W * BH / BW), c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  const { rows } = boardLayout(list.length), head = H * BHEAD, pad = 14, cw = (W - pad * 2) / BCOLS, ch = (H - head - pad) / rows;
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-  const imgs = list.map(g => { if (!g.cover) return null; const im = new Image(); im.onload = () => draw(); im.src = g.cover; return im; });
-  function draw() {
-    x.fillStyle = color; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#fff'; x.font = '800 ' + Math.round(head * 0.55) + 'px system-ui, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(title, W / 2, head / 2, W - 40);
-    list.forEach((g, i) => {
-      const cx = pad + (i % BCOLS) * cw, cy = head + Math.floor(i / BCOLS) * ch;
-      x.fillStyle = '#fff8ee'; x.beginPath(); x.roundRect(cx + 5, cy + 5, cw - 10, ch - 10, 14); x.fill();
-      const ih = ch - 10 - 34, iw = cw - 20;
-      const im = imgs[i];
-      if (im && im.complete && im.naturalWidth) {
-        const r = Math.max(iw / im.naturalWidth, ih / im.naturalHeight), sw = iw / r, sh = ih / r;
-        x.save(); x.beginPath(); x.roundRect(cx + 10, cy + 10, iw, ih - 4, 10); x.clip();
-        x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, cx + 10, cy + 10, iw, ih - 4); x.restore();
-      } else { x.fillStyle = g.c || '#ccc'; x.beginPath(); x.roundRect(cx + 10, cy + 10, iw, ih - 4, 10); x.fill(); x.font = Math.round(ih * 0.5) + 'px system-ui'; x.fillStyle = '#fff'; x.fillText(g.e || '🎮', cx + cw / 2, cy + 10 + ih / 2); }
-      x.fillStyle = '#2b2018'; x.font = '700 21px system-ui, sans-serif'; x.fillText(g.n, cx + cw / 2, cy + ch - 24, cw - 18);
-    });
-    t.needsUpdate = true;
+const BW = 3.6, BH = 3.1, BHEAD = 0.14; // header share of the board height
+const CAT_ORDER = ['art', 'sim', 'adv', 'puzzle'];
+const CAT_E = { art: '🎨', sim: '🏡', adv: '🧭', puzzle: '🧩' };
+const BT = ({ tr: ['⟵ Kategoriler', 'Devamı ▶', '◀ Önceki', 'Sayfa'], en: ['⟵ Categories', 'More ▶', '◀ Back', 'Page'], de: ['⟵ Kategorien', 'Weiter ▶', '◀ Zurück', 'Seite'], es: ['⟵ Categorías', 'Más ▶', '◀ Atrás', 'Página'], fr: ['⟵ Catégories', 'Suite ▶', '◀ Retour', 'Page'], it: ['⟵ Categorie', 'Altri ▶', '◀ Indietro', 'Pagina'], nl: ['⟵ Categorieën', 'Meer ▶', '◀ Terug', 'Pagina'] })[LANG] || ['⟵ Categories', 'More ▶', '◀ Back', 'Page'];
+const catName = (c) => (S.cats && S.cats[c]) || c;
+// every board keeps its own place: the category list, or one category and a page of its games
+function boardGames(k) { return GAMES.filter(x => (x.board || 'L') === k); }
+function boardCats(k) { const gs = boardGames(k); const cs = [...new Set(gs.map(g => g.cat || 'other'))]; return cs.sort((p, q) => (CAT_ORDER.indexOf(p) + 99 * (CAT_ORDER.indexOf(p) < 0)) - (CAT_ORDER.indexOf(q) + 99 * (CAT_ORDER.indexOf(q) < 0))); }
+function boardCells(b) {
+  // returns { title, cols, rows, cells:[{kind:'cat'|'game'|'up'|'next'|'prev', ...}] }
+  const cats = boardCats(b.k);
+  if (!b.cat && cats.length > 1) {
+    const cols = cats.length <= 4 ? 2 : cats.length <= 6 ? 3 : 4, rows = Math.ceil(cats.length / cols);
+    return { title: b.title, cols, rows, cells: cats.map(c => { const gs = boardGames(b.k).filter(g => (g.cat || 'other') === c); return { kind: 'cat', cat: c, n: gs.length, covers: gs.slice(0, 4), label: catName(c) }; }) };
   }
-  draw(); return t;
+  const cat = b.cat || cats[0];
+  const gs = boardGames(b.k).filter(g => (g.cat || 'other') === cat);
+  const up = cats.length > 1, cols = 4, rows = 3, per = cols * rows - (up ? 1 : 0);
+  let pages = 1, cap = per; if (gs.length > per) { cap = per - 2; pages = Math.ceil(gs.length / cap); }
+  const page = Math.min(b.page || 0, pages - 1); b.page = page;
+  const cells = []; if (up) cells.push({ kind: 'up', label: BT[0] });
+  if (pages > 1) cells.push({ kind: 'prev', label: BT[2], off: page === 0 });
+  gs.slice(page * cap, page * cap + cap).forEach(g => cells.push({ kind: 'game', g }));
+  if (pages > 1) { while (cells.length < cols * rows - 1) cells.push({ kind: 'none' }); cells.push({ kind: 'next', label: BT[1], off: page === pages - 1 }); }
+  return { title: (CAT_E[cat] ? CAT_E[cat] + ' ' : '') + catName(cat) + (pages > 1 ? ` · ${BT[3]} ${page + 1}/${pages}` : ''), cols, rows, cells };
 }
-park.boards = []; park.boardHits = [];
+const coverImg = {}; // one Image per cover, shared by both boards
+function boardDraw(b) {
+  const W = 1024, H = Math.round(W * BH / BW), x = b.ctx;
+  const lay = boardCells(b); b.lay = lay;
+  const head = H * BHEAD, pad = 14, cw = (W - pad * 2) / lay.cols, ch = (H - head - pad) / lay.rows;
+  const img = (g) => { if (!g.cover) return null; let im = coverImg[g.cover]; if (!im) { im = coverImg[g.cover] = new Image(); im.src = g.cover; im.onload = () => park.boardList.forEach(boardDraw); } return im.complete && im.naturalWidth ? im : null; };
+  const pic = (g, X, Y, w, h) => { const im = img(g); x.save(); x.beginPath(); x.roundRect(X, Y, w, h, 10); x.clip();
+    if (im) { const r = Math.max(w / im.naturalWidth, h / im.naturalHeight), sw = w / r, sh = h / r; x.drawImage(im, (im.naturalWidth - sw) / 2, (im.naturalHeight - sh) / 2, sw, sh, X, Y, w, h); }
+    else { x.fillStyle = g.c || '#ccc'; x.fillRect(X, Y, w, h); x.fillStyle = '#fff'; x.font = Math.round(h * 0.5) + 'px system-ui'; x.fillText(g.e || '🎮', X + w / 2, Y + h / 2); }
+    x.restore(); };
+  x.fillStyle = b.col; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.fillStyle = '#fff'; x.font = '800 ' + Math.round(head * 0.5) + 'px system-ui, sans-serif'; x.fillText(lay.title, W / 2, head / 2, W - 40);
+  lay.cells.forEach((c, i) => {
+    if (c.kind === 'none') return;
+    const cx = pad + (i % lay.cols) * cw, cy = head + Math.floor(i / lay.cols) * ch;
+    x.globalAlpha = c.off ? 0.35 : 1;
+    x.fillStyle = c.kind === 'game' || c.kind === 'cat' ? '#fff8ee' : '#2b2018'; x.beginPath(); x.roundRect(cx + 5, cy + 5, cw - 10, ch - 10, 14); x.fill();
+    if (c.kind === 'game') { pic(c.g, cx + 10, cy + 10, cw - 20, ch - 10 - 40); x.fillStyle = '#2b2018'; x.font = '700 21px system-ui, sans-serif'; x.fillText(c.g.n, cx + cw / 2, cy + ch - 26, cw - 18); }
+    else if (c.kind === 'cat') {
+      const iw = cw - 20, ih = ch - 10 - 62, n = Math.min(4, c.covers.length), gw = n > 1 ? iw / 2 : iw, gh = n > 2 ? ih / 2 : ih;
+      c.covers.slice(0, 4).forEach((g, j) => pic(g, cx + 10 + (j % 2) * gw + (j % 2 ? 2 : 0), cy + 10 + Math.floor(j / 2) * gh + (j > 1 ? 2 : 0), gw - 2, gh - 2));
+      x.fillStyle = '#2b2018'; x.font = '800 30px system-ui, sans-serif'; x.fillText((CAT_E[c.cat] || '🎮') + ' ' + c.label, cx + cw / 2, cy + ch - 42, cw - 24);
+      x.font = '600 20px system-ui, sans-serif'; x.fillStyle = '#7a6552'; x.fillText(fmt(S.gamesCount, { n: c.n }), cx + cw / 2, cy + ch - 18);
+    } else { x.fillStyle = '#fff'; x.font = '800 30px system-ui, sans-serif'; x.fillText(c.label, cx + cw / 2, cy + ch / 2, cw - 24); }
+    x.globalAlpha = 1;
+  });
+  b.tex.needsUpdate = true;
+}
+park.boards = []; park.boardHits = []; park.boardList = [];
 [['L', -1, '#ff7aa8'], ['R', 1, '#4a6fa5']].forEach(([k, sg, col]) => {
   const g = new THREE.Group(); g.position.copy(PP(6.4, sg * 3.35));
-  const order = ['art', 'sim', 'adv', 'puzzle'];
-  const list = GAMES.filter(x => (x.board || 'L') === k).sort((p, q) => order.indexOf(p.cat) - order.indexOf(q.cat));
-  const front = new THREE.MeshBasicMaterial({ map: boardTex(k === 'L' ? S.boardL : S.boardR, list, col) });
-  const pan = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, 0.1), [mat(col), mat(col), mat(col), mat(col), front, mat(col)]);
+  const cv = document.createElement('canvas'); cv.width = 1024; cv.height = Math.round(1024 * BH / BW);
+  const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const b = { k, col, title: k === 'L' ? S.boardL : S.boardR, cat: null, page: 0, ctx: cv.getContext('2d'), tex };
+  const pan = new THREE.Mesh(new THREE.BoxGeometry(BW, BH, 0.1), [mat(col), mat(col), mat(col), mat(col), new THREE.MeshBasicMaterial({ map: tex }), mat(col)]);
   pan.position.y = 0.9 + BH / 2; g.add(pan);
   for (const xx of [-BW / 2 + 0.15, BW / 2 - 0.15]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.95, 6), mat('#7a4b2a')); leg.position.set(xx, 0.47, 0); g.add(leg); }
   faceOut(g); g.rotateY(-sg * 0.35); add(g); park.boards.push(g);
-  pan.userData.games = list; park.boardHits.push(pan);
+  pan.userData.board = b; park.boardHits.push(pan); park.boardList.push(b); boardDraw(b);
 });
 { // ferris wheel  (Art & Painting)
   const g = new THREE.Group(); g.position.copy(PP(-2.6, -4.0)); faceOut(g);
@@ -1032,7 +1060,7 @@ function chaseCapsule() {
 function villageView() {
   // standing outside the gate, slightly to the side, looking at the ticket booth and the two boards
   if (park.gateLab) park.gateLab.visible = park.ticketLab.visible = false;
-  noZoom = true; const asp = camera.aspect, d = asp < 0.62 ? 22 : asp < 1 ? 17 : 13.5;
+  noZoom = true; const asp = camera.aspect, d = asp < 0.62 ? 22 : asp < 1 ? 15 : 10.5;
   camGoalPos.copy(PP(6.4 + d * 0.55, 0, 2.3 + d * 0.8));
   camGoalLook.copy(PP(6.4, 0, 2.3));
 }
@@ -1207,24 +1235,40 @@ async function enterVillage() {
   openPark(parkTab);
 }
 function openPark(tab = 0) {
-  // compact strip at the bottom: the village stays in view, each game opens in its own tab and the island stays where it was
+  // the list for screen readers (hidden on screen) follows the same steps as the boards: categories, then games
   parkTab = tab; hideAll();
-  const side = tab === 0 ? 'L' : 'R';
-  const order = ['art', 'sim', 'adv', 'puzzle'];
-  const list = GAMES.filter(g => (g.board || 'L') === side).sort((x, y) => order.indexOf(x.cat) - order.indexOf(y.cat));
+  const b = park.boardList[tab]; park.lastBoard = b;
   $('stripTitle').textContent = '🎡 ' + S.village;
   let tabsEl = $('stripTabs');
   if (!tabsEl) { tabsEl = document.createElement('div'); tabsEl.id = 'stripTabs'; tabsEl.setAttribute('role', 'group'); $('strip').insertBefore(tabsEl, $('stripList')); }
   tabsEl.hidden = false;
   tabsEl.innerHTML = [S.boardL, S.boardR].map((t, i) => `<button type="button" class="tab" aria-pressed="${i === tab}" data-t="${i}">${esc(t)}</button>`).join('');
-  tabsEl.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { openPark(+b.dataset.t); tabsEl.querySelector(`[data-t="${b.dataset.t}"]`)?.focus(); }));
-  const ul = $('stripList'); ul.innerHTML = '';
-  list.forEach(g => {
+  tabsEl.querySelectorAll('button').forEach(bt => bt.addEventListener('click', () => { openPark(+bt.dataset.t); tabsEl.querySelector(`[data-t="${bt.dataset.t}"]`)?.focus(); }));
+  const lay = boardCells(b), ul = $('stripList'); ul.innerHTML = '';
+  const cap = document.createElement('li'); cap.innerHTML = `<h3 class="sr-h" style="margin:0;color:#fff">${esc(lay.title === b.title ? b.title : b.title + ' · ' + lay.title)}</h3>`; ul.appendChild(cap);
+  lay.cells.forEach(c => {
+    if (c.kind === 'none' || c.off) return;
     const li = document.createElement('li');
-    li.innerHTML = `<a class="gbtn" href="${GAMES_ADDRESS + g.f}/?lang=${LANG}" target="_blank" rel="noopener" aria-label="${esc(g.n + ' · ' + L(g) + (g.age ? ', ' + fmt(S.ageTag, { a: g.age }) : '') + (g.a11y ? ', ' + S.badge.replace(/^◉\s*/, '') : ''))}"><span class="dot" aria-hidden="true" style="background-color:${g.c};${g.cover ? `background-image:url(${g.cover})` : ''}">${g.cover ? '' : g.e}</span><span class="nm" aria-hidden="true">${esc(g.n)}${g.a11y ? ' ◉' : ''}</span></a>`;
+    if (c.kind === 'game') {
+      const g = c.g;
+      li.innerHTML = `<a class="gbtn" href="${GAMES_ADDRESS + g.f}/?lang=${LANG}" target="_blank" rel="noopener" aria-label="${esc(g.n + ' · ' + L(g) + (g.age ? ', ' + fmt(S.ageTag, { a: g.age }) : '') + (g.a11y ? ', ' + S.badge.replace(/^◉\s*/, '') : ''))}"><span class="dot" aria-hidden="true" style="background-color:${g.c};${g.cover ? `background-image:url(${g.cover})` : ''}">${g.cover ? '' : g.e}</span><span class="nm" aria-hidden="true">${esc(g.n)}${g.a11y ? ' ◉' : ''}</span></a>`;
+    } else {
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'gbtn';
+      bt.innerHTML = c.kind === 'cat' ? `<span class="dot" aria-hidden="true">${CAT_E[c.cat] || '🎮'}</span><span class="nm">${esc(c.label)} · ${esc(fmt(S.gamesCount, { n: c.n }))}</span>` : `<span class="nm">${esc(c.label)}</span>`;
+      bt.addEventListener('click', () => { boardStep(b, c); openPark(tab); setTimeout(() => $('stripList').querySelector('a,button')?.focus(), 30); });
+      li.appendChild(bt);
+    }
     ul.appendChild(li);
   });
   show('strip'); $('strip').classList.add('sr');
+}
+function boardStep(b, c) {
+  if (c.kind === 'cat') { b.cat = c.cat; b.page = 0; }
+  else if (c.kind === 'up') { b.cat = null; b.page = 0; }
+  else if (c.kind === 'next' && !c.off) b.page++;
+  else if (c.kind === 'prev' && !c.off) b.page--;
+  else return false;
+  park.lastBoard = b; boardDraw(b); return true;
 }
 async function driveTo(i) {
   if (busy) return; busy = true; show('card', false);
@@ -1650,25 +1694,26 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
     e.preventDefault();
   });
 }
-// ---------- tap a game tile on the boards ----------
+// ---------- tap a tile on the boards ----------
 {
   const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(); let down = null;
-  const hitGame = (e) => {
+  const hitCell = (e) => {
     const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ndc, camera); const h = ray.intersectObjects(park.boardHits, false)[0];
     if (!h || !h.uv || h.face.materialIndex !== 4) return null;
-    const list = h.object.userData.games, { rows } = boardLayout(list.length);
+    const b = h.object.userData.board, lay = b.lay;
     const v = 1 - h.uv.y; if (v < BHEAD) return null;
-    const col = Math.min(BCOLS - 1, Math.floor(h.uv.x * BCOLS)), row = Math.floor((v - BHEAD) / (1 - BHEAD) * rows);
-    return list[row * BCOLS + col] || null;
+    const col = Math.min(lay.cols - 1, Math.floor(h.uv.x * lay.cols)), row = Math.min(lay.rows - 1, Math.floor((v - BHEAD) / (1 - BHEAD) * lay.rows));
+    const c = lay.cells[row * lay.cols + col]; return c && c.kind !== 'none' && !c.off ? { b, c } : null;
   };
   canvas.addEventListener('pointerdown', (e) => { down = { x: e.clientX, y: e.clientY }; });
   canvas.addEventListener('click', (e) => {
     if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8 || state !== 'village' || !introDone) return;
-    const g = hitGame(e); if (!g) return;
-    window.open(GAMES_ADDRESS + g.f + '/?lang=' + LANG, '_blank', 'noopener');
+    const hit = hitCell(e); if (!hit) return;
+    if (hit.c.kind === 'game') { window.open(GAMES_ADDRESS + hit.c.g.f + '/?lang=' + LANG, '_blank', 'noopener'); return; }
+    boardStep(hit.b, hit.c); openPark(park.boardList.indexOf(hit.b));
   });
-  canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || state !== 'village') return; canvas.style.cursor = hitGame(e) ? 'pointer' : ''; });
+  canvas.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' || state !== 'village') return; canvas.style.cursor = hitCell(e) ? 'pointer' : ''; });
 }
 // ---------- phone / browser back button: always one step back inside the island ----------
 addEventListener('popstate', () => {
@@ -1676,10 +1721,11 @@ addEventListener('popstate', () => {
   const stay = () => { try { history.pushState({ oez: state }, ''); } catch (e) { /* ignore */ } };
   if (vis('card')) { show('card', false); if (state === 'village') openPark(parkTab); else if (vis('strip') === false && state === 'library') show('strip'); stay(); return; }
   if (vis('panel')) { closePanelStay(); stay(); return; }
+  if (state === 'village' && park.lastBoard && (park.lastBoard.cat || park.lastBoard.page)) { const b = park.lastBoard; if (b.page) b.page--; else b.cat = null; boardDraw(b); openPark(park.boardList.indexOf(b)); stay(); return; }
   if (state !== 'station' && state !== 'intro') { goHome(); return; }
   history.back(); // already at the station: leave the island as usual
 });
-window.__oez = { go, goHome, driveTo, state: () => state, dbg: () => ({ cp: camera.position.toArray().map(v => +v.toFixed(1)), gp: camGoalPos.toArray().map(v => +v.toFixed(1)), gl: camGoalLook.toArray().map(v => +v.toFixed(1)), vc: VC.toArray().map(v => +v.toFixed(1)), TOP, mode: camMode, noZoom }) };
+window.__oez = { go, goHome, driveTo, state: () => state, dbg: () => ({ cp: camera.position.toArray().map(v => +v.toFixed(1)), gp: camGoalPos.toArray().map(v => +v.toFixed(1)), gl: camGoalLook.toArray().map(v => +v.toFixed(1)), vc: VC.toArray().map(v => +v.toFixed(1)), TOP, mode: camMode, noZoom }), boardPt: (i, u, v) => { const m = park.boardHits[i]; const p = new THREE.Vector3((u - 0.5) * BW, (v - 0.5) * BH, 0.06); m.localToWorld(p); p.project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; } };
 
 window.__oezReady = true;
 { const bt = document.getElementById('boot'); if (bt) requestAnimationFrame(() => requestAnimationFrame(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 700); })); }
