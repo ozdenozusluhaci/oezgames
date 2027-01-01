@@ -403,10 +403,10 @@ window.LANG_PACKS.es = {
 "t1912": {
 "name": "Defensor de Edirne",
 "war": "Guerras de los Balcanes",
-"lime": "¡Estamos en 1912 y hace mucho frío! En 1909 el ejército otomano adoptó nuevos uniformes caqui. Este defensor de Edirne se calienta las manos con una taza caliente. Su tocado se llama «kabalak».",
+"lime": "¡Estamos en 1912 y hace mucho frío! En 1909 el ejército otomano adoptó nuevos uniformes caqui. Este defensor de Edirne se calienta las manos con una taza caliente. Su gorro de piel de cordero se llama «kalpak».",
 "social": "Durante las guerras de los Balcanes, Edirne resistió un asedio de unos cinco meses al mando de Şükrü Bajá. Soldados y vecinos lucharon contra el hambre y el frío durante el invierno. Edirne cayó en la primavera de 1913, pero fue recuperada en julio del mismo año. La famosa mezquita Selimiye de la ciudad fue obra del arquitecto Mimar Sinan.",
 "details": [
-"Kabalak: tocado usado desde 1909 que parece una tela enrollada en la cabeza. También se llamaba «Enveriye», por Enver Bajá.",
+"Kalpak: un gorro cálido de piel de cordero. Con el uniforme de 1909 lo llevaban sobre todo los oficiales, y muchos soldados en los fríos días de invierno.",
 "Comparado con los antiguos uniformes azul oscuro y rojo, el caqui hacía que los soldados se vieran mucho menos de lejos.",
 "Polainas de tela (puttees): largas tiras de tela enrolladas en las piernas. Sujetaban el pantalón y evitaban que entraran barro y nieve."
 ],
@@ -430,13 +430,13 @@ window.LANG_PACKS.es = {
 "La defensa de Şükrü Bajá duró unos cinco meses."
 ],
 [
-"¿Qué otro nombre recibía el kabalak?",
+"¿De qué está hecho un kalpak?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"De piel de cordero",
+"De metal",
+"De papel"
 ],
-"El nombre viene de Enver Bajá."
+"La piel de cordero es gruesa y rizada, así que protege la cabeza del frío."
 ]
 ]
 },
@@ -486,9 +486,9 @@ window.LANG_PACKS.es = {
 "lime": "1916, el frente de Irak. ¡Estamos a orillas del río Tigris y hace mucho calor! Este soldado se protege los ojos del sol y mira a lo lejos. ¡Fíjate en sus mangas remangadas!",
 "social": "Kut al-Amara es una ciudad a orillas del Tigris, en el actual Irak. El ejército otomano sitió allí durante unos cinco meses a las tropas británicas e indias del general Townshend. El 29 de abril de 1916, las fuerzas de la ciudad se rindieron a Halil Bajá. Fue una de las mayores victorias del ejército otomano en la Primera Guerra Mundial.",
 "details": [
-"Bajo el sol del desierto, el kabalak se hacía de tela clara. Los colores claros reflejan la luz del sol y mantienen la cabeza más fresca.",
+"Bajo el sol del desierto, el kabalak se hacía con tela clara. Un paño para la nuca, sujeto por detrás, protegía el cuello del sol abrasador.",
 "Con el calor, los soldados se remangaban. Pero los mosquitos y las quemaduras del sol también eran un gran problema en el desierto.",
-"Las cartucheras de cuero del cinturón llevaban munición. Los soldados también llevaban agua en cantimploras: en el desierto, el agua valía más que nada."
+"Cantimplora: los soldados llevaban el agua en cantimploras forradas de tela. La tela mojada mantenía el agua un poco más fresca; en el desierto, el agua valía más que nada."
 ],
 "quiz": [
 [
@@ -762,9 +762,9 @@ window.LANG_PACKS.es = {
 },
 "t2022": {
 "name": "Soldado turco de hoy",
-"war": "Norte de Irak · Operación Garra-Cerrojo",
-"lime": "¡Y llegamos a hoy! Los soldados turcos sirven hoy en las altas y escarpadas montañas del norte de Irak. Mira de cerca el camuflaje digital de este soldado: ¡está hecho de cuadraditos! ¡Gracias por viajar en el tiempo conmigo!",
-"social": "La Operación Garra-Cerrojo fue iniciada por las Fuerzas Armadas turcas en el norte de Irak el 17 de abril de 2022 contra el PKK, al que Turquía, la Unión Europea y Estados Unidos consideran una organización terrorista. Los soldados sirven en las montañas muy altas y nevadas de las regiones de Metina, Zap y Avashin-Basyan, llenas de cuevas. Hoy también hay mujeres oficiales y suboficiales en el ejército turco, y gran parte del equipo de los soldados se fabrica en Turquía.",
+"war": "Hoy · Misiones en el país y en el extranjero",
+"lime": "¡Y llegamos a hoy! Los soldados turcos sirven dentro y fuera del país, también en montañas altas y escarpadas. Mira de cerca el camuflaje digital de este soldado: ¡está hecho de cuadraditos! ¡Gracias por viajar conmigo en el tiempo!",
+"social": "Hoy las Fuerzas Armadas Turcas sirven dentro de Turquía y más allá de sus fronteras. Por ejemplo, el 17 de abril de 2022 comenzó en el norte de Irak la Operación Garra-Cerrojo contra el PKK, que Turquía, la Unión Europea y Estados Unidos consideran una organización terrorista; los soldados sirvieron en las montañas nevadas y llenas de cuevas de Metina, Zap y Avashin-Basyan. Los soldados turcos también participan en misiones de paz en Kosovo y en Bosnia y Herzegovina. Hoy hay mujeres oficiales y suboficiales en el ejército turco, y gran parte del equipo se fabrica en Turquía.",
 "details": [
 "Camuflaje digital: está hecho de cuadraditos, como píxeles. De lejos, el diseño desaparece entre rocas y árboles.",
 "El chaleco blindado protege al soldado, y sus bolsillos llevan agua, radio y material de primeros auxilios.",
@@ -1207,10 +1207,10 @@ window.LANG_PACKS.fr = {
 "t1912": {
 "name": "Défenseur d’Edirne",
 "war": "Guerres balkaniques",
-"lime": "Nous sommes en 1912 et il fait très froid ! En 1909, l’armée ottomane est passée à de nouveaux uniformes kaki. Ce défenseur d’Edirne se réchauffe les mains avec une tasse chaude. Sa coiffure s’appelle un « kabalak ».",
+"lime": "Nous sommes en 1912 et il fait très froid ! En 1909, l’armée ottomane a adopté de nouveaux uniformes kaki. Ce défenseur d’Edirne se réchauffe les mains avec une tasse chaude. Son bonnet en peau d’agneau s’appelle un « kalpak ».",
 "social": "Pendant les guerres balkaniques, Edirne a résisté à un siège d’environ cinq mois sous le commandement de Şükrü Pacha. Soldats et habitants ont lutté contre la faim et le froid tout l’hiver. Edirne est tombée au printemps 1913, mais a été reprise en juillet de la même année. La célèbre mosquée Selimiye de la ville est l’œuvre de l’architecte Mimar Sinan.",
 "details": [
-"Kabalak : coiffure portée après 1909, qui ressemble à un tissu enroulé autour de la tête. On l’appelait aussi « Enveriye », d’après Enver Pacha.",
+"Kalpak : un bonnet chaud en peau d’agneau. Avec l’uniforme de 1909, il était porté surtout par les officiers, et par beaucoup de soldats par les froides journées d’hiver.",
 "Par rapport aux anciens uniformes bleu foncé et rouges, le kaki rendait les soldats beaucoup plus difficiles à voir de loin.",
 "Bandes molletières : de longues bandes de tissu enroulées autour des jambes. Elles maintenaient le pantalon et empêchaient la boue et la neige d’entrer."
 ],
@@ -1234,13 +1234,13 @@ window.LANG_PACKS.fr = {
 "La défense de Şükrü Pacha a duré environ cinq mois."
 ],
 [
-"Quel autre nom donnait-on au kabalak ?",
+"En quoi est fait un kalpak ?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"En peau d’agneau",
+"En métal",
+"En papier"
 ],
-"Ce nom vient d’Enver Pacha."
+"La peau d’agneau est épaisse et frisée : elle protège la tête du froid."
 ]
 ]
 },
@@ -1290,9 +1290,9 @@ window.LANG_PACKS.fr = {
 "lime": "1916, le front d’Irak. Nous sommes au bord du Tigre et il fait très chaud ! Ce soldat protège ses yeux du soleil et regarde au loin. Remarque ses manches retroussées !",
 "social": "Kut al-Amara est une ville au bord du Tigre, dans l’Irak actuel. L’armée ottomane y a assiégé pendant environ cinq mois les troupes britanniques et indiennes du général Townshend. Le 29 avril 1916, les forces de la ville se sont rendues à Halil Pacha. Ce fut l’une des plus grandes victoires de l’armée ottomane pendant la Première Guerre mondiale.",
 "details": [
-"Sous le soleil du désert, le kabalak était fait de tissu clair. Les couleurs claires renvoient la lumière du soleil et gardent la tête plus fraîche.",
+"Sous le soleil du désert, le kabalak était fait de tissu clair. Un couvre-nuque fixé à l’arrière protégeait le cou du soleil brûlant.",
 "Avec la chaleur, les soldats retroussaient leurs manches. Mais les moustiques et les coups de soleil étaient aussi de gros soucis dans le désert.",
-"Les cartouchières en cuir de la ceinture contenaient les munitions. Les soldats portaient aussi de l’eau dans des gourdes : dans le désert, l’eau valait plus que tout."
+"Gourde : les soldats portaient l’eau dans des gourdes couvertes de tissu. Le tissu mouillé gardait l’eau un peu plus fraîche ; dans le désert, l’eau valait plus que tout."
 ],
 "quiz": [
 [
@@ -1566,9 +1566,9 @@ window.LANG_PACKS.fr = {
 },
 "t2022": {
 "name": "Soldat turc d’aujourd’hui",
-"war": "Nord de l’Irak · Opération Griffe-Verrou",
-"lime": "Et voici aujourd’hui ! Les soldats turcs servent aujourd’hui dans les hautes montagnes escarpées du nord de l’Irak. Regarde de près le camouflage numérique de ce soldat : il est fait de petits carrés ! Merci d’avoir voyagé dans le temps avec moi !",
-"social": "L’opération Griffe-Verrou a été lancée par les forces armées turques dans le nord de l’Irak le 17 avril 2022 contre le PKK, que la Turquie, l’Union européenne et les États-Unis classent comme organisation terroriste. Les soldats servent dans les montagnes très hautes et enneigées des régions de Metina, Zap et Avashin-Basyan, pleines de grottes. Aujourd’hui, des femmes servent aussi comme officiers et sous-officiers dans l’armée turque, et une grande partie de l’équipement des soldats est fabriquée en Turquie.",
+"war": "Aujourd’hui · Missions dans le pays et à l’étranger",
+"lime": "Et voici aujourd’hui ! Les soldats turcs servent dans le pays et à l’étranger, y compris dans de hautes montagnes escarpées. Regarde de près le camouflage numérique de ce soldat : il est fait de tout petits carrés ! Merci d’avoir voyagé dans le temps avec moi !",
+"social": "Aujourd’hui, les Forces armées turques servent en Turquie et au-delà de ses frontières. Par exemple, le 17 avril 2022, l’opération Griffe-Verrou a été lancée dans le nord de l’Irak contre le PKK, que la Turquie, l’Union européenne et les États-Unis classent comme organisation terroriste ; les soldats ont servi dans les montagnes enneigées et pleines de grottes de Metina, Zap et Avashin-Basyan. Des soldats turcs participent aussi à des missions de maintien de la paix au Kosovo et en Bosnie-Herzégovine. Aujourd’hui, des femmes servent comme officiers et sous-officiers dans l’armée turque, et une grande partie de l’équipement est fabriquée en Turquie.",
 "details": [
 "Camouflage numérique : il est fait de petits carrés, comme des pixels. De loin, le motif disparaît parmi les rochers et les arbres.",
 "Le gilet pare-balles protège le soldat, et ses poches portent l’eau, la radio et le matériel de premiers secours.",
@@ -2011,10 +2011,10 @@ window.LANG_PACKS.it = {
 "t1912": {
 "name": "Difensore di Edirne",
 "war": "Guerre balcaniche",
-"lime": "Siamo nel 1912 e fa freddissimo! Nel 1909 l’esercito ottomano passò a nuove uniformi cachi. Questo difensore di Edirne si scalda le mani con una tazza calda. Il suo copricapo si chiama «kabalak».",
+"lime": "Siamo nel 1912 e fa freddissimo! Nel 1909 l’esercito ottomano adottò nuove uniformi cachi. Questo difensore di Edirne si scalda le mani con una tazza calda. Il suo copricapo di pelle d’agnello si chiama «kalpak».",
 "social": "Durante le guerre balcaniche Edirne resistette a un assedio di circa cinque mesi sotto il comando di Şükrü Pascià. Soldati e abitanti lottarono contro la fame e il freddo per tutto l’inverno. Edirne cadde nella primavera del 1913, ma fu ripresa nel luglio dello stesso anno. La famosa moschea Selimiye della città fu costruita dall’architetto Mimar Sinan.",
 "details": [
-"Kabalak: copricapo usato dopo il 1909 che sembra un tessuto avvolto intorno alla testa. Era chiamato anche «Enveriye», dal nome di Enver Pascià.",
+"Kalpak: un copricapo caldo di pelle d’agnello. Con l’uniforme del 1909 lo portavano soprattutto gli ufficiali, e molti soldati nelle fredde giornate d’inverno.",
 "Rispetto alle vecchie uniformi blu scuro e rosse, il cachi rendeva i soldati molto più difficili da vedere da lontano.",
 "Mollettiere: lunghe strisce di stoffa avvolte intorno alle gambe. Tenevano fermi i pantaloni e non facevano entrare fango e neve."
 ],
@@ -2038,13 +2038,13 @@ window.LANG_PACKS.it = {
 "La difesa di Şükrü Pascià durò circa cinque mesi."
 ],
 [
-"Quale altro nome aveva il kabalak?",
+"Di che cosa è fatto un kalpak?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"Di pelle d’agnello",
+"Di metallo",
+"Di carta"
 ],
-"Il nome viene da Enver Pascià."
+"La pelle d’agnello è spessa e riccia, quindi protegge la testa dal freddo."
 ]
 ]
 },
@@ -2094,9 +2094,9 @@ window.LANG_PACKS.it = {
 "lime": "1916, il fronte iracheno. Siamo sulle rive del Tigri e fa caldissimo! Questo soldato si ripara gli occhi dal sole e guarda lontano. Guarda le sue maniche arrotolate!",
 "social": "Kut al-Amara è una città sulle rive del Tigri, nell’attuale Iraq. L’esercito ottomano vi assediò per circa cinque mesi le truppe britanniche e indiane del generale Townshend. Il 29 aprile 1916 le forze della città si arresero a Halil Pascià. Fu una delle più grandi vittorie dell’esercito ottomano nella Prima guerra mondiale.",
 "details": [
-"Sotto il sole del deserto il kabalak era fatto di stoffa chiara. I colori chiari riflettono la luce del sole e tengono la testa più fresca.",
+"Sotto il sole del deserto, il kabalak era fatto di stoffa chiara. Un telo copri-nuca attaccato dietro proteggeva il collo dal sole cocente.",
 "Con il caldo i soldati arrotolavano le maniche. Ma zanzare e scottature erano un grande problema nel deserto.",
-"Le giberne di cuoio sulla cintura contenevano le munizioni. I soldati portavano anche l’acqua nelle borracce: nel deserto l’acqua valeva più di ogni altra cosa."
+"Borraccia: i soldati portavano l’acqua in borracce rivestite di stoffa. La stoffa bagnata teneva l’acqua un po’ più fresca; nel deserto l’acqua valeva più di ogni altra cosa."
 ],
 "quiz": [
 [
@@ -2370,9 +2370,9 @@ window.LANG_PACKS.it = {
 },
 "t2022": {
 "name": "Soldato turco di oggi",
-"war": "Iraq settentrionale · Operazione Artiglio-Lucchetto",
-"lime": "Ed eccoci a oggi! I soldati turchi oggi prestano servizio sulle alte e aspre montagne dell’Iraq settentrionale. Guarda da vicino la mimetica digitale di questo soldato: è fatta di quadratini! Grazie per aver viaggiato nel tempo con me!",
-"social": "L’Operazione Artiglio-Lucchetto è stata avviata dalle Forze armate turche nell’Iraq settentrionale il 17 aprile 2022 contro il PKK, che Turchia, Unione europea e Stati Uniti considerano un’organizzazione terroristica. I soldati prestano servizio sulle montagne altissime e innevate delle regioni di Metina, Zap e Avashin-Basyan, piene di grotte. Oggi nell’esercito turco ci sono anche donne ufficiali e sottufficiali, e gran parte dell’equipaggiamento dei soldati è prodotta in Turchia.",
+"war": "Oggi · Missioni in patria e all’estero",
+"lime": "Ed eccoci a oggi! I soldati turchi prestano servizio in patria e all’estero, anche su montagne alte e impervie. Guarda da vicino la mimetica digitale di questo soldato: è fatta di quadratini! Grazie per aver viaggiato nel tempo con me!",
+"social": "Oggi le Forze Armate turche prestano servizio sia in Turchia sia oltre i suoi confini. Per esempio, il 17 aprile 2022 nel nord dell’Iraq è iniziata l’operazione Artiglio-Serratura contro il PKK, che Turchia, Unione europea e Stati Uniti considerano un’organizzazione terroristica; i soldati hanno prestato servizio sulle montagne innevate e piene di grotte di Metina, Zap e Avashin-Basyan. I soldati turchi partecipano anche a missioni di pace in Kosovo e in Bosnia ed Erzegovina. Oggi nell’esercito turco ci sono anche donne ufficiali e sottufficiali, e gran parte dell’equipaggiamento è prodotta in Turchia.",
 "details": [
 "Mimetica digitale: è fatta di quadratini, come pixel. Da lontano il motivo scompare tra rocce e alberi.",
 "Il giubbotto antiproiettile protegge il soldato e le sue tasche contengono acqua, radio e materiale di pronto soccorso.",
@@ -2815,10 +2815,10 @@ window.LANG_PACKS.de = {
 "t1912": {
 "name": "Verteidiger von Edirne",
 "war": "Balkankriege",
-"lime": "Wir sind im Jahr 1912, und es ist sehr kalt! 1909 stellte das osmanische Heer auf neue khakifarbene Uniformen um. Dieser Verteidiger von Edirne wärmt sich die Hände an einer heißen Tasse. Seine Kopfbedeckung heißt „Kabalak“.",
+"lime": "Wir sind im Jahr 1912, und es ist sehr kalt! 1909 stellte das osmanische Heer auf neue khakifarbene Uniformen um. Dieser Verteidiger von Edirne wärmt sich die Hände an einer heißen Tasse. Seine Mütze aus Lammfell heißt „Kalpak“.",
 "social": "In den Balkankriegen hielt Edirne unter dem Kommando von Şükrü Pascha etwa fünf Monate lang einer Belagerung stand. Soldaten und Einwohner kämpften den ganzen Winter gegen Hunger und Kälte. Edirne fiel im Frühjahr 1913, wurde aber im Juli desselben Jahres zurückgewonnen. Die berühmte Selimiye-Moschee der Stadt baute der Architekt Mimar Sinan.",
 "details": [
-"Kabalak: eine nach 1909 getragene Kopfbedeckung, die wie ein um den Kopf gewickeltes Tuch aussieht. Nach Enver Pascha nannte man sie auch „Enveriye“.",
+"Kalpak: eine warme Mütze aus Lammfell. Zur Uniform von 1909 trugen sie vor allem Offiziere – und an kalten Wintertagen viele Soldaten.",
 "Im Vergleich zu den alten dunkelblauen und roten Uniformen machte Khaki die Soldaten aus der Ferne viel schwerer sichtbar.",
 "Wickelgamaschen: lange Stoffstreifen, die um die Beine gewickelt wurden. Sie hielten die Hose fest und ließen Schlamm und Schnee draußen."
 ],
@@ -2842,13 +2842,13 @@ window.LANG_PACKS.de = {
 "Şükrü Paschas Verteidigung dauerte etwa fünf Monate."
 ],
 [
-"Welchen anderen Namen hatte der Kabalak?",
+"Woraus ist ein Kalpak gemacht?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"Aus Lammfell",
+"Aus Metall",
+"Aus Papier"
 ],
-"Der Name kommt von Enver Pascha."
+"Lammfell ist dick und lockig und schützt den Kopf vor Kälte."
 ]
 ]
 },
@@ -2898,9 +2898,9 @@ window.LANG_PACKS.de = {
 "lime": "1916, die Irakfront. Wir sind am Ufer des Tigris, und es ist sehr heiß! Dieser Soldat schützt seine Augen vor der Sonne und schaut in die Ferne. Achte auf seine hochgekrempelten Ärmel!",
 "social": "Kut al-Amara ist eine Stadt am Tigris im heutigen Irak. Das osmanische Heer belagerte dort etwa fünf Monate lang die britischen und indischen Truppen unter General Townshend. Am 29. April 1916 ergaben sich die Truppen in der Stadt Halil Pascha. Es war einer der größten Siege des osmanischen Heeres im Ersten Weltkrieg.",
 "details": [
-"In der Wüstensonne war der Kabalak aus hellem Stoff. Helle Farben werfen das Sonnenlicht zurück und halten den Kopf kühler.",
+"In der Wüstensonne war der Kabalak aus hellem Stoff. Ein hinten befestigtes Nackentuch schützte den Nacken vor der brennenden Sonne.",
 "In der Hitze krempelten die Soldaten die Ärmel hoch. Doch Mücken und Sonnenbrand waren in der Wüste ebenfalls ein großes Problem.",
-"Die Ledertaschen am Gürtel enthielten Munition. Wasser trugen die Soldaten in Feldflaschen – in der Wüste war Wasser wertvoller als alles andere."
+"Feldflasche: Die Soldaten trugen ihr Wasser in stoffbezogenen Feldflaschen. Der nasse Stoff hielt das Wasser etwas kühler; in der Wüste war Wasser kostbarer als alles andere."
 ],
 "quiz": [
 [
@@ -3174,9 +3174,9 @@ window.LANG_PACKS.de = {
 },
 "t2022": {
 "name": "Türkischer Soldat von heute",
-"war": "Nordirak · Operation Klauenschloss",
-"lime": "Und heute! Türkische Soldaten dienen heute in den hohen, zerklüfteten Bergen des Nordirak. Schau dir die Digitaltarnung dieses Soldaten genau an: Sie besteht aus winzigen Quadraten! Danke, dass du mit mir durch die Zeit gereist bist!",
-"social": "Die Operation Klauenschloss (Pençe-Kilit) wurde am 17. April 2022 von den türkischen Streitkräften im Nordirak gegen die PKK begonnen, die von der Türkei, der Europäischen Union und den USA als Terrororganisation eingestuft wird. Die Soldaten dienen in den sehr hohen, schneebedeckten und höhlenreichen Bergen der Regionen Metina, Zap und Avashin-Basyan. Heute dienen auch Frauen als Offizierinnen und Unteroffizierinnen im türkischen Heer, und ein großer Teil der Ausrüstung wird in der Türkei hergestellt.",
+"war": "Heute · Einsätze im In- und Ausland",
+"lime": "Und jetzt die Gegenwart! Türkische Soldaten dienen im In- und Ausland, auch in hohen, zerklüfteten Bergen. Schau dir die digitale Tarnung dieses Soldaten genau an: Sie besteht aus winzigen Quadraten! Danke, dass du mit mir durch die Zeit gereist bist!",
+"social": "Heute dienen die Türkischen Streitkräfte sowohl in der Türkei als auch jenseits ihrer Grenzen. So begann am 17. April 2022 im Nordirak die Operation Klauenschloss gegen die PKK, die von der Türkei, der Europäischen Union und den USA als Terrororganisation eingestuft wird; die Soldaten dienten in den verschneiten, höhlenreichen Bergen von Metina, Zap und Avashin-Basyan. Türkische Soldaten nehmen auch an Friedensmissionen im Kosovo und in Bosnien und Herzegowina teil. Heute dienen Frauen als Offizierinnen und Unteroffizierinnen in der türkischen Armee, und ein Großteil der Ausrüstung wird in der Türkei hergestellt.",
 "details": [
 "Digitaltarnung: Sie besteht aus winzigen Quadraten, wie Pixeln. Aus der Ferne verschwindet das Muster zwischen Felsen und Bäumen.",
 "Die Schutzweste schützt den Soldaten, und in ihren Taschen trägt er Wasser, Funkgerät und Erste-Hilfe-Material.",
@@ -3619,10 +3619,10 @@ window.LANG_PACKS.pl = {
 "t1912": {
 "name": "Obrońca Edirne",
 "war": "Wojny bałkańskie",
-"lime": "Jest rok 1912 i jest bardzo zimno! W 1909 roku armia osmańska przeszła na nowe mundury w kolorze khaki. Ten obrońca Edirne grzeje ręce gorącym kubkiem. Jego nakrycie głowy to „kabalak”.",
+"lime": "Jest rok 1912 i bardzo zimno! W 1909 roku armia osmańska przeszła na nowe mundury w kolorze khaki. Ten obrońca Edirne grzeje ręce gorącym kubkiem. Jego czapka z jagnięcej skóry to „kałpak”.",
 "social": "Podczas wojen bałkańskich Edirne pod dowództwem Şükrü Paszy wytrzymało około pięciomiesięczne oblężenie. Żołnierze i mieszkańcy przez całą zimę walczyli z głodem i zimnem. Edirne upadło wiosną 1913 roku, ale w lipcu tego samego roku zostało odzyskane. Słynny meczet Selimiye w tym mieście zbudował architekt Mimar Sinan.",
 "details": [
-"Kabalak: nakrycie głowy noszone po 1909 roku, wyglądające jak tkanina owinięta wokół głowy. Od imienia Envera Paszy nazywano je też „Enveriye”.",
+"Kałpak: ciepła czapka z jagnięcej skóry. Do munduru z 1909 roku nosili ją zwłaszcza oficerowie, a w mroźne zimowe dni także wielu żołnierzy.",
 "W porównaniu z dawnymi granatowymi i czerwonymi mundurami khaki sprawiało, że żołnierzy z daleka znacznie trudniej było dostrzec.",
 "Owijacze: długie pasy tkaniny owinięte wokół nóg. Przytrzymywały spodnie i nie wpuszczały błota ani śniegu."
 ],
@@ -3646,13 +3646,13 @@ window.LANG_PACKS.pl = {
 "Obrona Şükrü Paszy trwała około pięciu miesięcy."
 ],
 [
-"Jak inaczej nazywano kabalak?",
+"Z czego zrobiony jest kałpak?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"Z jagnięcej skóry",
+"Z metalu",
+"Z papieru"
 ],
-"Nazwa pochodzi od Envera Paszy."
+"Jagnięca skóra jest gruba i kręcona, więc chroni głowę przed zimnem."
 ]
 ]
 },
@@ -3702,9 +3702,9 @@ window.LANG_PACKS.pl = {
 "lime": "Rok 1916, front iracki. Jesteśmy nad brzegiem Tygrysu i jest bardzo gorąco! Ten żołnierz osłania oczy przed słońcem i patrzy w dal. Zwróć uwagę na podwinięte rękawy!",
 "social": "Kut al-Amara to miasto nad Tygrysem w dzisiejszym Iraku. Armia osmańska przez około pięć miesięcy oblegała tam wojska brytyjskie i indyjskie generała Townshenda. 29 kwietnia 1916 roku siły w mieście poddały się Halilowi Paszy. Było to jedno z największych zwycięstw armii osmańskiej w I wojnie światowej.",
 "details": [
-"W pustynnym słońcu kabalak szyto z jasnej tkaniny. Jasne kolory odbijają światło słoneczne i chłodzą głowę.",
+"W pustynnym słońcu kabalak szyto z jasnego materiału. Przypięta z tyłu osłona karku chroniła szyję przed palącym słońcem.",
 "W upale żołnierze podwijali rękawy. Ale komary i oparzenia słoneczne też były na pustyni wielkim problemem.",
-"Skórzane ładownice przy pasie mieściły amunicję. Żołnierze nosili też wodę w manierkach – na pustyni woda była cenniejsza niż wszystko."
+"Manierka: żołnierze nosili wodę w manierkach obszytych materiałem. Mokry materiał trochę chłodził wodę; na pustyni woda była cenniejsza niż cokolwiek innego."
 ],
 "quiz": [
 [
@@ -3978,9 +3978,9 @@ window.LANG_PACKS.pl = {
 },
 "t2022": {
 "name": "Dzisiejszy turecki żołnierz",
-"war": "Północny Irak · Operacja Pazur-Zamek",
-"lime": "I oto dzisiaj! Tureccy żołnierze służą dziś w wysokich, stromych górach północnego Iraku. Przyjrzyj się cyfrowemu kamuflażowi tego żołnierza: składa się z malutkich kwadracików! Dziękuję za wspólną podróż w czasie!",
-"social": "Operację Pazur-Zamek (Pençe-Kilit) tureckie siły zbrojne rozpoczęły w północnym Iraku 17 kwietnia 2022 roku przeciwko PKK, którą Turcja, Unia Europejska i Stany Zjednoczone uznają za organizację terrorystyczną. Żołnierze służą w bardzo wysokich, zaśnieżonych górach pełnych jaskiń w regionach Metina, Zap i Avashin-Basyan. Dziś w armii tureckiej służą także kobiety – oficerowie i podoficerowie – a duża część sprzętu żołnierzy jest produkowana w Turcji.",
+"war": "Dziś · Misje w kraju i za granicą",
+"lime": "A oto dzisiaj! Tureccy żołnierze służą w kraju i za granicą, także w wysokich, stromych górach. Przyjrzyj się cyfrowemu kamuflażowi tego żołnierza: składa się z malutkich kwadracików! Dziękuję za wspólną podróż w czasie!",
+"social": "Dziś Tureckie Siły Zbrojne służą zarówno w Turcji, jak i poza jej granicami. Na przykład 17 kwietnia 2022 roku w północnym Iraku rozpoczęła się operacja Szpon-Zamek przeciwko PKK, którą Turcja, Unia Europejska i Stany Zjednoczone uznają za organizację terrorystyczną; żołnierze służyli w ośnieżonych górach pełnych jaskiń w rejonach Metina, Zap i Avashin-Basyan. Tureccy żołnierze biorą też udział w misjach pokojowych w Kosowie oraz w Bośni i Hercegowinie. Dziś w tureckiej armii służą także kobiety oficerowie i podoficerowie, a duża część sprzętu powstaje w Turcji.",
 "details": [
 "Kamuflaż cyfrowy: składa się z malutkich kwadracików, jak piksele. Z daleka wzór znika wśród skał i drzew.",
 "Kamizelka kuloodporna chroni żołnierza, a w jej kieszeniach mieszczą się woda, radiostacja i materiały pierwszej pomocy.",
@@ -4423,10 +4423,10 @@ window.LANG_PACKS.nl = {
 "t1912": {
 "name": "Verdediger van Edirne",
 "war": "Balkanoorlogen",
-"lime": "We zijn in 1912 en het is heel koud! In 1909 stapte het Osmaanse leger over op nieuwe kakikleurige uniformen. Deze verdediger van Edirne warmt zijn handen aan een warme beker. Zijn hoofddeksel heet een ‘kabalak’.",
+"lime": "We zijn in 1912 en het is heel koud! In 1909 stapte het Ottomaanse leger over op nieuwe kakikleurige uniformen. Deze verdediger van Edirne warmt zijn handen aan een hete beker. Zijn muts van lamsvel heet een ‘kalpak’.",
 "social": "Tijdens de Balkanoorlogen hield Edirne onder bevel van Şükrü Pasja ongeveer vijf maanden een beleg uit. Soldaten en inwoners vochten de hele winter tegen honger en kou. Edirne viel in het voorjaar van 1913, maar werd in juli van hetzelfde jaar heroverd. De beroemde Selimiye-moskee van de stad werd gebouwd door de architect Mimar Sinan.",
 "details": [
-"Kabalak: een hoofddeksel van na 1909 dat eruitziet als een doek die om het hoofd is gewikkeld. Naar Enver Pasja werd het ook ‘Enveriye’ genoemd.",
+"Kalpak: een warme muts van lamsvel. Bij het uniform van 1909 droegen vooral officieren hem, en op koude winterdagen ook veel soldaten.",
 "Vergeleken met de oude donkerblauwe en rode uniformen waren soldaten in kaki van ver veel moeilijker te zien.",
 "Beenwindsels: lange stroken stof die om de benen werden gewikkeld. Ze hielden de broek strak en hielden modder en sneeuw buiten."
 ],
@@ -4450,13 +4450,13 @@ window.LANG_PACKS.nl = {
 "De verdediging van Şükrü Pasja duurde ongeveer vijf maanden."
 ],
 [
-"Welke andere naam had de kabalak?",
+"Waarvan is een kalpak gemaakt?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"Van lamsvel",
+"Van metaal",
+"Van papier"
 ],
-"De naam komt van Enver Pasja."
+"Lamsvel is dik en krullend, dus het beschermt het hoofd tegen de kou."
 ]
 ]
 },
@@ -4506,9 +4506,9 @@ window.LANG_PACKS.nl = {
 "lime": "1916, het Irakfront. We zijn aan de oever van de Tigris en het is heel heet! Deze soldaat houdt zijn hand boven zijn ogen tegen de zon en kijkt in de verte. Let op zijn opgerolde mouwen!",
 "social": "Kut al-Amara is een stad aan de Tigris in het huidige Irak. Het Osmaanse leger belegerde daar ongeveer vijf maanden de Britse en Indiase troepen van generaal Townshend. Op 29 april 1916 gaven de troepen in de stad zich over aan Halil Pasja. Het was een van de grootste overwinningen van het Osmaanse leger in de Eerste Wereldoorlog.",
 "details": [
-"In de woestijnzon werd de kabalak van lichte stof gemaakt. Lichte kleuren weerkaatsen zonlicht en houden het hoofd koeler.",
+"In de woestijnzon werd de kabalak van lichte stof gemaakt. Een nekdoek aan de achterkant beschermde de nek tegen de brandende zon.",
 "In de hitte rolden soldaten hun mouwen op. Maar muggen en zonnebrand waren in de woestijn ook een groot probleem.",
-"De leren tassen aan de riem bevatten munitie. Soldaten droegen ook water in veldflessen: in de woestijn was water kostbaarder dan wat ook."
+"Veldfles: soldaten droegen water in veldflessen met een stoffen hoes. De natte stof hield het water wat koeler; in de woestijn was water kostbaarder dan wat ook."
 ],
 "quiz": [
 [
@@ -4782,9 +4782,9 @@ window.LANG_PACKS.nl = {
 },
 "t2022": {
 "name": "Turkse soldaat van nu",
-"war": "Noord-Irak · Operatie Klauwslot",
-"lime": "En nu! Turkse soldaten dienen vandaag in de hoge, ruige bergen van Noord-Irak. Kijk goed naar de digitale camouflage van deze soldaat: die bestaat uit piepkleine vierkantjes! Bedankt dat je met mij door de tijd bent gereisd!",
-"social": "Operatie Klauwslot (Pençe-Kilit) werd op 17 april 2022 door de Turkse strijdkrachten in Noord-Irak begonnen tegen de PKK, die door Turkije, de Europese Unie en de Verenigde Staten als terroristische organisatie wordt beschouwd. De soldaten dienen in de zeer hoge, besneeuwde bergen vol grotten in de regio’s Metina, Zap en Avashin-Basyan. Tegenwoordig dienen ook vrouwen als officier en onderofficier in het Turkse leger, en veel van de uitrusting wordt in Turkije gemaakt.",
+"war": "Vandaag · Taken in binnen- en buitenland",
+"lime": "En dan vandaag! Turkse soldaten dienen in binnen- en buitenland, ook in hoge, ruige bergen. Kijk goed naar de digitale camouflage van deze soldaat: die bestaat uit piepkleine vierkantjes! Bedankt dat je met mij door de tijd reisde!",
+"social": "Vandaag dienen de Turkse strijdkrachten zowel in Turkije als buiten de grenzen. Zo begon op 17 april 2022 in het noorden van Irak Operatie Klauwslot tegen de PKK, die Turkije, de Europese Unie en de Verenigde Staten als terroristische organisatie aanmerken; soldaten dienden in de besneeuwde bergen vol grotten van Metina, Zap en Avashin-Basyan. Turkse soldaten nemen ook deel aan vredesmissies in Kosovo en Bosnië en Herzegovina. Vandaag dienen vrouwen als officier en onderofficier in het Turkse leger, en veel uitrusting wordt in Turkije gemaakt.",
 "details": [
 "Digitale camouflage: die bestaat uit piepkleine vierkantjes, net als pixels. Van ver verdwijnt het patroon tussen rotsen en bomen.",
 "Het kogelwerende vest beschermt de soldaat, en in de vakken zitten water, een radio en EHBO-spullen.",
@@ -5227,10 +5227,10 @@ window.LANG_PACKS.pt = {
 "t1912": {
 "name": "Defensor de Edirne",
 "war": "Guerras dos Balcãs",
-"lime": "Estamos em 1912 e está muito frio! Em 1909, o exército otomano passou a usar novos uniformes caqui. Este defensor de Edirne aquece as mãos numa caneca quente. O seu chapéu chama-se «kabalak».",
+"lime": "Estamos em 1912 e está muito frio! Em 1909 o exército otomano adotou novos uniformes caqui. Este defensor de Edirne aquece as mãos numa caneca quente. O seu gorro de pele de cordeiro chama-se «kalpak».",
 "social": "Durante as Guerras dos Balcãs, Edirne resistiu a um cerco de cerca de cinco meses sob o comando de Şükrü Paxá. Soldados e habitantes lutaram contra a fome e o frio durante todo o inverno. Edirne caiu na primavera de 1913, mas foi recuperada em julho do mesmo ano. A famosa mesquita Selimiye da cidade foi construída pelo arquiteto Mimar Sinan.",
 "details": [
-"Kabalak: chapéu usado depois de 1909 que parece um pano enrolado à volta da cabeça. Também era chamado «Enveriye», por causa de Enver Paxá.",
+"Kalpak: um gorro quente de pele de cordeiro. Com o uniforme de 1909, era usado sobretudo pelos oficiais e, nos dias frios de inverno, por muitos soldados.",
 "Em comparação com os antigos uniformes azul-escuros e vermelhos, o caqui tornava os soldados muito mais difíceis de ver ao longe.",
 "Perneiras de tecido: tiras compridas de pano enroladas nas pernas. Seguravam as calças e não deixavam entrar lama nem neve."
 ],
@@ -5254,13 +5254,13 @@ window.LANG_PACKS.pt = {
 "A defesa de Şükrü Paxá durou cerca de cinco meses."
 ],
 [
-"Que outro nome tinha o kabalak?",
+"De que é feito um kalpak?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"De pele de cordeiro",
+"De metal",
+"De papel"
 ],
-"O nome vem de Enver Paxá."
+"A pele de cordeiro é grossa e encaracolada, por isso protege a cabeça do frio."
 ]
 ]
 },
@@ -5310,9 +5310,9 @@ window.LANG_PACKS.pt = {
 "lime": "1916, a frente do Iraque. Estamos nas margens do rio Tigre e está muito calor! Este soldado protege os olhos do sol e olha ao longe. Repara nas mangas arregaçadas!",
 "social": "Kut al-Amara é uma cidade nas margens do Tigre, no atual Iraque. O exército otomano cercou ali, durante cerca de cinco meses, as tropas britânicas e indianas do general Townshend. A 29 de abril de 1916, as forças da cidade renderam-se a Halil Paxá. Foi uma das maiores vitórias do exército otomano na Primeira Guerra Mundial.",
 "details": [
-"Sob o sol do deserto, o kabalak era feito de tecido claro. As cores claras refletem a luz do sol e mantêm a cabeça mais fresca.",
+"Ao sol do deserto, o kabalak era feito de tecido claro. Um pano para a nuca, preso atrás, protegia o pescoço do sol escaldante.",
 "Com o calor, os soldados arregaçavam as mangas. Mas os mosquitos e as queimaduras solares também eram um grande problema no deserto.",
-"As cartucheiras de couro do cinto levavam munições. Os soldados também levavam água em cantis: no deserto, a água valia mais do que tudo."
+"Cantil: os soldados levavam a água em cantis forrados de tecido. O tecido molhado mantinha a água um pouco mais fresca; no deserto, a água valia mais do que tudo."
 ],
 "quiz": [
 [
@@ -5586,9 +5586,9 @@ window.LANG_PACKS.pt = {
 },
 "t2022": {
 "name": "Soldado turco de hoje",
-"war": "Norte do Iraque · Operação Garra-Fechadura",
-"lime": "E chegámos a hoje! Os soldados turcos servem hoje nas montanhas altas e escarpadas do norte do Iraque. Olha com atenção para o camuflado digital deste soldado: é feito de quadradinhos! Obrigado por viajares no tempo comigo!",
-"social": "A Operação Garra-Fechadura foi lançada pelas Forças Armadas turcas no norte do Iraque a 17 de abril de 2022 contra o PKK, que a Turquia, a União Europeia e os Estados Unidos consideram uma organização terrorista. Os soldados servem nas montanhas muito altas e nevadas das regiões de Metina, Zap e Avashin-Basyan, cheias de grutas. Hoje há também mulheres oficiais e sargentos no exército turco, e grande parte do equipamento dos soldados é fabricada na Turquia.",
+"war": "Hoje · Missões no país e no estrangeiro",
+"lime": "E chegamos a hoje! Os soldados turcos servem no país e no estrangeiro, também em montanhas altas e escarpadas. Olha bem para a camuflagem digital deste soldado: é feita de quadradinhos! Obrigado por viajares no tempo comigo!",
+"social": "Hoje as Forças Armadas Turcas servem dentro da Turquia e para lá das suas fronteiras. Por exemplo, a 17 de abril de 2022 começou no norte do Iraque a Operação Garra-Fechadura contra o PKK, que a Turquia, a União Europeia e os Estados Unidos consideram uma organização terrorista; os soldados serviram nas montanhas nevadas e cheias de grutas de Metina, Zap e Avashin-Basyan. Os soldados turcos também participam em missões de paz no Kosovo e na Bósnia e Herzegovina. Hoje há mulheres oficiais e sargentos no exército turco, e grande parte do equipamento é fabricada na Turquia.",
 "details": [
 "Camuflado digital: é feito de quadradinhos, como píxeis. Ao longe, o padrão desaparece entre as rochas e as árvores.",
 "O colete à prova de bala protege o soldado, e os seus bolsos levam água, rádio e material de primeiros socorros.",
@@ -6031,10 +6031,10 @@ window.LANG_PACKS.sv = {
 "t1912": {
 "name": "Försvarare av Edirne",
 "war": "Balkankrigen",
-"lime": "Vi är i år 1912, och det är jättekallt! År 1909 gick den osmanska armén över till nya khakifärgade uniformer. Den här försvararen av Edirne värmer händerna med en varm kopp. Hans huvudbonad kallas ”kabalak”.",
+"lime": "Nu är det 1912 och väldigt kallt! År 1909 bytte den osmanska armén till nya kakifärgade uniformer. Den här försvararen av Edirne värmer händerna på en varm kopp. Hans mössa av lammskinn kallas ”kalpak”.",
 "social": "Under Balkankrigen stod Edirne emot en belägring i ungefär fem månader under befäl av Şükrü pascha. Soldater och invånare kämpade mot hunger och kyla hela vintern. Edirne föll våren 1913 men återtogs i juli samma år. Stadens berömda Selimiyemoské byggdes av arkitekten Mimar Sinan.",
 "details": [
-"Kabalak: en huvudbonad som användes efter 1909 och ser ut som ett tyg lindat runt huvudet. Efter Enver pascha kallades den också ”Enveriye”.",
+"Kalpak: en varm mössa av lammskinn. Till 1909 års uniform bars den främst av officerare, och av många soldater under kalla vinterdagar.",
 "Jämfört med de gamla mörkblå och röda uniformerna gjorde khaki soldaterna mycket svårare att se på långt håll.",
 "Benlindor: långa tygremsor som lindades runt benen. De höll byxorna på plats och stängde ute lera och snö."
 ],
@@ -6058,13 +6058,13 @@ window.LANG_PACKS.sv = {
 "Şükrü paschas försvar varade i ungefär fem månader."
 ],
 [
-"Vilket annat namn hade kabalaken?",
+"Vad är en kalpak gjord av?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"Lammskinn",
+"Metall",
+"Papper"
 ],
-"Namnet kommer från Enver pascha."
+"Lammskinn är tjockt och lockigt och skyddar huvudet mot kyla."
 ]
 ]
 },
@@ -6114,9 +6114,9 @@ window.LANG_PACKS.sv = {
 "lime": "1916, Irakfronten. Vi är vid floden Tigris och det är väldigt varmt! Den här soldaten skuggar ögonen mot solen och tittar långt bort. Lägg märke till hans uppkavlade ärmar!",
 "social": "Kut al-Amara är en stad vid Tigris i dagens Irak. Den osmanska armén belägrade där de brittiska och indiska trupperna under general Townshend i ungefär fem månader. Den 29 april 1916 kapitulerade styrkorna i staden till Halil pascha. Det var en av den osmanska arméns största segrar under första världskriget.",
 "details": [
-"I ökensolen gjordes kabalaken av ljust tyg. Ljusa färger reflekterar solljuset och håller huvudet svalare.",
+"I ökensolen gjordes kabalaken av ljust tyg. Ett nackskydd av tyg baktill skyddade nacken mot den brännande solen.",
 "I värmen kavlade soldaterna upp ärmarna. Men myggor och solbränna var också ett stort problem i öknen.",
-"Läderväskorna på bältet innehöll ammunition. Soldaterna bar också vatten i fältflaskor – i öknen var vatten värt mer än allt annat."
+"Fältflaska: soldaterna bar vatten i tygklädda fältflaskor. Det våta tyget höll vattnet lite svalare; i öknen var vatten värt mer än allt annat."
 ],
 "quiz": [
 [
@@ -6390,9 +6390,9 @@ window.LANG_PACKS.sv = {
 },
 "t2022": {
 "name": "Dagens turkiska soldat",
-"war": "Norra Irak · Operation Klolås",
-"lime": "Och nu är vi i dag! Turkiska soldater tjänstgör i dag i de höga, branta bergen i norra Irak. Titta noga på den här soldatens digitala kamouflage: det består av pyttesmå rutor! Tack för att du reste genom tiden med mig!",
-"social": "Operation Klolås (Pençe-Kilit) inleddes av de turkiska väpnade styrkorna i norra Irak den 17 april 2022 mot PKK, som Turkiet, Europeiska unionen och USA klassar som en terroristorganisation. Soldaterna tjänstgör i de mycket höga, snöiga och grottrika bergen i regionerna Metina, Zap och Avashin-Basyan. I dag tjänstgör även kvinnor som officerare och underofficerare i den turkiska armén, och mycket av utrustningen tillverkas i Turkiet.",
+"war": "I dag · Uppdrag hemma och utomlands",
+"lime": "Och så i dag! Turkiska soldater tjänstgör hemma och utomlands, även i höga, branta berg. Titta noga på den här soldatens digitala kamouflage: det består av små rutor! Tack för att du reste genom tiden med mig!",
+"social": "I dag tjänstgör de turkiska väpnade styrkorna både i Turkiet och utanför landets gränser. Den 17 april 2022 inleddes till exempel Operation Klo-Lås i norra Irak mot PKK, som Turkiet, Europeiska unionen och USA klassar som en terrororganisation; soldaterna tjänstgjorde i de snöiga, grottrika bergen i Metina, Zap och Avashin-Basyan. Turkiska soldater deltar också i fredsbevarande uppdrag i Kosovo och i Bosnien och Hercegovina. I dag tjänstgör kvinnor som officerare och underofficerare i den turkiska armén, och mycket av utrustningen tillverkas i Turkiet.",
 "details": [
 "Digitalt kamouflage: det består av pyttesmå rutor, som pixlar. På långt håll försvinner mönstret bland stenar och träd.",
 "Skyddsvästen skyddar soldaten, och i dess fickor bärs vatten, radio och förbandsmaterial.",
@@ -6835,10 +6835,10 @@ window.LANG_PACKS.ro = {
 "t1912": {
 "name": "Apărător al Edirnei",
 "war": "Războaiele balcanice",
-"lime": "Suntem în 1912 și e foarte frig! În 1909, armata otomană a trecut la uniforme noi de culoare kaki. Acest apărător al Edirnei își încălzește mâinile cu o cană caldă. Acoperământul lui de cap se numește „kabalak”.",
+"lime": "Suntem în 1912 și e foarte frig! În 1909 armata otomană a trecut la noi uniforme kaki. Acest apărător al Edirnei își încălzește mâinile cu o cană fierbinte. Căciula lui din blană de miel se numește „kalpak”.",
 "social": "În timpul războaielor balcanice, Edirne a rezistat unui asediu de aproximativ cinci luni sub comanda lui Șükrü Pașa. Soldații și locuitorii s-au luptat toată iarna cu foamea și frigul. Edirne a căzut în primăvara lui 1913, dar a fost recucerit în iulie același an. Celebra moschee Selimiye a orașului a fost construită de arhitectul Mimar Sinan.",
 "details": [
-"Kabalak: un acoperământ de cap purtat după 1909, care arată ca o pânză înfășurată pe cap. După numele lui Enver Pașa, i se spunea și „Enveriye”.",
+"Kalpak: o căciulă călduroasă din blană de miel. La uniforma din 1909 o purtau mai ales ofițerii și, în zilele geroase de iarnă, mulți soldați.",
 "Față de vechile uniforme bleumarin și roșii, kaki îi făcea pe soldați mult mai greu de văzut de departe.",
 "Molete: fâșii lungi de pânză înfășurate pe picioare. Țineau pantalonii strânși și nu lăsau să intre noroiul și zăpada."
 ],
@@ -6862,13 +6862,13 @@ window.LANG_PACKS.ro = {
 "Apărarea lui Șükrü Pașa a durat aproximativ cinci luni."
 ],
 [
-"Ce alt nume avea kabalakul?",
+"Din ce este făcut un kalpak?",
 [
-"Enveriye",
-"Börk",
-"Kalpak"
+"Din blană de miel",
+"Din metal",
+"Din hârtie"
 ],
-"Numele vine de la Enver Pașa."
+"Blana de miel este groasă și creață, așa că apără capul de frig."
 ]
 ]
 },
@@ -6918,9 +6918,9 @@ window.LANG_PACKS.ro = {
 "lime": "1916, frontul din Irak. Suntem pe malul râului Tigru și e foarte cald! Acest soldat își umbrește ochii de soare și privește în depărtare. Uită-te la mânecile lui suflecate!",
 "social": "Kut al-Amara este un oraș pe malul Tigrului, în Irakul de azi. Armata otomană a asediat acolo, timp de aproximativ cinci luni, trupele britanice și indiene ale generalului Townshend. Pe 29 aprilie 1916, forțele din oraș s-au predat lui Halil Pașa. A fost una dintre cele mai mari victorii ale armatei otomane în Primul Război Mondial.",
 "details": [
-"Sub soarele deșertului, kabalakul era făcut din pânză deschisă la culoare. Culorile deschise reflectă lumina soarelui și țin capul mai răcoros.",
+"Sub soarele deșertului, kabalakul era făcut din pânză deschisă la culoare. O apărătoare de ceafă prinsă în spate ferea gâtul de soarele arzător.",
 "Pe căldură, soldații își suflecau mânecile. Dar țânțarii și arsurile de soare erau și ele o mare problemă în deșert.",
-"Cartușierele de piele de la centură țineau muniția. Soldații cărau și apă în bidoane: în deșert, apa valora mai mult decât orice."
+"Bidon: soldații purtau apa în bidoane îmbrăcate în pânză. Pânza udă ținea apa puțin mai rece; în deșert, apa era mai prețioasă decât orice."
 ],
 "quiz": [
 [
@@ -7194,9 +7194,9 @@ window.LANG_PACKS.ro = {
 },
 "t2022": {
 "name": "Soldatul turc de azi",
-"war": "Nordul Irakului · Operațiunea Gheara-Lacăt",
-"lime": "Și iată-ne azi! Soldații turci servesc astăzi în munții înalți și abrupți din nordul Irakului. Uită-te atent la camuflajul digital al acestui soldat: e făcut din pătrățele mititele! Mulțumesc că ai călătorit în timp cu mine!",
-"social": "Operațiunea Gheara-Lacăt (Pençe-Kilit) a fost lansată de Forțele Armate turce în nordul Irakului pe 17 aprilie 2022 împotriva PKK, pe care Turcia, Uniunea Europeană și Statele Unite o consideră organizație teroristă. Soldații servesc în munții foarte înalți, înzăpeziți și plini de peșteri din regiunile Metina, Zap și Avashin-Basyan. Astăzi, în armata turcă servesc și femei ofițeri și subofițeri, iar o mare parte din echipamentul soldaților este fabricată în Turcia.",
+"war": "Astăzi · Misiuni în țară și peste hotare",
+"lime": "Și iată-ne în prezent! Soldații turci servesc în țară și peste hotare, inclusiv în munți înalți și abrupți. Privește atent camuflajul digital al acestui soldat: e făcut din pătrățele mici! Mulțumesc că ai călătorit în timp cu mine!",
+"social": "Astăzi Forțele Armate Turce servesc atât în Turcia, cât și dincolo de granițele ei. De exemplu, pe 17 aprilie 2022 a început în nordul Irakului Operațiunea Gheara-Lacăt împotriva PKK, pe care Turcia, Uniunea Europeană și Statele Unite o consideră organizație teroristă; soldații au servit în munții înzăpeziți și plini de peșteri din Metina, Zap și Avashin-Basyan. Soldații turci participă și la misiuni de menținere a păcii în Kosovo și în Bosnia și Herțegovina. Astăzi în armata turcă servesc și femei ofițeri și subofițeri, iar o mare parte din echipament este produsă în Turcia.",
 "details": [
 "Camuflaj digital: e făcut din pătrățele mititele, ca niște pixeli. De departe, modelul dispare printre stânci și copaci.",
 "Vesta antiglonț protejează soldatul, iar în buzunarele ei se află apă, stație radio și materiale de prim ajutor.",

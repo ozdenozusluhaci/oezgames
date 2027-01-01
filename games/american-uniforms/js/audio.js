@@ -4,8 +4,34 @@
   'use strict';
   var ctx = null, master = null, sfxBus = null, musicBus = null, noiseBuf = null;
   var opts = { sfx: true, music: true };
+  var active = true, unlocked = false, voices = new Set();
+
+  function resumeContext() {
+    if (!ctx || !active || !unlocked || (!opts.sfx && !opts.music)) return;
+    if (ctx.state === 'suspended' || ctx.state === 'interrupted') {
+      // Autoplay restrictions can leave a resume promise pending indefinitely.
+      // A later trusted gesture must still be allowed to retry.
+      try { Promise.resolve(ctx.resume()).catch(function () {}); } catch (e) {}
+    }
+  }
+  function track(source, nodes) {
+    var voice = { source: source, nodes: nodes };
+    voices.add(voice);
+    source.onended = function () {
+      nodes.forEach(function (node) { node.disconnect(); });
+      voices.delete(voice);
+    };
+  }
+  function stopVoices() {
+    voices.forEach(function (voice) {
+      try { voice.source.stop(); } catch (e) {}
+      voice.nodes.forEach(function (node) { node.disconnect(); });
+    });
+    voices.clear();
+  }
 
   function get() {
+    if (!active || !unlocked || (!opts.sfx && !opts.music)) return null;
     if (!ctx) {
       try {
         var C = global.AudioContext || global.webkitAudioContext;
@@ -14,13 +40,18 @@
         master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
         sfxBus = ctx.createGain(); sfxBus.gain.value = 1; sfxBus.connect(master);
         musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
+        ctx.onstatechange = function () {
+          if (!active || (!opts.sfx && !opts.music)) { suspendContext(); return; }
+          if (ctx.state === 'running' && active && opts.music) musicOn();
+          else { stopScheduler(); if (ctx.state !== 'running') stopVoices(); }
+        };
         var len = ctx.sampleRate * 2;
         noiseBuf = ctx.createBuffer(1, len, ctx.sampleRate);
         var d = noiseBuf.getChannelData(0), last = 0;
         for (var i = 0; i < len; i++) { var w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = w * 0.6 + last * 3.2; }
       } catch (e) { ctx = null; return null; }
     }
-    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) { } }
+    resumeContext();
     return ctx;
   }
 
@@ -41,6 +72,7 @@
     g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.012);
     g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(g); g.connect(bus || sfxBus); o.start(t0); o.stop(t0 + dur + 0.05);
+    track(o, [o, g]);
   }
   function noise(o) {
     var c = get(); if (!c) return;
@@ -59,10 +91,12 @@
       var depth = c.createGain(); depth.gain.value = o.amDepth || 0.5;
       lfo.connect(depth); depth.connect(am.gain);
       lfo.start(t0); lfo.stop(t0 + dur + 0.05);
+      track(lfo, [lfo, depth]);
       g.connect(am); out = am;
     }
     src.connect(f); f.connect(g); out.connect(sfxBus);
     src.start(t0, Math.random() * 1.2); src.stop(t0 + dur + 0.05);
+    track(src, am ? [src, f, g, am] : [src, f, g]);
   }
 
   // ---- fırça sesleri (ASMR) ----
@@ -105,6 +139,7 @@
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol * p[1], t + 0.008);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur / p[0]);
       o.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.05);
+      track(o, [o, g]);
     });
   }
   function pad(notes, t, dur) {
@@ -115,11 +150,14 @@
       g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.035, t + 0.4);
       g.gain.setValueAtTime(0.035, t + dur - 0.5); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       o.connect(lp); lp.connect(g); g.connect(musicBus); o.start(t); o.stop(t + dur + 0.05);
+      track(o, [o, lp, g]);
     });
   }
   var timer = null, nextT = 0, step = 0, playing = false;
   function schedule() {
-    if (!ctx) return;
+    if (!ctx || ctx.state !== 'running' || !active || !opts.music) return;
+    // A delayed WebView timer must not synthesize every missed note at once.
+    if (nextT < ctx.currentTime) nextT = ctx.currentTime + 0.05;
     while (nextT < ctx.currentTime + 0.5) {
       var bar = Math.floor(step / 8) % MEL.length, s = step % 8;
       if (s === 0) pad(CHORDS[bar % 4], nextT, STEP * 8);
@@ -130,26 +168,38 @@
     }
   }
   function musicOn() {
-    var c = get(); if (!c || playing) return;
+    if (!opts.music) return;
+    var c = get(); if (!c || c.state !== 'running' || playing) return;
     playing = true; step = 0; nextT = c.currentTime + 0.1;
     musicBus.gain.cancelScheduledValues(c.currentTime);
     musicBus.gain.setValueAtTime(musicBus.gain.value, c.currentTime);
     musicBus.gain.linearRampToValueAtTime(0.55, c.currentTime + 1.5);
     schedule(); timer = setInterval(schedule, 120);
   }
+  function stopScheduler() { playing = false; clearInterval(timer); timer = null; }
   function musicOff() {
-    if (!ctx || !playing) return;
-    playing = false; clearInterval(timer); timer = null;
+    stopScheduler();
+    if (!ctx) return;
     musicBus.gain.cancelScheduledValues(ctx.currentTime);
     musicBus.gain.setValueAtTime(musicBus.gain.value, ctx.currentTime);
     musicBus.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6);
   }
 
   function wrap(fn) { return function () { if (opts.sfx) fn.apply(null, arguments); }; }
-  var api = { set: function (o) { for (var k in o) opts[k] = o[k]; if (opts.music) { if (ctx) musicOn(); } else musicOff(); }, unlock: function () { get(); if (opts.music) musicOn(); }, musicOn: musicOn, musicOff: musicOff, isPlaying: function () { return playing; } };
+  function suspendContext() {
+    stopScheduler(); stopVoices();
+    if (ctx && ctx.state !== 'suspended' && ctx.state !== 'closed') {
+      try { Promise.resolve(ctx.suspend()).catch(function () {}); } catch (e) {}
+    }
+  }
+  var api = { set: function (o) {
+    for (var k in o) opts[k] = o[k];
+    if (!opts.sfx && !opts.music) { suspendContext(); return; }
+    if (opts.music) { if (ctx) musicOn(); } else musicOff();
+  }, unlock: function () { unlocked = true; get(); if (opts.music) musicOn(); }, musicOn: musicOn, musicOff: musicOff, isPlaying: function () { return playing; } };
   Object.keys(SFX).forEach(function (k) { api[k] = wrap(SFX[k]); });
   api.brush = function (tool) { if (opts.sfx && BRUSH[tool]) BRUSH[tool](); };
-  api.suspend = function () { if (ctx && ctx.state === 'running') ctx.suspend(); };
-  api.resume = function () { if (ctx && ctx.state === 'suspended') ctx.resume(); };
+  api.suspend = function () { active = false; suspendContext(); };
+  api.resume = function () { active = true; resumeContext(); if (ctx && opts.music) musicOn(); };
   global.AUDIO = api;
 })(window);

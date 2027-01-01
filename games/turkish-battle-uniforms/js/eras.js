@@ -1276,7 +1276,7 @@
   "skin": "#efc19c",
   "hair": "#3a2a1c",
   "parts": {
-   "hat": "kabalak",
+   "hat": "kalpak",
    "jacket": "greatcoat1854",
    "trousers": "puttees",
    "boots": "shoes",
@@ -1325,7 +1325,7 @@
    }
   ],
   "roles": {
-   "hat": "khaki",
+   "hat": "gray",
    "band": "okhaki",
    "coat": "okhaki",
    "sleeve": "okhaki",
@@ -1377,8 +1377,8 @@
    ]
   },
   "lime": {
-   "tr": "1912'deyiz ve hava çok soğuk! Osmanlı ordusu 1909'da haki renkli yeni üniformalara geçti. Bu Edirne müdafii, yani savunucusu, ellerini sıcak bir bardakla ısıtıyor. Başındaki başlığa \"kabalak\" denir.",
-   "en": "It's 1912 and it's very cold! In 1909 the Ottoman army switched to new khaki uniforms. This defender of Edirne is warming his hands on a hot cup. His headgear is called a \"kabalak\"."
+   "tr": "1912'deyiz ve hava çok soğuk! Osmanlı ordusu 1909'da haki renkli yeni üniformalara geçti. Bu Edirne müdafii, yani savunucusu, ellerini sıcak bir bardakla ısıtıyor. Başındaki kuzu postu başlığa \"kalpak\" denir.",
+   "en": "It's 1912 and it's very cold! In 1909 the Ottoman army switched to new khaki uniforms. This defender of Edirne is warming his hands on a hot cup. His lambskin hat is called a \"kalpak\"."
   },
   "social": {
    "tr": "Balkan Savaşları'nda Edirne, Şükrü Paşa komutasında yaklaşık beş ay boyunca kuşatmaya dayandı. Şehirdeki halk ve askerler kışın açlık ve soğukla mücadele etti. Edirne 1913 baharında düştü, ama aynı yılın Temmuz ayında yeniden geri alındı. Şehrin simgesi Selimiye Camii'ni Mimar Sinan yapmıştır.",
@@ -1387,8 +1387,8 @@
   "details": [
    {
     "at": "hat",
-    "tr": "Kabalak: 1909'dan sonra kullanılan, başa sarılmış kumaş gibi görünen başlıktır. Enver Paşa'nın adından dolayı \"Enveriye\" diye de anılırdı.",
-    "en": "Kabalak: headgear used after 1909 that looks like cloth wrapped around the head. It was also called the \"Enveriye\", after Enver Pasha."
+    "tr": "Kalpak: Kuzu postundan yapılan, sıcak tutan bir başlıktır. 1909 üniformasıyla birlikte özellikle subaylar ve soğuk kış günlerinde pek çok asker kalpak giyerdi.",
+    "en": "Kalpak: a warm hat made of lambskin. With the 1909 uniform it was worn especially by officers, and by many soldiers on cold winter days."
    },
    {
     "at": "coat",
@@ -1450,25 +1450,25 @@
    },
    {
     "q": {
-     "tr": "Kabalağa başka hangi ad verilirdi?",
-     "en": "What other name was given to the kabalak?"
+     "tr": "Kalpak neyden yapılır?",
+     "en": "What is a kalpak made of?"
     },
     "o": {
      "tr": [
-      "Enveriye",
-      "Börk",
-      "Kalpak"
+      "Kuzu postundan",
+      "Metalden",
+      "Kâğıttan"
      ],
      "en": [
-      "Enveriye",
-      "Börk",
-      "Kalpak"
+      "Lambskin",
+      "Metal",
+      "Paper"
      ]
     },
     "a": 0,
     "why": {
-     "tr": "Bu ad, Enver Paşa'dan gelir.",
-     "en": "The name comes from Enver Pasha."
+     "tr": "Kuzu postu kalın ve kıvırcıktır; başı soğuktan korur.",
+     "en": "Lambskin is thick and curly, so it protects the head from the cold."
     }
    }
   ]
@@ -1703,11 +1703,17 @@
   "skin": "#c68e64",
   "hair": "#1f1610",
   "parts": {
-   "hat": "kabalak",
+   "hat": [
+    "kabalak",
+    "neck"
+   ],
    "jacket": "shirt1915",
    "trousers": "puttees",
    "boots": "shoes",
-   "gear": "webbelt"
+   "gear": [
+    "webbelt",
+    "canteen"
+   ]
   },
   "palette": [
    {
@@ -1762,7 +1768,9 @@
    "gaiter": "khaki",
    "shoe": "tan",
    "belt": "brown",
-   "pouch": "brown"
+   "pouch": "brown",
+   "veil": "sand",
+   "canteen": "khaki"
   },
   "pose": {
    "stance": "relaxL",
@@ -1810,8 +1818,8 @@
   "details": [
    {
     "at": "hat",
-    "tr": "Çöl güneşinde kabalak açık renkli kumaştan yapılırdı. Açık renkler güneş ışığını yansıtıp başı serin tutar.",
-    "en": "In the desert sun, the kabalak was made of light-colored cloth. Light colors reflect sunlight and keep the head cooler."
+    "tr": "Çöl güneşinde kabalak açık renkli kumaştan yapılırdı. Arkasına takılan ense bezi, boynu yakıcı güneşten korurdu.",
+    "en": "In the desert sun, the kabalak was made of light-colored cloth. A neck cloth attached at the back protected the neck from the burning sun."
    },
    {
     "at": "cuff",
@@ -1819,9 +1827,9 @@
     "en": "In the heat, soldiers rolled up their sleeves. But mosquitoes and sunburn were also big problems in the desert."
    },
    {
-    "at": "belt",
-    "tr": "Bel kemerindeki deri cepler fişek taşırdı. Askerler suyu da mataralarda taşırdı; çölde su her şeyden değerliydi.",
-    "en": "The leather pouches on the belt held cartridges. Soldiers also carried water in canteens; in the desert, water was more precious than anything."
+    "at": "canteen",
+    "tr": "Matara: Askerler suyu kumaşla kaplı mataralarda taşırdı. Islak kumaş suyu biraz serin tutardı; çölde su her şeyden değerliydi.",
+    "en": "Canteen: soldiers carried water in cloth-covered canteens. The wet cloth kept the water a little cooler; in the desert, water was more precious than anything."
    }
   ],
   "quiz": [
@@ -3209,8 +3217,8 @@
    "en": "Today's Turkish Soldier"
   },
   "war": {
-   "tr": "Irak'ın kuzeyi · Pençe-Kilit Harekâtı",
-   "en": "Northern Iraq · Operation Claw-Lock"
+   "tr": "Günümüz · Yurt içi ve sınır ötesi görevler",
+   "en": "Today · Missions at home and abroad"
   },
   "ground": "rock",
   "props": "pence2022",
@@ -3323,12 +3331,12 @@
    ]
   },
   "lime": {
-   "tr": "Ve günümüz! Türk askerleri bugün Irak'ın kuzeyindeki yüksek ve sarp dağlarda görev yapıyor. Bu askerin dijital desenli üniformasına yakından bak: Küçük karelerden oluşuyor! Benimle zamanda yolculuk yaptığın için teşekkürler!",
-   "en": "And today! Turkish soldiers serve today in the high, rugged mountains of northern Iraq. Look closely at this soldier's digital camouflage: it is made of tiny squares! Thank you for travelling through time with me!"
+   "tr": "Ve günümüz! Türk askerleri bugün yurt içinde ve sınır ötesinde, yüksek ve sarp dağlarda da görev yapıyor. Bu askerin dijital desenli üniformasına yakından bak: Küçük karelerden oluşuyor! Benimle zamanda yolculuk yaptığın için teşekkürler!",
+   "en": "And today! Turkish soldiers serve at home and abroad, including in high, rugged mountains. Look closely at this soldier's digital camouflage: it is made of tiny squares! Thank you for travelling through time with me!"
   },
   "social": {
-   "tr": "Pençe-Kilit Harekâtı, Türk Silahlı Kuvvetleri'nin terör örgütü PKK'ya karşı 17 Nisan 2022'de Irak'ın kuzeyinde başlattığı harekâttır. Askerler Metina, Zap ve Avaşin-Basyan bölgelerinin çok yüksek, karlı ve mağaralarla dolu dağlarında görev yapıyor. Bugün Türk ordusunda kadın subay ve astsubaylar da görev alıyor; askerlerin kullandığı pek çok araç ve teçhizat da Türkiye'de üretiliyor.",
-   "en": "Operation Claw-Lock was launched by the Turkish Armed Forces in northern Iraq on 17 April 2022 against the PKK, which Türkiye, the European Union and the United States list as a terrorist organization. Soldiers serve in the very high, snowy mountains of the Metina, Zap and Avashin-Basyan regions, which are full of caves. Today, women serve as officers and non-commissioned officers in the Turkish army, and much of the soldiers' equipment is made in Türkiye."
+   "tr": "Türk Silahlı Kuvvetleri bugün hem yurt içinde hem de sınır ötesinde görev yapıyor. Örneğin 17 Nisan 2022'de Irak'ın kuzeyinde terör örgütü PKK'ya karşı Pençe-Kilit Harekâtı başlatıldı; askerler Metina, Zap ve Avaşin-Basyan bölgelerinin karlı ve mağaralı dağlarında görev yaptı. Türk askerleri Kosova ve Bosna-Hersek'te barışı koruma görevlerinde de bulunuyor. Bugün Türk ordusunda kadın subay ve astsubaylar da görev alıyor; pek çok araç ve teçhizat Türkiye'de üretiliyor.",
+   "en": "Today the Turkish Armed Forces serve both inside Türkiye and beyond its borders. For example, on 17 April 2022 Operation Claw-Lock was launched in northern Iraq against the PKK, which Türkiye, the European Union and the United States list as a terrorist organization; soldiers served in the snowy, cave-filled mountains of the Metina, Zap and Avashin-Basyan regions. Turkish soldiers also take part in peacekeeping missions in Kosovo and Bosnia and Herzegovina. Today, women serve as officers and non-commissioned officers in the Turkish army, and much of the soldiers' equipment is made in Türkiye."
   },
   "details": [
    {

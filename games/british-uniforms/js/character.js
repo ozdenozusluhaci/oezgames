@@ -321,6 +321,15 @@
           '<path d="' + rp([[mc[0] + 11 + dx, mc[1] + dy - 6], [mc[0] + 17 + dx, mc[1] + dy - 6], [mc[0] + 17 + dx, mc[1] + dy - 1], [mc[0] + 11 + dx, mc[1] + dy - 1]], 0.5) + '" fill="' + ['#c0392b', '#2c3f73', '#6f9e62', '#d6ad45'][k] + '"/>';
       }
       if (!sil) o += '<path d="M' + f(mc[0] - 23) + ',' + f(mc[1] - 6) + ' L' + f(mc[0] + 23) + ',' + f(mc[1] - 6) + '" stroke="#8a5a32" stroke-width="1.6"/>';
+    } else if (kind === 'crate') { // cephane sandığı (kucakta)
+      var cc = lerp(L, Rr, 0.5), bw = 23, bh = 15, by0 = cc[1] - 20;
+      var bx = [[cc[0] - bw, by0, 1.5], [cc[0] + bw, by0 - 2, 1.5], [cc[0] + bw + 1, by0 + bh * 2, 1.5], [cc[0] - bw - 1, by0 + bh * 2 + 2, 1.5]];
+      o += '<path d="' + rp(bx) + '" fill="' + fill('#a5764a') + '" stroke="' + st + '" stroke-width="1.6"/>';
+      if (!sil) {
+        o += '<path d="M' + f(cc[0] - bw) + ',' + f(by0 + bh) + ' L' + f(cc[0] + bw) + ',' + f(by0 + bh - 2) + ' M' + f(cc[0] - bw + 6) + ',' + f(by0 + 1) + ' L' + f(cc[0] - bw + 5) + ',' + f(by0 + bh * 2 + 1.6) + ' M' + f(cc[0] + bw - 6) + ',' + f(by0 - 1) + ' L' + f(cc[0] + bw - 5) + ',' + f(by0 + bh * 2 - 0.4) + '" stroke="#6b4a2a" stroke-width="1.6"/>';
+        o += '<path d="' + rp([[cc[0] - 9, by0 + 4, 1], [cc[0] + 9, by0 + 3.4, 1], [cc[0] + 9, by0 + 11, 1], [cc[0] - 9, by0 + 11.6, 1]]) + '" fill="#efe2c2"/>';
+        o += '<path d="M' + f(cc[0] - 5) + ',' + f(by0 + 7.6) + ' L' + f(cc[0] + 5) + ',' + f(by0 + 7.2) + '" stroke="#7a2c2c" stroke-width="1.4"/>';
+      }
     } else if (kind === 'hanky') {
       var hp = G.arms.L.W;
       o += '<path d="M' + f(hp[0] - 4) + ',' + f(hp[1] - 2) + ' q12,-4 18,3 q0,12 -6,22 q-4,-8 -12,-10 q-4,-8 0,-15 Z" fill="' + fill('#fdfdfb') + '" stroke="' + st + '" stroke-width="1.3"/>';
@@ -996,9 +1005,15 @@
     webbelt: function (G, opt) {
       var regs = [beltBand(238, 250, 200)].concat(pouchRow(239.6, 252.6, [[172, 186], [214, 228]], 8.3));
       if (opt === 'susp') regs = regs.concat(suspenders([184, 166], [189, 240], 3.2));
+      var cdet = [];
+      if (opt === 'canteen') { // sol kalçada kumaş kaplı matara ve askısı
+        regs.push(R('canteen', el(169, 268, 10, 9.6), 8.6, 169, 268, { folds: ['M160,268 Q169,264 178,268', 'M160.4,272 Q169,276 177.6,272'] }));
+        cdet.push({ z: 7.8, d: 'M214,166 L171,258', stroke: '#8a6b45', w: 2.2 });
+        cdet.push({ z: 8.7, d: el(169, 258.4, 2.2, 1.6), fill: '#6b4a2a' });
+      }
       return {
         regions: regs,
-        details: [{ z: 8.4, d: rp([[195, 239], [205, 239], [205, 249], [195, 249]], 1), fill: '#9a9a8a', reveal: true }, { z: 8.4, d: el(179, 245.6, 1, 1) + ' ' + el(221, 245.6, 1, 1), fill: '#2a2a2a' }]
+        details: [{ z: 8.4, d: rp([[195, 239], [205, 239], [205, 249], [195, 249]], 1), fill: '#9a9a8a', reveal: true }, { z: 8.4, d: el(179, 245.6, 1, 1) + ' ' + el(221, 245.6, 1, 1), fill: '#2a2a2a' }].concat(cdet)
       };
     },
     lbe: function () {
@@ -1038,7 +1053,7 @@
     none: function () { return { regions: [], details: [] }; }
   };
 
-  // ================= İngiliz Ordusu parçaları (British Army History) =================
+  // ================= İngiliz Ordusu parçaları (önceki sürümden; Türk sürümünde de kullanılabilir) =================
   // Mevcut parçalara dokunulmadan eklenmiştir.
   function elR(cx, cy, rx, ry) { // ters yönlü elips: halka (delik) çizmek için
     var k = 0.5523;
@@ -1433,6 +1448,241 @@
         { z: 8.4, d: rp([[195, 241], [205, 241], [205, 250], [195, 250]], 1) + ' ' + rp([[180.4, 205], [184.6, 205], [184.6, 212], [180.4, 212]], .6) + ' ' + rp([[215.4, 205], [219.6, 205], [219.6, 212], [215.4, 212]], .6), fill: '#b9a46a', stroke2: '#6b5a2e', reveal: true }
       ]
     };
+  };
+
+  // ================= Türk ordusu parçaları (Turkish Battle Uniforms) =================
+  // Mevcut parçalara dokunulmadan eklenmiştir.
+  // ---- başlıklar ----
+  HATS.sarik = function () { // 1513 levent: kırmızı keçe külah + beyaz sarık
+    return {
+      regions: [
+        R('hat', 'M184.6,104 Q185.6,80 200,77 Q214.4,80 215.4,104 Z', 19.9, 200, 90, { hi: ['M188,98 Q189,84 198,80.6 L197.6,90 Q192,92 191,100 Z'], folds: ['M200,78 L200,100'] }),
+        R('band', 'M173.4,118 Q171,99 200,95.6 Q229,99 226.6,118 Q214,126.4 200,125.6 Q186,126.4 173.4,118 Z', 20.4, 215, 111, {
+          hi: ['M178,108 Q186,100 199,99 L199,103 Q188,104 181,112 Z'],
+          folds: ['M175,112 Q190,101 214,103', 'M177,119 Q196,106 222,108', 'M190,124 Q206,110 225,113', 'M186,99 Q202,106 206,124'] })
+      ],
+      details: []
+    };
+  };
+  HATS.kulah = function () { // 1538 deniz azabı: uzun kırmızı keçe külah
+    return {
+      regions: [
+        R('hat', 'M180,119 L182.4,94 Q186,70 203,58.6 Q215.6,68 217.6,94 L220,119 Z', 20, 207, 88, { hi: ['M186,95 Q189,76 200,64.6 L200.6,74 Q193,82 191.4,97 Z'], folds: ['M188,100 Q200,96 212,100', 'M203,60 Q208,74 210,96'] }),
+        R('band', rp([[176.6, 110.6, 2], [223.4, 110.6, 2], [224, 121.6, 1.5], [176, 121.6, 1.5]]), 20.4, 212, 116, { folds: ['M177,116 L223,116'] })
+      ],
+      details: [{ z: 21, d: 'M203,58.6 Q211,56 214.6,61', stroke: '#2b2b33', w: 1.6, reveal: true }]
+    };
+  };
+  HATS.bork = function () { // yeniçeri börkü: arkaya sarkan yatırtma, önde kaşıklık
+    return {
+      regions: [
+        R('flap', 'M205,90 Q234,93 243,126 Q247,158 239,190 L226.6,188 Q232,160 228.4,133 Q222,108 203,102 Z', 0.6, 238, 160, { folds: ['M214,98 Q232,112 236,150', 'M210,100 Q226,118 230,170'] }),
+        R('hat', 'M178.4,121 L180,96 Q181,82.6 200,80.6 Q219,82.6 220,96 L221.6,121 Z', 20, 212, 98, { hi: ['M183,100 Q184,88 196,85 L195.6,94 Q189,96 187.6,106 Z'], folds: ['M181,104 Q200,100 219,104'] }),
+        R('band', rp([[176.4, 111.4, 2], [223.6, 111.4, 2], [224, 122, 1.5], [176, 122, 1.5]]), 20.4, 214, 116.7)
+      ],
+      details: [
+        { z: 21, d: rp([[195.6, 84, 1.5], [204.4, 84, 1.5], [203.2, 112, 1], [196.8, 112, 1]]), fill: BRASS, stroke2: BRASS_D, reveal: true },
+        { z: 21.1, d: el(200, 84, 4.4, 2), fill: BRASS, stroke2: BRASS_D, reveal: true },
+        { z: 21.2, d: 'M198,90 L198,108 M202,90 L202,108', stroke: BRASS_D, w: 0.8, reveal: true }
+      ]
+    };
+  };
+  HATS.fes = function (G, opt) { // fes; opt 'tall' = 1828'in uzun fesi (mavi püskül)
+    var tall = opt === 'tall';
+    var d = tall ? 'M180.6,121 L182.2,84 Q200,79 217.8,84 L219.4,121 Q200,124.6 180.6,121 Z' : 'M180,121 L182.6,97 Q200,93 217.4,97 L220,121 Q200,124.6 180,121 Z';
+    var top = tall ? 84 : 97, tc = tall ? '#2c3f73' : '#1d1d22';
+    return {
+      regions: [R('hat', d, 20, 205, tall ? 104 : 110, { hi: ['M184,' + (top + 3) + ' Q190,' + top + ' 196,' + top + ' L195,118 L185,118 Z'], folds: ['M182,114 Q200,118 218,114'] })],
+      details: [
+        { z: 21, d: el(200, top, 17.6, 3.2), fill: 'rgba(0,0,0,.18)' },
+        { z: 21.2, d: 'M200,' + top + ' Q214,' + (top - 1) + ' 219,' + (top + (tall ? 18 : 10)), stroke: tc, w: 2.2, reveal: true },
+        { z: 21.3, d: 'M216.6,' + (top + (tall ? 16 : 8)) + ' l5,0 l1.6,' + (tall ? 14 : 10) + ' l-8,0 Z', fill: tc, reveal: true },
+        { z: 21.3, d: el(200, top, 2.2, 1.4), fill: tc, reveal: true }
+      ]
+    };
+  };
+  HATS.kabalak = function (G, opt) { // 1909–1922: kabalak (Enveriye), başa sarılan kumaş başlık; 'neck' = ense bezi
+    var extra = opt === 'neck' ? [R('veil', 'M174.6,116 Q168,134 165,158 L181,161 Q181.6,140 185,121 Z M225.4,116 Q232,134 235,158 L219,161 Q218.4,140 215,121 Z', 0.6, 171, 146,
+      { folds: ['M170,130 Q169,144 168,156', 'M230,130 Q231,144 232,156'] })] : [];
+    return {
+      regions: extra.concat([
+        R('hat', 'M174.4,121 Q170.6,90.6 200,85.6 Q229.4,90.6 225.6,121 Z', 20, 209, 98, {
+          hi: ['M181,101 Q186,91 198,88.6 L197.4,96 Q189,98 185,107 Z'],
+          folds: ['M176,104 Q200,92 224,103', 'M175,97 Q196,86 217,92', 'M184,90 Q196,104 194,120', 'M212,89 Q220,102 218,120'] }),
+        R('band', 'M173.4,113 Q200,106 226.6,113 L226.4,123.4 Q200,117 173.6,123.4 Z', 20.3, 186, 117.6, { folds: ['M174,118 Q200,111 226,118'] })
+      ]),
+      details: []
+    };
+  };
+  HATS.kalpak = function () { // kalpak: kuzu postu, tepesi kumaş
+    var curls = [];
+    [102, 109, 116].forEach(function (y, j) { for (var x = 181 + (j % 2) * 3; x < 220; x += 6) curls.push('M' + f(x) + ',' + f(y) + ' q2,-2.6 4,0'); });
+    return {
+      regions: [
+        R('hat', 'M177,122 L178.4,97 Q200,90.6 221.6,97 L223,122 Q200,126 177,122 Z', 20, 210, 112, { hi: ['M181,99 Q188,95 196,94 L195,104 L181,106 Z'], folds: curls }),
+        R('band', el(200, 96.4, 21.4, 5.4), 20.4, 192, 96)
+      ],
+      details: [{ z: 21, d: 'M190,93 L210,100 M210,93 L190,100', stroke: 'rgba(0,0,0,.25)', w: 1, reveal: true }]
+    };
+  };
+  HATS.zeybek = function () { // efe başlığı: uzun keçe külah + sarılmış yemeni (bağlık)
+    var fr = [];
+    for (var x = 177; x <= 223; x += 4.6) fr.push(el(x, 124.6 - Math.abs(x - 200) * 0.06, 1.3, 1.3));
+    return {
+      regions: [
+        R('hat', 'M182.6,108 L186.6,73 Q200,62 213.4,73 L217.4,108 Z', 19.9, 207, 84, { hi: ['M187,104 Q189,80 197,70 L198,80 Q193,90 192,104 Z'], folds: ['M200,64 L200,100'] }),
+        R('band', 'M172,119 Q169.6,101 200,98 Q230.4,101 228,119 Q214,127 200,126 Q186,127 172,119 Z', 20.4, 186, 112, {
+          folds: ['M175,111 Q195,100 222,104', 'M176,118 Q200,106 226,112', 'M196,100 Q212,110 214,125'] }),
+        R('flap', 'M223,113 Q237,121 235.6,146 L228.6,146 Q229,126 219,119 Z', 20.2, 230, 133)
+      ],
+      details: [{ z: 21, d: fr.join(' '), fill: '#d6ad45', reveal: true }]
+    };
+  };
+  HATS.yazma = function () { // Anadolu kadını: yazma (başörtüsü), oyalı kenar
+    var outer = 'M171.6,142 Q167,97 200,92.6 Q233,97 228.4,142 Q229.6,162 219,174 L181,174 Q170.4,162 171.6,142 Z';
+    var oya = [];
+    for (var a = 0; a < 18; a++) { var t = Math.PI * (0.06 + a / 17 * 0.88); oya.push(el(200 - Math.cos(t) * 22.6, 133 - Math.sin(t) * 23.6, 1.2, 1.2)); }
+    return {
+      regions: [R('hat', outer + ' ' + elR(200, 134, 20.6, 22), 20, 222, 108, {
+        hi: ['M178,110 Q186,99 198,97 L198,102 Q187,104 181,114 Z'],
+        folds: ['M175,150 Q178,162 186,170', 'M225,150 Q222,162 214,170', 'M200,93 L200,99'] })],
+      details: [
+        { z: 21, d: oya.join(' '), fill: '#e36b8c', reveal: true },
+        { z: 21.1, d: el(200, 160.6, 4.4, 3.2), fill: 'rgba(0,0,0,.2)' }
+      ]
+    };
+  };
+
+  // ---- ceketler ----
+  function openFront(G, hem, opt) { // önü açık ceket: iç gömlek/entari (vest) görünür
+    opt = opt || {};
+    var left = [[188, 163, 4], [171, 172, 9], [169, 199, 2], [170, hem - 4, 3], [opt.gap || 191, hem, 3], [194.6, 168, 2]];
+    return [
+      R('vest', rp([[188.6, 164, 2], [211.4, 164, 2], [213.6, opt.vh || hem + 2, 2], [186.4, opt.vh || hem + 2, 2]]), 5, 200, (opt.vh || hem) - 22, { folds: ['M200,168 L200,' + ((opt.vh || hem) - 6)] }),
+      R('coat', rp(left), 6, 178, 206, { folds: ['M173,204 Q178,212 184,220'] }),
+      R('coat', rp(left.map(mirP)), 6, 222, 206, { folds: ['M227,204 Q222,212 216,220'] })
+    ];
+  }
+  JACKETS.levent = function (G) { // levent: beyaz gömlek + kısa kolsuz cepken (yelek)
+    var regs = [R('coat', torso(250), 5.6, 200, 196, { folds: ['M200,168 L200,246'] }), sleeves(G), cuffs(G, 'sleeve', 0.86, 0.6)];
+    var vl = [[187.6, 163, 4], [171, 172, 9], [169.4, 199, 2], [171, 234, 3], [191.4, 236, 3], [193.6, 167, 2]];
+    regs.push(R('vest', rp(vl), 6.4, 180, 214, { folds: ['M175,204 Q180,212 186,218'] }), R('vest', rp(vl.map(mirP)), 6.4, 220, 214, { folds: ['M225,204 Q220,212 214,218'] }));
+    var cord = 'M190.6,170 L188.6,232 M209.4,170 L211.4,232 M172.6,232 L189,234 M227.4,232 L211,234';
+    return {
+      regions: regs,
+      details: [
+        { z: 6.6, d: cord, stroke: '#d6ad45', w: 1.8, reveal: true },
+        { z: 6.7, d: [182, 196, 210].map(function (y) { return 'M179,' + y + ' q4,-4 8,0 M213,' + y + ' q4,-4 8,0'; }).join(' '), stroke: '#d6ad45', w: 1.2, reveal: true }
+      ]
+    };
+  };
+  JACKETS.dolama = function (G) { // yeniçeri dolaması: uzun, önü açık
+    var left = [[188, 163, 4], [171, 172, 9], [169, 199, 2], [168, 252, 3], [161.6, 318, 3], [187, 320, 3], [190.6, 236, 2], [193.6, 168, 2]];
+    return {
+      regions: [
+        R('vest', rp([[188, 165, 2], [212, 165, 2], [214, 318, 2], [186, 318, 2]]), 5, 200, 290, { folds: ['M200,256 L200,316'] }),
+        R('coat', rp(left), 6, 176, 270, { folds: ['M173,206 Q178,214 184,220', 'M171,270 Q168,292 166,314', 'M184,262 Q184,290 183,316'] }),
+        R('coat', rp(left.map(mirP)), 6, 224, 270, { folds: ['M227,206 Q222,214 216,220', 'M229,270 Q232,292 234,314', 'M216,262 Q216,290 217,316'] }),
+        sleeves(G), cuffs(G, 'cuff', 0.82, 1.4)
+      ],
+      details: [
+        { z: 6.6, d: 'M193.6,168 L190.6,236 L187,320 M206.4,168 L209.4,236 L213,320', stroke: '#d6ad45', w: 1.6, reveal: true }
+      ]
+    };
+  };
+  JACKETS.mansure = function (G) { // 1828 Asâkir-i Mansûre: kısa ceket, göğüste kordon süs
+    var cord = [];
+    [180, 192, 204, 216, 228].forEach(function (y) { cord.push('M188,' + y + ' q-6,3 0,6 M212,' + y + ' q6,3 0,6 M188,' + (y + 3) + ' L212,' + (y + 3)); });
+    return {
+      regions: [
+        R('coat', torso(246), 6, 180, 222, { folds: TORSO_FOLDS.concat(['M200,170 L200,246']) }),
+        R('collar', rp([[188, 158, 2], [212, 158, 2], [213, 167, 1], [187, 167, 1]]), 6.3, 192, 162),
+        sleeves(G), cuffs(G, 'cuff', 0.82, 1)
+      ],
+      details: [{ z: 6.6, d: cord.join(' '), stroke: '#c0392b', w: 1.5, reveal: true }]
+    };
+  };
+  JACKETS.cepken = function (G, opt) { // efe cepkeni (kısa, sırmalı) ya da opt 'hirka' (uzun hırka)
+    var long = opt === 'hirka';
+    var regs = openFront(G, long ? 266 : 228, { gap: long ? 193 : 191, vh: long ? 272 : 252 }).concat([sleeves(G), cuffs(G, 'cuff', long ? 0.86 : 0.78, long ? 0.8 : 1.6)]);
+    var det = [];
+    if (!long) det.push({ z: 6.6, d: [184, 198, 212].map(function (y) { return 'M176,' + y + ' q6,-6 12,0 q-6,6 -12,0 M212,' + y + ' q6,-6 12,0 q-6,6 -12,0'; }).join(' ') + ' M193,170 L190,226 M207,170 L210,226', stroke: '#d6ad45', w: 1.3, reveal: true });
+    else det.push(seam(6.6, 'M176,226 Q182,232 186,228 M224,226 Q218,232 214,228', { op: 0.4 }));
+    return { regions: regs, details: det };
+  };
+  function crescentStar(cx, cy, r) { // beyaz ay-yıldız (kırmızı zemin üstü)
+    var s = [];
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.16 : r * 0.38; s.push([cx + r * 0.78 + Math.cos(a) * rr, cy + Math.sin(a) * rr]); }
+    return [
+      { d: el(cx, cy, r, r), fill: '#ffffff' },
+      { d: el(cx + r * 0.26, cy, r * 0.8, r * 0.8), fill: '#d32f2f' },
+      { d: line(s) + ' Z', fill: '#ffffff' }
+    ];
+  }
+  function flagPatchTR(G, side, t) {
+    var a = at(G.arms[side].P, [8.8, 7.5, 6.9], t), n = perp(a.d), u = mul(n, -1);
+    if (u[0] < 0) u = mul(u, -1);
+    var c = a.p, hw = 6.4, hh = 4.4;
+    function P(x, y) { return add(add(c, mul(u, x)), mul(a.d, y)); }
+    var box = rp([P(-hw, -hh), P(hw, -hh), P(hw, hh), P(-hw, hh)].map(function (q) { return [q[0], q[1], 0.6]; }));
+    return { z: 21.6, composite: [{ d: box, fill: '#d32f2f' }].concat(crescentStar(c[0] - 1.6, c[1], 2.7)).concat([{ d: box, fill: 'none', stroke: LINE, w: 0.9 }]), reveal: true };
+  }
+  JACKETS.trfield = function (G, opt) { // Türk birlikleri: sol kolda ay-yıldızlı arma
+    var base = { k1951: 'field1951', bdu: 'dbdu1991', digital: 'mtp2010' }[opt] || 'dbdu1991';
+    var j = JACKETS[base](G);
+    j.details.push(flagPatchTR(G, 'L', 0.28));
+    return j;
+  };
+
+  // ---- pantolonlar ----
+  TROUSERS.salvar = function (G, opt) { // şalvar; opt 'knee' = dizde biten şalvar + tozluk
+    var knee = opt === 'knee', regs = [], tie = [];
+    regs.push(R('trousers', rp([[175, 244, 3], [225, 244, 3], [217, 296, 6], [200, 306, 5], [183, 296, 6]]), 1.9, 200, 268, { folds: ['M200,258 Q197,280 200,302', 'M186,262 Q190,280 188,296'] }));
+    ['L', 'R'].forEach(function (s) {
+      var leg = G.legs[s], t1 = knee ? 0.6 : 0.93, c = cut(leg.P, knee ? [15.6, 15.4, 11] : [15.4, 15.6, 9.4], 0, t1, 0);
+      var m = at(leg.P, leg.W, t1 * 0.5).p, sx = s === 'L' ? -1 : 1;
+      regs.push(R('trousers', tube(c.P, c.W), 2, m[0] + sx * 3, m[1], { folds: [curve(add(m, [sx * 9, -14]), add(m, [sx * 4, -2]), add(m, [sx * 9, 10])), curve(add(m, [-sx * 6, 8]), add(m, [0, 16]), add(m, [sx * 6, 26]))] }));
+      tie.push(across(leg.P, leg.W, t1 - 0.015, knee ? 1.25 : 1.05));
+      if (knee) regs.push(legRegion(G, s, 0.56, 0.985, 1.2, 'gaiter', 1.95, { folds: [across(leg.P, leg.W, 0.8, 1)] }));
+    });
+    return { regions: regs, details: [{ z: 2.3, d: tie.join(' '), stroke: LINE, w: 1.4, op: 0.55 }] };
+  };
+
+  // ---- ayakkabılar ----
+  BOOTS.yemeni = function (G) { // ucu kalkık yumuşak ayakkabı
+    var regs = ['L', 'R'].map(function (s) {
+      var a = G.legs[s].ankle, sg = s === 'L' ? -1 : 1, x = a[0], y = a[1];
+      return R('shoe', rp([[x - 7 * sg, y - 3, 2], [x - 8.2 * sg, y + 15, 3], [x + 12 * sg, y + 15, 4], [x + 21 * sg, y + 6.6, 1], [x + 9 * sg, y + 4, 6], [x + 7.4 * sg, y - 3, 2]]), 4, x + sg * 4, y + 8);
+    });
+    return { regions: regs, details: [{ z: 4.2, d: soles(G), fill: '#1f1a18', op: 0.7 }] };
+  };
+  BOOTS.carik = function (G) { // çarık: ham deriden, kayışla bağlanır
+    var sh = BOOTS.shoes(G), st = [];
+    ['L', 'R'].forEach(function (s) {
+      var leg = G.legs[s], sg = s === 'L' ? -1 : 1, a = leg.ankle;
+      st.push('M' + f(a[0] - 7 * sg) + ',' + f(a[1] + 2) + ' L' + f(a[0] + 12 * sg) + ',' + f(a[1] + 6) + ' M' + f(a[0] - 7.6 * sg) + ',' + f(a[1] + 7) + ' L' + f(a[0] + 14 * sg) + ',' + f(a[1] + 10));
+      for (var t = 0.86; t < 0.98; t += 0.04) { var q = at(leg.P, leg.W, t), n = perp(q.d); st.push(line([add(add(q.p, mul(n, q.w + 1.4)), mul(q.d, -2)), add(sub(q.p, mul(n, q.w + 1.4)), mul(q.d, 2))])); }
+    });
+    return { regions: sh.regions, details: [sh.details[0], { z: 4.6, d: st.join(' '), stroke: '#5a3a22', w: 1.5, reveal: true }] };
+  };
+  BOOTS.cizme = function (G, top) { // bağcıksız uzun çizme
+    var h = BOOTS.high(G, top || 0.66);
+    return { regions: h.regions, details: [h.details[0]] };
+  };
+
+  // ---- teçhizat ----
+  GEAR.kusak = function (G, opt) { // bel kuşağı; opt 'efe' = silahlık + çapraz fişeklik
+    var regs = [R('sash', rp([[169.6, 231, 2], [230.4, 231, 2], [230.4, 252, 2], [169.6, 252, 2]]), 7.6, 222, 241.5, { folds: ['M171,238 Q200,241 229,238', 'M171,245 Q200,248 229,245'] })];
+    regs.push(R('sash', 'M174,250 Q170,268 172,284 L181,284 Q181,268 184,251 Z', 7.5, 176.6, 272));
+    var det = [];
+    if (opt === 'efe') {
+      regs.push(R('belt', rp([[180, 232.6, 3], [220, 232.6, 3], [222, 255, 3], [178, 255, 3]]), 8, 200, 244, { folds: ['M182,240 L218,240', 'M182,247 L218,247'] }));
+      regs.push(R('bandolier', strap([184, 166], [221, 232], 3.6), 8.1, 213, 214), R('bandolier', strap([216, 166], [179, 232], 3.6), 8.15, 187, 214));
+      var dots = []; for (var i = 0; i < 5; i++) { var p = lerp([186, 170], [219, 229], 0.1 + i * 0.2), q = lerp([214, 170], [181, 229], 0.1 + i * 0.2); dots.push(el(p[0], p[1], 1.3, 1.6), el(q[0], q[1], 1.3, 1.6)); }
+      det.push({ z: 8.2, d: dots.join(' '), fill: BRASS, reveal: true });
+      det.push({ z: 8.3, d: [188, 196, 204, 212].map(function (x) { return el(x, 243.6, 1.6, 1.6); }).join(' '), fill: '#d8d8d8', reveal: true });
+    }
+    return { regions: regs, details: det };
   };
 
   var LIBS = { hat: HATS, jacket: JACKETS, trousers: TROUSERS, boots: BOOTS, gear: GEAR };

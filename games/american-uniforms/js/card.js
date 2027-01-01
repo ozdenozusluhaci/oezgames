@@ -75,18 +75,29 @@
   }
 
   function toPng(card, scale, cb) {
-    var img = new Image();
+    // Keep large museum posters within a 4 MP / 4096 px export budget.
+    // Card exports retain their existing 1200 x 1760 resolution.
+    scale = Math.min(scale, Math.sqrt(4000000 / (card.w * card.h)), 4096 / card.w, 4096 / card.h);
+    var img = new Image(), cv = null, finished = false;
+    function finish(blob) {
+      if (finished) return;
+      finished = true;
+      img.onload = img.onerror = null;
+      img.removeAttribute('src');
+      if (cv) { cv.width = 0; cv.height = 0; }
+      cb(blob);
+    }
     img.onload = function () {
       try {
-        var cv = document.createElement('canvas');
-        cv.width = Math.round(card.w * scale); cv.height = Math.round(card.h * scale);
+        cv = document.createElement('canvas');
+        cv.width = Math.max(1, Math.floor(card.w * scale)); cv.height = Math.max(1, Math.floor(card.h * scale));
         var g = cv.getContext('2d');
         g.drawImage(img, 0, 0, cv.width, cv.height);
-        if (cv.toBlob) cv.toBlob(function (b) { cb(b); }, 'image/png');
-        else { var du = cv.toDataURL('image/png'); var bin = atob(du.split(',')[1]), arr = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); cb(new Blob([arr], { type: 'image/png' })); }
-      } catch (e) { cb(null); }
+        if (cv.toBlob) cv.toBlob(finish, 'image/png');
+        else { var du = cv.toDataURL('image/png'); var bin = atob(du.split(',')[1]), arr = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i); finish(new Blob([arr], { type: 'image/png' })); }
+      } catch (e) { finish(null); }
     };
-    img.onerror = function () { cb(null); };
+    img.onerror = function () { finish(null); };
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(card.svg);
   }
   function download(blob, name) {
@@ -96,9 +107,11 @@
     setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 4000);
   }
   function canShareFile(blob, name) {
+    if (global.NATIVE) return true;
     try { return !!(navigator.canShare && navigator.share && navigator.canShare({ files: [new File([blob], name, { type: 'image/png' })] })); } catch (e) { return false; }
   }
   function share(blob, name, title) {
+    if (global.NATIVE) return global.NATIVE.shareImage(blob, name, title);
     var file = new File([blob], name, { type: 'image/png' });
     return navigator.share({ files: [file], title: title });
   }

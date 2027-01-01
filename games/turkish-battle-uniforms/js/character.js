@@ -1005,9 +1005,15 @@
     webbelt: function (G, opt) {
       var regs = [beltBand(238, 250, 200)].concat(pouchRow(239.6, 252.6, [[172, 186], [214, 228]], 8.3));
       if (opt === 'susp') regs = regs.concat(suspenders([184, 166], [189, 240], 3.2));
+      var cdet = [];
+      if (opt === 'canteen') { // sol kalçada kumaş kaplı matara ve askısı
+        regs.push(R('canteen', el(169, 268, 10, 9.6), 8.6, 169, 268, { folds: ['M160,268 Q169,264 178,268', 'M160.4,272 Q169,276 177.6,272'] }));
+        cdet.push({ z: 7.8, d: 'M214,166 L171,258', stroke: '#8a6b45', w: 2.2 });
+        cdet.push({ z: 8.7, d: el(169, 258.4, 2.2, 1.6), fill: '#6b4a2a' });
+      }
       return {
         regions: regs,
-        details: [{ z: 8.4, d: rp([[195, 239], [205, 239], [205, 249], [195, 249]], 1), fill: '#9a9a8a', reveal: true }, { z: 8.4, d: el(179, 245.6, 1, 1) + ' ' + el(221, 245.6, 1, 1), fill: '#2a2a2a' }]
+        details: [{ z: 8.4, d: rp([[195, 239], [205, 239], [205, 249], [195, 249]], 1), fill: '#9a9a8a', reveal: true }, { z: 8.4, d: el(179, 245.6, 1, 1) + ' ' + el(221, 245.6, 1, 1), fill: '#2a2a2a' }].concat(cdet)
       };
     },
     lbe: function () {
@@ -1495,14 +1501,16 @@
       ]
     };
   };
-  HATS.kabalak = function () { // 1909–1922: kabalak (Enveriye), başa sarılan kumaş başlık
+  HATS.kabalak = function (G, opt) { // 1909–1922: kabalak (Enveriye), başa sarılan kumaş başlık; 'neck' = ense bezi
+    var extra = opt === 'neck' ? [R('veil', 'M174.6,116 Q168,134 165,158 L181,161 Q181.6,140 185,121 Z M225.4,116 Q232,134 235,158 L219,161 Q218.4,140 215,121 Z', 0.6, 171, 146,
+      { folds: ['M170,130 Q169,144 168,156', 'M230,130 Q231,144 232,156'] })] : [];
     return {
-      regions: [
+      regions: extra.concat([
         R('hat', 'M174.4,121 Q170.6,90.6 200,85.6 Q229.4,90.6 225.6,121 Z', 20, 209, 98, {
           hi: ['M181,101 Q186,91 198,88.6 L197.4,96 Q189,98 185,107 Z'],
           folds: ['M176,104 Q200,92 224,103', 'M175,97 Q196,86 217,92', 'M184,90 Q196,104 194,120', 'M212,89 Q220,102 218,120'] }),
         R('band', 'M173.4,113 Q200,106 226.6,113 L226.4,123.4 Q200,117 173.6,123.4 Z', 20.3, 186, 117.6, { folds: ['M174,118 Q200,111 226,118'] })
-      ],
+      ]),
       details: []
     };
   };

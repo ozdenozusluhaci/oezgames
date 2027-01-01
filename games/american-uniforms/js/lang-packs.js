@@ -1,6 +1,7 @@
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.es = {
 "ui": {
+"contact": "Contacto y soporte",
 "appName": "American Battle Uniforms", "appSub": "Ejército de EE. UU. · de 1779 a hoy",
 "play": "Empezar el viaje", "cont": "Continuar", "games": "Minijuegos", "sources": "Fuentes", "settings": "Ajustes", "back": "Atrás", "close": "Cerrar",
 "progress": "{n}/{t} épocas completadas", "mapTitle": "Línea del tiempo", "locked": "Bloqueado", "lockedHint": "Termina la época anterior",
@@ -20,7 +21,9 @@ window.LANG_PACKS.es = {
 "fromEra": "¡Bien! Esa pieza es de {y}.", "notThis": "Esa pieza encaja en esta época. ¡Mira otra vez!", "timelineWin": "¡Orden correcto! {m} errores.", "timelineWrong": "Ese no es más antiguo, ¡prueba otra vez!",
 "silWin": "¡Bien! Es de {y}.", "silWrong": "Casi, es de {y}.", "newRound": "Nueva ronda", "score": "Puntos: {n}", "albumEmpty": "Aún sin pintar",
 "sourcesTitle": "Fuentes y notas", "sourcesIntro": "La información del juego se basa en publicaciones de las instituciones fiables de abajo. Los dibujos son ilustraciones originales simplificadas para niños y no muestran todos los detalles de los uniformes reales.",
-"privacy": "Este juego funciona sin conexión, no tiene anuncios y no recoge datos personales. Tu progreso se guarda solo en este dispositivo.", "ver": "Versión",
+"privacyTitle": "Política de privacidad",
+"termsTitle": "Condiciones de uso",
+"privacy": "El juego no tiene anuncios ni seguimiento analítico. El progreso y los ajustes se guardan en tu dispositivo. Consulta la Política de privacidad para más información.", "ver": "Versión",
 "welcome": "¡Hola! Soy Lime. Viajemos en el tiempo y pintemos los uniformes de los soldados estadounidenses. ¡En cada época aprenderás algo nuevo!",
 "mapLime": "Toca una época. Cuando termines un uniforme, se abrirá la siguiente.", "gamesLime": "¡Pon a prueba lo que aprendiste con los minijuegos!",
 "music": "Música", "vibration": "Vibración", "museum": "Mi museo", "museumTitle": "Mi museo de uniformes",
@@ -109,6 +112,7 @@ window.LANG_PACKS.es = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.fr = {
 "ui": {
+"contact": "Contact et assistance",
 "appName": "American Battle Uniforms", "appSub": "Armée des États-Unis · de 1779 à aujourd’hui",
 "play": "Commencer le voyage", "cont": "Continuer", "games": "Mini-jeux", "sources": "Sources", "settings": "Réglages", "back": "Retour", "close": "Fermer",
 "progress": "{n}/{t} époques terminées", "mapTitle": "Frise du temps", "locked": "Verrouillé", "lockedHint": "Termine l’époque précédente",
@@ -128,7 +132,9 @@ window.LANG_PACKS.fr = {
 "fromEra": "Bravo ! Cette pièce date de {y}.", "notThis": "Cette pièce va avec cette époque. Regarde encore !", "timelineWin": "Bon ordre ! {m} erreurs.", "timelineWrong": "Celui-ci n’est pas plus ancien, réessaie !",
 "silWin": "Bravo ! C’est {y}.", "silWrong": "Presque, c’est {y}.", "newRound": "Nouvelle manche", "score": "Score : {n}", "albumEmpty": "Pas encore peint",
 "sourcesTitle": "Sources et notes", "sourcesIntro": "Les informations du jeu viennent des publications des institutions fiables ci-dessous. Les dessins sont des illustrations originales simplifiées pour les enfants et ne montrent pas tous les détails des vrais uniformes.",
-"privacy": "Ce jeu fonctionne hors ligne, n’a pas de publicité et ne collecte aucune donnée personnelle. Ta progression reste uniquement sur cet appareil.", "ver": "Version",
+"privacyTitle": "Politique de confidentialité",
+"termsTitle": "Conditions d’utilisation",
+"privacy": "Le jeu ne contient ni publicité ni suivi analytique. La progression et les réglages sont enregistrés sur ton appareil. Consulte la Politique de confidentialité pour en savoir plus.", "ver": "Version",
 "welcome": "Salut ! Je suis Lime. Voyageons dans le temps et peignons les uniformes des soldats américains. À chaque époque, tu apprendras quelque chose de nouveau !",
 "mapLime": "Touche une époque. Quand tu termines un uniforme, l’époque suivante s’ouvre.", "gamesLime": "Teste ce que tu as appris avec les mini-jeux !",
 "music": "Musique", "vibration": "Vibration", "museum": "Mon musée", "museumTitle": "Mon musée des uniformes",
@@ -217,6 +223,7 @@ window.LANG_PACKS.fr = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.it = {
 "ui": {
+"contact": "Contatti e assistenza",
 "appName": "American Battle Uniforms", "appSub": "Esercito degli Stati Uniti · dal 1779 a oggi",
 "play": "Inizia il viaggio", "cont": "Continua", "games": "Minigiochi", "sources": "Fonti", "settings": "Impostazioni", "back": "Indietro", "close": "Chiudi",
 "progress": "{n}/{t} epoche completate", "mapTitle": "Linea del tempo", "locked": "Bloccato", "lockedHint": "Completa l’epoca precedente",
@@ -236,7 +243,9 @@ window.LANG_PACKS.it = {
 "fromEra": "Giusto! Quel pezzo è del {y}.", "notThis": "Quel pezzo va bene per questa epoca. Guarda meglio!", "timelineWin": "Ordine giusto! {m} errori.", "timelineWrong": "Quello non è più antico, riprova!",
 "silWin": "Giusto! È del {y}.", "silWrong": "Quasi, è del {y}.", "newRound": "Nuovo turno", "score": "Punti: {n}", "albumEmpty": "Non ancora colorata",
 "sourcesTitle": "Fonti e note", "sourcesIntro": "Le informazioni del gioco si basano sulle pubblicazioni delle istituzioni affidabili qui sotto. I disegni sono illustrazioni originali semplificate per bambini e non mostrano tutti i dettagli delle uniformi vere.",
-"privacy": "Questo gioco funziona offline, non ha pubblicità e non raccoglie dati personali. I tuoi progressi restano solo su questo dispositivo.", "ver": "Versione",
+"privacyTitle": "Informativa sulla privacy",
+"termsTitle": "Condizioni d’uso",
+"privacy": "Il gioco non contiene pubblicità o tracciamento analitico. I progressi e le impostazioni vengono salvati sul tuo dispositivo. Leggi l’Informativa sulla privacy per i dettagli.", "ver": "Versione",
 "welcome": "Ciao! Sono Lime. Viaggiamo nel tempo e coloriamo le uniformi dei soldati americani. In ogni epoca imparerai qualcosa di nuovo!",
 "mapLime": "Tocca un’epoca. Quando finisci un’uniforme, si apre l’epoca successiva.", "gamesLime": "Metti alla prova ciò che hai imparato con i minigiochi!",
 "music": "Musica", "vibration": "Vibrazione", "museum": "Il mio museo", "museumTitle": "Il mio museo delle uniformi",
@@ -325,6 +334,7 @@ window.LANG_PACKS.it = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.de = {
 "ui": {
+"contact": "Kontakt und Hilfe",
 "appName": "American Battle Uniforms", "appSub": "US-Armee · von 1779 bis heute",
 "play": "Reise starten", "cont": "Weiter", "games": "Minispiele", "sources": "Quellen", "settings": "Einstellungen", "back": "Zurück", "close": "Schließen",
 "progress": "{n}/{t} Epochen geschafft", "mapTitle": "Zeitleiste", "locked": "Gesperrt", "lockedHint": "Schließe zuerst die vorige Epoche ab",
@@ -344,7 +354,9 @@ window.LANG_PACKS.de = {
 "fromEra": "Richtig! Dieses Teil stammt aus {y}.", "notThis": "Dieses Teil passt zu dieser Epoche. Sieh nochmal hin!", "timelineWin": "Richtige Reihenfolge! {m} Fehler.", "timelineWrong": "Diese ist nicht älter, versuch’s nochmal!",
 "silWin": "Richtig! Das ist aus {y}.", "silWrong": "Fast, das ist aus {y}.", "newRound": "Neue Runde", "score": "Punkte: {n}", "albumEmpty": "Noch nicht gemalt",
 "sourcesTitle": "Quellen & Hinweise", "sourcesIntro": "Die Informationen im Spiel beruhen auf Veröffentlichungen der unten genannten vertrauenswürdigen Einrichtungen. Die Zeichnungen sind vereinfachte, eigene Illustrationen für Kinder und zeigen nicht jedes Detail der echten Uniformen.",
-"privacy": "Dieses Spiel funktioniert offline, hat keine Werbung und sammelt keine persönlichen Daten. Dein Fortschritt wird nur auf diesem Gerät gespeichert.", "ver": "Version",
+"privacyTitle": "Datenschutzerklärung",
+"termsTitle": "Nutzungsbedingungen",
+"privacy": "Das Spiel enthält keine Werbung und kein Analyse-Tracking. Fortschritt und Einstellungen werden auf deinem Gerät gespeichert. Einzelheiten findest du in der Datenschutzerklärung.", "ver": "Version",
 "welcome": "Hallo! Ich bin Lime. Lass uns durch die Zeit reisen und die Uniformen amerikanischer Soldaten malen. In jeder Epoche lernst du etwas Neues!",
 "mapLime": "Tippe auf eine Epoche. Wenn du eine Uniform fertig hast, öffnet sich die nächste Epoche.", "gamesLime": "Teste dein Wissen mit den Minispielen!",
 "music": "Musik", "vibration": "Vibration", "museum": "Mein Museum", "museumTitle": "Mein Uniform-Museum",
@@ -433,6 +445,7 @@ window.LANG_PACKS.de = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pl = {
 "ui": {
+"contact": "Kontakt i pomoc",
 "appName": "American Battle Uniforms", "appSub": "Armia USA · od 1779 do dziś",
 "play": "Rozpocznij podróż", "cont": "Kontynuuj", "games": "Minigry", "sources": "Źródła", "settings": "Ustawienia", "back": "Wstecz", "close": "Zamknij",
 "progress": "Ukończone epoki: {n}/{t}", "mapTitle": "Oś czasu", "locked": "Zablokowane", "lockedHint": "Najpierw ukończ poprzednią epokę",
@@ -452,7 +465,9 @@ window.LANG_PACKS.pl = {
 "fromEra": "Dobrze! Ta część jest z roku {y}.", "notThis": "Ta część pasuje do tej epoki. Popatrz jeszcze raz!", "timelineWin": "Dobra kolejność! Błędy: {m}.", "timelineWrong": "Ten nie jest starszy, spróbuj jeszcze raz!",
 "silWin": "Dobrze! To rok {y}.", "silWrong": "Prawie, to rok {y}.", "newRound": "Nowa runda", "score": "Punkty: {n}", "albumEmpty": "Jeszcze niepomalowany",
 "sourcesTitle": "Źródła i uwagi", "sourcesIntro": "Informacje w grze opierają się na publikacjach zaufanych instytucji wymienionych poniżej. Rysunki to uproszczone, oryginalne ilustracje dla dzieci i nie pokazują wszystkich szczegółów prawdziwych mundurów.",
-"privacy": "Ta gra działa bez internetu, nie ma reklam i nie zbiera danych osobowych. Twoje postępy są zapisane tylko na tym urządzeniu.", "ver": "Wersja",
+"privacyTitle": "Polityka prywatności",
+"termsTitle": "Warunki użytkowania",
+"privacy": "Gra nie zawiera reklam ani śledzenia analitycznego. Postępy i ustawienia są zapisywane na Twoim urządzeniu. Szczegóły znajdziesz w Polityce prywatności.", "ver": "Wersja",
 "welcome": "Cześć! Jestem Lime. Wyruszmy w podróż w czasie i pomalujmy mundury amerykańskich żołnierzy. W każdej epoce nauczysz się czegoś nowego!",
 "mapLime": "Dotknij epoki. Kiedy skończysz mundur, otworzy się następna epoka.", "gamesLime": "Sprawdź swoją wiedzę w minigrach!",
 "music": "Muzyka", "vibration": "Wibracje", "museum": "Moje muzeum", "museumTitle": "Moje muzeum mundurów",
@@ -541,6 +556,7 @@ window.LANG_PACKS.pl = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.nl = {
 "ui": {
+"contact": "Contact en ondersteuning",
 "appName": "American Battle Uniforms", "appSub": "Amerikaanse leger · van 1779 tot nu",
 "play": "Start de reis", "cont": "Verder", "games": "Minispellen", "sources": "Bronnen", "settings": "Instellingen", "back": "Terug", "close": "Sluiten",
 "progress": "{n}/{t} tijdperken klaar", "mapTitle": "Tijdlijn", "locked": "Op slot", "lockedHint": "Maak eerst het vorige tijdperk af",
@@ -560,7 +576,9 @@ window.LANG_PACKS.nl = {
 "fromEra": "Goed zo! Dat deel komt uit {y}.", "notThis": "Dat deel past bij dit tijdperk. Kijk nog eens!", "timelineWin": "Goede volgorde! {m} fouten.", "timelineWrong": "Die is niet ouder, probeer het nog eens!",
 "silWin": "Goed zo! Dit is uit {y}.", "silWrong": "Bijna, dit is uit {y}.", "newRound": "Nieuwe ronde", "score": "Score: {n}", "albumEmpty": "Nog niet gekleurd",
 "sourcesTitle": "Bronnen & opmerkingen", "sourcesIntro": "De informatie in dit spel is gebaseerd op publicaties van de betrouwbare instellingen hieronder. De tekeningen zijn vereenvoudigde, eigen illustraties voor kinderen en laten niet elk detail van de echte uniformen zien.",
-"privacy": "Dit spel werkt offline, heeft geen reclame en verzamelt geen persoonsgegevens. Je voortgang wordt alleen op dit apparaat bewaard.", "ver": "Versie",
+"privacyTitle": "Privacybeleid",
+"termsTitle": "Gebruiksvoorwaarden",
+"privacy": "Het spel bevat geen advertenties of analytische tracking. Voortgang en instellingen worden op je apparaat opgeslagen. Lees het Privacybeleid voor meer informatie.", "ver": "Versie",
 "welcome": "Hoi! Ik ben Lime. Laten we door de tijd reizen en de uniformen van Amerikaanse soldaten kleuren. In elk tijdperk leer je iets nieuws!",
 "mapLime": "Tik op een tijdperk. Als je een uniform af hebt, gaat het volgende tijdperk open.", "gamesLime": "Test wat je hebt geleerd met de minispellen!",
 "music": "Muziek", "vibration": "Trillen", "museum": "Mijn museum", "museumTitle": "Mijn uniformenmuseum",
@@ -649,6 +667,7 @@ window.LANG_PACKS.nl = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.pt = {
 "ui": {
+"contact": "Contacto e apoio",
 "appName": "American Battle Uniforms", "appSub": "Exército dos EUA · de 1779 até hoje",
 "play": "Começar a viagem", "cont": "Continuar", "games": "Minijogos", "sources": "Fontes", "settings": "Definições", "back": "Voltar", "close": "Fechar",
 "progress": "{n}/{t} épocas concluídas", "mapTitle": "Linha do tempo", "locked": "Bloqueado", "lockedHint": "Termina primeiro a época anterior",
@@ -668,7 +687,9 @@ window.LANG_PACKS.pt = {
 "fromEra": "Certo! Essa peça é de {y}.", "notThis": "Essa peça combina com esta época. Olha outra vez!", "timelineWin": "Ordem certa! {m} erros.", "timelineWrong": "Essa não é mais antiga, tenta outra vez!",
 "silWin": "Certo! É de {y}.", "silWrong": "Quase, é de {y}.", "newRound": "Nova ronda", "score": "Pontos: {n}", "albumEmpty": "Ainda por pintar",
 "sourcesTitle": "Fontes e notas", "sourcesIntro": "A informação do jogo baseia-se em publicações das instituições de confiança indicadas abaixo. Os desenhos são ilustrações originais simplificadas para crianças e não mostram todos os pormenores das fardas verdadeiras.",
-"privacy": "Este jogo funciona sem internet, não tem anúncios e não recolhe dados pessoais. O teu progresso fica guardado apenas neste dispositivo.", "ver": "Versão",
+"privacyTitle": "Política de privacidade",
+"termsTitle": "Termos de utilização",
+"privacy": "O jogo não tem anúncios nem rastreamento analítico. O progresso e as definições são guardados no teu dispositivo. Lê a Política de privacidade para mais informações.", "ver": "Versão",
 "welcome": "Olá! Eu sou o Lime. Vamos viajar no tempo e pintar as fardas dos soldados americanos. Em cada época vais aprender algo novo!",
 "mapLime": "Toca numa época. Quando terminares uma farda, abre-se a época seguinte.", "gamesLime": "Põe à prova o que aprendeste com os minijogos!",
 "music": "Música", "vibration": "Vibração", "museum": "O meu museu", "museumTitle": "O meu museu de fardas",
@@ -757,6 +778,7 @@ window.LANG_PACKS.pt = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.sv = {
 "ui": {
+"contact": "Kontakt och support",
 "appName": "American Battle Uniforms", "appSub": "USA:s armé · från 1779 till i dag",
 "play": "Starta resan", "cont": "Fortsätt", "games": "Minispel", "sources": "Källor", "settings": "Inställningar", "back": "Tillbaka", "close": "Stäng",
 "progress": "{n}/{t} epoker klara", "mapTitle": "Tidslinje", "locked": "Låst", "lockedHint": "Gör klart förra epoken först",
@@ -776,7 +798,9 @@ window.LANG_PACKS.sv = {
 "fromEra": "Rätt! Den delen är från {y}.", "notThis": "Den delen passar den här epoken. Titta igen!", "timelineWin": "Rätt ordning! {m} fel.", "timelineWrong": "Den är inte äldre, försök igen!",
 "silWin": "Rätt! Den är från {y}.", "silWrong": "Nästan, den är från {y}.", "newRound": "Ny runda", "score": "Poäng: {n}", "albumEmpty": "Inte målad än",
 "sourcesTitle": "Källor och anteckningar", "sourcesIntro": "Informationen i spelet bygger på publikationer från de pålitliga institutionerna nedan. Teckningarna är förenklade, egna illustrationer för barn och visar inte alla detaljer på de riktiga uniformerna.",
-"privacy": "Spelet fungerar utan internet, har ingen reklam och samlar inte in några personuppgifter. Dina framsteg sparas bara på den här enheten.", "ver": "Version",
+"privacyTitle": "Integritetspolicy",
+"termsTitle": "Användarvillkor",
+"privacy": "Spelet har ingen reklam eller analysspårning. Framsteg och inställningar sparas på din enhet. Läs Integritetspolicyn för mer information.", "ver": "Version",
 "welcome": "Hej! Jag heter Lime. Nu reser vi genom tiden och målar amerikanska soldaters uniformer. I varje epok lär du dig något nytt!",
 "mapLime": "Tryck på en epok. När du är klar med en uniform öppnas nästa epok.", "gamesLime": "Testa det du har lärt dig med minispelen!",
 "music": "Musik", "vibration": "Vibration", "museum": "Mitt museum", "museumTitle": "Mitt uniformsmuseum",
@@ -865,6 +889,7 @@ window.LANG_PACKS.sv = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.ro = {
 "ui": {
+"contact": "Contact și asistență",
 "appName": "American Battle Uniforms", "appSub": "Armata SUA · din 1779 până azi",
 "play": "Începe călătoria", "cont": "Continuă", "games": "Minijocuri", "sources": "Surse", "settings": "Setări", "back": "Înapoi", "close": "Închide",
 "progress": "{n}/{t} epoci terminate", "mapTitle": "Linia timpului", "locked": "Blocat", "lockedHint": "Termină mai întâi epoca anterioară",
@@ -884,7 +909,9 @@ window.LANG_PACKS.ro = {
 "fromEra": "Corect! Piesa aceea este din {y}.", "notThis": "Piesa aceasta se potrivește cu epoca. Mai uită-te o dată!", "timelineWin": "Ordine corectă! {m} greșeli.", "timelineWrong": "Aceea nu e mai veche, mai încearcă!",
 "silWin": "Corect! Este din {y}.", "silWrong": "Aproape, este din {y}.", "newRound": "Rundă nouă", "score": "Puncte: {n}", "albumEmpty": "Încă necolorată",
 "sourcesTitle": "Surse și note", "sourcesIntro": "Informațiile din joc se bazează pe publicațiile instituțiilor de încredere de mai jos. Desenele sunt ilustrații originale simplificate pentru copii și nu arată toate detaliile uniformelor adevărate.",
-"privacy": "Jocul funcționează fără internet, nu are reclame și nu colectează date personale. Progresul tău este salvat doar pe acest dispozitiv.", "ver": "Versiunea",
+"privacyTitle": "Politica de confidențialitate",
+"termsTitle": "Termeni de utilizare",
+"privacy": "Jocul nu are reclame sau urmărire analitică. Progresul și setările sunt salvate pe dispozitivul tău. Citește Politica de confidențialitate pentru detalii.", "ver": "Versiunea",
 "welcome": "Salut! Eu sunt Lime. Hai să călătorim în timp și să colorăm uniformele soldaților americani. În fiecare epocă vei învăța ceva nou!",
 "mapLime": "Atinge o epocă. Când termini o uniformă, se deschide epoca următoare.", "gamesLime": "Verifică ce ai învățat cu minijocurile!",
 "music": "Muzică", "vibration": "Vibrații", "museum": "Muzeul meu", "museumTitle": "Muzeul meu de uniforme",
@@ -973,6 +1000,7 @@ window.LANG_PACKS.ro = {
 window.LANG_PACKS = window.LANG_PACKS || {};
 window.LANG_PACKS.el = {
 "ui": {
+"contact": "Επικοινωνία και υποστήριξη",
 "appName": "American Battle Uniforms", "appSub": "Στρατός των ΗΠΑ · από το 1779 έως σήμερα",
 "play": "Ξεκίνα το ταξίδι", "cont": "Συνέχεια", "games": "Μίνι παιχνίδια", "sources": "Πηγές", "settings": "Ρυθμίσεις", "back": "Πίσω", "close": "Κλείσιμο",
 "progress": "{n}/{t} εποχές ολοκληρώθηκαν", "mapTitle": "Χρονολόγιο", "locked": "Κλειδωμένο", "lockedHint": "Τελείωσε πρώτα την προηγούμενη εποχή",
@@ -992,7 +1020,9 @@ window.LANG_PACKS.el = {
 "fromEra": "Σωστά! Αυτό το κομμάτι είναι από το {y}.", "notThis": "Αυτό το κομμάτι ταιριάζει σε αυτή την εποχή. Κοίτα ξανά!", "timelineWin": "Σωστή σειρά! {m} λάθη.", "timelineWrong": "Αυτή δεν είναι παλαιότερη, δοκίμασε ξανά!",
 "silWin": "Σωστά! Είναι από το {y}.", "silWrong": "Παραλίγο, είναι από το {y}.", "newRound": "Νέος γύρος", "score": "Πόντοι: {n}", "albumEmpty": "Δεν ζωγραφίστηκε ακόμα",
 "sourcesTitle": "Πηγές και σημειώσεις", "sourcesIntro": "Οι πληροφορίες του παιχνιδιού βασίζονται σε δημοσιεύσεις των αξιόπιστων φορέων παρακάτω. Τα σχέδια είναι απλοποιημένες, πρωτότυπες εικόνες για παιδιά και δεν δείχνουν κάθε λεπτομέρεια των πραγματικών στολών.",
-"privacy": "Το παιχνίδι λειτουργεί χωρίς ίντερνετ, δεν έχει διαφημίσεις και δεν συλλέγει προσωπικά δεδομένα. Η πρόοδός σου αποθηκεύεται μόνο σε αυτή τη συσκευή.", "ver": "Έκδοση",
+"privacyTitle": "Πολιτική απορρήτου",
+"termsTitle": "Όροι χρήσης",
+"privacy": "Το παιχνίδι δεν έχει διαφημίσεις ή αναλυτική παρακολούθηση. Η πρόοδος και οι ρυθμίσεις αποθηκεύονται στη συσκευή σου. Διάβασε την Πολιτική απορρήτου για λεπτομέρειες.", "ver": "Έκδοση",
 "welcome": "Γεια! Είμαι ο Λάιμ. Ας ταξιδέψουμε στον χρόνο και ας ζωγραφίσουμε τις στολές των Αμερικανών στρατιωτών. Σε κάθε εποχή θα μάθεις κάτι καινούργιο!",
 "mapLime": "Άγγιξε μια εποχή. Όταν τελειώσεις μια στολή, ανοίγει η επόμενη εποχή.", "gamesLime": "Δοκίμασε όσα έμαθες με τα μίνι παιχνίδια!",
 "music": "Μουσική", "vibration": "Δόνηση", "museum": "Το μουσείο μου", "museumTitle": "Το μουσείο στολών μου",

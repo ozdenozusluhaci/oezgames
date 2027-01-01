@@ -1,4 +1,4 @@
-/* Zamanda Üniforma Yolculuğu — 2.5D izometrik sahne + asker figürü motoru
+/* American Battle Uniforms — 2.5D izometrik sahne + asker figürü motoru
    Tüm çizimler özgün, parametrik SVG'dir. Dış kaynak yok. */
 (function (global) {
   'use strict';
@@ -37,7 +37,9 @@
     jungle: ['#7fb160', '#6b5236', '#553f29'],
     sand: ['#ecd7a4', '#c9a86b', '#ad8d54'],
     tropic: ['#b9d68a', '#c9a86b', '#ad8d54'],
-    concrete: ['#cfccc5', '#a19d95', '#88847d']
+    concrete: ['#cfccc5', '#a19d95', '#88847d'],
+    deck: ['#c99a62', '#8a5a32', '#6b4424'],
+    rock: ['#b7ad94', '#86613f', '#6b4c31']
   };
 
   function tile(ground) {
@@ -49,6 +51,11 @@
     o += '<path d="' + ip([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]]) + '" fill="' + g[0] + '"/>';
     // kenar çizgisi + hafif doku
     o += '<path d="' + ip([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]]) + '" fill="url(#tileShine)"/>';
+    if (ground === 'deck') { // güverte tahtaları
+      var pl = [];
+      for (var k = -0.75; k < 0.8; k += 0.25) { var q1 = iso(k, -1, 0), q2 = iso(k, 1, 0); pl.push('M' + q1 + ' L' + q2); }
+      o += '<path d="' + pl.join(' ') + '" stroke="#a87a48" stroke-width="1.3"/>';
+    }
     if (ground === 'concrete') {
       o += '<path d="' + [[-0.33], [0.33]].map(function (a) { var p1 = iso(a[0], -1, 0), p2 = iso(a[0], 1, 0), p3 = iso(-1, a[0], 0), p4 = iso(1, a[0], 0); return 'M' + p1 + ' L' + p2 + ' M' + p3 + ' L' + p4; }).join(' ') + '" stroke="#b3afa7" stroke-width="1.2"/>';
     }
@@ -314,9 +321,382 @@
     return o;
   }
 
+  // ---------- İngiliz Ordusu sahneleri (mevcut sahnelere dokunulmadan eklendi) ----------
+  function unionFlag(u, v, ver) { // ver '1606': İskoç + İngiliz haçı; '1801': İrlanda haçı eklenmiş hali
+    var b = iso(u, v, 0), x = b[0], y = b[1], top = y - 118, o = '';
+    o += '<ellipse cx="' + x + '" cy="' + y + '" rx="5" ry="2.5" fill="rgba(0,0,0,.18)"/>';
+    o += '<rect x="' + (x - 1.4) + '" y="' + top + '" width="2.8" height="' + (y - top) + '" fill="#7a5a3a"/>';
+    o += '<circle cx="' + x + '" cy="' + (top - 2) + '" r="2.8" fill="#d6ad45"/>';
+    var fx = x + 1.4, fy = top + 4, w = 46, h = 28, cx = fx + w / 2, cy = fy + h / 2, id = 'uf' + (++SCENE_N);
+    o += '<g class="flag-wave"><clipPath id="' + id + '"><rect x="' + fx + '" y="' + fy + '" width="' + w + '" height="' + h + '"/></clipPath><g clip-path="url(#' + id + ')">';
+    o += '<rect x="' + fx + '" y="' + fy + '" width="' + w + '" height="' + h + '" fill="#2c3f73"/>';
+    o += '<path d="M' + fx + ',' + fy + ' L' + (fx + w) + ',' + (fy + h) + ' M' + (fx + w) + ',' + fy + ' L' + fx + ',' + (fy + h) + '" stroke="#f4efe3" stroke-width="5.6"/>';
+    if (ver === '1801') o += '<path d="M' + fx + ',' + (fy - 1) + ' L' + cx + ',' + (cy - 1) + ' M' + (fx + w) + ',' + (fy + h + 1) + ' L' + cx + ',' + (cy + 1) + ' M' + (fx + w + 1) + ',' + fy + ' L' + (cx + 1) + ',' + cy + ' M' + (fx - 1) + ',' + (fy + h) + ' L' + (cx - 1) + ',' + cy + '" stroke="#b33a3a" stroke-width="1.9"/>';
+    o += '<path d="M' + cx + ',' + fy + ' L' + cx + ',' + (fy + h) + ' M' + fx + ',' + cy + ' L' + (fx + w) + ',' + cy + '" stroke="#f4efe3" stroke-width="8"/>';
+    o += '<path d="M' + cx + ',' + fy + ' L' + cx + ',' + (fy + h) + ' M' + fx + ',' + cy + ' L' + (fx + w) + ',' + cy + '" stroke="#b33a3a" stroke-width="4.6"/>';
+    o += '</g></g>';
+    return o;
+  }
+  function haystack(u, v, s) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="' + 22 * s + '" ry="' + 7 * s + '" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 20 * s) + ',' + y + ' Q' + (x - 20 * s) + ',' + (y - 34 * s) + ' ' + x + ',' + (y - 44 * s) + ' Q' + (x + 20 * s) + ',' + (y - 34 * s) + ' ' + (x + 20 * s) + ',' + y + ' Z" fill="#e2c46a" stroke="#b8963f" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 12 * s) + ',' + (y - 8 * s) + ' l4,-10 M' + (x - 2 * s) + ',' + (y - 10 * s) + ' l2,-14 M' + (x + 9 * s) + ',' + (y - 8 * s) + ' l-2,-12 M' + (x - 6 * s) + ',' + (y - 28 * s) + ' l3,-8" stroke="#c9a54e" stroke-width="1.2"/>';
+  }
+  function bellTent(u, v, s, c1, c2) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="' + 30 * s + '" ry="' + 9 * s + '" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 28 * s) + ',' + y + ' Q' + (x - 10 * s) + ',' + (y - 30 * s) + ' ' + x + ',' + (y - 56 * s) + ' Q' + (x + 10 * s) + ',' + (y - 30 * s) + ' ' + (x + 28 * s) + ',' + y + ' Q' + x + ',' + (y + 7 * s) + ' ' + (x - 28 * s) + ',' + y + ' Z" fill="' + (c1 || '#efe6d0') + '" stroke="#b8ab8c" stroke-width="1.2"/>' +
+      '<path d="M' + x + ',' + (y - 56 * s) + ' Q' + (x + 10 * s) + ',' + (y - 30 * s) + ' ' + (x + 28 * s) + ',' + y + ' Q' + (x + 14 * s) + ',' + (y + 4 * s) + ' ' + (x + 4 * s) + ',' + (y + 4 * s) + ' Z" fill="' + (c2 || '#d9ccb0') + '"/>' +
+      '<path d="M' + (x - 3 * s) + ',' + (y + 4 * s) + ' L' + x + ',' + (y - 22 * s) + ' L' + (x + 5 * s) + ',' + (y + 4 * s) + ' Z" fill="#6b5a40"/>' +
+      '<path d="M' + x + ',' + (y - 56 * s) + ' L' + x + ',' + (y - 64 * s) + '" stroke="#7a5a3a" stroke-width="2"/>';
+  }
+  function barrel(u, v) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="13" ry="5" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 11) + ',' + (y - 24) + ' Q' + (x - 14) + ',' + (y - 12) + ' ' + (x - 11) + ',' + y + ' A11,4 0 0,0 ' + (x + 11) + ',' + y + ' Q' + (x + 14) + ',' + (y - 12) + ' ' + (x + 11) + ',' + (y - 24) + ' Z" fill="#9a6b3f" stroke="#6b4a2a" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 12.6) + ',' + (y - 6) + ' A12.6,4.4 0 0,0 ' + (x + 12.6) + ',' + (y - 6) + ' M' + (x - 12.6) + ',' + (y - 18) + ' A12.6,4.4 0 0,0 ' + (x + 12.6) + ',' + (y - 18) + '" stroke="#5a5a5a" stroke-width="2" fill="none"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y - 24) + '" rx="11" ry="4" fill="#b98a5a" stroke="#6b4a2a" stroke-width="1.2"/>';
+  }
+  function lantern(u, v) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="9" ry="3.4" fill="rgba(0,0,0,.18)"/>' +
+      '<circle cx="' + x + '" cy="' + (y - 12) + '" r="14" fill="#ffd77a" opacity=".35" class="glow"/>' +
+      '<path d="M' + (x - 6) + ',' + y + ' L' + (x + 6) + ',' + y + ' L' + (x + 5) + ',' + (y - 18) + ' L' + (x - 5) + ',' + (y - 18) + ' Z" fill="#fff3c4" stroke="#6b5a3e" stroke-width="1.4"/>' +
+      '<path d="M' + (x - 7) + ',' + (y - 18) + ' L' + (x + 7) + ',' + (y - 18) + ' L' + x + ',' + (y - 25) + ' Z" fill="#7a6a4e"/>' +
+      '<path d="M' + x + ',' + (y - 14) + ' q3,-3 0,-6 q-3,3 0,6 Z" fill="#f4a13b"/>' +
+      '<path d="M' + (x - 3) + ',' + (y - 25) + ' Q' + x + ',' + (y - 32) + ' ' + (x + 3) + ',' + (y - 25) + '" stroke="#6b5a3e" stroke-width="1.2" fill="none"/>';
+  }
+  function farmWall(u0, u1, v) {
+    var o = '';
+    o += isoBox(u0, v, u1 - u0, 0.07, 30, '#d8c7a6', '#c2ae8a', '#a8936f', 'stroke="#8f7c5a" stroke-width=".7"');
+    var g = iso(u1 - 0.18, v + 0.07, 0);
+    o += '<path d="M' + (g[0] - 9) + ',' + (g[1] - 2) + ' L' + (g[0] - 9) + ',' + (g[1] - 22) + ' Q' + g[0] + ',' + (g[1] - 30) + ' ' + (g[0] + 9) + ',' + (g[1] - 22) + ' L' + (g[0] + 9) + ',' + (g[1] + 4) + ' Z" fill="#6b4a2a"/>';
+    o += isoBox(u0 + 0.1, v - 0.32, 0.36, 0.26, 42, '#e0cfae', '#c8b38e', '#ad9672') + '<path d="' + ip([[u0 + 0.1, v - 0.32, 42], [u0 + 0.46, v - 0.32, 42], [u0 + 0.46, v - 0.19, 60], [u0 + 0.1, v - 0.19, 60]]) + '" fill="#b4573f"/>' + '<path d="' + ip([[u0 + 0.1, v - 0.06, 42], [u0 + 0.46, v - 0.06, 42], [u0 + 0.46, v - 0.19, 60], [u0 + 0.1, v - 0.19, 60]]) + '" fill="#9c4a35"/>';
+    return o;
+  }
+  function wheat(list) {
+    return list.map(function (t) {
+      var p = iso(t[0], t[1], 0), x = p[0], y = p[1], o = '';
+      [-4, 0, 4].forEach(function (dx, i) { var h = 18 + i * 3; o += '<path d="M' + (x + dx) + ',' + y + ' L' + (x + dx * 1.4) + ',' + (y - h) + '" stroke="#c9a54e" stroke-width="1.2"/><ellipse cx="' + (x + dx * 1.4) + '" cy="' + (y - h - 3) + '" rx="1.8" ry="4" fill="#e2c46a"/>'; });
+      return o;
+    }).join('');
+  }
+  function poppies(list) {
+    return list.map(function (t) {
+      var p = iso(t[0], t[1], 0), x = p[0], y = p[1];
+      return '<path d="M' + x + ',' + y + ' L' + x + ',' + (y - 10) + '" stroke="#5f8a3c" stroke-width="1.2"/><circle cx="' + x + '" cy="' + (y - 11) + '" r="3.4" fill="#d6332b"/><circle cx="' + x + '" cy="' + (y - 11) + '" r="1.1" fill="#1f1a18"/>';
+    }).join('');
+  }
+  function kopje(x, y, w, h, c) {
+    return '<path d="M' + (x - w) + ',' + y + ' L' + (x - w * 0.55) + ',' + (y - h * 0.55) + ' L' + (x - w * 0.3) + ',' + (y - h) + ' L' + (x + w * 0.2) + ',' + (y - h) + ' L' + (x + w * 0.35) + ',' + (y - h * 0.7) + ' L' + (x + w) + ',' + y + ' Z" fill="' + c + '" opacity=".85"/>';
+  }
+  function acacia(u, v, s) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="' + 18 * s + '" ry="' + 5 * s + '" fill="rgba(0,0,0,.14)"/>' +
+      '<path d="M' + (x - 3 * s) + ',' + y + ' L' + (x - 2 * s) + ',' + (y - 40 * s) + ' L' + (x - 16 * s) + ',' + (y - 62 * s) + ' M' + (x - 2 * s) + ',' + (y - 40 * s) + ' L' + (x + 14 * s) + ',' + (y - 64 * s) + '" stroke="#6b4c31" stroke-width="' + 4 * s + '" stroke-linecap="round" fill="none"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y - 66 * s) + '" rx="' + 40 * s + '" ry="' + 10 * s + '" fill="#7f9a4a"/>' +
+      '<ellipse cx="' + (x - 6 * s) + '" cy="' + (y - 70 * s) + '" rx="' + 28 * s + '" ry="' + 6 * s + '" fill="#93ad58"/>';
+  }
+  function sea(y, c) {
+    return '<path d="M-400,' + y + ' L800,' + y + ' L800,' + (y + 26) + ' L-400,' + (y + 26) + ' Z" fill="' + (c || '#6fb2d6') + '"/>' +
+      '<path d="M-20,' + (y + 8) + ' q10,-4 20,0 t20,0 M120,' + (y + 14) + ' q10,-4 20,0 t20,0 M290,' + (y + 9) + ' q10,-4 20,0 t20,0" stroke="#e8f4fa" stroke-width="1.4" fill="none" opacity=".8"/>';
+  }
+  function waterTin(u, v) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="12" ry="4" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 9) + ',' + y + ' L' + (x - 9) + ',' + (y - 22) + ' L' + (x + 9) + ',' + (y - 22) + ' L' + (x + 9) + ',' + y + ' Z" fill="#b9bdc0" stroke="#7d8287" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 9) + ',' + (y - 22) + ' L' + (x - 3) + ',' + (y - 26) + ' L' + (x + 13) + ',' + (y - 26) + ' L' + (x + 9) + ',' + (y - 22) + ' Z" fill="#d3d6d8" stroke="#7d8287" stroke-width="1"/>' +
+      '<path d="M' + (x + 9) + ',' + y + ' L' + (x + 13) + ',' + (y - 4) + ' L' + (x + 13) + ',' + (y - 26) + '" fill="#9da1a5" stroke="#7d8287" stroke-width="1"/>' +
+      '<circle cx="' + (x + 6) + '" cy="' + (y - 24) + '" r="1.6" fill="#7d8287"/>';
+  }
+  function penguin(u, v, s) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="' + 8 * s + '" ry="' + 2.6 * s + '" fill="rgba(0,0,0,.18)"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y - 11 * s) + '" rx="' + 7 * s + '" ry="' + 11 * s + '" fill="#26282e"/>' +
+      '<ellipse cx="' + (x + 1 * s) + '" cy="' + (y - 9 * s) + '" rx="' + 4.6 * s + '" ry="' + 8 * s + '" fill="#f6f4ee"/>' +
+      '<circle cx="' + x + '" cy="' + (y - 23 * s) + '" r="' + 4.6 * s + '" fill="#26282e"/>' +
+      '<path d="M' + (x + 3 * s) + ',' + (y - 23 * s) + ' l' + 4 * s + ',' + 1 * s + ' l' + (-4 * s) + ',' + 1.4 * s + ' Z" fill="#f2a33a"/>' +
+      '<circle cx="' + (x + 1.6 * s) + '" cy="' + (y - 24 * s) + '" r="' + 0.9 * s + '" fill="#fff"/>' +
+      '<path d="M' + (x - 3 * s) + ',' + (y - 26 * s) + ' q3,-2 6,1" stroke="#f2d23a" stroke-width="' + 1.3 * s + '" fill="none"/>' +
+      '<path d="M' + (x - 3 * s) + ',' + y + ' l-2,2 l4,0 Z M' + (x + 3 * s) + ',' + y + ' l-1,2 l4,0 Z" fill="#f2a33a"/>';
+  }
+  function sheep(u, v, s) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    var wool = [[-8, -12], [0, -15], [8, -12], [-4, -8], [5, -8]].map(function (c) { return '<circle cx="' + (x + c[0] * s) + '" cy="' + (y + c[1] * s) + '" r="' + 6.5 * s + '" fill="#f4f1e8"/>'; }).join('');
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="' + 14 * s + '" ry="' + 4 * s + '" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 7 * s) + ',' + (y - 4 * s) + ' L' + (x - 7 * s) + ',' + y + ' M' + (x + 6 * s) + ',' + (y - 4 * s) + ' L' + (x + 6 * s) + ',' + y + '" stroke="#3a3530" stroke-width="' + 2 * s + '"/>' +
+      wool + '<ellipse cx="' + (x + 14 * s) + '" cy="' + (y - 13 * s) + '" rx="' + 4.4 * s + '" ry="' + 3.6 * s + '" fill="#3a3530"/>' +
+      '<circle cx="' + (x + 15.4 * s) + '" cy="' + (y - 14 * s) + '" r="' + 0.8 * s + '" fill="#fff"/>';
+  }
+  function appleTree(u, v, s) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    var ap = [[-14, -58], [10, -66], [18, -50], [-4, -46], [2, -74]].map(function (c) { return '<circle cx="' + (x + c[0] * s) + '" cy="' + (y + c[1] * s) + '" r="' + 2.6 * s + '" fill="#d6463b"/>'; }).join('');
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="' + 20 * s + '" ry="' + 6 * s + '" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 3 * s) + ',' + y + ' Q' + (x - 4 * s) + ',' + (y - 24 * s) + ' ' + x + ',' + (y - 40 * s) + ' L' + (x + 4 * s) + ',' + (y - 40 * s) + ' Q' + (x + 2 * s) + ',' + (y - 22 * s) + ' ' + (x + 4 * s) + ',' + y + ' Z" fill="#7a5a3a"/>' +
+      '<circle cx="' + (x - 12 * s) + '" cy="' + (y - 54 * s) + '" r="' + 18 * s + '" fill="#5f9a4a"/><circle cx="' + (x + 12 * s) + '" cy="' + (y - 56 * s) + '" r="' + 18 * s + '" fill="#5f9a4a"/><circle cx="' + x + '" cy="' + (y - 70 * s) + '" r="' + 18 * s + '" fill="#72ad55"/>' + ap;
+  }
+  var UK_PROPS = {
+    blenheim1704: {
+      back: function () { return tent(-0.95, 0.2, 0.5, 0.45, 46, '#efe6d0', '#dccfb2', '#cfc1a2') + haystack(0.5, -0.85, 1.1) + haystack(0.85, -0.5, 0.8); },
+      front: function () { return drum(0.78, 0.15) + tufts([[0.5, 0.6], [-0.6, 0.55], [0.2, 0.85]], '#6fa04e') + flowers([[0.4, 0.75], [-0.3, 0.8]]); }
+    },
+    colony1776: {
+      back: function () { return tent(-0.95, 0.15, 0.5, 0.45, 46, '#efe6d0', '#dccfb2', '#cfc1a2') + unionFlag(0.45, -0.8, '1606'); },
+      front: function () { return campfire(0.85, 0.05) + tufts([[0.5, 0.5], [0.7, 0.1], [-0.7, 0.2]], '#6fa04e') + flowers([[0.55, 0.62], [-0.1, 0.85]]); }
+    },
+    waterloo1815: {
+      back: function () { return farmWall(-0.98, 0.4, -0.95); },
+      front: function () { return wheat([[0.55, 0.45], [0.75, 0.15], [-0.6, 0.55], [-0.75, 0.25], [0.3, 0.8]]) + poppies([[0.62, 0.6], [-0.45, 0.72]]); }
+    },
+    crimea1854: {
+      back: function () { return bellTent(-0.7, -0.75, 1.1) + bellTent(0.5, -0.9, 0.85) + barrel(0.85, -0.35); },
+      front: function () { return lantern(0.75, 0.25) + rocks([[-0.6, 0.62, 5], [0.4, 0.8, 4]], '#dfe7ee'); }
+    },
+    zulu1879: {
+      back: function () { var p = iso(-0.2, -1.05, 0); return kopje(p[0] - 20, p[1] - 6, 60, 44, '#9a8a62') + bellTent(-0.8, -0.3, 0.95) + agave(0.7, -0.75, 0.9); },
+      front: function () { return agave(0.82, 0.3, 0.6) + rocks([[0.6, 0.62, 6], [-0.6, 0.7, 4]], '#b7a07c') + tufts([[-0.4, 0.5], [0.3, 0.8]], '#9aa865'); }
+    },
+    veld1899: {
+      back: function () { var p = iso(0.3, -1.05, 0); return kopje(p[0] + 30, p[1] - 6, 70, 40, '#b3a074') + acacia(-0.9, 0.25, 1); },
+      front: function () { return rocks([[0.7, 0.45, 6], [-0.55, 0.7, 5], [0.45, 0.8, 3]], '#b7a07c') + tufts([[0.6, 0.6], [-0.7, 0.3], [0.2, 0.85]], '#a9a865'); }
+    },
+    gallipoli1915: {
+      back: function () { return sea(256) + sandbags(-0.95, 0.4, -0.9) + bush(0.75, -0.7, 0.8, '#7f9a5a', '#6b8a4a'); },
+      front: function () { return waterTin(0.72, 0.3) + rocks([[-0.6, 0.65, 5], [0.4, 0.82, 3]], '#c9b48c') + tufts([[-0.5, 0.4], [0.6, 0.65]], '#8f9a5a'); }
+    },
+    somme1916: {
+      back: function () { return sandbags(-0.95, 0.95, -0.9) + poppies([[-0.5, -0.6], [0.2, -0.65], [0.7, -0.55]]); },
+      front: function () { return duckboard(0.35, 0.2) + poppies([[0.65, 0.65], [-0.6, 0.6], [0.8, 0.35], [-0.35, 0.8]]) + rocks([[-0.75, 0.3, 3]], '#7d6c55'); }
+    },
+    normandy1944: {
+      back: function () { return bush(-0.8, -0.75, 1.1, '#5f9a4a', '#4d823b') + bush(-0.35, -0.95, 1, '#5f9a4a', '#4d823b') + appleTree(0.6, -0.85, 1); },
+      front: function () { return tufts([[0.5, 0.55], [-0.5, 0.6], [0.8, 0.2]], '#5f944a') + flowers([[0.3, 0.8], [-0.25, 0.82], [0.62, 0.62]]); }
+    },
+    falklands1982: {
+      back: function () { return rocks([[-0.7, -0.7, 10], [-0.45, -0.85, 7], [0.3, -0.9, 8]], '#a8a9a3') + sheep(0.75, -0.55, 1); },
+      front: function () { return penguin(0.62, 0.42, 1) + penguin(0.8, 0.25, 0.85) + tufts([[-0.6, 0.5], [-0.3, 0.8], [0.3, 0.75]], '#8f9a5a') + rocks([[-0.7, 0.75, 5]], '#a8a9a3'); }
+    }
+  };
+  Object.keys(UK_PROPS).forEach(function (k) { PROPS[k] = UK_PROPS[k]; });
+
+  // ---------- Türk ordusu sahneleri (mevcut sahnelere dokunulmadan eklendi) ----------
+  function crescentPath(cx, cy, r, col, bg, noStar) {
+    var s = [];
+    for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.17 : r * 0.42; s.push((cx + r * 0.9 + Math.cos(a) * rr).toFixed(1) + ',' + (cy + Math.sin(a) * rr).toFixed(1)); }
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + col + '"/><circle cx="' + (cx + r * 0.27).toFixed(1) + '" cy="' + cy + '" r="' + (r * 0.8).toFixed(1) + '" fill="' + bg + '"/>' + (noStar ? '' : '<path d="M' + s.join(' L') + ' Z" fill="' + col + '"/>');
+  }
+  function turkFlag(u, v, hgt, old) {
+    var b = iso(u, v, 0), x = b[0], y = b[1], top = y - (hgt || 118), o = '';
+    o += '<ellipse cx="' + x + '" cy="' + y + '" rx="5" ry="2.5" fill="rgba(0,0,0,.18)"/>';
+    o += '<rect x="' + (x - 1.4) + '" y="' + top + '" width="2.8" height="' + (y - top) + '" fill="#7a5a3a"/>';
+    o += '<circle cx="' + x + '" cy="' + (top - 2) + '" r="2.8" fill="#d6ad45"/>';
+    var fx = x + 1.4, fy = top + 4, w = 45, h = 30;
+    o += '<g class="flag-wave"><rect x="' + fx + '" y="' + fy + '" width="' + w + '" height="' + h + '" fill="#d32f2f"/>' + crescentPath(fx + 15, fy + h / 2, 7.6, '#fff', '#d32f2f', old) + '</g>';
+    return o;
+  }
+  function pennant(x, y, len) { // gemi direği flaması
+    return '<g class="flag-wave"><path d="M' + x + ',' + y + ' L' + (x + len) + ',' + (y + 5) + ' L' + x + ',' + (y + 10) + ' Z" fill="#c62828"/>' + crescentPath(x + 7, y + 5, 2.6, '#fff', '#c62828', true) + '</g>';
+  }
+  function galley(x, y, s, sail) { // kadırga: kürekli savaş gemisi (uzakta)
+    var o = '<g opacity=".95">';
+    o += '<path d="M' + (x - 62 * s) + ',' + (y - 8 * s) + ' Q' + (x - 70 * s) + ',' + (y - 18 * s) + ' ' + (x - 76 * s) + ',' + (y - 24 * s) + ' L' + (x - 58 * s) + ',' + (y - 12 * s) + ' L' + (x + 56 * s) + ',' + (y - 12 * s) + ' Q' + (x + 70 * s) + ',' + (y - 18 * s) + ' ' + (x + 72 * s) + ',' + (y - 28 * s) + ' Q' + (x + 66 * s) + ',' + (y + 2 * s) + ' ' + (x + 50 * s) + ',' + (y + 4 * s) + ' L' + (x - 52 * s) + ',' + (y + 4 * s) + ' Z" fill="#8a5a32" stroke="#5a3a22" stroke-width="1.2"/>';
+    o += '<path d="M' + (x - 54 * s) + ',' + (y - 6 * s) + ' L' + (x + 52 * s) + ',' + (y - 6 * s) + '" stroke="#d6ad45" stroke-width="' + 2 * s + '"/>';
+    for (var i = -5; i <= 5; i++) o += '<path d="M' + (x + i * 9 * s) + ',' + (y - 2 * s) + ' l' + (-5 * s) + ',' + (14 * s) + '" stroke="#5a3a22" stroke-width="' + 1.4 * s + '"/>';
+    o += '<path d="M' + x + ',' + (y - 12 * s) + ' L' + x + ',' + (y - 86 * s) + '" stroke="#5a3a22" stroke-width="' + 2.6 * s + '"/>';
+    if (sail !== false) o += '<path d="M' + (x - 34 * s) + ',' + (y - 22 * s) + ' L' + (x + 4 * s) + ',' + (y - 92 * s) + ' Q' + (x + 26 * s) + ',' + (y - 50 * s) + ' ' + (x + 30 * s) + ',' + (y - 24 * s) + ' Z" fill="#f4efe3" stroke="#b8ab8c" stroke-width="1"/>';
+    o += pennant(x, y - 92 * s, 18 * s);
+    return o + '</g>';
+  }
+  function cannon(u, v, s) { // tunç top, ahşap kundak
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="' + 22 * s + '" ry="' + 6 * s + '" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 18 * s) + ',' + (y - 6 * s) + ' L' + (x + 14 * s) + ',' + (y - 6 * s) + ' L' + (x + 12 * s) + ',' + (y - 14 * s) + ' L' + (x - 16 * s) + ',' + (y - 14 * s) + ' Z" fill="#8a5a32"/>' +
+      '<path d="M' + (x - 22 * s) + ',' + (y - 22 * s) + ' L' + (x + 24 * s) + ',' + (y - 28 * s) + ' L' + (x + 25 * s) + ',' + (y - 20 * s) + ' L' + (x - 21 * s) + ',' + (y - 13 * s) + ' Z" fill="#c9a24a" stroke="#7a5f1f" stroke-width="1.2"/>' +
+      '<circle cx="' + (x - 12 * s) + '" cy="' + (y - 4 * s) + '" r="' + 6 * s + '" fill="#6b4a2a" stroke="#3f2a18" stroke-width="1.2"/><circle cx="' + (x + 8 * s) + '" cy="' + (y - 4 * s) + '" r="' + 6 * s + '" fill="#6b4a2a" stroke="#3f2a18" stroke-width="1.2"/>';
+  }
+  function shells(u, v) { // top mermileri yığını
+    var p = iso(u, v, 0), x = p[0], y = p[1], o = '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="16" ry="5" fill="rgba(0,0,0,.15)"/>';
+    [[-8, 0], [0, 0], [8, 0], [-4, -7], [4, -7]].forEach(function (c) { o += '<path d="M' + (x + c[0] - 3.2) + ',' + (y + c[1]) + ' L' + (x + c[0] - 3.2) + ',' + (y + c[1] - 12) + ' Q' + (x + c[0]) + ',' + (y + c[1] - 20) + ' ' + (x + c[0] + 3.2) + ',' + (y + c[1] - 12) + ' L' + (x + c[0] + 3.2) + ',' + (y + c[1]) + ' Z" fill="#9a8a5a" stroke="#5a5030" stroke-width="1"/>'; });
+    return o;
+  }
+  function otag(u, v, s) { // Osmanlı otağı (çadır)
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="' + 34 * s + '" ry="' + 9 * s + '" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 30 * s) + ',' + y + ' L' + (x - 30 * s) + ',' + (y - 30 * s) + ' L' + (x + 30 * s) + ',' + (y - 30 * s) + ' L' + (x + 30 * s) + ',' + y + ' Q' + x + ',' + (y + 8 * s) + ' ' + (x - 30 * s) + ',' + y + ' Z" fill="#efe0c0" stroke="#b8a07a" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 30 * s) + ',' + (y - 30 * s) + ' L' + x + ',' + (y - 60 * s) + ' L' + (x + 30 * s) + ',' + (y - 30 * s) + ' Z" fill="#c0392b" stroke="#8a2a20" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 30 * s) + ',' + (y - 30 * s) + ' L' + (x + 30 * s) + ',' + (y - 30 * s) + '" stroke="#d6ad45" stroke-width="' + 3 * s + '"/>' +
+      '<path d="M' + (x - 30 * s) + ',' + (y - 22 * s) + ' q7.5,6 15,0 t15,0 t15,0 t15,0" stroke="#2c6f8a" stroke-width="' + 1.6 * s + '" fill="none"/>' +
+      '<path d="M' + (x - 7 * s) + ',' + (y + 3 * s) + ' L' + (x - 7 * s) + ',' + (y - 16 * s) + ' Q' + x + ',' + (y - 24 * s) + ' ' + (x + 7 * s) + ',' + (y - 16 * s) + ' L' + (x + 7 * s) + ',' + (y + 3 * s) + ' Z" fill="#7a3a2a"/>' +
+      '<path d="M' + x + ',' + (y - 60 * s) + ' L' + x + ',' + (y - 70 * s) + '" stroke="#7a5a3a" stroke-width="2"/>' + crescentPath(x - 3, y - 73 * s, 3.4, '#d6ad45', '#cde6f2');
+  }
+  function kazan(u, v) { // yeniçeri kazanı
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    return '<ellipse cx="' + x + '" cy="' + (y + 2) + '" rx="18" ry="6" fill="rgba(0,0,0,.18)"/>' +
+      '<path d="M' + (x - 14) + ',' + (y - 2) + ' L' + (x - 17) + ',' + (y + 4) + ' M' + (x + 14) + ',' + (y - 2) + ' L' + (x + 17) + ',' + (y + 4) + '" stroke="#3a3530" stroke-width="2.4"/>' +
+      '<path d="M' + (x - 16) + ',' + (y - 22) + ' Q' + (x - 17) + ',' + (y - 2) + ' ' + x + ',' + y + ' Q' + (x + 17) + ',' + (y - 2) + ' ' + (x + 16) + ',' + (y - 22) + ' Z" fill="#3a3a3f" stroke="#1f1f22" stroke-width="1.2"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y - 22) + '" rx="16" ry="4.6" fill="#55555c" stroke="#1f1f22" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 16) + ',' + (y - 19) + ' q-6,2 -4,8 M' + (x + 16) + ',' + (y - 19) + ' q6,2 4,8" stroke="#1f1f22" stroke-width="2" fill="none"/>' +
+      '<g class="steam" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"><path d="M' + (x - 4) + ',' + (y - 28) + ' q-4,-5 0,-10 t0,-10"/><path d="M' + (x + 5) + ',' + (y - 29) + ' q4,-5 0,-10 t0,-9"/></g>';
+  }
+  function kos(u, v) { // mehter kösü (büyük davul)
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="17" ry="5.6" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 16) + ',' + (y - 16) + ' Q' + (x - 15) + ',' + y + ' ' + x + ',' + (y + 1) + ' Q' + (x + 15) + ',' + y + ' ' + (x + 16) + ',' + (y - 16) + ' Z" fill="#b8863a" stroke="#7a5a1f" stroke-width="1.2"/>' +
+      '<ellipse cx="' + x + '" cy="' + (y - 16) + '" rx="16" ry="5" fill="#f1e4c4" stroke="#7a5a1f" stroke-width="1.2"/>' +
+      '<path d="M' + (x - 4) + ',' + (y - 20) + ' l12,-14 M' + (x + 10) + ',' + (y - 19) + ' l10,-10" stroke="#6b4a2a" stroke-width="2.2" stroke-linecap="round"/>';
+  }
+  function fortress(u0, u1, v, c) { // taş sur ve burç
+    c = c || ['#cfc2a6', '#b8aa8c', '#9c8f72'];
+    var o = isoBox(u0, v, u1 - u0, 0.08, 40, c[0], c[1], c[2], 'stroke="#857a60" stroke-width=".7"');
+    for (var u = u0; u < u1 - 0.05; u += 0.12) o += isoBox(u, v, 0.06, 0.08, 48, c[0], c[1], c[2]);
+    o += isoBox(u0 + 0.05, v - 0.3, 0.3, 0.3, 74, c[0], c[1], c[2], 'stroke="#857a60" stroke-width=".7"');
+    for (var k = 0; k < 3; k++) o += isoBox(u0 + 0.05 + k * 0.12, v - 0.3, 0.06, 0.06, 82, c[0], c[1], c[2]);
+    return o;
+  }
+  function mosqueSky(x, y, s) { // uzakta dört minareli cami silueti
+    s = s || 1;
+    var c = '#c7b9a0', o = '<g opacity=".75">';
+    o += '<path d="M' + (x - 34 * s) + ',' + y + ' L' + (x - 34 * s) + ',' + (y - 16 * s) + ' Q' + x + ',' + (y - 56 * s) + ' ' + (x + 34 * s) + ',' + (y - 16 * s) + ' L' + (x + 34 * s) + ',' + y + ' Z" fill="' + c + '"/>';
+    [-46, -38, 38, 46].forEach(function (dx) { o += '<path d="M' + (x + dx * s - 2.4 * s) + ',' + y + ' L' + (x + dx * s - 2.4 * s) + ',' + (y - 70 * s) + ' L' + (x + dx * s) + ',' + (y - 82 * s) + ' L' + (x + dx * s + 2.4 * s) + ',' + (y - 70 * s) + ' L' + (x + dx * s + 2.4 * s) + ',' + y + ' Z" fill="' + c + '"/>'; });
+    return o + '</g>';
+  }
+  function tabya(u0, u1, v) { // toprak tabya ve çit kazıkları
+    var o = '';
+    o += '<path d="' + ip([[u0, v + 0.2, 0], [u1, v + 0.2, 0], [u1, v + 0.06, 26], [u0, v + 0.06, 26]]) + '" fill="#9a7a52"/>';
+    o += '<path d="' + ip([[u0, v - 0.08, 26], [u1, v - 0.08, 26], [u1, v + 0.06, 26], [u0, v + 0.06, 26]]) + '" fill="#b5946a"/>';
+    for (var u = u0 + 0.05; u < u1; u += 0.14) { var a = iso(u, v + 0.18, 10), b = iso(u + 0.02, v + 0.34, 22); o += '<path d="M' + a + ' L' + b + '" stroke="#5a3a22" stroke-width="2.4" stroke-linecap="round"/>'; }
+    return o;
+  }
+  function kagni(u, v, s) { // kağnı: iki tekerlekli öküz arabası, cephane sandıkları
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    var o = '<ellipse cx="' + (x - 8 * s) + '" cy="' + (y + 2) + '" rx="' + 50 * s + '" ry="' + 8 * s + '" fill="rgba(0,0,0,.15)"/>';
+    o += '<path d="M' + (x + 4 * s) + ',' + (y - 26 * s) + ' L' + (x + 54 * s) + ',' + (y - 20 * s) + '" stroke="#6b4a2a" stroke-width="' + 3 * s + '"/>';
+    // öküz
+    o += '<ellipse cx="' + (x + 52 * s) + '" cy="' + (y - 18 * s) + '" rx="' + 15 * s + '" ry="' + 10 * s + '" fill="#8a6a4a"/>' +
+      '<path d="M' + (x + 44 * s) + ',' + (y - 10 * s) + ' L' + (x + 44 * s) + ',' + (y + 1) + ' M' + (x + 60 * s) + ',' + (y - 10 * s) + ' L' + (x + 60 * s) + ',' + (y + 1) + '" stroke="#5a4430" stroke-width="' + 3 * s + '"/>' +
+      '<ellipse cx="' + (x + 68 * s) + '" cy="' + (y - 22 * s) + '" rx="' + 6 * s + '" ry="' + 5 * s + '" fill="#7a5a3e"/>' +
+      '<path d="M' + (x + 65 * s) + ',' + (y - 26 * s) + ' q-2,-6 -6,-6 M' + (x + 71 * s) + ',' + (y - 26 * s) + ' q2,-6 6,-6" stroke="#efe2c2" stroke-width="' + 1.6 * s + '" fill="none"/>' +
+      '<circle cx="' + (x + 70 * s) + '" cy="' + (y - 23 * s) + '" r="' + 0.9 * s + '" fill="#1f1a18"/>';
+    // araba
+    o += '<path d="M' + (x - 40 * s) + ',' + (y - 30 * s) + ' L' + (x + 8 * s) + ',' + (y - 30 * s) + ' L' + (x + 6 * s) + ',' + (y - 20 * s) + ' L' + (x - 38 * s) + ',' + (y - 20 * s) + ' Z" fill="#9a6b3f" stroke="#5a3a22" stroke-width="1.2"/>';
+    [[-34, -44], [-16, -46], [-25, -58]].forEach(function (b) { o += '<path d="' + rect(x + b[0] * s, y + b[1] * s, x + (b[0] + 16) * s, y + (b[1] + 14) * s) + '" fill="#b98a5a" stroke="#5a3a22" stroke-width="1"/><path d="M' + (x + (b[0] + 3) * s) + ',' + (y + (b[1] + 7) * s) + ' l' + (10 * s) + ',0" stroke="#7a2c2c" stroke-width="1.2"/>'; });
+    o += '<circle cx="' + (x - 16 * s) + '" cy="' + (y - 12 * s) + '" r="' + 13 * s + '" fill="#a5764a" stroke="#5a3a22" stroke-width="2"/><circle cx="' + (x - 16 * s) + '" cy="' + (y - 12 * s) + '" r="' + 3 * s + '" fill="#5a3a22"/>';
+    return o;
+  }
+  function oliveTree(u, v, s) {
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="' + 20 * s + '" ry="' + 6 * s + '" fill="rgba(0,0,0,.15)"/>' +
+      '<path d="M' + (x - 4 * s) + ',' + y + ' Q' + (x - 10 * s) + ',' + (y - 20 * s) + ' ' + (x - 2 * s) + ',' + (y - 34 * s) + ' Q' + (x + 6 * s) + ',' + (y - 20 * s) + ' ' + (x + 5 * s) + ',' + y + ' Z" fill="#7a6250"/>' +
+      '<ellipse cx="' + (x - 14 * s) + '" cy="' + (y - 44 * s) + '" rx="' + 18 * s + '" ry="' + 12 * s + '" fill="#8fa37a"/><ellipse cx="' + (x + 12 * s) + '" cy="' + (y - 48 * s) + '" rx="' + 18 * s + '" ry="' + 12 * s + '" fill="#9cb087"/><ellipse cx="' + x + '" cy="' + (y - 58 * s) + '" rx="' + 16 * s + '" ry="' + 10 * s + '" fill="#a9bc94"/>' +
+      [[-18, -46], [8, -52], [16, -42], [-4, -60]].map(function (c) { return '<ellipse cx="' + (x + c[0] * s) + '" cy="' + (y + c[1] * s) + '" rx="' + 1.6 * s + '" ry="' + 1.1 * s + '" fill="#3f4a2a"/>'; }).join('');
+  }
+  function peaks(list) { // uzak dağlar [x, y, genişlik, yükseklik, renk, kar]
+    return list.map(function (m) {
+      var x = m[0], y = m[1], w = m[2], h = m[3], o = '<path d="M' + (x - w) + ',' + y + ' L' + x + ',' + (y - h) + ' L' + (x + w) + ',' + y + ' Z" fill="' + m[4] + '" opacity=".9"/>';
+      if (m[5]) o += '<path d="M' + (x - w * 0.24) + ',' + (y - h * 0.76) + ' L' + x + ',' + (y - h) + ' L' + (x + w * 0.24) + ',' + (y - h * 0.76) + ' L' + (x + w * 0.1) + ',' + (y - h * 0.7) + ' L' + x + ',' + (y - h * 0.78) + ' L' + (x - w * 0.12) + ',' + (y - h * 0.7) + ' Z" fill="#f4f6f8"/>';
+      return o;
+    }).join('');
+  }
+  function oak(u, v, s) { // dağ meşesi çalısı
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    s = s || 1;
+    return '<ellipse cx="' + x + '" cy="' + (y + 1) + '" rx="' + 16 * s + '" ry="' + 5 * s + '" fill="rgba(0,0,0,.14)"/>' +
+      '<path d="M' + x + ',' + y + ' L' + x + ',' + (y - 18 * s) + '" stroke="#6b4c31" stroke-width="' + 3 * s + '"/>' +
+      '<circle cx="' + (x - 9 * s) + '" cy="' + (y - 22 * s) + '" r="' + 11 * s + '" fill="#6f8a45"/><circle cx="' + (x + 9 * s) + '" cy="' + (y - 24 * s) + '" r="' + 11 * s + '" fill="#7d9850"/><circle cx="' + x + '" cy="' + (y - 33 * s) + '" r="' + 10 * s + '" fill="#88a35a"/>';
+  }
+  function rope(u, v) { // güvertede halat yumağı
+    var p = iso(u, v, 0), x = p[0], y = p[1];
+    return '<ellipse cx="' + x + '" cy="' + y + '" rx="15" ry="6.4" fill="#c9a86b" stroke="#8a6b3a" stroke-width="1.4"/><ellipse cx="' + x + '" cy="' + (y - 1) + '" rx="10" ry="4.2" fill="none" stroke="#8a6b3a" stroke-width="1.4"/><ellipse cx="' + x + '" cy="' + (y - 1.6) + '" rx="5" ry="2.2" fill="#8a6b3a"/>';
+  }
+  function reeds(list) {
+    return list.map(function (t) {
+      var p = iso(t[0], t[1], 0), x = p[0], y = p[1], o = '';
+      [-5, -1, 3, 6].forEach(function (dx, i) { var h = 22 + (i % 2) * 8; o += '<path d="M' + (x + dx) + ',' + y + ' Q' + (x + dx * 1.6) + ',' + (y - h / 2) + ' ' + (x + dx * 2) + ',' + (y - h) + '" stroke="#7f9a4a" stroke-width="1.6" fill="none"/>'; });
+      return o + '<ellipse cx="' + (x + 2) + '" cy="' + (y - 28) + '" rx="1.8" ry="5" fill="#8a5a32"/>';
+    }).join('');
+  }
+  var TR_PROPS = {
+    piri1513: {
+      back: function () { return sea(250, '#5fa8d3') + galley(70, 268, 0.62) + galley(330, 262, 0.42); },
+      front: function () { return rope(0.75, 0.3) + isoBox(-0.85, 0.35, 0.22, 0.22, 18, '#b98a5a', '#9a6b3f', '#7d5a37'); }
+    },
+    preveze1538: {
+      back: function () { return sea(250, '#4f9cc9') + galley(90, 270, 0.75) + galley(300, 262, 0.5) + galley(372, 258, 0.34, false); },
+      front: function () { return cannon(0.72, 0.28, 0.9) + rope(-0.72, 0.5); }
+    },
+    vienna1683: {
+      back: function () { return otag(-0.95, 0.15, 1) + otag(0.5, -0.92, 0.8) + turkFlag(0.86, -0.4, 110, true); },
+      front: function () { return kazan(0.78, 0.22) + kos(-0.72, 0.5) + tufts([[0.4, 0.75], [-0.4, 0.82]], '#6fa04e'); }
+    },
+    tuna1828: {
+      back: function () { return sea(252, '#7fb2c9') + fortress(-0.98, 0.3, -0.95); },
+      front: function () { return tufts([[0.6, 0.5], [-0.6, 0.55], [0.2, 0.84]], '#6fa04e') + rocks([[0.75, 0.25, 5], [-0.7, 0.75, 4]], '#a8a49c'); }
+    },
+    kirim1854: {
+      back: function () { return bellTent(-0.92, 0.1, 1.05) + bellTent(0.42, -0.95, 0.8) + turkFlag(0.86, -0.42, 112); },
+      front: function () { return barrel(0.75, 0.25) + rocks([[-0.6, 0.62, 5], [0.4, 0.8, 4]], '#b9b3a6') + tufts([[-0.4, 0.4]], '#8aa35a'); }
+    },
+    plevne1877: {
+      back: function () { return tabya(-0.98, 0.98, -0.95) + turkFlag(0.6, -0.78, 110); },
+      front: function () { return cannon(0.72, 0.3, 0.9) + tufts([[-0.6, 0.5], [-0.3, 0.8]], '#a3a05a') + rocks([[0.3, 0.84, 4]], '#9d8a6a'); }
+    },
+    edirne1912: {
+      back: function () { return mosqueSky(300, 256, 1) + pine(-0.95, 0.1, 1, true) + turkFlag(0.7, -0.85, 104); },
+      front: function () { return rocks([[0.6, 0.55, 6], [-0.6, 0.62, 5]], '#dfe7ee') + pine(0.85, 0.1, 0.5, true); }
+    },
+    canakkale1915: {
+      back: function () { return sea(256, '#4f9cc9') + sandbags(-0.95, 0.5, -0.9) + turkFlag(0.78, -0.75, 112); },
+      front: function () { return shells(0.72, 0.32) + rocks([[-0.6, 0.65, 5], [0.4, 0.84, 3]], '#c9b48c') + tufts([[-0.5, 0.4], [0.6, 0.65]], '#8f9a5a'); }
+    },
+    kut1916: {
+      back: function () { return sea(258, '#8ab0b8') + palm(-0.95, 0.1, 1.05) + palm(0.5, -0.92, 0.8) + palm(0.85, -0.5, 0.6); },
+      front: function () { return reeds([[0.75, 0.3], [-0.72, 0.45]]) + waterTin(0.55, 0.62); }
+    },
+    ege1920: {
+      back: function () { return oliveTree(-0.95, 0.1, 1.1) + oliveTree(0.45, -0.92, 0.85) + turkFlag(0.86, -0.45, 106); },
+      front: function () { return tufts([[0.6, 0.5], [-0.6, 0.55], [0.2, 0.84]], '#8aa35a') + flowers([[0.4, 0.72], [-0.3, 0.8]]) + rocks([[0.78, 0.22, 5]], '#b7a07c'); }
+    },
+    sakarya1921: {
+      back: function () { return peaks([[300, 262, 70, 40, '#b9b090'], [90, 262, 60, 30, '#c4bb9a']]) + kagni(-0.95, 0.25, 0.95); },
+      front: function () { return rocks([[0.7, 0.45, 6], [-0.6, 0.7, 5]], '#b7a07c') + tufts([[0.6, 0.62], [-0.7, 0.3], [0.2, 0.86]], '#a9a865'); }
+    },
+    dumlupinar1922: {
+      back: function () { return peaks([[110, 264, 80, 46, '#b3a97f'], [320, 264, 70, 34, '#bfb58c']]) + turkFlag(0.55, -0.85, 120) + bellTent(-0.92, 0.1, 0.95); },
+      front: function () { return wheat([[0.55, 0.45], [0.75, 0.15], [-0.6, 0.55], [0.3, 0.8]]) + rocks([[-0.75, 0.25, 4]], '#b7a07c'); }
+    },
+    korea1951tr: {
+      back: function () { return pine(-0.95, 0.1, 1.1, true) + pine(0.55, -0.9, 0.9, true) + turkFlag(0.85, -0.4, 104); },
+      front: function () { return rocks([[0.6, 0.55, 7], [-0.6, 0.62, 5]], '#dfe7ee') + pine(0.85, 0.05, 0.55, true); }
+    },
+    kibris1974: {
+      back: function () { return sea(254, '#3f97c9') + oliveTree(-0.95, 0.1, 1) + oliveTree(0.6, -0.9, 0.75) + turkFlag(0.88, -0.45, 104); },
+      front: function () { return rocks([[0.7, 0.45, 6], [-0.55, 0.72, 5]], '#cbb48a') + tufts([[0.6, 0.62], [-0.7, 0.3]], '#9aa865') + flowers([[0.3, 0.82]]); }
+    },
+    kabil2002: {
+      back: function () { return peaks([[100, 264, 90, 70, '#a9a093', true], [300, 264, 100, 84, '#b3aa9c', true]]) + hesco(-0.98, 0.05, 2) + turkFlag(0.6, -0.85, 110); },
+      front: function () { return rocks([[0.6, 0.55, 6], [-0.6, 0.7, 5], [0.8, 0.2, 3]], '#b9a682'); }
+    },
+    pence2022: {
+      back: function () { return peaks([[90, 266, 100, 88, '#8c8a78', true], [310, 266, 110, 100, '#97937f', true], [200, 266, 60, 50, '#a4a08a']]) + oak(-0.95, 0.1, 1) + oak(0.55, -0.92, 0.8) + turkFlag(0.88, -0.4, 110); },
+      front: function () { return rocks([[0.6, 0.5, 8], [-0.6, 0.66, 6], [0.82, 0.2, 4], [-0.2, 0.86, 3]], '#9a958a') + oak(0.85, 0.05, 0.5); }
+    }
+  };
+  Object.keys(TR_PROPS).forEach(function (k) { PROPS[k] = TR_PROPS[k]; });
+
   // uzak arka plan
   var HILLS = {
-    grass: '#b9d9a0', dirt: '#c9d5a7', mud: '#b9b3a0', snow: '#dfe8ef', jungle: '#8fc08a', sand: '#efd9a8', tropic: '#a8d7b8', concrete: '#c8d3d8'
+    grass: '#b9d9a0', dirt: '#c9d5a7', mud: '#b9b3a0', snow: '#dfe8ef', jungle: '#8fc08a', sand: '#efd9a8', tropic: '#a8d7b8', concrete: '#c8d3d8', deck: '#9fcbe3', rock: '#c2bba6'
   };
 
   // ---------- sahne oluşturucu ----------
@@ -419,6 +799,25 @@
     o.push('<pattern id="pat-ucp" patternUnits="userSpaceOnUse" width="24" height="24">' +
       '<rect width="24" height="24" fill="#a7a891"/>' +
       [[0, 0, '#c9c3a6'], [3, 0, '#c9c3a6'], [12, 3, '#8f9a7e'], [15, 3, '#8f9a7e'], [15, 6, '#8f9a7e'], [6, 9, '#b9b8b0'], [9, 9, '#b9b8b0'], [9, 12, '#b9b8b0'], [18, 12, '#c9c3a6'], [21, 15, '#c9c3a6'], [0, 18, '#8f9a7e'], [3, 18, '#8f9a7e'], [3, 21, '#8f9a7e'], [12, 18, '#b9b8b0'], [15, 21, '#c9c3a6'], [21, 3, '#b9b8b0'], [6, 15, '#c9c3a6']].map(function (q) { return '<rect x="' + q[0] + '" y="' + q[1] + '" width="3" height="3" fill="' + q[2] + '"/>'; }).join('') + '</pattern>');
+    // İngiliz kamuflaj desenleri: DPM (1966), çöl DPM (1990), MTP (2010)
+    o.push('<pattern id="pat-dpm" patternUnits="userSpaceOnUse" width="48" height="40">' +
+      '<path d="M0,4 q10,-6 18,0 q6,6 -2,10 q-10,2 -16,-10 Z M28,20 q10,-4 16,4 q-2,8 -10,6 q-8,-2 -6,-10 Z" fill="#5f6b38" opacity=".9"/>' +
+      '<path d="M18,14 q8,-4 12,2 q-2,6 -8,4 q-6,0 -4,-6 Z M2,26 q8,-4 14,2 q-4,8 -10,6 q-6,-2 -4,-8 Z M36,2 q6,-2 10,2 q-2,5 -8,4 Z" fill="#6b4f2e" opacity=".9"/>' +
+      '<path d="M10,10 q4,-2 6,1 q-1,4 -5,3 Z M30,32 q5,-2 7,2 q-2,3 -6,2 Z M42,14 q3,-1 5,2 q-2,3 -5,1 Z M20,34 q3,-2 5,1 q-1,3 -4,2 Z" fill="#232320" opacity=".9"/></pattern>');
+    o.push('<pattern id="pat-ddpm" patternUnits="userSpaceOnUse" width="44" height="36">' +
+      '<path d="M2,6 q10,-6 18,0 q4,8 -6,10 q-10,0 -12,-10 Z M26,20 q10,-6 16,2 q0,8 -10,8 q-8,-2 -6,-10 Z M8,26 q6,-3 9,2 q-2,5 -8,3 Z M34,2 q5,-2 8,2 q-2,4 -7,3 Z" fill="#b08a5a" opacity=".85"/></pattern>');
+    o.push('<pattern id="pat-mtp" patternUnits="userSpaceOnUse" width="52" height="52">' +
+      '<path d="M0,8 q12,-8 22,2 q-2,10 -12,9 q-10,-1 -10,-11 Z M30,26 q12,-6 20,4 q-4,10 -14,8 q-8,-2 -6,-12 Z" fill="#7d7a52" opacity=".75"/>' +
+      '<path d="M18,22 q8,-4 14,2 q-2,8 -10,6 q-6,-2 -4,-8 Z M4,38 q8,-4 12,2 q-2,6 -9,5 Z M40,6 q6,-3 10,1 q-2,6 -8,4 Z" fill="#8c6f4c" opacity=".7"/>' +
+      '<path d="M10,26 q6,-2 9,2 q-3,5 -8,2 Z M36,44 q7,-3 11,2 q-3,5 -9,3 Z M24,4 q5,-2 7,2 q-3,4 -6,1 Z" fill="#d8ccaa" opacity=".75"/>' +
+      '<path d="M26,14 q3,-2 5,1 q-2,3 -5,1 Z M14,46 q3,-1 4,2 q-2,2 -4,0 Z M46,30 q3,-1 4,2 q-2,2 -4,0 Z" fill="#45412f" opacity=".75"/></pattern>');
+    // Türk kamuflaj desenleri: orman (woodland) ve dijital (piksel)
+    o.push('<pattern id="pat-trwood" patternUnits="userSpaceOnUse" width="56" height="48">' +
+      '<path d="M0,6 q14,-8 26,0 q8,8 -4,14 q-14,4 -22,-14 Z M30,26 q12,-6 22,2 q0,10 -12,10 q-12,0 -10,-12 Z" fill="#4a5a2e" opacity=".92"/>' +
+      '<path d="M22,16 q10,-4 14,4 q-4,8 -12,6 q-6,-2 -2,-10 Z M2,30 q10,-4 16,4 q-4,10 -12,6 q-6,-2 -4,-10 Z M40,2 q8,-2 12,4 q-4,6 -10,4 Z" fill="#6b4f2e" opacity=".9"/>' +
+      '<path d="M12,12 q4,-2 7,2 q-2,4 -6,2 Z M34,40 q6,-2 8,2 q-3,4 -7,2 Z M46,18 q4,-2 6,2 q-2,3 -5,1 Z M22,40 q4,-2 6,1 q-2,4 -5,2 Z" fill="#1f201c" opacity=".9"/></pattern>');
+    o.push('<pattern id="pat-trdigital" patternUnits="userSpaceOnUse" width="30" height="30">' +
+      [[0, 0, '#4f5a36'], [3, 0, '#4f5a36'], [3, 3, '#4f5a36'], [12, 3, '#6b5a3e'], [15, 3, '#6b5a3e'], [15, 6, '#6b5a3e'], [18, 6, '#6b5a3e'], [6, 12, '#2f3326'], [9, 12, '#2f3326'], [9, 15, '#2f3326'], [21, 12, '#a39a74'], [24, 12, '#a39a74'], [24, 15, '#a39a74'], [0, 21, '#6b5a3e'], [3, 21, '#6b5a3e'], [3, 24, '#6b5a3e'], [15, 21, '#4f5a36'], [18, 24, '#4f5a36'], [21, 24, '#4f5a36'], [27, 3, '#2f3326'], [27, 27, '#a39a74'], [9, 27, '#2f3326'], [12, 18, '#a39a74']].map(function (q) { return '<rect x="' + q[0] + '" y="' + q[1] + '" width="3" height="3" fill="' + q[2] + '"/>'; }).join('') + '</pattern>');
     // fırça dokuları
     o.push('<pattern id="tx-brush" patternUnits="userSpaceOnUse" width="26" height="18"><path d="M0,4 Q7,1 13,4 T26,4 M0,12 Q7,9 13,12 T26,12" stroke="#fff" stroke-opacity=".22" stroke-width="2.2" fill="none"/><path d="M0,7 Q7,5 13,7 T26,7" stroke="#000" stroke-opacity=".08" stroke-width="1.6" fill="none"/></pattern>');
     o.push('<pattern id="tx-crayon" patternUnits="userSpaceOnUse" width="8" height="8" patternTransform="rotate(35)"><path d="M0,1 L8,1 M0,4.6 L5,4.6 M6,4.6 L8,4.6" stroke="#fff" stroke-opacity=".32" stroke-width="1.2"/><path d="M0,6.6 L8,6.6" stroke="#000" stroke-opacity=".1" stroke-width="1"/></pattern>');
