@@ -1398,12 +1398,12 @@ const shelfHead = (label) => label ? `<h3 class="shelfhead">${esc(label)}</h3>` 
 function renderBooks(secs, anims) {
   return (i, el) => {
       const all = BOOKS.filter(x => x.sec === secs[i]); const groups = byLang(all, 'tr');
-      el.innerHTML = groups.map(gr => { const list = gr.items; return shelfHead(gr.label, groups.length) + `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s"><span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>
+      el.innerHTML = groups.map(gr => { const list = gr.items; return shelfHead(gr.label, groups.length) + `<ul class="items ${anims[i]}">` + list.map((x, j) => `<li style="--d:${j * 0.12}s">${x.cover ? `<img class="tile cov" src="${esc(x.cover)}" alt="" loading="lazy" style="object-fit:cover">` : `<span class="tile" style="background:${x.c}" aria-hidden="true">${x.e}</span>`}
         <div class="it"><h3>${esc(x.n)}</h3><p>${esc(L(x))}</p>
         <span class="tag ${x.price === 'free' ? 'free' : 'paid'}">${x.price === 'free' ? S.free : x.price === 'soon' ? S.soonShort : S.paid}</span>
-        <div class="acts">${x.asin ? `<button type="button" class="btn pri sm" data-buy="${esc(x.asin)}" aria-label="${esc(x.n + ' · ' + S.buyVitrin)}">${S.buyVitrin}</button>` : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download data-club="pdf">${S.pdf}</a>` : ''}
+        <div class="acts">${x.read ? `<a class="btn pri sm" href="${esc(x.read)}" aria-label="${esc(x.n + ' · ' + S.readBtn)}">${S.readBtn}</a>` : ''}${x.listen ? `<a class="btn sec sm" href="${esc(x.listen)}" aria-label="${esc(x.n + ' · ' + S.listenBtn)}">${S.listenBtn}</a>` : ''}${x.asin ? `<button type="button" class="btn pri sm" data-buy="${esc(x.asin)}" aria-label="${esc(x.n + ' · ' + S.buyVitrin)}">${S.buyVitrin}</button>` : ''}${x.pdf ? `<a class="btn pri sm" href="${esc(x.pdf)}" download data-club="pdf">${S.pdf}</a>` : ''}
         ${(x.links || []).map(l => `<a class="btn ${x.pdf ? 'sec' : 'pri'} sm" href="${esc(l.url)}" target="_blank" rel="noopener" aria-label="${esc(x.n + ' · ' + l.label)}">${esc(l.label)}</a>`).join('')}
-        ${x.sec !== 'sci' ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + '</ul>'; }).join('') || `<ul class="items"><li><div class="it"><p>${esc(S.emptySection)}</p></div></li></ul>`;
+        ${x.sec !== 'sci' && !x.listen && !x.read ? `<button type="button" class="btn sec sm" data-listen="1">${S.listen}</button>` : ''}</div></div></li>`).join('') + '</ul>'; }).join('') || `<ul class="items"><li><div class="it"><p>${esc(S.emptySection)}</p></div></li></ul>`;
       el.querySelectorAll('[data-buy]').forEach(b => b.addEventListener('click', () => { pendingItem = SHOWCASE.find(it => it.asin === b.dataset.buy) || null; hideAll(); closeBook(); go('vitrin'); }));
       el.querySelectorAll('[data-listen]').forEach(b => b.addEventListener('click', () => announce(S.listenSoon, 4200)));
       if (secs[i] === 'kids') birdFlap(1.6);
@@ -1745,7 +1745,7 @@ addEventListener('popstate', () => {
   if (state !== 'station' && state !== 'intro') { goHome(); return; }
   history.back(); // already at the station: leave the island as usual
 });
-window.__oez = { go, goHome, driveTo, state: () => state, dbg: () => ({ cp: camera.position.toArray().map(v => +v.toFixed(1)), gp: camGoalPos.toArray().map(v => +v.toFixed(1)), gl: camGoalLook.toArray().map(v => +v.toFixed(1)), vc: VC.toArray().map(v => +v.toFixed(1)), TOP, mode: camMode, noZoom }), boardPt: (i, u, v) => { const m = park.boardHits[i]; const p = new THREE.Vector3((u - 0.5) * BW, (v - 0.5) * BH, 0.06); m.localToWorld(p); p.project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; } };
+window.__oez = { go, goHome, driveTo, houses: () => houses.map(h => h.key), state: () => state, dbg: () => ({ cp: camera.position.toArray().map(v => +v.toFixed(1)), gp: camGoalPos.toArray().map(v => +v.toFixed(1)), gl: camGoalLook.toArray().map(v => +v.toFixed(1)), vc: VC.toArray().map(v => +v.toFixed(1)), TOP, mode: camMode, noZoom }), boardPt: (i, u, v) => { const m = park.boardHits[i]; const p = new THREE.Vector3((u - 0.5) * BW, (v - 0.5) * BH, 0.06); m.localToWorld(p); p.project(camera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight]; } };
 
 window.__oezReady = true;
 { const bt = document.getElementById('boot'); if (bt) requestAnimationFrame(() => requestAnimationFrame(() => { bt.classList.add('out'); setTimeout(() => bt.remove(), 700); })); }
